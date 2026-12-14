@@ -165,7 +165,7 @@ for title,begin in [('关于本书','“群星”为'),('封面与分篇图','�
  if title=='关于本书':
   p=para()
   p.paragraph_format.space_before=Pt(5)
-  rich(p,r'本版专著采用 \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}。共用插图、代码及附加授权详见\href{https://github.com/huangsiyuan841-hub/Langton-Highway/blob/main/LICENSE.md}{项目许可说明}。')
+  rich(p,r'本版专著采用 \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}。共用插图、代码及附加授权详见\href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/LICENSE.md}{项目许可说明}。')
 txt('电子版第一版　　2026 年 12 月',10,'宋体',sea,15)
 sec=doc.add_section(WD_SECTION.NEW_PAGE)
 sec.header.is_linked_to_previous=False;sec.footer.is_linked_to_previous=False

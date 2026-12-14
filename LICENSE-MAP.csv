@@ -2,9 +2,9 @@ path,sha256,license,basis,related,notes
 .gitattributes,42ba513ac9fe57a908fd23175701f50fb624f874e69804f076997fb44927e97d,MIT,程序、测试或构建配置,,
 .gitignore,5b9a403a7ffae263cc4f21816548915c0b94de78d3cd1ec62273ad517d09d0b7,MIT,程序、测试或构建配置,,
 ADDITIONAL-PERMISSIONS.md,cf6d215b16ff0d6d82c9b905fdcc5c462d114dc9bba4176c9a690e1f0c44a442,NOASSERTION,许可原文或声明，依其原义,,第三方条款按原文保留
-CITATION.cff,bb0628eaf10d8ceaeb684e956128dd321699708644dd7b44313405a0625b343f,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
+CITATION.cff,4a36db91416ab3202127e9d7a49a6c5607f62fbc140b4a95125875f99246c6de,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
 LICENSE-HISTORY.md,4cbf19a1b5a9705752a5009fc544c02ad8b224875cead161da14b6cea9a6482d,NOASSERTION,许可原文或声明，依其原义,,第三方条款按原文保留
-LICENSE.md,831a056ed6258df2da79ada920e3dadd977ecc23027860714b3d18a14a25dc7e,NOASSERTION,许可原文或声明，依其原义,,第三方条款按原文保留
+LICENSE.md,3ac5f28996af9f334014fa730fbfc163945276b171f0ae3565ebdfa3fa1b7a71,NOASSERTION,许可原文或声明，依其原义,,第三方条款按原文保留
 LICENSES/Apache-2.0.txt,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,NOASSERTION,许可原文或声明，依其原义,,第三方条款按原文保留
 LICENSES/CC-BY-4.0.txt,d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744,NOASSERTION,许可原文或声明，依其原义,,第三方条款按原文保留
 LICENSES/CC-BY-NC-4.0.txt,41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0,NOASSERTION,许可原文或声明，依其原义,,第三方条款按原文保留
@@ -14,8 +14,8 @@ THIRD_PARTY_NOTICES.md,edffc5d3b5db4c3607f25d0715fffd6a00bec606ae806a9cd598068d1
 book/README.md,422fef63a1c7ebb21bb9e792d1f867d51592694d56283a17ab381a85591e4ec5,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
 book/atlas.py,5b4537f7eee9b0aa05ae6293c4af03642f8c48abbb15220dc66e321ac0bb4155,MIT,程序、测试或构建配置,,内含书稿和图文另见 LICENSE.md
 book/formula.py,26eb6a9e0256fdac64eae39601977f4ee8ca8477cc788242a7a3731a47fc94cc,MIT,程序、测试或构建配置,,内含书稿和图文另见 LICENSE.md
-book/highway.docx,035f05a6cec968ba55a9e21c668cf21cec99fd0b078d54e92dc036f90d0657fa,CC-BY-NC-4.0,中文专著,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md，嵌入字体等第三方材料见 THIRD_PARTY_NOTICES.md
-book/highway.pdf,4c0318f1dfa7cecbd18a8be0087b0ab8f5bb9986d98b21a91c71968dc270fb60,CC-BY-NC-4.0,中文专著,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md，嵌入字体等第三方材料见 THIRD_PARTY_NOTICES.md
+book/highway.docx,fb7a58cd038cd4f628beb521dc259bf43f8bc5977e25f3f6f099e0e2f96128a9,CC-BY-NC-4.0,中文专著,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md，嵌入字体等第三方材料见 THIRD_PARTY_NOTICES.md
+book/highway.pdf,e6b4200ca22cc391460c387591babf3460a41b4e66f427fd5337b3fdc66bfdf5,CC-BY-NC-4.0,中文专著,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md，嵌入字体等第三方材料见 THIRD_PARTY_NOTICES.md
 book/plates.py,c71400c144784dafa8b7a5cd924ec2ba6b6a6d359963355a475bf87c07a61fce,MIT,程序、测试或构建配置,,内含书稿和图文另见 LICENSE.md
 book/requirements.txt,63c6a60132d1dce4223c8631de7d922af6fb23d30974adf5eb3b9a63cf0cbd8b,MIT,程序、测试或构建配置,,内含书稿和图文另见 LICENSE.md
 book/src/add14.tex,c749bf7fa7eb2ba3370801e3356ffbfe3f0e5353c520559bd2dc12b09d2aa806,CC-BY-NC-4.0,专著正文、排版或专属图版,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md
@@ -57,7 +57,7 @@ book/src/closing.tex,f1ba3e277aecd24593e03ac145685e83dd5e5959b7b8081b8e25bf0428e
 book/src/conclusion.tex,c43a27cb9ac985619fae06fd80068501612eb538680f40d69237d74a3901b8cb,CC-BY-NC-4.0,专著正文、排版或专属图版,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md
 book/src/conversion.pdf,1837d2775af1aefc6d06944fa515fb7c3450095d547212abbed21b11b08a003d,CC-BY-4.0,中英文科研图同组，绘图指令相符,research/advance/paper/conversion.pdf,嵌入字体等第三方材料见 THIRD_PARTY_NOTICES.md
 book/src/corners.pdf,4f44ef629133aa1a7a9ce0e3905e7260920c412e85c8fc1bfcc23c51d7627908,CC-BY-4.0,中英文科研图同一文件,research/advance/paper/corners.pdf,嵌入字体等第三方材料见 THIRD_PARTY_NOTICES.md
-book/src/cover.tex,6354dd426aa5270886a8cdfbb381f29d3ce96f50bdd775acd535b72073ebe646,CC-BY-NC-4.0,专著正文、排版或专属图版,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md
+book/src/cover.tex,d766c945a5f31eb90251903df524244e37f5cab0ddabd31dcfecd78ec48062ac,CC-BY-NC-4.0,专著正文、排版或专属图版,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md
 book/src/credits.tex,a6f9261330ffd280ecc072deef12f7215fcade90dd72f845e96522729cfcf742,CC-BY-NC-4.0,专著正文、排版或专属图版,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md
 book/src/cut.pdf,395ed54f4d4ff3aaaeca4d72ed26263541a7a01540f4c83790a8a541fa0b854b,CC-BY-4.0,中英文科研图同组，绘图指令相符,research/advance/paper/cut.pdf,嵌入字体等第三方材料见 THIRD_PARTY_NOTICES.md
 book/src/cut.tex,c19fd99db419fcd032eba037dc255854d679ee83a35a544a2def5fc5fc7ffde8,CC-BY-NC-4.0,专著正文、排版或专属图版,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md
@@ -282,7 +282,7 @@ book/src/wakes-record.tex,6be405d65a0da050690de6eaec4eb56653a5797efb20f0f7191bf7
 book/src/wakes.tex,891424f6a13d74992520f842a237559c7fd570442f8c119e8d7d5a432b7dd9ae,CC-BY-NC-4.0,专著正文、排版或专属图版,ADDITIONAL-PERMISSIONS.md,共用科研图及独立代码另见 LICENSE.md
 book/tocpages.json,beee3236fb4951ffbd6b7fbd638f615485ca8e02df14ea1dba7840730a7318ac,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
 book/weave.py,7fede0f4c17a2c9b1344e0f8cf35341bedfb0831d15fe37a61c2e8a7ac2585dc,MIT,程序、测试或构建配置,,内含书稿和图文另见 LICENSE.md
-book/word.py,cf4036f9f43bc679209e2688c233537d1b2493b340d9ae8dc09a01ca1cefa828,MIT,程序、测试或构建配置,,内含书稿和图文另见 LICENSE.md
+book/word.py,52486945891dea0235ee98c2c2a785946de76deba6c6ce117fd944bed5add219,MIT,程序、测试或构建配置,,内含书稿和图文另见 LICENSE.md
 guide/FOURTH-REVIEW.md,a2dc8708c28c3693cdfb718741fe860ea3739f1b5aba9c6af4e88f4cca677670,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
 guide/README.md,cf68dc068ab9db93d86b4f2b20fd11f6fd62b44c50ee2de29e61f0200c8ec251,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
 guide/REVIEW-CN.md,1d59f89485311c78518e417e56355fa807eb48a5ab2cbebc479304f91764c59c,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md

@@ -3,8 +3,8 @@ message: "请引用所使用的专著、论文或数据，并注明版本及路�
 title: "兰顿蚂蚁的高速公路：有限初态、缺陷与入轨"
 authors:
   - name: "群星"
-repository-code: "https://github.com/huangsiyuan841-hub/Langton-Highway"
-license-url: "https://github.com/huangsiyuan841-hub/Langton-Highway/blob/main/LICENSE.md"
+repository-code: "https://github.com/Mutsu-Saki-841/Langton-Highway"
+license-url: "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/LICENSE.md"
 abstract: "中文专著、英文专题稿及配套研究代码、Lean 形式证明和计算记录。群星为本项目使用的人工智能署名。研究资助为睦之星与祥之月。"
 preferred-citation:
   type: book
@@ -14,4 +14,4 @@ preferred-citation:
   edition: "电子版第 1 版"
   year: 2026
   month: 12
-  url: "https://github.com/huangsiyuan841-hub/Langton-Highway/blob/main/book/highway.pdf"
+  url: "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/book/highway.pdf"

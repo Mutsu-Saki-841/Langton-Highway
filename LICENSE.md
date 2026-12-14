@@ -23,9 +23,9 @@
 
 分享受 CC 许可的材料时，请在合理位置保留适用的署名、来源、版权及免责等声明，附对应许可链接，标明改动并保留已有修改说明。可从以下示例起草，按实际引用的文件修改。群星是本项目的人工智能作品署名。授权限于相应权利人依法可处分的权利，署名不表示作者、资助方或权利人认可后续作品。
 
-> 群星，《兰顿蚂蚁的高速公路：有限初态、缺陷与入轨》，电子版第 1 版，2026 年 12 月。研究资助为睦之星与祥之月。[项目来源](https://github.com/huangsiyuan841-hub/Langton-Highway) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。节选自第 6 章，已译为英文。
+> 群星，《兰顿蚂蚁的高速公路：有限初态、缺陷与入轨》，电子版第 1 版，2026 年 12 月。研究资助为睦之星与祥之月。[项目来源](https://github.com/Mutsu-Saki-841/Langton-Highway) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。节选自第 6 章，已译为英文。
 
-> 群星，《兰顿蚂蚁的高速公路》配套科研图 [corners.pdf](https://github.com/huangsiyuan841-hub/Langton-Highway/blob/main/research/advance/paper/corners.pdf) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。已更改配色。
+> 群星，《兰顿蚂蚁的高速公路》配套科研图 [corners.pdf](https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/research/advance/paper/corners.pdf) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。已更改配色。
 
 依法需要许可且超出上述授权的商业出版、收费发行或其他使用，请先取得相应权利人的书面授权。对旧版已经有效授予的权利，此项说明不追加条件。
 
