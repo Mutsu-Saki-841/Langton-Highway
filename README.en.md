@@ -4,7 +4,7 @@
 
 On a white cell the ant turns right, on a black cell it turns left. It flips the cell and moves one step. On an initially white board, a repeating 104-step highway begins at time 9,977. **Does every finite set of initially black cells eventually lead to the standard highway? The general conjecture remains open.**
 
-[21 English manuscripts](research/advance/paper/README.md) · [Chinese book](book/highway.pdf) · [Proof techniques](#eight-proof-techniques) · [Reproduction](#reproduce-the-results) · [Licensing](#licensing-and-citation)
+[Eight research themes](#eight-research-themes) · [21 English manuscripts](research/advance/paper/README.md) · [Chinese book](book/highway.pdf) · [Proof techniques](#eight-proof-techniques) · [Reproduction](#reproduce-the-results) · [Licensing](#licensing-and-citation)
 
 ## Results and proof boundaries
 
@@ -23,6 +23,26 @@ Shapes may fit in a 4×4 square, fit in an axis-aligned rectangle of area at mos
 Every placement enters. For each fixed window length of at least five, exactly 18 translation classes have unbounded defect counts as the placement varies. Each individual placement has finitely many defects. [Manuscript](research/output/pdf/companions/translation.pdf) · [Domain](research/advance/lean-exclusion/ExBoxes.lean#L7-L10) · [Entry and classification](research/advance/lean-exclusion/MainExclusion.lean#L8-L24)
 
 For nonempty shapes in the 4×4 square, the radius constrains both coordinates of the lower-left bounding-box corner. The prescribed placement of `0x4238` uniquely maximizes entry time from radius 864 onward. From 1,664 onward it also uniquely maximizes every defect count of width at least five. Without a radius limit, entry time is unbounded under a five-letter defect budget exactly when the budget is at least 199. [Radius theorems](research/advance/lean-radius/MainRadius.lean#L17-L48) · [Budget theorem](research/advance/lean-radius/MainJointBounds.lean#L50)
+
+## Eight research themes
+
+*Mathematical Studies of Langton’s Ant* is a series of eight thematic papers and a verification handbook drawn from the [Chinese book](book/highway.pdf). Neon (氖猫, Gemini 4 Neon) compiled and edited the English series from the work credited to Qunxing (群星, OpenAI Codex).
+
+**The standalone papers and handbook are under review and have not been uploaded.** The links below open the first page of each chapter group in the book. The [21 earlier English manuscripts](research/advance/paper/README.md) remain available separately.
+
+| No. | Working title | Read in the Chinese book |
+|---|---|---|
+| I | Escape Times and the Limits of Fixed Clocks | [Ch. 36](book/highway.pdf#page=522) |
+| II | Local Legality, Nine-Letter Attraction and the Eight-Letter Boundary | [Ch. 9–12](book/highway.pdf#page=101) · [Ch. 14](book/highway.pdf#page=187) |
+| III | Finite Templates, Presburger Definability and Delay Thresholds | [Ch. 15](book/highway.pdf#page=203) · [Ch. 27](book/highway.pdf#page=390) |
+| IV | Formal Languages, Defect Profiles and Asymptotic Enumeration | [Ch. 13](book/highway.pdf#page=173) · [Ch. 16–19](book/highway.pdf#page=218) |
+| V | Entropy, Computability and Trajectory Reconstruction | [Ch. 28–29](book/highway.pdf#page=399) · [Ch. 32–34](book/highway.pdf#page=466) |
+| VI | Spatial Growth, Diagonal Drawdowns and Limiting Laws | [Ch. 30–31](book/highway.pdf#page=430) · [Ch. 35](book/highway.pdf#page=508) |
+| VII | Translation Classification and Sharp Extremal Bounds | [Ch. 1–8](book/highway.pdf#page=20) · [App. D](book/highway.pdf#page=573) |
+| VIII | Inverse Problems, Minimal Seeds and Periodic Cascades | [Ch. 20–26](book/highway.pdf#page=297) |
+| Handbook | Verification Handbook and General Index | [Ch. 37–39](book/highway.pdf#page=556) · [App. A](book/highway.pdf#page=566) · [App. B](book/highway.pdf#page=568) · [App. C](book/highway.pdf#page=569) · [App. E](book/highway.pdf#page=581) |
+
+If your PDF viewer ignores page links, look up the page number in the [chapter index](guide/chapters.md).
 
 ## Eight proof techniques
 

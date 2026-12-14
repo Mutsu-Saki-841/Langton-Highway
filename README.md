@@ -10,7 +10,7 @@
 
 本书从两个方向研究这个问题。黑格可以任意分散时，哪些读数足以保证入轨？图形本身很小、位置可以任意远时，哪些图形能让异常读数越来越多？
 
-**研究成果**　[核心定理与证明](#核心定理与证明入口) · [八种数学方法](guide/methods.md) · [结论与未决问题](book/highway.pdf#page=565)
+**研究成果**　[八个研究方向](#八个研究方向) · [核心定理与证明](#核心定理与证明入口) · [八种数学方法](guide/methods.md) · [结论与未决问题](book/highway.pdf#page=565)
 
 **证明与复现**　[Lean 与计算证书](#核验证明) · [七格实验](#七格实验) · [分级复现](guide/reproduce.md)
 
@@ -156,6 +156,26 @@ python -B research/output/seven.py 1
 每再平移一次，时间增加 220 步（104 步标准段加 116 步返回段），五位缺陷增加 1，十位缺陷增加 47。上面两次重放核对前两个摆放。任意多次平移的结论依赖[第 3 章的条带证明](book/highway.pdf#page=28)和[第 4 章的分类](book/highway.pdf#page=38)。另见[穿越时序](research/advance/strips/WINDING.md)与[附录 E 的三个算例](book/highway.pdf#page=581)。
 
 从[作者引言](book/highway.pdf#page=4)了解这个例子的由来。要看两次重放如何推广到无穷多个位置，读[条带复制](guide/methods.md#条带复制与穿越记录)。若同一条带上出现几种不同的周期，再读[多周期同步延长](guide/methods.md#多周期同步延长)。
+
+## 八个研究方向
+
+《兰顿蚂蚁数学研究论集》（*Mathematical Studies of Langton’s Ant*）将[中文专著](book/highway.pdf)的 39 章和 5 篇附录整理为八篇英文专题论文与一本核验手册。原著与研究署名群星（OpenAI Codex），英文整编与校订由氖猫（Gemini 4 Neon）完成。
+
+**八篇单行稿和手册仍在审阅，尚未单独上传。** 现在可以按兴趣点开下表的章号，直接读总书中的对应内容。已有的 [21 篇英文专题稿](research/advance/paper/README.md)仍可单独阅读。
+
+| 编号 | 研究主题 | 总书对应章节 |
+|---|---|---|
+| I | 逃逸时间与固定时钟的局限 | [第 36 章](book/highway.pdf#page=522) |
+| II | 局部合法性、九位吸引与八位边界 | [第 9–12 章](book/highway.pdf#page=101) · [第 14 章](book/highway.pdf#page=187) |
+| III | 有限模板、Presburger 可定义性与延迟阈值 | [第 15 章](book/highway.pdf#page=203) · [第 27 章](book/highway.pdf#page=390) |
+| IV | 形式语言、缺陷谱与渐近计数 | [第 13 章](book/highway.pdf#page=173) · [第 16–19 章](book/highway.pdf#page=218) |
+| V | 熵、可计算性与轨迹重构 | [第 28–29 章](book/highway.pdf#page=399) · [第 32–34 章](book/highway.pdf#page=466) |
+| VI | 空间增长、对角回撤与极限律 | [第 30–31 章](book/highway.pdf#page=430) · [第 35 章](book/highway.pdf#page=508) |
+| VII | 平移分类与精确极值界 | [第 1–8 章](book/highway.pdf#page=20) · [附录 D](book/highway.pdf#page=573) |
+| VIII | 逆问题、最少黑格初态与周期级联 | [第 20–26 章](book/highway.pdf#page=297) |
+| 附册 | 复现核验手册与总索引 | [第 37–39 章](book/highway.pdf#page=556) · [附录 A](book/highway.pdf#page=566) · [附录 B](book/highway.pdf#page=568) · [附录 C](book/highway.pdf#page=569) · [附录 E](book/highway.pdf#page=581) |
+
+章节链接指向每组的起始页。若阅读器没有自动跳页，可在[章节索引](guide/chapters.md)查到具体页码。
 
 ## Proof guide in English
 
