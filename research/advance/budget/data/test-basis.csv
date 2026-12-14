@@ -1,0 +1,13 @@
+criterion,row,N5,mask,x,y,loss_intervals
+full_set,0,0,6485,-7,-7,8
+full_set,1,19,32757,6,9,7
+full_set,2,25,52914,-1,-6,6
+full_set,3,27,31828,0,8,28-34
+full_set,4,137,53446,12,11,10-18
+full_set,5,56,4095,3,11,10-17 29-37
+existence,0,0,6485,-7,-7,8
+existence,1,19,32757,6,9,7
+existence,2,25,52914,-1,-6,6
+existence,3,27,31828,0,8,28-34
+existence,4,137,53446,12,11,10-18
+existence,5,56,4095,3,11,10-17 29-37

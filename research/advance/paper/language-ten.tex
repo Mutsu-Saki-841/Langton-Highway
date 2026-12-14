@@ -1,0 +1,66 @@
+\section{Ten letters leave just one unbounded comparison}\label{sec:folds}
+
+The three cyclic components for ten-letter legality lead to the following words, all in the turning convention fixed above.
+\[
+\begin{aligned}
+ T&=\texttt{000011011000011000011011},\\
+ A&=\texttt{1100001001000011110100001011},\\
+ B&=\begin{array}[t]{@{}l@{}}
+ \texttt{0011110011000011001011011010110000110100001011110000}\\[-2pt]
+ \texttt{10010000111101000010111100001001000011110100001011}.
+ \end{array}
+\end{aligned}
+\]
+Here $A$ is a rotation of $U$. The $A$ and $B$ footprints from a north-facing start lie in $[-3,0]\times[-5,0]$ and $[-2,4]\times[-2,12]$, respectively. Their final poses are $(0,-4,\mathrm N)$ and $(1,11,\mathrm S)$. These axial words, the folding mechanism and the component projection in the next subsection come from~\cite{ke,kesource}. We give the finite checks, including the entrance restrictions needed for recognition.
+
+\subsection{Why a counter is necessary}
+
+Let $R=B[32:]$. For all $p,q\ge4$, $RA^pBA^q$ is twelve-legal. Check the four-copy case, since a twelve-letter window cannot cross one entire $A$. It is physical exactly when $q<p$. Indeed $R$ moves to $(1,9)$ facing south. The two groups of copies have boxes
+\[
+ \begin{array}{cc}
+ [1,4]\times[9+4i,14+4i],&
+ [-3,0]\times[4p-7-4j,4p-2-4j],
+ \end{array}
+\]
+where indices start at zero. The $R$ and $B$ boxes are $[0,4]\times[-1,10]$ and $[-3,3]\times[4p-3,4p+11]$. Replay of $RA^2$ and $A^4BA^4$ covers every contact other than that between $R$ and the returning arm. On $x=0$ the only visit of $R$ is at the origin, reading zero. The returning arm stays above it for $q<p$. If $q\ge p$, copy $p-1$ begins at $(0,2)$ and reads zero at the origin at offset 8. Hence for any $4\le p<p'$ the suffix $BA^p$ distinguishes $RA^p$ and $RA^{p'}$. This gives linearly many distinguishable states at linear length and proves the logarithmic lower bound.
+
+\subsection{A deterministic parsing rule}
+
+Use a directed graph with one edge for each physical ten-legal 150-letter word from its 149-letter prefix to its 149-letter suffix, labeled by the final bit. Given its initial vertex the path of a record is unique. Enumerate edges by trying both first colors and forcing each repeat, testing the new ten-letter suffix at each step. This gives 6605 edges, 6501 vertices and three cyclic strongly connected components. All others are singletons without loops.
+
+The first two cyclic components are simple cycles of 24 and 104 edges, consisting of factors of $T$ and $W$. The last component $H$ has 366 vertices. Its internal edges admit a phase map to the cycle on $0,\ldots,101$ labeled by $B$, with one extra edge from 0 to 75 labeled 1. To check this, assign phase zero to an internal branching vertex and propagate by the labels, checking consistency on every internal edge. From phase zero each complete first return reads $A=1B[75:]$ or $B$. Between cyclic components there are just two paths from $T$ to $W$, twelve from $T$ to $H$ and four from $W$ to $H$ when no intermediate vertex may be in a cyclic component. We use the cycle names also for the components.
+
+Read the first 149 letters directly. A missing edge rejects the input. For each simple cycle strip off all complete turns, retaining the residual path of length less than the period. Place these turns at its exit vertex by using the corresponding rotation. Include a component even when the visit uses no internal edge. For $H$, move first to phase zero if reached, then parse complete first returns, retaining the incomplete final portion. A path leaving a component never visits it again. In particular the parts outside these repetitions lie in finite lists.
+
+\begin{lem}[Two folds]\label{l:fold}
+A physical factor $A^pBA^qBA^r$ must satisfy $q>p+r$. In particular $BA^qBA^rB$ is impossible.
+\end{lem}
+\begin{proof}
+If $q\le p+r$, shorten the outer exponents so $q=p+r$. The following coordinates use the shortened word and its initial north-facing frame.
+
+Suppose $p>0$. The first $A$ reads zero at $(-2,0)$ at offset 4. Later copies in this group lie below it. The first $B$ does not reach it in column $-2$, and the middle $A$ group lies in $x\ge1$. The second $B$ starts at $(1,11+4r)$ facing south. For $r=0$ its first reading of the site is zero at offset 94. For $r>0$ it misses the site. Then the last $A$ starts at $(0,4)$, reading zero there at offset 20. The preceding copies do not reach it.
+
+For $p=0$ use $(0,2)$, read as zero at offset 32 of the first $B$. The same separation applies. The next reading is zero, at offset 82 of the second $B$ if $r=0$, or offset 8 of the last $A$ if $r>0$. These two conflicts are internal to the proposed word. Finally, three successive folds would require $q>r$ and $r>q$ from the two adjacent pairs.
+\end{proof}
+
+\subsection{The role of an earlier simple cycle}
+
+If $H$ is visited without either earlier cycle, keep the path through its first zero phase as a fixed prefix. Otherwise let $z$ be the last vertex of the last simple cycle visited, viewed as the 149 letters just read. Follow the connecting path and complete the partial $H$ word through the first zero phase. If the record stops or exits $H$ before that point, this entire part is bounded. When the phase is reached, this connector, excluding $z$, has the form
+\[
+ m A^h B^e,\qquad 1\le h\le6,\quad e\in\{0,1\}.
+\]
+Remove one final $B$ if present, then all complete terminal $A$'s. This is the convention used to determine $m$. Count the stripped letters as part of the folded word. In the frame at $z$ the resulting four types are as follows. The vectors are displacements of a turn of the previous simple cycle and a turn of $A$ after $m$. Each row covers four connectors.
+\[
+\begin{array}{@{}ccccrr@{}}
+\toprule
+ \text{cycle}&\text{vector}&m&A\text{ vector}&\ell&u\\\midrule
+ T&(0,2)&\texttt{00001000011110100001011}&(-4,0)&-54&92\\
+ T&(0,2)&\texttt{00001011}&(0,4)&-14&76\\
+ T&(2,0)&\texttt{00001011}&(0,4)&-54&92\\
+ W&(2,2)&\texttt{11}&(0,4)&-94&76\\\bottomrule
+\end{array}
+\]
+
+In these four cases $zm A^p B A^p$ is impossible for every $p\ge1$. Directly replay $p=1,\ldots,6$. At $p=6$ the two equal zero readings occur at time $\ell$ relative to the end of $zm$, and $u$ letters from the end, counting the final reading as one. In the frame after $zm$ the conflicting site is $(3,-1)$ for $u=92$ and $(1,1)$ for $u=76$. The outward arm has $x\le0$. For $p\ge6$ the fold lies at heights at most $12-4p$. The last four returning copies start in the same places for every $p$, and earlier returning copies reach at most $11-4\cdot5+5=-4$. Thus the same failure persists. Both readings again occur strictly inside the word.
+
+It follows that after an earlier simple cycle, the folded part has at most one $B$, and $A^pBA^q$ requires $q<p$. Otherwise the just-proved obstruction or Lemma~\ref{l:fold} applies. The tests in \code{ten.py} include all connectors and all orientation changes. These restrictions will also apply to minimal nonphysical words, since the excluded conflicts are strictly internal.

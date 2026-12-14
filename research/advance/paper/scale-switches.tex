@@ -1,0 +1,86 @@
+\section{Keeping the target fixed}\label{s:vertical}
+Write $\capmu_r(n)=\min(3,\mu_r(n))$. Besides $T(n)$, use
+\[
+\begin{aligned}
+ \widetilde T(n)&=\#\{r\ge5:\capmu_{r+1}(n)\ne\capmu_r(n)\},\\
+ Z(n)&=\#\{r\ge5:n\notin A_2(r)\},\\
+ F(n)&=\#\{r\ge5:\mu_r(n)\ne\lambda(n)\}.
+\end{aligned}
+\]
+All three quantities have exact residue formulas for $n\ge N=1872000$. We use this convenient starting point throughout and make no assertion of its minimality. For these targets $\lambda(n)$ is 1 or 2. In particular, the definitions of $Z,F$ do not require any three-site decision.
+
+\subsection{A complete recurrence}
+For target residue $b=n\bmod6240$, form a circular binary sequence of length 208 for each $j$,
+\[
+ t_j(i)=\ind\{b\in\rate_{2,j}(i)\},\qquad
+ h_j=\sum_{i=0}^{207}|t_j(i)-t_j(i+1)|,\qquad
+ z_j=\sum_{i=0}^{207}(1-t_j(i)),
+\]
+reading indices modulo 208. The numbers $h_j,z_j$ depend on $b$. Write $\Delta f(n)=f(n+6240)-f(n)$.
+
+\begin{prop}\label{s:col}
+For $n\ge N$ one has
+\begin{equation}\label{s:delta}
+\begin{aligned}
+ \Delta\widetilde T &=5h_2+\tfrac52 h_3,\\
+ \Delta Z &=1248+5z_2+\tfrac52 z_3+\tfrac32 z_4,\\
+ \Delta F &=
+ \begin{cases}
+  \Delta Z,&\lambda(n)=2,\\
+  3120,&n\equiv13\pmod{208},\\
+  6240,&\text{otherwise}.
+ \end{cases}
+\end{aligned}
+\end{equation}
+For each individual target $n\ge N$,
+\[
+ T(n)=\widetilde T(n)+2\,\ind\{\sup_r\mu_r(n)=4\}.
+\]
+\end{prop}
+
+\begin{proof}
+For $r\le312000$ the maximum at two sites is less than $N$, by the envelope in~\cite{few} or monotonicity and its value at 312000. Up to that point every capped price is 3. At the opposite end, for $r\ge n$ the price equals $\lambda(n)$~\cite{diag}. The blank seed cannot realize these targets. Also a one-site success cannot adjoin a two-site failure. Indeed, at these widths the one-site envelope is $2r+69010$ and Theorem~\ref{s:card} gives $g(r-1)\ge2(r-1)+79244>2r+69010$. The same lower bound on coverage holds at $r+1$. The two yes-or-no tests for price at most one and at most two can therefore change only one at a time.
+
+For $r\ge312000$ decompose the range into the interiors~\eqref{s:interior} and the boundary strips $1\le n-jr\le267793$ at $j=1,\ldots,5$. For $n>5r+267793$ the capped price is 3. On a boundary strip at $j$, the replacement
+\[
+ (n,r)\longmapsto(n+6240,r+6240/j)
+\]
+preserves both membership decisions. To see this, an endpoint of slope smaller than $j$ lies strictly below the strip and one of slope larger lies above it. An endpoint of slope $j$ keeps its offset. The width residue modulo 104 is preserved. The left-hand congruence in~\eqref{s:ap} changes by $104(60-60a/j)$. For $a=0$ this is a multiple of every $104p$ in use. When $a>0$ only $p=2$ needs checking, and $60/j$ is even except at $j=4$. There the last assertion of Lemma~\ref{s:form} applies. This proves exact translation, including the ends of a strip.
+
+Now move along the width axis in increasing order. The initial string of price 3 grows by $6240/5=1248$. In interior $j=4,3,2,1$, the numbers of added widths are respectively
+\[
+ 312,\quad 520,\quad 1040,\quad 3120.
+\]
+Indeed these are $6240/(j(j+1))$, by the two defining inequalities. Each is a whole number of periods of its interior pattern. The least periods divide $1,104,208,1$ respectively. The starting phases at both ends agree under the translation, so joining the old strips to these longer intervals incurs no change in boundary counts. For $j=4$ the pattern is constant for fixed target. This gives exactly the stated increases for $\widetilde T$ and $Z$.
+
+For $F$, the one-site interior pattern depends only on the target residue, with no width dependence. The 21 single-growth entry residues modulo 104 include 13, and the double-growth residue is 13 modulo 208. For $\lambda(n)=2$ neither type occurs, so the only added mismatches are counted by $\Delta Z$. For the double-growth residue one site already suffices in interior 1. For the other one-site residues it suffices only in interior 0. This gives the other two increases.
+
+Finally use the price theorem in~\cite{targets}. For each such target there is at most one width at which the price could be 4, between 46 and 1411. At its neighbors the price is exactly 3 by the two-site envelope and the three-site upper construction. A price of four at that one width would add exactly two changes.
+\end{proof}
+
+\fig{scale-switch}{The first line of~\eqref{s:delta}, one point for each target residue. The lower group includes the 357 classes in which the number of changes of the capped price is eventually constant.}{s:plot}
+
+\subsection{Counting the initial columns}
+The recurrence has 6240 starting values. We indicate the full finite computation since knowing all the leading slopes does not determine any of them.
+
+For each $N\le n<N+6240$ and $s=0,\ldots,103$, store two bit sets indexed by $Q$ from 3000 through $(N+6240)/104-1$. They encode membership at width $104Q+s$ for the two budgets. Include~\eqref{s:low} for the second budget. For each progression~\eqref{s:ap} with $d>0$ use
+\[
+ \left\lceil\frac{n-f}{104d}\right\rceil\le Q,\qquad
+ Q\le\left\lfloor\frac{n-b}{104a}\right\rfloor\quad(a>0).
+\]
+An $a=0$ starting endpoint imposes only $n\ge b$. Test $104\mid n-b$ and then $(n-b)/104\equiv aQ\bmod p$. This last test is constant or a parity restriction on $Q$. An endpoint with $d=0$ is too small to matter. The sets are nested for each width, which also checks the projection. To pass from residue 103 back to zero shift the second set of indices by one in $Q$. The terminal value is fixed by the entry test. The program counts mismatches and changes by bit comparisons, including the $312000-5$ preceding widths.
+
+\begin{proof}[Proof of Theorem~\ref{s:switch}]
+Among the 6240 values of the right-hand side of the first line of~\eqref{s:delta} there are 28 distinct integers. The smallest is zero, on 357 classes. The largest is 640, on the ten lifts of $569\bmod624$. Among the initial values the minimum is 43. For the following four classes the computed entries are
+\[
+\begin{array}{@{}rrrrrr@{}}
+\toprule
+ n-N &\lambda&\widetilde T&\Delta\widetilde T&Z&F\\\midrule
+305 &2&43&0&362792&362813\\
+569 &2&183837&640&700180&700202\\
+5087&1&20920&60&585483&1866525\\
+5088&2&149&0&437439&437461\\\bottomrule
+\end{array}
+\]
+For each progression $n_0+Pk$ in the theorem and every parent progression $a+pj$ of the possible exceptions in~\cite{targets}, one has $\gcd(P,p)\nmid n_0-a$. This comparison uses $P=555360$ in the first table row and 6240 in the other three. Thus none of these progressions encounters any possible four-site price. The identities follow, while in general the bounded correction leaves the limiting slopes unchanged.
+\end{proof}

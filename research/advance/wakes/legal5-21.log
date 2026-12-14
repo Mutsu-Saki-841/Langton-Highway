@@ -1,0 +1,12 @@
+sum=21 legal=5 H=21 D=21 K=12 guard=2048 split=42 workers=10
+prefixes=8932994 histories=201 states=693000 nodes=56430372928 elapsed=2762.17
+prefixes=8932994 histories=201 states=678684 nodes=57622822688 elapsed=2762.73
+prefixes=8932994 histories=201 states=685559 nodes=54220480153 elapsed=2762.79
+prefixes=8932994 histories=201 states=684535 nodes=54165928384 elapsed=2763.26
+prefixes=8932994 histories=201 states=685573 nodes=57576413155 elapsed=2763.54
+prefixes=8932994 histories=201 states=687166 nodes=57764728403 elapsed=2763.61
+prefixes=8932994 histories=201 states=684423 nodes=57716818538 elapsed=2764.06
+prefixes=8932994 histories=201 states=668536 nodes=54607494312 elapsed=2764.25
+prefixes=8932994 histories=201 states=685540 nodes=54720194035 elapsed=2764.27
+prefixes=8932994 histories=201 states=683988 nodes=56952121716 elapsed=2765.83
+TOTAL nodes=561777374312 repeats=6054 standard=6054 V=0 other=0 open=0 depth=584 height=20 elapsed=2766

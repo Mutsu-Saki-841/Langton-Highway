@@ -1,0 +1,61 @@
+% Shared preamble for the companion manuscripts
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=25mm,bottom=25mm,left=26mm,right=26mm,headheight=22pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,fancyhdr,microtype,caption,hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{00796F}
+\definecolor{muted}{HTML}{445F6B}
+\definecolor{pale}{HTML}{CBDADC}
+\definecolor{rust}{HTML}{A44225}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}LANGTON'S ANT\enspace /\enspace \ShortTitle}
+\fancyhead[R]{\sffamily\footnotesize\color{sea}Research manuscript\quad 14 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Draft for independent verification}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{first}{\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrule}{}}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt plus .25pt}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\floatsep}{9pt plus 1pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 1pt minus 2pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.75}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\renewcommand{\arraystretch}{1.10}
+\captionsetup{font={small},labelfont={sf,bf,color=ink},labelsep=period,skip=5pt}
+\newtheoremstyle{paper}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{sea}}{.}{.45em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\renewcommand{\proofname}{\normalfont\bfseries Proof}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hx}[1]{\texttt{0x#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\topmatter}[2]{\thispagestyle{first}
+\noindent{\sffamily\bfseries\color{sea}\small LANGTON'S ANT\hfill RESEARCH MANUSCRIPT\quad / \quad 14 DECEMBER 2026\par}
+\vspace{4pt}\noindent{\color{pale}\rule{\linewidth}{.8pt}}\par\vspace{5pt}
+\noindent{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}#1\par}
+\vspace{9pt}
+{\small\noindent\textbf{\sffamily\color{sea}Abstract.}\enspace #2\par}\medskip}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{#1.pdf}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\keurl}{https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc}
+\newcommand{\imurl}{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae}
+\newcommand{\olurl}{https://github.com/oliverboersma/langtons-ant-4x4/blob/5294c4ba3ab203abddeab4a8d3f7552e7d1423b0}

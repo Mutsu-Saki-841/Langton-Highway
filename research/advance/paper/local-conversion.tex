@@ -1,0 +1,64 @@
+\section{Unrestricted initial colorings}\label{sec:arbitrary}
+There is a one-letter difference between immediate recognition from finite black support and from arbitrary colorings of the infinite lattice. Immediate recognition refers to the current time, once legality of the \emph{entire} suffix is known.
+
+\begin{thm}[Sharp local observation]\label{t:guard}
+On arbitrary colorings, 14 is the least length whose legality everywhere forces the reading to be standard from time zero. Looking only forward, the first 21 letters are forced to be standard by testing the first 80 starts at length 14, hence by 93 letters. Testing 79 starts is insufficient, even for a finite seed.
+\end{thm}
+\begin{proof}
+For $15\le k\le20$, a $k$-word whose prefix and suffix of length $k-1$ are standard is itself standard, by a check of the cyclic factors. At $k=21$ exactly two exceptions occur,
+\[
+ \texttt{000100001111010000100},\qquad
+ \texttt{100100001111010000101}.
+\]
+Extend each standard 20-word by both colors, retaining the physical words with a standard final 14-block. At length 93 there are 202 words, none beginning with either exception. At length 92 one surviving word with an exceptional start is
+\[
+ \begin{array}{@{}l@{}}
+ \texttt{1001000011110100001011001111001100001100101101}\\[-2pt]
+ \texttt{1010110000110110000110000110100001011110000100}.
+ \end{array}
+\]
+It uses 17 black first reads. The positive implication at all starts forces every 21-block to be standard. Adjacent phases agree since the 104 standard 20-blocks are distinct. The entire reading is therefore one phase.
+
+For minimality take the axial word $U=\texttt{0010111100001001000011110100}$ from the cycle analysis in~\cite{ke}. It preserves heading, advances by $(0,-4)$ and reads within $-5\le y\le0$. Adjacent copies overlap at only $(1,0),(1,-1)$ relative to the later copy, with matching required colors $0,1$. More distant copies do not meet. Thus $U^\infty$ is physical on an infinite coloring. Each 13-block is standard and precisely one 14-block per period is bad.
+\end{proof}
+
+An independent finite-support proof uses the two possible bad 14-blocks in a 13-legal word. A physical continuation of the first is soon impossible, whereas the second forces the same bad 14-block again after 28 letters and forces a turn of the axial word in between. Repetition would require a black first read arbitrarily far ahead. Section~\ref{sec:audit} describes the formal version.
+
+\lead{A quantitative question}
+Define $K=N_{14}$. For a complete reading, let $I_r$ count starts good at length $r$ and bad at $r+1$. When $K$ is finite Theorem~\ref{t:guard} gives an eventual standard tail, so all counts are finite and $I_r=N_{r+1}-N_r$. The definition by starts also works with infinite counts.
+
+\begin{thm}[Sharp conversion]\label{t:sharp}
+The smallest nonnegative multipliers in $N_r\le c_rK$ and, for $r\ge14$, in $I_r\le b_rK$ are as follows. At infinite $K$ the positive bounds are interpreted in the extended sense.
+\[
+\begin{array}{@{}lr@{\qquad\qquad}lr@{}}
+\toprule
+ r & c_r &r & b_r\\
+\midrule
+ 1\text{--}4&0&14\text{--}19&1\\
+ 5\text{--}14&1&20\text{--}21&2\\
+ 15\text{--}20&r-13&22\text{--}38&1\\
+ 21&9&39\text{--}58&1/2\\
+ 22\text{--}38&r-11&59\text{--}73&1/4\\
+ 39\text{--}174&28&74\text{--}78&2/11\\
+ 175\text{--}178&(r+106)/10&79\text{ and up}&1/6\\
+ 179\text{ and up}&(r-8)/6&&\\
+\bottomrule
+\end{array}
+\]
+These pure multipliers remain optimal when the lower examples are restricted to finite seeds with an eventual standard tail.
+\end{thm}
+
+\fig{conversion}{The sharp multipliers for $N_r$. Panel B resolves four lengths where a finite turn with ten bad 14-blocks improves on both long families. The horizontal variable in both panels is the integer length $r$.}{f:conversion}
+
+\begin{proof}[Reduction to twelve finite inequalities]
+For $r\le4$ all binary words occur. For $5\le r\le14$ extend a bad factor to the right. For $14\le r\le19$, a good $r$-word whose one-letter extension is bad must have created a bad final 14-word by the overlap check in Theorem~\ref{t:guard}. This gives $I_r\le K$.
+
+For $r\ge20$ the increments are nonincreasing. In fact, deleting the first bit sends a start counted by $I_{r+1}$ injectively to a start counted by $I_r$. If the shortened extension were good, the two good $(r+1)$-blocks would agree on a unique phase across their $r$-letter overlap, contradicting failure at $r+2$. Thus six increment tests at $20,22,39,59,74,79$ imply all remaining increment bounds. Summing up to 39 gives the first part of the conversion table. The six further tests
+\[
+ N_{174}\le28K,\qquad 10N_r\le(r+106)K\quad(175\le r\le179)
+\]
+suffice by monotonicity up to 174 and by summing the last increment bound beyond 179. At 179 the two expressions agree. The reverse graph in Appendix~\ref{sec:reverse} proves all twelve inequalities and gives the lower examples.
+\end{proof}
+
+\lead{Two different kinds of uniformity}
+The family $U^n W_{23}^\infty$, $n\ge1$, constructed in the appendix has $5n+15$ initial black cells, $N_{13}=10$ and $N_{14}=n+10$. Thus finite support alone does not allow a uniform 13-to-14 comparison over families. The bound on initial mass in the corollary to Theorem~\ref{t:global} is essential. Conversely the pure bound based on $N_{14}$ uses the complete trajectory. A finite right endpoint can conceal its required later violation.

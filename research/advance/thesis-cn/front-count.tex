@@ -1,0 +1,99 @@
+\chapter{给定入轨时间与黑格数的同谱初态}\label{cf:count}
+
+\section{从观测结果反推初态}
+
+前一章给出了很多具有相同缺陷数的行走。例如只要往返次数与各次宽度之和相同，命题~\ref{cf:pass} 中每个长度的缺陷数都相同。现在进一步指定初始黑格数与最早入轨时刻，并把所有长度的缺陷数都告诉观察者。仍有多少种初态无法区分？
+
+取一个具体例子，给定 $1\,200$ 个初始黑格，入轨时刻为 $10^{12}+2$。即使再给出黑格凸包、入轨相位和每个长度不超过 $10^8$ 的二进制词的出现次数，仍有超过 $5.8\cdot10^{6058}$ 个初态可以给出完全相同的观测。第~\ref{cf:large} 节将用一个二项式算出这族初态的个数，无须实际运行一万亿步。
+
+\subsection{计数口径}
+
+固定起点为原点，朝北。仍只考虑每个初始黑格最终都被访问的全访问初态，这一要求排除了在永远不读的位置任意补点的自由度。令
+\[
+ \mathcal N(Q_0)=(N_1,N_2,\ldots)
+\]
+为完整缺陷谱。若两个初态的完整缺陷谱相等，称它们同谱。给定整数 $e,b$，在满足 $E=e<\infty$ 和 $|Q_0|=b$ 的全访问初态中，取一个同谱族所能达到的最大个数，记为 $K(e,b)$。空集上的最大值约定为零。
+
+对 $k\ge0$，若又要求族内有相同的初始黑格凸包、相同的入轨相位，且对每个 $1\le r\le k$ 和 $u\in\{0,1\}^r$ 都给出相同的
+\begin{equation}\label{cf:block}
+ \#\{0\le t<e:b_t b_{t+1}\cdots b_{t+r-1}=u\},
+\end{equation}
+记相应最大值为 $K^*_k(e,b)$。这里允许窗口跨越入轨时刻。改为只计完全落在 $[0,e)$ 中的窗口，或同时要求两种计数相同，以下结果都成立。对于有限词，后一类计数与 $k$ 阶阿贝尔等价的研究相连\cite{cf:kab,cf:card}。本章还要求每个词由真实行走产生，且完整缺陷谱一直相同到任意长的窗口。
+
+\subsection{三个计数结论}
+
+以下对数均取自然底。所有渐近式都对满足条件的任意整数序列成立，特别是没有隐含的奇偶限制。
+
+\begin{thm}[固定黑格数与入轨时刻]\label{cf:exact}
+若 $b\to\infty$ 且 $b=o(e)$，则
+\begin{equation}\label{cf:exacteq}
+ \log K(e,b)\sim\log K^*_0(e,b)\sim b\log(e/b).
+\end{equation}
+对每个固定整数 $b\ge111$，当 $e$ 充分大时还有 $K(e,b)=\Omega_b(e^{b-110})$。
+\end{thm}
+
+\begin{thm}[同时给出越来越长的词频]\label{cf:reveal}
+设 $b\to\infty$，$b=o(e)$，$1\le k=o(e)$。记
+\[
+ \alpha=\frac{1020}{3932},\quad
+ H=\min\{b\log(e/b),(e/k)\log e\},\quad
+ D_0=\left\lceil\frac{\log e}{\log(e/b)}\right\rceil.
+\]
+则
+\begin{align}
+ \log K^*_k(e,b)&\ge(1-o(1))\min\{b/D_0,\alpha e/k\}\log e,\label{cf:d0}\\
+ (\alpha-o(1))H&\le\log K^*_k(e,b)\le(1+o(1))H.\label{cf:order}
+\end{align}
+若存在固定整数 $d\ge0$ 使
+\begin{equation}\label{cf:d}
+ \liminf\frac{\log b}{\log e}\ge\frac d{d+1},\qquad
+ \limsup\frac{kb}{e}\le(d+1)\alpha ,
+\end{equation}
+则仍有 $\log K^*_k(e,b)\sim b\log(e/b)$。
+\end{thm}
+
+例如 $b=o(\sqrt e)$ 时可取 $d=0$，容许 $k\sim e/(4b)$。当 $b\sim\sqrt e$ 时可取 $d=1$，容许 $k\sim e/(2b)$。系数 $\alpha$ 是下面的行走中可作独立改动的部分所占的时间比例。尚不知式~\eqref{cf:order} 中下界常数是否最优。
+
+\begin{thm}[小半径内的同谱族]\label{cf:small}
+将 $K^*_{68}(e,b)$ 限制在半径不超过 $0.7\sqrt e$、且在共同对角方向满足 $J_8(E)=0$ 的初态中，以下称所得最大值为 $K^{\rm sq}(e,b)$。则
+\begin{enumerate}
+\item 若 $\sqrt e=o(b)$ 且 $b=o(e)$，则 $\log K^{\rm sq}(e,b)\sim b\log(e/b)$。
+\item 若 $b/\sqrt e\to c$ 且 $\sqrt{159/58}<c<\infty$，则 $\log K^{\rm sq}(e,b)=\Theta(\sqrt e\log e)$。
+\item 若 $b/e\to\beta\in(0,1/108)$，则 $\log K^{\rm sq}(e,b)=\Theta(e)$，并有
+\[
+ \liminf\frac{\log K^{\rm sq}(e,b)}e
+ \ge\frac{1+8\beta}{116}\,
+ h\left(\frac{116\beta}{1+8\beta}\right),
+ \quad h(p)=-p\log p-(1-p)\log(1-p).
+\]
+\end{enumerate}
+\end{thm}
+
+共同对角方向可随 $e$ 的奇偶调整，但在每个给定的 $(e,b)$ 上对整族相同。以上计数针对最大的一个同谱族，不能当作不同缺陷谱的个数。下界在按平移合并初态后仍然成立。特别地，凸包相同的两个非空有界初态不可能由非零平移互相得到。
+
+\subsection{由首访时刻得到的上界}
+
+\begin{lem}\label{cf:lag}
+若 $E<\infty$，则任何 $t\ge E+116$ 的黑色读数都发生在已访问的格子上。一个全访问初态由 $0,\ldots,E+115$ 中首次到达黑格的那些时刻唯一确定。
+\end{lem}
+\begin{proof}
+从 $(D,F)=(1,3)$ 朝东按 $WWW$ 行走。对 $208\le j<312$ 中读数为一的每个位置，将其格点与此前 $1$ 至 $116$ 步的格点逐一比较，每一次都能找到相同格点。这一短检验覆盖全部相位。换一个起始朝向只会把此前 $116$ 步决定的相对位置统一旋转，故结论对任意入轨相位都成立。
+
+已知这些首访时刻，可以从原点逐步恢复行走。对已经访问的格子使用上次离开时留下的颜色。对从未到过的格子，恰在列出的时刻将初色取为黑，其余取白。由于每个初始黑格都被访问，这样就能找出全部初始黑格。
+\end{proof}
+
+于是
+\begin{equation}\label{cf:comb}
+ K^*_k(e,b)\le K(e,b)\le\binom{e+116}{b}.
+\end{equation}
+当 $b=o(e)$ 时，右端的对数不超过 $b\log(e/b)+O(b)$。另一方面，若给出到长度 $k\ge1$ 的全部词频，将前 $e$ 位读数依次分为 $\lceil e/k\rceil$ 块，每块长 $k$，末块允许较短。每一块必须出现在相应长度、计数为正的词中，故至多有 $e$ 种可能。公共入轨相位又确定其后的无限续词。利用逐格首次读数恢复初态，可得
+\[
+ \log K^*_k(e,b)\le\lceil e/k\rceil\log e
+\]
+只要该族非空。合并两种估计即得式~\eqref{cf:order} 的上界。
+
+下面的下界使用两种构造。第一种先沿七条标准带交替行走，回到已经改色的区域后，能让若干次局部改动相隔很远。第二种沿用第~\ref{cf:construction} 节的横向往返，能把大量改动放入较小的正方形中。两种改动都使黑格数增加一、入轨时间缩短八步，但各自的接触检验不同。
+
+\input{front-seven}
+\input{front-clusters}
+\input{front-square}

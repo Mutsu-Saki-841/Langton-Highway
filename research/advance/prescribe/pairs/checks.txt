@@ -1,0 +1,6 @@
+nonempty short slots 8311470 retained intervals 363232
+arithmetic: 7000 box tests, capped sums 58842 quadrants 506
+old mask comparisons 862730
+small table intersections 24265
+literal trajectories 34 steps 2282892 huge extremal probes 3
+PASS

@@ -1,0 +1,32 @@
+t=1000 success=21 states=21 edges=0 probes=212 depth=0 hits=0 costs=10475205 ms=73
+t=2000 success=63 states=63 edges=0 probes=624 depth=0 hits=0 costs=22156673 ms=165
+depth 1 states=75 edges=1 steps=748
+t=3000 success=102 states=104 edges=2 probes=1038 depth=1 hits=0 costs=33631782 ms=254
+t=4000 success=134 states=138 edges=4 probes=1314 depth=1 hits=0 costs=44453640 ms=340
+t=5000 success=166 states=175 edges=10 probes=1754 depth=1 hits=1 costs=56222297 ms=428
+t=6000 success=202 states=212 edges=11 probes=2176 depth=1 hits=1 costs=67880698 ms=514
+t=7000 success=230 states=239 edges=14 probes=2458 depth=1 hits=5 costs=78472864 ms=596
+t=8000 success=259 states=269 edges=15 probes=2772 depth=1 hits=5 costs=89312270 ms=675
+t=9000 success=289 states=301 edges=18 probes=3086 depth=1 hits=6 costs=100410369 ms=757
+t=10000 success=337 states=350 edges=23 probes=3512 depth=1 hits=10 costs=112103586 ms=847
+t=11000 success=371 states=386 edges=26 probes=3834 depth=1 hits=11 costs=123115651 ms=929
+t=12000 success=417 states=432 edges=28 probes=4254 depth=1 hits=13 costs=134458520 ms=1011
+t=13000 success=452 states=469 edges=31 probes=4700 depth=1 hits=14 costs=146426813 ms=1108
+t=14000 success=482 states=502 edges=34 probes=5012 depth=1 hits=14 costs=157396712 ms=1195
+t=15000 success=515 states=538 edges=37 probes=5428 depth=1 hits=14 costs=168951166 ms=1283
+t=16000 success=536 states=562 edges=41 probes=5658 depth=1 hits=15 costs=179133659 ms=1368
+t=17000 success=563 states=590 edges=42 probes=5990 depth=1 hits=15 costs=190331977 ms=1458
+t=18000 success=601 states=627 edges=42 probes=6322 depth=1 hits=16 costs=201151284 ms=1540
+t=19000 success=641 states=665 edges=43 probes=6746 depth=1 hits=19 costs=212999041 ms=1637
+depth 2 states=696 edges=46 steps=7064
+t=20000 success=679 states=705 edges=46 probes=7148 depth=2 hits=20 costs=224191557 ms=1723
+t=21000 success=711 states=749 edges=58 probes=7666 depth=2 hits=20 costs=237128723 ms=1821
+t=22000 success=742 states=782 edges=61 probes=7966 depth=2 hits=21 costs=248185452 ms=1908
+t=23000 success=778 states=819 edges=63 probes=8290 depth=2 hits=22 costs=259480298 ms=1990
+t=24000 success=810 states=853 edges=67 probes=8622 depth=2 hits=24 costs=270632292 ms=2069
+t=25000 success=840 states=884 edges=68 probes=8986 depth=2 hits=24 costs=282298117 ms=2153
+t=26000 success=864 states=909 edges=70 probes=9198 depth=2 hits=25 costs=292747011 ms=2226
+t=27000 success=884 states=930 edges=71 probes=9396 depth=2 hits=25 costs=303068152 ms=2300
+t=28000 success=919 states=965 edges=74 probes=9688 depth=2 hits=28 costs=313671621 ms=2383
+t=29000 success=946 states=994 edges=77 probes=10006 depth=2 hits=29 costs=324602645 ms=2465
+t=30000 success=971 states=1019 edges=80 probes=10266 depth=2 hits=32 costs=335043513 ms=2540

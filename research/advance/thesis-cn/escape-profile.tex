@@ -1,0 +1,163 @@
+\section{任意正斜率的单坐标权}\label{ce:slope}
+
+固定实数 $m,n>0$，把高度换为 $s=mx+ny$，其取值集为
+$\mathcal G=m\ZZ+n\ZZ$。令 $q>1$ 是
+\[
+ (q^m-1)(q^n-1)(q^m+q^n+3)=4
+\]
+的唯一解，唯一性由左端严格递增得到。
+代入 \eqref{ce:product}，若一个区域有 $M$ 个格点且最高、最低层相差至多 $R$，
+则停留时间为 $O_{m,n}(M q^{R/2})$。
+对正整数 $m,n$，若每层至多有 $J$ 个格点，按层求几何级数可改为
+$O_{m,n}(J q^{R/2})$。本节固定高度坐标，讨论任意符号的权函数 $f$。
+
+\begin{thm}[固定宽度带内的下界]\label{ce:irrational}
+设 \eqref{ce:gain} 中 $F(p)=f(mp_x+np_y)$。
+对所有从有限支撑初态开始的行走要求该式成立，并要求在每个有界高度区间内，
+修正项对所有位置、朝向、着色和历史一致有界。记 $f_+=\max(0,f)$。
+存在常数 $B,c>0$，使所有充分大的实数 $r$ 都满足
+\begin{equation}\label{ce:slab}
+ \liminf_{M\to\infty}\frac{1}{2M+1}
+ \sum_{\substack{x,y\in\ZZ,\ |x|\le M\\ r-B<mx+ny\le r}}
+ f_+(mx+ny)\ge c q^r .
+\end{equation}
+其中 $M$ 沿正整数取极限。特别地，带内有一层满足 $f(s)\ge c' q^r$。
+用 $f(-s)$ 代替 $f(s)$ 也成立。第 \ref{ce:27} 节的构造取到这一指数率。
+\end{thm}
+
+\begin{proof}
+每列至多贡献 $1+B/n$ 项，故从平均值可得存在性。两轴一起反射处理负层。
+只须证 $m\le n$。若为证明交换了坐标，在原坐标中只保留
+$|y|\le\lfloor mM/(2n)\rfloor$ 的行即可。固定 $r,B$ 后，
+这些行中属于指定带的点在 $M$ 充分大时均有 $|x|\le M$。
+保留行数与 $2M+1$ 之比趋于正常数，用 $f_+\ge0$ 便得原列平均的下界。
+此外，$f$ 在每个有界高度带上自动有界。只需在某高度作首读，分别选取两种颜色，
+则 $g$ 的两个符号都可实现，而出射后高度至多相差 $n$，单步不等式即给出双侧界。
+
+\textbf{用两条阶梯得到非负组合。}
+置 $w_j=jm-n\lfloor jm/n\rfloor\in[0,n)$。
+从高度 $s,s+n$ 分别以向东入射开始两条路径，每轮一步竖向、一步向东。
+第 $j$ 轮前二者的高度无序地恰为 $s+w_j,s+w_j+n$。
+高者向下，低者在 $w_j+m<n$ 时向上，否则也向下。
+这就给出下一轮所需的两个高度。每条路径在一列只读两个不同的点，
+之后便进入下一列，故各自均可实现。
+
+每轮一条路径的两个乘积都等于其竖步符号。若低者向上，
+两条路径在该轮的 $-gf$ 项相消。若低者向下，合计为
+$f(s+w_j-n)+2f(s+w_j)+f(s+w_j+n)$。令
+\[
+ G_L(s)=\frac1L\sum_{\substack{0\le j<L\\ w_j+m\ge n}}
+ \big(f(s+w_j-n)+2f(s+w_j)+f(s+w_j+n)\big).
+\]
+对任意固定 $R$，在 $0\le s\le R$ 时两路径端点始终在有界带内，故
+\[
+ G_L(s)\ge4-O_R(1/L).
+\]
+所有平移量均属 $\mathcal G\cap[-n,2n]$。
+系数均非负，其和为 $4\lfloor Lm/n\rfloor/L$，
+因为入选的轮次恰是模 $n$ 余数向下折回的轮次。
+当 $L\ge2n/m$ 时系数和在 $2m/n$ 与 $4$ 之间。
+
+\textbf{双峰路径给出的卷积。}
+置 $\ell=m+n$，用 $\delta_s$ 表示位于 $s$ 的单位点质量。
+在非负半轴上取局部有限的带符号点质量和
+\[
+ \begin{aligned}
+ D={}&\delta_0+\delta_{n-m}+\delta_n\\
+ &-\sum_{j\ge0}
+ (\delta_{m+j\ell}+\delta_{2n-m+j\ell}
+   +\delta_{\ell+j\ell}+\delta_{2n+j\ell}).
+ \end{aligned}
+\]
+同一点上的项保留重数。记 $D_d=D(\{d\})$，对在负半轴为零的函数定义
+$(D*u)(r)=\sum_{d\le r}D_du(r-d)$。
+取 $\eta\in\mathcal G\cap[-n,2n]$，
+令 $f_\eta(r)=f(r+\eta)$ 当 $r\ge0$，其余为零。对充分大的 $r\in\mathcal G$，有
+\begin{equation}\label{ce:conv}
+ (D*f_\eta)(r)\ge 4r/\ell-O(1)
+\end{equation}
+且常数对 $\eta$ 一致。
+事实上，把图 \ref{ce:figpeaks} 的第一峰移到高度 $r+\eta$。
+第一峰、第二峰、谷相对它的高度差分别为 $0,n-m,n$，
+两臂上的高度差恰为 $D$ 中的四列等差数列。
+两臂各取 $\lfloor r/\ell\rfloor$ 对读点，首末落在有界带内。
+由 \eqref{ce:gain} 求和后改用 $d\le r$ 截断，至多改动常数个有界高度处的项，
+故有 \eqref{ce:conv}。
+
+固定充分大的 $R$ 后再取 $L$ 足够大，使 $G_L$ 在 $[0,R]\cap\mathcal G$ 上至少为一。
+记 $G$ 为 $G_L$ 限制在非负半轴并在负半轴补零的函数。
+对 \eqref{ce:conv} 作相同的非负组合。
+由系数和的上下界存在与 $L,R$ 无关的 $R_0$，使
+\begin{equation}\label{ce:gnonneg}
+ G(s)\ge0\quad(0\le s\le R),\qquad
+ (D*G)(s)\ge1\quad(R_0\le s\le R).
+\end{equation}
+
+\textbf{乘上临界权后的累积和。}
+定义 $C(t)=\sum_{d\le t}D_dq^{-d}$。置 $a=q^m,b=q^n$，有
+\[
+ b\sum_d D_dq^{-d}
+ =1+a+b-\frac{a(a+1)+b(b+1)}{ab-1}
+ =\frac{(a-1)(b-1)(a+b+3)-4}{ab-1}=0 .
+\]
+故有正常数 $c_0,C_0$ 使
+\begin{equation}\label{ce:kernel}
+ c_0\le q^t C(t)\le C_0\qquad(t\ge0).
+\end{equation}
+当 $0\le t<n$ 时，起始正质量至少为一，负项至多出现一项 $-q^{-m}$。
+当 $t\ge n$ 时所有正项已出现，部分和正好等于被截去的负尾项绝对值之和。
+从 $m$ 起的等差数列下一项距截断点至多 $\ell$，上界则由四个几何尾和给出。
+可取 $c_0=\min(1-q^{-m},q^{-\ell})$，
+$C_0=\max(3q^n,4/(1-q^{-\ell}))$。
+
+\textbf{在格点上求和。}
+当 $m/n$ 无理时，层集可能稠密，不能把有界区间内的层数视为有限。
+对有界且支撑在有界高度带中的函数 $A$，记
+\[
+ \langle A(s)\rangle_M=\frac1{2M+1}
+       \sum_{x,y\in\ZZ,\ |x|\le M} A(mx+ny).
+\]
+对固定 $d=mi+nj$，有
+$\langle A(s-d)\rangle_M=\langle A(s)\rangle_M+O(1/M)$。
+平移只在首尾改动至多 $2|i|$ 列，每列只有有界项。
+令
+\[
+ U_M(t)=\left\langle
+ \mathbf1_{\{0\le s\le t\}}q^{-s}G(s)C(t-s)\right\rangle_M .
+\]
+对 $0\le u\le t\le R$，展开 $C$ 的有限项，对各项分别平移列范围，即得
+\[
+ U_M(t)-U_M(u)
+ =\left\langle\mathbf1_{\{u<s\le t\}}q^{-s}(D*G)(s)\right\rangle_M+o(1).
+\]
+此处先固定 $R,L,u,t$ 再令 $M\to\infty$，不要求误差对 $R$ 一致。
+由 \eqref{ce:gnonneg}，当 $R\ge R_0+n$ 时，
+每列至少有一层落在 $(R_0,R_0+n]$，故
+$U_M(R)\ge q^{-(R_0+n)}-o(1)$。对 $R_0\le u\le R$ 还有
+$U_M(u)\le U_M(R)+o(1)$。
+
+取 $B_0>0$ 使 $(C_0/c_0)q^{-B_0}\le1/2$，
+并令 $u=R-B_0\ge R_0$。按 \eqref{ce:kernel}，
+$U_M(R)$ 中 $s\le u$ 的贡献至多是 $U_M(u)/2$。
+再对剩下的项用 \eqref{ce:kernel} 上界，得到
+\[
+ \liminf_{M\to\infty}
+ \left\langle\mathbf1_{\{R-B_0<s\le R\}}G(s)\right\rangle_M
+ \ge \frac{q^{R-(R_0+n)}}{2C_0}.
+\]
+展开 $G$，以 $f_+$ 代替 $f$，逐项平移。
+所有平移后的高度都在 $(R-B_0-n,R+2n]$ 内，且系数和至多为四。
+取 $r=R+2n$，即得 \eqref{ce:slab}，
+其中 $B=B_0+3n$，$c=q^{-(R_0+3n)}/(8C_0)$。
+\end{proof}
+
+当 $m,n$ 为互素正整数时，还可直接在整数层上求和，平移无误差。
+由定理 \ref{ce:irrational} 得该类固定时钟在
+$[-X,X]\times[-Y,Y]$ 上的值域宽度至少为 $\Omega(q^{mX+nY})$，
+其中 $X,Y$ 为同时趋于无穷的正整数。具体地令 $R=mX+nY$，
+在 $r=R-(m-1)n$ 用定理。带内每个整数 $s$ 均可写成
+$R-s=mi+nj$，由模 $m$ 的余数确定 $0\le j<m$，
+则 $i$ 非负且与尺寸无关地有界。因此这些层在大矩形中均有代表点。
+把蚂蚁固定在原点，只改动所选高权层的一格，修正项的差有固定上界，
+场值的差则至少为 $c' q^r$。反向估计由第 \ref{ce:27} 节的两个几何权相加得到。
+

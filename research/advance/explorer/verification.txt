@@ -1,0 +1,31 @@
+Reproducible HTML SHA-256: e580a721490c1c22b0bf4002d7f629ce9896a57c5944e0466dd3b48629e1d0c8
+Direct versus 20-bit phase counting: 192
+Embedded data SHA-256: 4a7f48fd7415d121b6ffa8025c427609e9078ce817bbcb3c43e1b1543a1c323c
+Queries, witnesses and residual envelope: 61572
+  X and Y ray 2
+  X and at least one other 2
+  Y ray 766
+  all feasible placements 120
+  exact cost 249
+  one optimizer 9020
+  unique X 51413
+Threshold pairs: 135
+Coordinate stream SHA-256: 94e0867ca21fc7f0e2301337bda033ac5da9fe850d212d719c50a2b99820a1f3
+Mass formulas: 521 materialized seeds: 502
+All poses and reads, including window lookahead: 1633257
+Distinct legal 9-blocks: 79
+Independent direct replay with translation certificates
+ B r mask x y N5 Nr E
+ 280 10 0xBD9F -11 6 279 7701 16148
+ 281 10 0x453A -137 -108 281 7744 24167
+ 255 37 0x453A -85 -56 255 14707 18447
+ 255 37 0xABBF -13 10 252 14707 14916
+ 3822 55981 0x453A -7219 -7190 3822 484844 803187
+ 3823 55981 0x597F -1182 -1165 3823 484964 499260
+ 3823 55981 0x597F -1184 -1167 3823 484964 499884
+ 3824 55981 0x453A -7223 -7194 3824 485076 803627
+ 3827 56073 0x597F -1184 -1167 3823 485516 499884
+ 3827 56073 0x453A -7229 -7200 3827 485516 804287
+ 3827 56073 0x597F -1186 -1169 3823 485516 500508
+Certified example replays: 11
+PASS. Regression evidence concerns this lab and the listed samples.

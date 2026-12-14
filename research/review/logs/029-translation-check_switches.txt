@@ -1,0 +1,6 @@
+PASS. 12 short steps, 1,388 differences checked, minimum lead 3.
+PASS. All threshold, radius and ordinary plateau estimates.
+PASS. High-budget rectangle from radius 1664, including all 450 early radii.
+PASS. All 63 budget residues, the unique 3-to-4 switch, no triple tie.
+PASS. 320 normalized radius classes, number of winners {(1, 0): 146, (2, 0): 31, (2, 1): 107, (3, 1): 10, (3, 2): 26}.
+Histogram keys are (distinct leaders, isolated ties).

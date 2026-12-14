@@ -1,0 +1,5 @@
+Two-arm paths 155 max tested interval length 17
+Crossing block laws 16
+Snakes 96 period cancellations at lengths 3, 5, 9, 15
+Isolated block gains 756
+PASS

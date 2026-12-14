@@ -1,0 +1,50 @@
+Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Checking Ant.lean
+Checking Standard.lean
+Checking ReplayWindows.lean
+Checking Transfer.lean
+Checking Splice.lean
+Checking Translation.lean
+Checking Accounting.lean
+Checking Pump.lean
+Checking Replay.lean
+Checking ReplayGeometry.lean
+Checking Tail.lean
+Checking Seven.lean
+Checking MotifCore.lean
+Checking WideBase.lean
+Checking WideTransfer.lean
+Checking WideSplice.lean
+Checking WideAccounting.lean
+Checking WidePump.lean
+Checking Continuation.lean
+Checking DeepReplay.lean
+Checking FastCert.lean
+Checking DeepGeometry.lean
+Checking AffinePeriod.lean
+Checking Deep.lean
+Checking ShortReplay.lean
+Checking Short.lean
+Checking MotifReplay.lean
+Checking Motif.lean
+Checking MotifFive.lean
+Checking FourReplay.lean
+Checking FourFamilies.lean
+'Langton.Four.all_prices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.Four.slab._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1,
+ Langton.Four.low_base._native.native_decide.ax_1_1,
+ Langton.Four.tested._native.native_decide.ax_1_1✝]
+'Langton.Four.improves_ten' depends on axioms: [propext, Quot.sound]
+PASS: 31 source modules, no precompiled project objects used.

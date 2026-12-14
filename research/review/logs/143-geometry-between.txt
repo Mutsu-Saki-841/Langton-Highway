@@ -1,0 +1,5 @@
+gap 1 states 61700 steps 829266
+MM 8 8 4
+MP 8 8 4
+PM 6 4 4
+PP 6 4 4

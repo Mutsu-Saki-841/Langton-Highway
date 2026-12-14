@@ -1,0 +1,4 @@
+Incoming allowance 0 {'tail': 20, 'general': 39, 'BC': 26, 'GT': 33}
+Incoming allowance 8 {'tail': 12, 'general': 31, 'BC': 18, 'GT': 25}
+Incoming allowance 1 {'tail': 13, 'general': 32, 'BC': 19, 'GT': 26}
+PASS

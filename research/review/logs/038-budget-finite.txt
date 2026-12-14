@@ -1,0 +1,2 @@
+PASS. 4908 additional finite-fibre pairs, 623 with ties.
+Excluding the two short-ray ties, threshold by minimum list length: [(1, 5711), (2, 5090), (4, 4018), (408, 3943), (754, 3796)]

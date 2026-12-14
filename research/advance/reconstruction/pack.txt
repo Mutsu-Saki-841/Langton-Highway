@@ -1,0 +1,13 @@
+m 5 B class (3, 3, 5, 2) alphabet 1 pairs per lane 15 lanes 37 E 7014 phase 21 mass 3521 radius 708
+m 5 B class (3, 3, 5, 2) alphabet 1 pairs per lane 15 lanes 37 E 7015 phase 102 mass 3521 radius 709
+m 7 B class (5, 3, 7, 3) alphabet 2 pairs per lane 13 lanes 31 E 7014 phase 21 mass 3521 radius 694
+m 7 B class (5, 3, 7, 3) alphabet 2 pairs per lane 13 lanes 31 E 7015 phase 102 mass 3521 radius 695
+m 11 B class (7, 5, 11, 5) alphabet 6 pairs per lane 10 lanes 25 E 7014 phase 21 mass 3521 radius 782
+m 11 B class (7, 5, 11, 5) alphabet 6 pairs per lane 10 lanes 25 E 7015 phase 102 mass 3521 radius 783
+m 13 B class (7, 7, 13, 6) alphabet 10 pairs per lane 9 lanes 23 E 7014 phase 21 mass 3521 radius 838
+m 13 B class (7, 7, 13, 6) alphabet 10 pairs per lane 9 lanes 23 E 7015 phase 102 mass 3521 radius 839
+m 15 B class (9, 7, 15, 7) alphabet 20 pairs per lane 8 lanes 21 E 7014 phase 21 mass 3521 radius 1022
+m 15 B class (9, 7, 15, 7) alphabet 20 pairs per lane 8 lanes 21 E 7015 phase 102 mass 3521 radius 1023
+m 17 B class (9, 9, 17, 8) alphabet 35 pairs per lane 8 lanes 19 E 7014 phase 21 mass 3521 radius 962
+m 17 B class (9, 9, 17, 8) alphabet 35 pairs per lane 8 lanes 19 E 7015 phase 102 mass 3521 radius 963
+PASS

@@ -1,0 +1,102 @@
+\section{Covering the large region with three cells}\label{a:main}
+The positive grid of Section~\ref{a:four} uses at most three sites. The six short widths are completely solved in~\cite{price}. We must now cover $r\ge11$ and $n\ge B(r)$, where $B$ is the excluded grid endpoint. We give the reduction in layers so that an upper bound can be verified independently of later refinements.
+
+\subsection{A passage of length 1780}
+Use the 42,376 root rows in \code{wave-cross/roots.txt.gz}. A root row lists a three-site input, $E$, a signed diagonal, a cut $c$ and finite passage triples $(s,t,P)$. Verify each by direct replay and the tests in Section~\ref{a:fold}. Here $D=24$. There are $k$ standard passages, $2\le k\le5$, with $P=624$, and one other passage of period 1780, in either direction. Its exact word $Z$ is in \code{prices/triples/wave.txt}. Equality up to phase is checked at each occurrence. The only information about its window counts needed beyond a short dictionary is
+\[
+ d_5(Z)=32,\quad d_6(Z)=163,\quad d_{44}(Z)=1779,\quad d_{45}(Z)=1780 .
+\]
+Every row starts after any preliminary contraction, so its claimed parameter domain is simply $q\ge0$. No contraction proof is required when these rows are replayed as given. Where the infinite standard tail turns back towards the strip it is treated as an infinite passage, as allowed in the folding lemma.
+
+Order the marked standard lengths plus one as $X_1\ge\cdots\ge X_k$, and let $F(r)=\sum_j(Z_j-r)_+$ account for all other finite matches as in Proposition~\ref{a:count}. Put $\lambda_*=1780+624k$ and $S_i=\sum_{b=1}^i X_b$. Then
+\begin{equation}\label{a:many}
+ E(q)=E+\lambda_*q,\qquad
+ N_r(q)=E(q)-F(r)-\sum_{b=1}^k(X_b+624q-r)_+
+ \quad(r\ge45).
+\end{equation}
+On the piece with $i$ active terms the count is
+\begin{equation}\label{a:manyinv}
+ E-F(r)-S_i+ir+(\lambda_*-624i)q .
+\end{equation}
+The interval conditions are $X_i+624q\ge r$ if $i>0$ and $X_{i+1}+624q\le r$ if $i<k$, plus $q\ge0$. Comparing an integer quotient to these inequalities inverts every row. Equality of two adjacent pieces causes no ambiguity.
+
+For $11\le r\le200$ the minimum $X_k$ is 2838, so the count in each row starts immediately as an arithmetic progression of difference $d_r(Z)$. Computing the first value in every occupied class gives just nine missing pairs of width and class in that range. The largest finite first value is 178337. For $201\le r\le1412$ the difference is 1780. Among the 1212 widths, 921 miss no class, 278 miss one class each and 13 miss two classes each. The two ranges therefore leave $9+304=313$ unoccupied classes. All of them occur at widths at least 46.
+
+\subsection{Why checking finitely many large widths suffices}
+For $1413\le r\le12536$ use \eqref{a:manyinv} from the first parameter at which all $k$ terms are active. It gives progressions of difference 1780. Every residue occurs, and their union already covers all $n\ge126327$. For larger widths we first prove a coarser bound that removes any unbounded parameter from the remaining search.
+
+\begin{lem}\label{a:coarse}
+For every $r\ge1413$ and $n\ge290426$ the 42,376 rows attain the given total.
+\end{lem}
+\begin{proof}
+Only $r\ge12537$ remains. Keep the rows with $k=2$. They have $F(r)=0$. Write $X=X_1$, $Y=X_2$ and let $J=156n-757r$, $h=6100000$. The following finite minima verify all the required classes:
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{class index}&\text{restriction on the record}&
+\max_{\rm classes}\min E\\\midrule
+ E\bmod3028&156E-757X\ge h&254090\\
+ (E-X-Y)\bmod1780&156(E-X)-601Y\le h&72550\\
+\bottomrule
+\end{array}
+\]
+If $J\le h$, choose the first record type with $E\equiv n\bmod3028$ and put $q=(n-E)/3028$. The identity
+\[
+ J-(156E-757X)=757(X+624q-r)\le0
+\]
+shows neither deduction is needed. If $J>h$, choose the second type with $E-X-Y\equiv n-2r\bmod1780$ and put $q=(n-E+X+Y-2r)/1780$. Now
+\[
+ J-\bigl(156(E-X)-601Y\bigr)=445(Y+624q-r)>0.
+\]
+Both deductions apply. For $r\ge Y$ this also gives $q\ge0$. For $r<Y$, nonnegativity follows from $n\ge E$ and $X\ge Y$. The result follows from~\eqref{a:many}.
+\end{proof}
+
+It remains to check $n<290426$. For $r\ge1413$ keep just parameters satisfying $N_{1413}(0)+1780q<290426$. This discards nothing in range by monotonicity in $r$. There are 5,349,549 candidates. On each, all changes of slope in the $r$ direction occur at $X_i+624q$ or at a fixed $Z_j$. The last of these over the list is 99278. Beyond it every retained candidate has reached its final constant. Thus one last column covers \emph{all} remaining widths.
+
+\lead{Two finite scans}
+The first implementation maintains intercept sets for each slope $a$ in $ar+b$, applying the change $(a,b)\mapsto(a-1,b+t)$ at a breakpoint $t$. The union of the translated sets gives all attainable totals below the cutoff. The other implementation sweeps the price downwards. Each nonconstant interval imposes $n\equiv b\bmod a$, a price interval and the inverse width $r=(n-b)/a$. At slope zero store the first width from which the price is constant. This computes the same output from transposed events. The two procedures agree on all gaps and thresholds, and in particular give
+\[
+\begin{array}{@{}lr@{}}
+\toprule
+\text{least uniform threshold in this list at }r\ge1413&152753\\
+\text{first width attaining that threshold}&24372\\
+\text{eventual constant threshold}&79490\\
+\text{first width of permanent constancy}&27886\\
+\text{missing pairs with }r\ge1413,\ n\ge119166&2720\\
+\bottomrule
+\end{array}
+\]
+At widths $201,\ldots,1412$, excluding the 304 empty classes already noted, the progression minima leave another 3452 pairs with $n\ge119166$. The last constant column has no gaps in this price range, so $2720+3452=6172$ is an ordinary finite count.
+
+\subsection{Filling the first gaps}
+An auxiliary list, \code{triple/positive.txt.gz}, has 119,778 seeds. Its 284,670 claims are checked directly by the permanent-tail and maximal-match tests. A claim with width 201 is interpreted as valid at every $r\ge201$ and is certified by $E=n$ with all finite matches below 201. We call such individual checks direct certificates. A second list of 5,701 three-site roots in \code{cascade-cross/bank.txt.gz} uses one block of three copies of $Z$ and a further nonstandard word of length 2324. Ordinary passages now have period 1872 and the strip has height 72. The maximum cyclic standard match lengths of the two nonstandard blocks are 44 and 65, respectively, and the least marked standard length plus one in this list is 7025. Hence for $45\le r\le1412$ the difference in price per increment is
+\[
+ b_r=\begin{cases}
+ 7624+2(r-45)&45\le r\le64,\\
+ 7663&r=65,\\
+ 7664&r\ge66 .
+ \end{cases}
+\]
+The number 5,701 is a size of a sufficient list, without a minimality claim. It is enough to check those rows, regardless of the search strategy that selected them.
+
+For $11\le r\le200$ examine each occupied class from $B(r)$ up to but excluding its first represented value. For the nine empty classes stop instead just below 119166. This gives 214,945 direct checks and 12 hits from the 5,701 rows. For $r\ge201$, all $50000\le n<119166$ have direct certificates valid at every such width. Of the 6,172 further pairs from the preceding scan, 2,779 have direct certificates and 3,393 are served by the second list.
+
+\subsection{Combining arithmetic progressions}
+Only the 313 empty classes at $n\ge119166$ need additional reasoning. For a class $t\bmod1780$ at width $r$, set
+\[
+ g=\gcd(1780,b_r),\qquad P=1780\, b_r/g .
+\]
+For each $u\bmod b_r$ with $u\equiv t\bmod g$ there is one joint residue modulo $P$. Use its least representative $a\ge119166$. This gives 601,605 joint classes. The slope in the exceptional row at $r=46$ is 7626. Every other affected row has $r\ge66$ and slope 7664.
+
+An additional list of 87 certified single-passage roots, with the same nonstandard period 1780, has a finite first price in 88 of the 313 classes. For each joint class, use the lower of the two available first prices, one from these additional roots at $t$ and one from the 5,701 roots at $u$. From that price on every member of the joint class is covered. Below it check all members individually. There are 51 such checks. If neither list supplies the joint class, remove any consecutive initial direct hits, another 40 checks in total. Store the remaining progression with its new first member. The result consists of just 297 rows $(r,a,P)$ in \code{triple/gaps.txt}, meaning
+\begin{equation}\label{a:parents}
+ r\ \text{fixed},\qquad n=a+Pk,\quad k\ge0 .
+\end{equation}
+Here 295 rows have $P=3410480$ and two have $P=6787140$. The earliest target is 381637, at width 297. All widths are at most 1411.
+
+For any two rows, even at different widths, $a-a'$ is not divisible by $\gcd(P,P')$. Checking these $\binom{297}{2}$ inequalities proves that the progressions remain pairwise disjoint after forgetting the widths. At this stage the density of targets where a third cell might not suffice is bounded by
+\[
+ \frac{295}{3410480}+\frac{2}{6787140}
+ =\frac{1128667}{13004160240}.
+\]
+We next improve the cover \emph{inside} these progressions.

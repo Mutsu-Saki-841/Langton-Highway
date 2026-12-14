@@ -1,0 +1,155 @@
+\newpage
+\sect{Winners at an exact cost}\label{exact}
+To compare the two budget conventions let $M_r^{=}(b)=\max_{F_b}N_r$.
+For the first five nonconstant objectives, $X_b$ uniquely maximizes
+$N_r$ at the exact cost from the indicated threshold. It uses the same
+affine function as under the cost ceiling.
+\tab{lrrrrr}{
+$r$&6&7&8&9&10\\\midrule
+Slope&7&16&24&36&47\\
+Intercept&$-586$&$-1671$&$-2208$&$-3841$&$-5463$\\
+First permanent exact cost&285&280&299&280&280\\
+First permanent ceiling&285&282&300&284&281}
+For exact costs compare the finite representatives in each cost bin
+before taking any prefix maxima. Ordinary counts are constant here.
+The last obstructions are \hx{0458} at $(7,-10)$ of cost 284,
+\hx{9925} at $(12,5)$ of cost 298 and \hx{BD9F} at $(-11,6)$ of cost 279.
+The last placement gives $1395,2829,4766,6382,7701$ in table order.
+It obstructs the final lines at lengths seven, nine and ten.
+
+\begin{thm}[Simultaneous maximization on the square]\label{common}
+A common winner maximizes all $N_r$ for $r\ge6$. For $b\ge199$ such a
+winner exists in $F_b$ exactly when the fibre is finite. Then it is
+$X_b$, uniquely. Under a ceiling $B\ge199$ there is no common winner.
+Below 199 all successes are unique. The complete lists there are
+\[
+\begin{array}{ll}
+\text{exact}&14,18,36,52,64,67,70,73,76,87,93,97,140,188,193,\\
+\text{ceiling}&14,15,18,19,36,70,71,72,87,97,140,193.
+\end{array}
+\]
+\end{thm}
+\begin{proof}
+An infinite fibre contains an ordinary ray and has unbounded $E$. A common
+winner would maximize $E$, by taking a limit for each pair of placements.
+Every high finite fibre starts at $b\ge2309$. The short points take the
+first 17 places. To see the separation from the long point, use the
+intercepts through 104, then compare
+$\min(220b-164921,116b+104-69823)$ with $(6912b-9606024)/63$.
+Against isolated points, the weakest short margins for lengths 6 through
+10 are at least $3828,10630,14270,24560,34789$. At 11 use $N_{11}\le
+2N_{10}$, since either the prefix or suffix of a missing 11-letter word
+is missing. At longer lengths compare $N_{12}$ against isolated onsets.
+The last two minimum margins are at least 3467 and 14399.
+
+The low-cost calculation intersects all ties for lengths 6 through 10
+before testing the surviving profiles against (9) separately at each
+cost. In the ceiling problem take the envelope over all eligible costs.
+The reduction of 48,515,337 placements uses 2,786 short bounds and 393
+undominated curves. Details and individual first losses are in
+\texttt{budget/ALL-LENGTHS.md}.
+\end{proof}
+
+\newpage
+\sect{A test that must look beyond a million letters}\label{million}
+A list of lengths is sufficient if the set of joint winners on that list
+is the true set of common winners. The same characterization below applies
+if the list need only decide existence.
+
+\begin{thm}\label{basis}
+For all exact costs in the square a fixed list is sufficient precisely
+when it contains some length $s\ge1279366$ and meets every set
+\[
+ \{6\},\quad\{7\},\quad\{8\},\quad[10,18],\quad[28,34],\quad
+ [10,17]\cup[29,37].
+\]
+There are 62 minimum lists of size six per fixed $s$. No finite list works
+for every ceiling.
+\end{thm}
+\begin{proof}
+A single cost forces the large test. At $b=7172$ the only ordinary root
+generates $O_n=(\hx{6F7C},-140-2n,-123-2n)$. Through length 10 the exact
+laws give $X_b$ as winner. From 11 to 104,
+$N_{11}(X_b)=408778$ exceeds all isolated onsets and
+$N_{104}(O_n)=260926$. From 104 on, (6) gives
+\[
+ N_r(X_b)=\min(1540187,817463+r),\qquad
+ \max_n N_r(O_n)=260822+r.
+\]
+The latter ties at 1279365 and wins for the first time one step later.
+For example $n=12240$ gives this reversal. The true common set is empty.
+
+Conversely, above cost 198 a single length from 6 through 10 together
+with $s$ suffices. On a finite fibre this follows from
+Theorem~\ref{common} and strict short dominance. On infinite fibres at
+costs up to 5947 every short-window winner has $E\le1270687$. On an
+ordinary ray the first point exceeding that onset adds at most 624 to
+the bound, and another 104 letters suffice for saturation. The six
+remaining infinite costs are $6266,6316,6321,6622,7172,8011$.
+In each the first ordinary point with onset above $E(X_b)$ wins against
+$X_b$ at 1279366, by \texttt{budget/data/cutoff-witnesses.csv}.
+
+Below 199 the large test retains exactly the onset maximizers, 207 in
+all. For each, list the lengths where it loses by comparing its profile
+with the envelope. The six sets displayed in the theorem are exactly
+the inclusion-minimal nonempty lists. They occur at costs
+$25,19,0,137,27,56$ in that order. None of these costs has a common
+winner. This finite comparison needs only lengths through 567, the
+last joint saturation in the calculation. The first five sets are
+disjoint. The last excludes just the choice $18,28$ from the $9\cdot7$
+choices of two interval tests. Finally, the ceiling assertion follows
+from the last paragraph of Section~\ref{inject}.
+\end{proof}
+
+A shortest list with the smallest possible final length is $\{6,7,8,10,28,1279366\}$. The exceptional long test is forced
+by a comparison between two actual placements, even though only their
+shorter counts entered the definition of cost.
+
+\newpage
+\sect{Four extrema on the larger catalogue}\label{larger}
+Return to the union of all three classes in Theorem~\ref{main}. In this
+section $R_\infty$ and $R_1$ are the maximum norms of the actual black
+cells, measured in the indicated norm. They differ from the anchor radius.
+
+\begin{thm}\label{four}
+For exact cost $b\ge8012$ each of the following four maxima is attained
+only by $X_b$.
+\[
+\begin{array}{ll}
+ \max E=220b-37653,&\max N_{10}=47b-5463,\\
+ \max R_\infty=2b-425,&\max R_1=4b-880 .
+\end{array}
+\]
+Either $N_{10}$ or $E$ together with $b$ determines the full placement.
+At cost 8011 the onset and both distances are unbounded.
+\end{thm}
+
+\begin{proof}
+The high-cost inventory consists of the 17 short points, the optional
+long point and the six isolated exceptions below. In the last row the
+bits are read with stride 12. The actual patch is $11\times1$.
+\tab{llrrr}{
+Mask&Anchor&$b$&$E$&$N_{10}$\\\midrule
+\hx{0CA3}&$(20,-5)$&8630&300655&169247\\
+\hx{6F7C}&$(-80,-63)$&8315&304348&165583\\
+\hx{8AFF}&$(-33,-5)$&8147&287142&160028\\
+\hx{B2F3}&$(-92,-75)$&8605&320197&173750\\
+\hx{C473}&$(-75,-55)$&8110&296191&161359\\
+\hx{06D9}&$(-89,-52)$&8255&292744&161856}
+The short intercepts are pairwise distinct for each of $E,N_{10}$.
+Short points exceed $110b$ and $22b$ respectively. The long point lies
+in $[100b-220000,110b]$ and $[21b-2475,22b]$, above all eligible isolated
+values. Substitution into the short anchors gives both strict maxima
+of distance, attained by the black cell at offset $(0,1)$ of $X_b$.
+The long positions have smaller distances by their stride 20 per 63
+units. At cost 8011 the ray of Section~\ref{inject} has $N_{10}=157967$
+and $E=300854+312n$.
+\end{proof}
+
+Add one to the fibre count in Section~\ref{inverse} at the six listed
+costs, or just at the first five for the square. This gives the full
+count for $b\ge8012$. It reaches 19 only at 8605. The long residue set
+has ten members modulo 63, so its stabilizer has order dividing both
+10 and 63 and is trivial. The least eventual period is 63. The last
+isolated point forces the least starting cost of eventual periodicity
+to be 8631 for either domain.

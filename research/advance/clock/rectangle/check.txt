@@ -1,0 +1,11 @@
+Band 151 pairs, lower/upper exits [202, 350] distinct lower words 202
+Rectangle 2 2 leaves 80 max 6 bound 10
+Rectangle 2 3 leaves 196 max 12 bound 18
+Rectangle 2 4 leaves 384 max 18 bound 34
+Rectangle 3 2 leaves 196 max 12 bound 22
+Rectangle 3 3 leaves 712 max 17 bound 42
+Rectangle 3 4 leaves 2140 max 28 bound 82
+Rectangle 4 2 leaves 384 max 18 bound 38
+Rectangle 4 3 leaves 2140 max 28 bound 74
+Rectangle 4 4 leaves 10608 max 46 bound 146
+PASS

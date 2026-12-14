@@ -1,0 +1,125 @@
+\section{精确安排臂长、质量与间隔}\label{csp:pack}
+
+\subsection{两个整数条件}
+
+先设 $m\to\infty$、$m=o(e)$、$k=o(e)$。选取趋于无穷的整数臂数 $a$，要求
+\begin{equation}\label{csp:arms}
+ \begin{gathered}
+              a=o\bigl(\min\{m,\sqrt e,e/k\}\bigr),\\
+              11a\equiv e-32m-16\pmod {104}.
+ \end{gathered}
+\end{equation}
+由于 $11$ 在模 $104$ 下可逆，第二个条件只指定一个剩余类，不影响第一个条件。由式~\eqref{csp:mass} 和式~\eqref{csp:entry} 反解，
+\begin{equation}\label{csp:slots}
+                t=m-13-31a,\qquad
+                N=\frac{e+88-171a-32t}{104}.
+\end{equation}
+同余条件恰好保证 $N$ 为整数，且 $t\sim m$、$N\sim e/104$，二者最终均为正。
+
+作带余除法
+\[
+       N-16a(a-1)=a u+v,\qquad 0\le v<a,
+       \qquad n_i=u+32i+\mathbf 1_{\{i\ge a-v\}} .
+\]
+这样 $\sum_i n_i=N$，相邻臂长至少相差 $32$。又因 $a^2=o(e)$，所有 $n_i$ 一致地满足 $n_i\sim N/a$，最终均大于 $20$。由 $a=o(e/k)$，每条臂都能容纳许多个 $k$ 位区间。按这一方法，时间与质量从一开始就被精确指定，后续改变间隔不再需要调整它们。
+
+由引理~\ref{csp:real}，半径为 $O(N/a)$。令 $A=\min\{m,\sqrt e,e/k\}$。可以取一个趋于无穷而又足够缓慢的函数 $\omega_0$，使 $\omega_0=o(\omega)$ 且 $\omega_0=o(A)$，再取略大于 $A/\omega_0$ 的第一个满足同余条件的 $a$。于是半径为
+\[
+       O\bigl(\omega_0\max\{\sqrt e,e/m,k\}\bigr)
+                \le \omega(e)\max\{\sqrt e,e/m,k\}
+\]
+对充分大的 $e$ 成立。若 $m/\sqrt e\to\infty$ 且 $k=o(\sqrt e)$，则可以改取 $a\sim c\sqrt e$，其中 $c>0$ 是足够小的常数。此时 $16a(a-1)$ 只占 $N$ 的一小部分，各臂长度仍一致地与 $N/a$ 同阶。这已足够支持下面的分配步骤，且半径为 $O(\sqrt e)$。
+
+\subsection{把可变部分放入各臂}
+
+下文要分配的对象有两种。第一种是单个标记，第二种是若干相邻标记组成的短组。它们在各自的构造中都带有一个共同的占用上界，其中包含对象本身和所允许的后续间隔。设对象总数为 $q\to\infty$，$a=o(q)$，每个对象至多占 $O(N/q)$ 个槽，合计上界不超过 $(1-\delta/2)N$，其中 $\delta>0$ 将足够缓慢地趋于零。
+
+先在每臂两端留出保护区，至少含 $\max\{8,\lceil k/104\rceil\}$ 个普通槽。为保证共同凸包，最后六臂不放标记。暂时不用作可变对象的其余标记按相邻标记槽编号相差九的方式固定放置，即中间留八个普通槽。从前面的臂依次排起，到达臂端就移到下一臂。最后一条放有这些固定标记的臂，在它们后面另加一段保护区，剩余部分仍可利用。
+
+上述三项所需槽数分别为 $O(a(k+1))$、$O(N/a)$ 和 $O(m)$。按共同占用上界逐臂顺次放入可变对象，臂端不足以再放一个对象的余量合计为 $O(aN/q)$。这四项都是 $o(N)$，可令 $\delta$ 趋零足够慢，使之全为 $o(\delta N)$。于是可以预先固定每个可变区间及其中的对象数，把区间内部的顺序或间隔留待选择。这里是按上界预留空间，实际间隔变短时，多余的槽全部留到相应区间的末端。
+
+\subsection{独立选择间隔}
+
+\begin{proof}[定理~\ref{csp:more} 的证明]
+固定 $d$，取定理中的 $b$，令
+\begin{equation}\label{csp:indep}
+ q=\lfloor(1-\delta)b\rfloor,\qquad
+ w=\left\lfloor\frac{\delta}{1000}
+                    \min\{e/q,q^{1/d}\}\right\rfloor .
+\end{equation}
+这里 $a=o(b)$，两项最小值趋于无穷。故可让 $\delta$ 足够缓慢地趋于零，同时保证 $q\le t$、上述空间分配成立、$w\to\infty$ 且
+\[
+             \log w\sim\log\min\{e/b,b^{1/d}\}.
+\]
+具体只需使有限个趋零的空间损耗比例以及 $(m-t)/m$ 都为 $o(\delta)$，并使 $|\log\delta|$ 相对于右端的对数为低阶量。选 $q$ 个标记作为可变对象，其余标记按前述方式固定。
+
+每个可变区间的内部间隔可独立地从
+\[
+         g,g+1,\ldots,g+w-1,\qquad
+         g=\max\{8,\lceil k/(104(d+1))\rceil\}
+\]
+中选取。一个 $k$ 位窗口若碰到 $d+2$ 个标记，至少要完整包含 $d+1$ 个间隔和若干标记字母，这是不可能的。每个标记计自身一槽，连同至多 $g+w$ 个间隔槽，总上界满足
+\[
+       q(1+g+w)
+       \le (1-\delta)e/104+\delta e/1000+O(q)
+       \le (1-\delta/2)N .
+\]
+第一步用了 $b\le(d+1)e/k$ 和 $qw\le\delta e/1000$，最后一步由式~\eqref{csp:slots} 及 $\delta$ 的缓慢选择得到。单个对象的共同上界也是 $O(N/q)$，因此所有选择都能放下。
+
+固定每个可变区间内第一个标记的位置，其余间隔独立选择，共有 $w^{q-O(a)}$ 种安排。设第 $i$ 个区间内有 $q_i$ 个可变标记，则末标记以后剩余长度至多有 $1+q_iw$ 种取值。按所有剩余长度分组，保留最大的一组，对数损失至多为
+\begin{equation}\label{csp:residual}
+            \sum_i\log(1+q_iw)
+               \le a\log(1+qw/a)=o(q\log w).
+\end{equation}
+最后的等式用到 $a/q\to0$ 和 $w\to\infty$。
+
+再记录一至 $d$ 个连续间隔所组成的每种有序元组的出现次数。由于 $w^d\le q$，不同元组的种类至多为 $\sum_{j=1}^d w^j=O_d(q)$。各类出现次数之和至多为 $dq$。用非负整数弱分拆计数，可能的次数表至多有 $\exp(O_d(q))$ 种。保留最大的一组，损失仍为低阶量。引理~\ref{csp:deck} 和式~\eqref{csp:length} 保证了共同的 $\mathcal D_k$ 和全部缺陷数。引理~\ref{csp:real} 给出共同凸包和相位，并保证每种安排对应不同的最小种子。
+
+保留下来的种子数的对数至少为 $(1-o(1))q\log w$。结合 $q\sim b$ 及式~\eqref{csp:indep}，即得到式~\eqref{csp:moreformula}。
+\end{proof}
+
+\subsection{较长观测下排列不同的标记组}
+
+当观测长度显著超过每个黑格分摊的平均步数时，还需要利用对象顺序的自由度。设 $D$ 为固定正整数，且对某个固定 $\eta>0$ 有
+\begin{equation}\label{csp:long}
+             m=e^{D/(D+1)+o(1)},\qquad
+             e^{1/(D+1)+\eta}\le k\le e^{1/2+o(1)} .
+\end{equation}
+令 $q=\lfloor(1-\delta)e/k\rfloor$。此时 $q=o(m)$ 且 $a=o(q)$。可变对象改为彼此不同的标记组。
+
+取 $p=D+2$。每组用 $p+1$ 个标记，内部有 $p$ 个间隔。各内部间隔独立在 $8$ 至 $8+\lfloor k/(\log k)^2\rfloor$ 中选取。按总槽数分组以前至少有 $(k/(\log k)^2)^p$ 种不同排列，而总槽数只有 $O_D(k)$ 种取值。因此即使固定总槽数，也能选出 $q$ 个互异的组。事实上，式~\eqref{csp:long} 保证 $(D+1)\log k$ 超过 $\log e$ 一个固定的正比例，足以吸收对数因子的损失。固定这样一批长度相同、均为 $o(k)$ 槽的组。它们合计只用 $o(m)$ 个标记，其余全部放在固定区内。
+
+相邻组间至少留 $\lceil k/104\rceil$ 个普通槽。允许每个外部间隔从这个最小值开始连续选
+\[
+                     w=\left\lfloor \frac{\delta}{1000}
+                                      \min\{k,q\}\right\rfloor
+\]
+种长度。因为 $k\le e^{1/2+o(1)}$、$q\sim e/k$，可令 $\delta$ 缓慢趋零，使 $\log w\sim\log k$。外部间隔合计的上界为 $(1-\delta)e/104+\delta e/1000+O(q)$，各组本身合计只占 $o(e)$ 个槽。使这部分和其余损耗都是 $o(\delta N)$，即可沿用前述分配。单个 $k$ 位窗口不能同时接触两个组。各组内部的间隔严格短于组间间隔，故能由标记位置恢复整组的排列。
+
+在固定的 $q$ 个对象位置上任意排列这批不同的组。与式~\eqref{csp:residual} 相同，固定各区间末端余量只损失 $o(q\log w)$。再固定所有外部间隔各长度的出现次数，因为 $w=O(q)$，次数表总数至多为 $\exp(O(q))$。每个组本身的出现次数固定，且两端的普通段各提供至少 $k$ 位相同的上下文，所以窗口若碰到一个组，计数只取决于该组及窗口相对位置。没有碰到组的窗口则由外部间隔的次数和固定区确定。由此，$\mathcal D_k$ 相同。
+
+所有标记都是 $J$，组内间隔作为多重集并未改变，组外间隔的多重集也已经固定。由式~\eqref{csp:length} 可知全部长匹配的长度多重集不变，因而完整缺陷数列相同。最终保留的不同种子数的对数至少为
+\begin{equation}\label{csp:factorial}
+          \log(q!)+(q-O(a))\log w-o(q\log e)
+                        \sim(e/k)\log e .
+\end{equation}
+这里 $\log(q!)=q\log q-O(q)$，且 $\log q+\log w\sim\log e$。这样证明了式~\eqref{csp:long} 范围内所需的下界。
+
+\subsection{两种构造的合并}
+
+\begin{proof}[定理~\ref{csp:main} 的证明]
+先设 $m=e^{d/(d+1)+o(1)}$。当 $k\le e^{1/(d+1)+o(1)}$ 时，定理~\ref{csp:more} 中的 $b=e^{d/(d+1)+o(1)}$，故
+\[
+          \log\min\{e/b,b^{1/d}\}\sim
+          \frac{\log e}{d+1}\sim\log(e/m).
+\]
+把 $b=\min\{m,(d+1)e/k\}$ 代回式~\eqref{csp:moreformula}，正好得到式~\eqref{csp:first} 的下界。当 $\log k/\log e$ 超过 $1/(d+1)$ 一个固定的正量时，取式~\eqref{csp:long} 中的 $D=d$。此时式~\eqref{csp:first} 中较小的一项为 $(e/k)\log e$，下界由式~\eqref{csp:factorial} 给出。若序列在两个范围间变化，可从任一子列再取使 $\log(1+k)/\log e$ 收敛的子列。上述两种情形覆盖了全部可能极限，因此原序列也有该渐近式。
+
+对于定理中第二组质量与窗口条件，在定理~\ref{csp:more} 中取 $d=1$。由 $\limsup km/e\le2$ 得 $b\sim m$。又由 $\liminf\log m/\log e\ge1/2$ 和 $m=o(e)$，有
+\[
+                    \log\min\{e/b,b\}\sim\log(e/m).
+\]
+若 $b$ 小于 $\sqrt e$，两项的对数在该子列上均与 $(\log e)/2$ 等价。若 $b$ 不小于 $\sqrt e$，直接取 $e/b$ 即可。故下界为 $(1-o(1))m\log(e/m)$。结合式~\eqref{csp:uppermass} 和式~\eqref{csp:upperdeck}，得到所述对数等价式。
+
+两种构造所需的几何条件都只是各臂长度与 $N/a$ 同阶，且 $a=o(q)$。在可取固定半径乘子的情形中，$m/\sqrt e\to\infty$ 且 $k=o(\sqrt e)$，故 $q/\sqrt e\to\infty$。因此两种构造都允许 $a\sim c\sqrt e$。其余情形按式~\eqref{csp:arms} 选择 $a$，即有已经证明的半径界。
+\end{proof}

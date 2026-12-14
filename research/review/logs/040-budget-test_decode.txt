@@ -1,0 +1,2 @@
+PASS. CLI examples: 10 plus the out-of-scope test.
+PASS. Round-tripped 7191 placements plus a 5,001-digit CLI budget.

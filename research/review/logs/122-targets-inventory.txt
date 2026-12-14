@@ -1,0 +1,13 @@
+probe 104 unit 6 test 104 -104 104 -1780 532 -104 116 -116
+probe -104 unit 6 test 104 -104 104 -104 1780 -532 116 -116
+probe 1780 unit 8 test 104 -2324
+probe -1780 unit 8 test 2324 -104
+probe 1204 unit 10 test 104 -3032
+probe -1204 unit 10 test 3032 -104
+probe 2324 unit 6 test 5212 -104
+probe -2324 unit 4 test 104 -5212
+probe 3032 unit 8 test 104 -1516
+probe -3032 unit 6 test 1516 -104
+probe 5060 unit 10 test 104 -1624
+probe -5060 unit 10 test 1624 -104
+PASS

@@ -1,0 +1,16 @@
+min moving length plus one 789, min unsaturated two-site at 610 955, min moving at 610 955
+one-site extended terms 23056 direct long evaluations 417569219 last-price rows 31279
+PASS
+agreed independently on every stored row from 211 on
+416 extended pairs of thresholds agree
+new width floor -11 14 target 2 witness at 13
+new width floor -10 17 target 6 witness at 16
+new width floor -9 20 target 10 witness at 19
+new width floor -7 39 target 31 witness at 38
+new width floor 18 40 target 57 witness at 39
+new width floor 67 56 target 122 witness at 55
+new width floor 68 57 target 124 witness at 56
+new width floor 82 99 target 180 witness at 98
+new width floor 177 100 target 276 witness at 99
+new width floor 345 610 target 954 witness at 609
+PASS

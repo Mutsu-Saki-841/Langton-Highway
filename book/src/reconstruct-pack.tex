@@ -1,0 +1,60 @@
+\section{在小正方形内放置指数多条读数}\label{crx:pack}
+
+\subsection{用两座桥抵消横向位移}
+
+取充分大的奇数 $m$。在长 $m$ 的桥中，按终点 $F=f,D=d$、不同读取位置数 $v$ 和首次读黑的位置数 $c$ 分类，先排除 $v>0.977m$ 的桥。由式~\eqref{crx:AB} 与引理~\ref{crx:mass}，被排除的数量与 $B_m$ 相比指数级地小。四个整数的取值组合数至多是 $m$ 的多项式。因此可以选出一个类 $\mathcal B_m$，满足
+\begin{equation}\label{crx:alphabet}
+        v\le0.977m,\qquad \log|\mathcal B_m|=hm+O(\sqrt m).
+\end{equation}
+
+从这个类独立选出两座桥 $u,u'$，拼接成 $u\overline{u'}$，上横线表示逐位取补。第一座桥的长度为奇数，结束时朝东，第二座沿 $x=y$ 反射后恰可接上，结束时朝北。反射保留 $F$、反转 $D$，所以这对桥在 $(F,D)$ 坐标中的位移为 $(2f,0)$，沿途的 $D$ 偏离初值至多 $2m$。两桥读取位置不交，所需初始黑格数恰为 $c+(v-c)=v$。这里同时固定 $v$ 与 $c$ 很重要，它允许两座桥分别独立选择，合计质量仍相同。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{serpentine.pdf}
+\caption{在 $(D,F)$ 坐标中排列五条行进带。局部放大图显示两座桥如何抵消净横移。图中小规模例子按终点和读色数选桥，未对小长度强加渐近的 $v$ 上界。}
+\label{crx:serpentine}
+\end{figure}
+
+\subsection{在相邻行进带之间折返}
+
+取奇数条行进带，中心线为 $D=js$，$0\le j<t$，间距 $s=4m+12$。每条带由 $q$ 对桥组成，置 $H=2qf$。偶数号带从 $(0,js)$ 朝北出发，在 $(H,js)$ 朝北结束。奇数号带整体旋转 $180^\circ$，从 $(H,js)$ 朝南出发，在 $(0,js)$ 朝南结束。旋转不改变读数。
+
+高端和低端分别用表~\ref{crx:turns} 的两种词转到下一条带。两者长度都是 $s+4$，位移均为 $(0,s)$。表中内部高度相对转弯起点计算，不含起点和终点。
+\begin{table}[htbp]\centering\small
+\caption{相邻行进带之间的转弯词}\label{crx:turns}
+\begin{tabular}{@{}cclcr@{}}
+\toprule
+入向&出向&读数&内部 $F$&读黑次数\\
+\midrule
+北&南&$\texttt{0100}\,(\texttt{10})^{s/2-1}\,\texttt{01}$&$[1,3]$&$s/2+1$\\
+南&北&$\texttt{01}\,(\texttt{10})^{s/2}\,\texttt{11}$&$[-2,-1]$&$s/2+3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在高端，先走四步，再按两步一组在 $F=2,3$ 间交替，每组使 $D$ 增加二，最后从 $(2,s)$ 经 $(1,s-1)$ 回到 $(0,s)$。低端先走两步，中间在 $F=-2,-1$ 间交替，最后两步经过 $(-1,s+1)$。直接按这两条路径看，每个转弯内部不重访，且 $-1\le D\le s+1$。同一端的两个转弯起点横向至少相距 $2s$，所以内部不交。各带的读取位置满足 $0\le F\le H$，不会碰到转弯内部。转弯的第一格是上一座桥尚未读取的终点。各带间距大于横向偏离上界的两倍，也排除了不同带间的接触。
+
+取 $m\to\infty$ 且 $m=o(n)$。令 $t$ 为不超过 $\sqrt{n/m}$ 的最大奇数，再取
+\begin{equation}\label{crx:lanes}
+ \begin{aligned}
+ q&=\left\lfloor\frac{n-5-(t-1)(s+4)}{2mt}\right\rfloor,\\
+ l&=n-2mtq-(t-1)(s+4).
+ \end{aligned}
+\end{equation}
+则 $t,q$ 均趋于无穷，且 $5\le l<5+2mt$。最后一条带结束时朝北。再走 $l$ 步，每步严格增加 $F$，对应读数从 $0$ 开始交替。由于间距足够，这段上升路径不会碰到别的转弯。随后按总长度的奇偶性接表~\ref{crx:phase} 前两行的标准尾段。因 $l\ge5$，尾段已经高过此前各带和转弯的所有读取位置。末位不匹配保证入轨时刻恰为 $n$。
+
+\subsection{质量、半径与计数}
+
+高低两种转弯出现次数相等，合计恰有半数读色为黑。把最后标准尾段的 $14$ 格计入，最小质量为
+\begin{equation}\label{crx:packedmass}
+           M=qtv+\tfrac12(t-1)(s+4)+\lfloor l/2\rfloor+14 .
+\end{equation}
+即使只用 $v\le m$，也有 $M\le\lfloor n/2\rfloor+14$。由式~\eqref{crx:alphabet} 及 $2mqt=n-O(\sqrt{mn})$，进一步有 $M\le0.4885n+o(n)$，从而对充分大的 $n$ 满足 $M\le0.49n$。
+
+由 $2\max(|x|,|y|)=|F|+|D|$，结合各带、转弯和尾段最小种子的包围盒，得到
+\[
+                2R\le H+l+12+(t-1)s+2m+12=O(\sqrt{mn}).
+\]
+每个桥的位置及长度预先确定，所以 $|\mathcal B_m|^{2qt}$ 种选择给出同样多的不同读数。取奇数 $m$ 足够缓慢地趋于无穷，使 $\sqrt m=o(b(n))$，则 $R\le b(n)\sqrt n$，读数条数的对数为 $hn+o(n)$。反过来，半径至多 $r$ 的初始种子至多有 $2^{(2\lfloor r\rfloor+1)^2}$ 种，每个种子只确定一条读数。取 $r=o(\sqrt n)$ 即得相反方向的上界。至此定理~\ref{crx:free} 得证。
+
+若只要求增长率不低于 $h-\epsilon$，其中 $\epsilon>0$ 固定，也可选取充分大而固定的 $m$，从而把半径限于 $C_\epsilon\sqrt n$。对于完整增长率 $h$，上述证明允许 $\sqrt n$ 的乘子任意缓慢地趋于无穷。能否用一个固定常数达到完整增长率，仍未确定。

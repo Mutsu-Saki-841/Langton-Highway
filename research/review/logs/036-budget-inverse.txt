@@ -1,0 +1,2 @@
+PASS. Two window observers agree on all 32 profiles. The cost-8011 root has three W cycles.
+PASS. Exact fibres, onset inversion and the two window-collision families.

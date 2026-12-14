@@ -1,0 +1,10 @@
+Realizable 19-bit histories ending at M: 4
+  0001100001101000010 -> ABC
+  0010000111101000010 -> ABCDE
+  0101100001101000010 -> ABC
+  1101100001101000010 -> ABC
+Marker-free graph: 111 vertices, 120 edges
+Short collision cuts: ['0001100001100', '0011000011000', '001100001101100001100', '1001100001101', '1011000011001', '101100001101100001101', '1100001000011']
+Triple survivor counts: [49, 37, 36, 33]
+Number of collision hints for token strings: 62
+Language certificates: 2 files matched

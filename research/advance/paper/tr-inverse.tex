@@ -1,0 +1,100 @@
+\newpage
+\sect{What can the observations recover?}\label{inverse}
+Write $F_b$ for the placements of exact cost $N_5=b$. An ordinary ray
+contributes infinitely many points at its own cost. An isolated placement
+contributes one. A positive ray with cost $f+an$ contributes one precisely
+when $b\ge f$ and $a\mid b-f$. Inactive placements have cost 199, already
+represented by ordinary rays. This proves a counting rule for the fibres.
+Exactly 3,158 are infinite, from the first at 199 to the last at 8011,
+with gaps. Above 8630 only positive rays remain. The count is then
+\[
+ |F_b|=17+\mathbf1_{\{b\bmod63\in\{0,12,16,23,26,33,36,37,38,54\}\}} .
+\]
+
+\begin{thm}[Recovery from a few observables]\label{recover}
+For $b\ge3796$ the triple $(N_5,N_6,E)$ determines the full placement.
+The pair $(N_5,N_{18})$ determines the mask and gives either one point
+or a full half-ray of anchors $b_0+n(-2,-2)$, $n\ge0$. No shorter extra
+window suffices at that cost threshold. Even the entire infinite read word
+cannot lower the common cost threshold 3796.
+\end{thm}
+
+\fig{four}{10}{Four different initial patches at cost 3795 give identical
+readings. The two optional black sites are never visited. Their presence
+can change the anchor of the tight box.}
+
+\begin{proof}
+The masks are \hx{4504} at $(-63,-37)$ and \hx{8A09}, \hx{8A18}, \hx{8A19}
+at $(-64,-37)$. The four permanent tails begin at 139812. The optional
+sites $(-64,-37)$ and $(-64,-36)$ are missed through the first permanent
+block and lie on none of its forward translates by $(-2,2)$.
+
+For the upper assertion, the inventory at $b\ge3795$ outside the positive
+rays has 6,415 isolated points and 139 ordinary roots. To compare equal
+onsets, intersect the progressions $e+104pn$ and the point values.
+Two progressions intersect exactly if their step gcd divides their initial
+difference. No distinct ordinary roots of equal cost pass this test.
+Exactly 16 pairs overall have equal cost and onset. Six are the pairs in
+the figure. Each remaining pair differs at length six.
+
+For $3795\le b\le8630$ group the records including all affordable positive
+levels of the given exact cost by $N_{18}$. In every nonsingleton group
+above 3795 a single ordinary root absorbs 3 to 40 earlier consecutive
+points on its line, 3,063 points altogether. Its later levels have constant
+$N_{18}$ by (5). The tables in \texttt{budget/HIGH.md} give obstructions for
+lengths 6 through 17. At higher costs the positive comparisons below apply.
+\end{proof}
+
+\newpage
+\sect{When two arbitrary lengths suffice}\label{inject}
+\begin{thm}
+For $N_5=b\ge8012$, any two distinct additional lengths $r,s\ge6$
+determine the full placement. This threshold is sharp even for an
+arbitrarily large predetermined finite set of additional lengths.
+At a single length $r\ge6$ the only possible ties are
+\[
+\begin{array}{ccl}
+ 11&\hx{1CE8},\hx{1CFB}&58b-7596,\\
+ 104b-47114&\hx{1176},\hx{EFFC}&220b-79645.
+\end{array}
+\]
+The last column is the common count. At each such length only the displayed
+pair ties.
+\end{thm}
+\begin{proof}
+In this range include all 17 short points, at most one long point and
+one isolated point only at the costs $8110,8147,8315,8605,8630$.
+For $6\le r\le104$ sort the short intercepts
+$N_r(i,0)-d_r(V)f_i$. The only tie is at 11. The long term is strictly
+below the short terms by $d_r(G)<63d_r(V)$ and the base intercept gaps
+of at least 4811. The five isolated points are checked individually.
+
+For $r\ge104$ subtract $220b$ from all short values and put $u=r-104b$.
+The 17 functions become
+\[
+ \min\{e_i-220f_i,\ u+e_i-L_i-1-116f_i\}.
+\]
+Sort their constant and linear parts and test the integer crossing of
+each pair between its two corners. There is just the second tie in the
+statement. The upper bound on the long onset in Theorem~\ref{X} lies
+below every short value already at $r=104$ throughout this cost range.
+The extra cases and the one possible long--isolated comparison at cost
+8605 are checked on the same integer intervals. These tests are listed
+in \texttt{budget/INVERSE.md}. The two ties have different lengths.
+At 8011 one ordinary ray remains. By (6) it eventually stabilizes
+simultaneously on any given finite list, proving sharpness.
+\end{proof}
+
+\sub{One example and a distinction between constraints}
+The pair $(N_5,N_{18})=(8011,255374)$ determines \hx{8FB5} and the anchors
+$(-127,-104)+n(-2,-2)$ for $n\ge0$. Adding $E=303350$ selects $(-143,-120)$.
+The start of a half-ray need not be the root of its original cut certificate.
+The earlier points are looked up separately.
+
+At exact cost $b\ge8012$ the unique first and second at every length
+$r\ge6$ are \hx{453A} and \hx{1437}. Under $N_5\le B$ with $B\ge199$
+an ordinary ray is always affordable. No single point can maximize at
+all lengths, since its $N_r$ is bounded by its onset and the available
+plateaux diverge. Yet any fixed finite test set eventually picks $X_B$
+at every tested length $r\ge6$.
+

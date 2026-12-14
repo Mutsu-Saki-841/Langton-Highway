@@ -1,0 +1,8 @@
+Physical 10-legal length-150 edges / vertices / SCCs: 6605 6501 6010
+Cycling SCCs: T 24/24, W 104/104, H 366/370. Condensation depth: 329
+A/B folding checks and 1298-literal bound: PASS
+45-cell tile covers all 22 W residues. Nonempty strip overlaps tested: {'T': 80, 'U': 159, 'W': 176}
+T (free bits, min change, max change) by side: (12, -4, -2) (12, -5, 0)
+U (free bits, min change, max change) by side: (15, -12, -3) (12, -3, 2)
+D_14=4. N_14 <= 16m + 101364(1+N_10).
+PASS

@@ -1,0 +1,29 @@
+A root E=13615 W=[9977,11032) V=[12125,12901) rotated by 72
+  first reads (11048, 11032, 12105); 60 matched crossings, 34 slab sites, 13 shared
+B root E=14611 W=[9977,11758) V=[12110,13897) rotated by 105
+  first reads (11796, 11803, 11782, 11758, 11903); 60 matched crossings, 34 slab sites, 13 shared
+C root E=14679 W=[9977,11655) V=[12191,13965) rotated by 2
+  first reads (11701, 11666, 11731, 11660, 11658, 11760, 11655); 60 matched crossings, 34 slab sites, 13 shared
+X root E=13167 W=[9977,10836) V=[11598,12453) rotated by 109
+  first reads (10928, 10836, 10930, 11019, 10933, 11029, 11030); 60 matched crossings, 34 slab sites, 13 shared
+V = 00001000010000111101111010000111101001111001000011110100001011000011000011010000100101011000011010010110000110101111
+rates 5..10: (1, 7, 16, 24, 36, 47)
+shared 196-bit history at h<26 for all roots: df1b1c2afbe04a9bdb13bdc5c9c2637244ff4dd60c6a0a9d093c88817dcd8b95
+shared 2-bit history at h<12 for all prices: 37c29a208f1a2679b5ca1ba80c460aff457105be304c286f987a30af8c76370e
+A: b=225..231: gamma=-37205, beta=-22969, Short N6,N10 offsets -556,-5274, 121 fixed 25-runs (max length 103)
+  ONE BELOW: b=224 E-220b=-26611, N5-b=327
+B: b=218..231: gamma=-36209, beta=-22243, Short N6,N10 offsets -554,-5218, 115 fixed 25-runs (max length 103)
+  ONE BELOW: b=217 E-220b=-21665, N5-b=401
+C: b=218..231: gamma=-36141, beta=-22346, Short N6,N10 offsets -542,-5154, 118 fixed 25-runs (max length 103)
+  ONE BELOW: b=217 E-220b=-27261, N5-b=256
+X: b=225..231: gamma=-37653, beta=-23165, Short N6,N10 offsets -586,-5463, 122 fixed 25-runs (max length 103)
+  ONE BELOW: b=224 E-220b=-30199, N5-b=227
+42 finite cases checked. Cut 12 and 2 past bits are sharp for shared logs.
+A-X: min(r=6..104)=30 at [6], nonpositive=[], long endpoints=252,448
+B-X: min(r=6..104)=32 at [6], nonpositive=[], long endpoints=522,1444
+C-X: min(r=6..104)=44 at [6], nonpositive=[], long endpoints=693,1512
+C-B: min(r=6..104)=12 at [6], nonpositive=[], long endpoints=171,68
+B-A: min(r=6..104)=-12 at [8], nonpositive=[8], long endpoints=270,996
+C-A: min(r=6..104)=14 at [6], nonpositive=[], long endpoints=441,1064
+Optional comparison: exact match of all 100 coefficient rows.
+PASS

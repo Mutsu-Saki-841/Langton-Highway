@@ -1,0 +1,14 @@
+F13=97 F14=98 exceptions=['01101000010110', '11101000010111']
+01101000010110 112-bit candidates=4 forced-prefix=0 physical=0
+11101000010111 112-bit candidates=29 forced-prefix=11 physical=5
+length=45 earlier=0 code=14341915225516
+length=57 earlier=28 code=130811253022554647
+length=70 earlier=29 code=1071605784760767618693
+length=81 earlier=20 code=2194648647190052083081704
+length=81 earlier=0 code=2194648647190052175709787
+length=103 earlier=74 code=9205023599516554919078625942038
+length=112 earlier=19 code=4712972082952476118568256482324233
+99 legal starts insufficient: unique 111-bit survivor, 23 first black sites
+forced 28-block=1110100001011110000100100001; advance=4, read 11 is fresh black at projection 2
+normalized sharpness example [(-3, -4), (-3, -3), (-3, 0), (-2, -5), (-2, -2), (-2, -1), (-2, 0), (-1, -6), (-1, -5), (-1, -4), (-1, 0), (0, -3), (0, -2), (0, 0)]
+PASS

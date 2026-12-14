@@ -1,0 +1,29 @@
+Verified with Python 3 and C++17
+short rows 918 sum(E) 72437199
+angles 188 96 132 502
+distinct blank and pair-bin seeds 82944 sum(E) 4312135693
+positive values checked with multiplicities by length 185749
+wave increments at lengths 5..10 32 163 346 554 747 918
+sharp three-cell starts 0 3 10 22 31 45
+common wave bank starts 833 4329 10012 17203 26979 33051
+unrotated roots 163 sum(E) 13911220
+unrotated bank 10238 sum(E) 1004302221
+bridge rows 1 sum(E) 130965
+extra crossings 1251 sum(E) 242960822
+multiwave roots 31 sum(E) 6839722, 20 primitive nonstandard periods, 18 orders
+neighbor uniform remainder minima 5130 and 27458+1500q
+
+SHA256 original bytes
+e0dd3064428de7bb1d0c215b9f7400c4b8c55b321a67b4a22bff86a05eecbdc9  short.txt
+7c69be35ff2d53cea40555bfc76c6a7b9b09d9a23466656d83556256784c6b87  wave.txt
+161d7649a9c408793a4f22a3d998c770eef8817fea760377674d83eb399031e1  six.txt
+04f3de8832febf579a4b5052fe3176c86bf6211a150fd06c55735c644b869dfd  high.txt
+a692edef8daa25dea5252c0af97f393983b83f469120cc48c7c54bfe5d244e82  low.txt
+1390ac578030513ff88a6dd3fb1c5d78d198fee390242f3859a74bdfe2a5db64  roots.txt.gz
+f31bc755ddd0e3a67d932429e01bdbdbff233be53f0d8e596dc72848324d6308  bridge.dat
+5c8f506c066cd89afdb12f9cc27b71cb5082b1c1958cf0c7d3fe625b281d6069  cross.txt.gz
+f0cc7e2f1b8fd3ea86cd30a29be9d56332de0de5425fd471922e26e56d163ced  waves.dat
+
+SHA256 uncompressed bytes
+9894939585a82287809b543787d290e6f3e55740eaaa896f173e0b020ef90565  roots.txt
+872e011b2c2d5146e189ba6bad7bfee6e01620b5508389d9ba2adc2d86294e34  cross.txt

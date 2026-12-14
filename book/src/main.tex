@@ -1,0 +1,148 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=-4,twoside,openany,fontset=windows]{ctexbook}
+\usepackage[paperwidth=198mm,paperheight=276mm,top=22mm,bottom=22mm,inner=24mm,outer=19mm,headheight=17pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,caption,eso-pic,hyperref}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.94]
+\newcommand{\CNtitle}{兰顿蚂蚁的高速公路}
+\newcommand{\ENtitle}{Langton's Ant and the Highway}
+\definecolor{sea}{HTML}{0A6468}
+\definecolor{paper}{HTML}{F7F2E3}
+\definecolor{honey}{HTML}{FFBE59}
+\definecolor{mist}{HTML}{8ED7D5}
+\definecolor{deep}{HTML}{0A2232}
+\let\cleardoublepage\clearpage
+\newcommand{\chapterlink}[1]{\hyperref[#1]{第~\ref*{#1}~章}}
+\newcommand{\quicklink}[2]{\hyperref[#1]{\textcolor{teal!80!black}{#2}}\hfill\hyperref[#1]{\textcolor{teal!80!black}{第~\pageref*{#1}~页}}}
+\hypersetup{unicode=true,hidelinks,bookmarksnumbered=true,pdftitle={\CNtitle},pdfauthor={群星},pdfsubject={有限初态、缺陷与入轨},pdfdisplaydoctitle=true}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\ctexset{chapter={format=\raggedright\heiti\color{deep}\zihao{3},beforeskip=2pt,afterskip=21pt,fixskip=true},
+ section={format=\raggedright\heiti\color{sea}\zihao{4},beforeskip=15pt,afterskip=8pt},
+ subsection={format=\raggedright\heiti\zihao{-4},beforeskip=12pt,afterskip=4pt},
+ contentsname={目\quad 录},bibname={参考文献}}
+\linespread{1.33}\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.1}\renewcommand{\floatpagefraction}{.75}
+\renewcommand{\arraystretch}{1.04}
+\captionsetup{font=small,labelsep=quad,skip=6pt}
+\captionsetup[table]{position=above}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\newtheoremstyle{cn}{8pt}{6pt}{\normalfont}{}{\heiti\color{sea}}{}{1em}{}
+\theoremstyle{cn}
+\newtheorem{thm}{定理}[chapter]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{definition}[thm]{定义}
+\renewcommand{\proofname}{\normalfont\heiti 证明}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\key}{\texttt{01010}}
+\newcommand{\hx}[1]{\texttt{0x#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fronttitle}[1]{\chapter*{#1}\markboth{#1}{#1}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\running}{\fancyhf{}
+\fancyhead[LE]{\color{sea}\zihao{-5}兰顿蚂蚁的高速公路}
+\fancyhead[RO]{\zihao{-5}\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\zihao{5}\color{deep}\thepage}
+\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\zihao{5}\color{deep}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}\running
+\newcommand{\volume}[4]{\clearpage\thispagestyle{empty}
+\refstepcounter{part}\addcontentsline{toc}{part}{第\chinese{part}部\texorpdfstring{\quad}{　}#1}
+\vspace*{12mm}
+\noindent{\color{sea}\heiti\zihao{3}第\chinese{part}部}\par
+\vspace{6mm}
+\noindent{\color{deep}\heiti\fontsize{25}{35}\selectfont #1}\par
+\vspace{12mm}
+{\zihao{4}\noindent #2\par}
+\vfill
+\begin{center}\includegraphics[width=.95\linewidth]{journey\arabic{part}.pdf}\par
+\vspace{4mm}
+{\zihao{-5}\color{sea}全白初态\quad 第 #3 步\qquad 第 #4 章}
+\end{center}
+\vspace*{6mm}\clearpage}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}\pagenumbering{gobble}
+\input{cover}
+\clearpage\pagenumbering{Roman}\hypersetup{pageanchor=true}
+\input{preface}
+
+\clearpage
+{\linespread{1.242}\selectfont\tableofcontents}
+\input{reading}
+\input{notation}
+\mainmatter
+\volume{固定图形的平移与极值}{把七个黑格挪远两格，蚂蚁会多走多久？先学会沿一条切线把路接起来，再看哪些图形能让异常读数一直增加。}{128}{1 至 8}\label{v:translation}
+\input{intro}
+\input{model}
+\input{proof}
+\input{families}
+\input{extrema}
+\input{budget}
+\input{add6}
+\input{joint}
+\input{add7}
+\input{random}
+\volume{局部合法性与缺陷谱}{只看最近几个读数，能断定蚂蚁已经走上高速公路吗？从九位退到八位，有一种用来证明入轨的办法会失效。}{1024}{9 至 19}\label{v:local}
+\input{local}
+\input{sharp}
+\input{ratio}
+\input{balance}
+\input{language}
+\input{delay}
+\input{add14}
+\input{normal}
+\input{profiles}
+\input{nine-profiles}
+\input{nine-words}
+\input{nine-resources}
+\volume{实现指定目标的最少黑格数}{把问题倒过来。先给定窗口的长度和缺陷的总数，再从一张空白棋盘出发，尽量少涂几个黑格。}{4096}{20 至 26}\label{v:target}
+\input{few}
+\input{add20}
+\input{prices}
+\input{cascade}
+\input{diagonal}
+\input{prescribe}
+\input{tests}
+\input{scale}
+\volume{轨迹重构与空间运动}{把读数还原成一条路，看看它走过多大的地方，退回多远，又在什么条件下离开一块有限区域。}{9977}{27 至 36}\label{v:geometry}
+\input{rank}
+\input{reconstruct}
+\input{sparse}
+\input{area}
+\input{front}
+\input{front-count}
+\input{turns}
+\input{link}
+\input{add34}
+\input{wakes}
+\input{add35}
+\input{escape}
+\volume{证明审计与结论}{一条轨迹可以重新走一遍。若要核对无穷多条轨迹，还须知道哪些有限记录代表其余摆放，以及代表之间怎样衔接。}{12 161}{37 至 39}\label{v:audit}
+\input{verification}
+\input{audit-new}
+\input{conclusion}
+\appendix
+\input{appendices}
+\input{reproduce}
+\input{addD}
+\input{addE}
+\backmatter
+\input{references}
+\input{credits}
+\input{back}
+\input{closing}
+\end{document}

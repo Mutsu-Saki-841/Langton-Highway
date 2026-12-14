@@ -1,0 +1,15 @@
+Common P,U,M[A,B,C,X],R,S: 10212 104 [1289, 2285, 2353, 841] 116 794
+U = 00001011110000100100001111010000100001111010000101100111100110000110010110110101100001101100001100001101
+R = 11010000100101011000011010010110000110101111000010000100001111011110100001111010011110010000111101000010110000110000
+Height bounds P [-35,21], U [14,23], R [8,21], S [-19,17], M {'A': (8, 37), 'B': (8, 59), 'C': (8, 61), 'X': (8, 33)}
+All 28 checks b=225..231 passed. The layer proof needs only 225..230.
+  height <= 11, projected middle events=26, sharp memory=2
+  height <= 10, projected middle events=16, sharp memory=4
+  height <= 9, projected middle events=6, sharp memory=5
+  height <= 8, projected middle events=1, sharp memory=8
+First return times R to 11..8: (70, 79, 80, 83)
+First return times S to 7..-19: (70, 79, 80, 81, 90, 93, 344, 351, 352, 353, 354, 355, 356, 357, 358, 359, 366, 377, 378, 379, 380, 381, 382, 385, 386, 387, 388)
+Shared log lengths at q=225..231: (10559, 10979, 11280, 11512, 11732, 11952, 12172)
+Shared ink sizes at E-1: (742, 788, 827, 857, 881, 905, 929)
+Each inserted slab adds 220 events and 24 black sites.
+PASS

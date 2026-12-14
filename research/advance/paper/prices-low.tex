@@ -1,0 +1,83 @@
+\section{Projecting every one-site and two-site start}\label{p:smallmass}
+We use the first-contact partition of the companion paper~\cite{few}. We specify exactly which part is needed and how to regenerate the two finite sets in Theorem~\ref{p:main}. The lower bound extends over the whole plane.
+
+\begin{prop}[Small-mass input]\label{p:partition}
+After deleting unread sites, the one-site and two-site inputs split disjointly into the following parameter sets.
+\[
+\begin{array}{c|rrr}
+\text{sites read black on first contact}&\text{points}&\text{rays}&\text{quadrants}\\\hline
+1&2036&22&0\\
+2&2274567&82675&506
+\end{array}
+\]
+Every base has a permanent tail. Each free nonnegative integer inserts whole standard periods and changes only maximal matches whose original lengths are at least 125. The entry increases without bound along every free coordinate. All counts at lengths 5 through 10 are constant on each part.
+\end{prop}
+\begin{proof}[Derivation from the first-contact partition]
+Before hitting a black seed site the ant follows blank. The first site must be a first visit on that path. Through the split at time $13097=9977+30\cdot104$ this gives 2036 earlier visits, followed by 22 translates per period. After the first black choice, repeat the first-visit test on its one-cell continuation, retaining only sites first visited later. Moving a first site shifts this second list. Folding transports an old second site on the low side unchanged, one on the high side by the full translation, and one in the band into each replica. The last case replaces a parameter $n$ by a pair $i,j\ge0$ with $i+j=n$. This accounts for second contacts made \emph{inside} a variable repetition. A final period supplies a further list of 22 rays.
+
+This gives 1954645 two-site bases before subdivision. The ordering proof and the cut inequalities for the one-site parents are in the disjoint partition theorem of~\cite{few} and \code{pair-audit/COVER.md}. On each two-site child the cuts are computed afresh. Remove a finite prefix of each ray until an empty gap with verified crossings occurs. On a quadrant remove the finitely many boundary rays below a certified corner, then treat those rays in the same way. The largest prefix and corner parameters are 46 and 32. In the resulting disjoint list all crossings are ordinary and any match affected by insertion has original length at least 125. Keeping the first and last nine letters of the changing pieces gives the asserted constancy, and the inserted periods add to $E$. The complete cut and permanent-tail calculation is \code{pair/check.cpp}, with \code{pair/census.txt} as a proposed subdivision.
+\end{proof}
+
+For a specification of $\costset_{m,r}$ independent of the output histogram, take the base seeds in Proposition~\ref{p:partition}, $m=1,2$. Replay each until its certified entry with 104 letters of lookahead. For each $r$ form the number of illegal length-$r$ starts in $[0,E)$. Insert that integer in $\costset_{m,r}$. Keep three counters for every integer, according as its realizing base is a point, a ray or a quadrant. This is exactly the computation of \code{prices/project.py}. A second program, \code{prices/recount.py}, works inside the partition generator and agrees on every counter. The two runs simulate 60603438933 and 60465921657 steps respectively. The totals and inclusions in Table~\ref{p:totals} are direct comparisons of these finite sets. The number of different readings at a given total and essential mass is infinite precisely when the ray or quadrant counter is positive. Otherwise it equals the point counter.
+
+\fig{pricemap}{Exact mass for the five-letter row. On the left the upper right cell is 24 and the next row begins at 25. On the right the colors give exact frequencies in blocks of 100 consecutive totals. The blank value is 199.}{p:map}
+
+\section{Avoiding the shortest marker}\label{p:zero}
+All sixteen four-letter words occur in $W$. The missing five-letter words are
+\[
+ \texttt{00000},\quad\codeword,\quad\texttt{01110},\quad
+ \texttt{10001},\quad\texttt{11111}.
+\]
+In each word except \codeword\ the three internal turns are equal. Together with the first step this closes a unit square and forces the fifth reading to differ from the first, which it does not. Hence $N_5$ counts precisely \codeword, as identified in~\cite{markers}.
+
+\begin{prop}[The first two totals]\label{p:unique}
+With at most three sites, the only seed avoiding \codeword\ forever is
+\[
+ \{(-2,-4),(0,-6),(1,-5)\}.
+\]
+It has $E=451$, phase 103, and $(N_6,N_{10})=(5,76)$. With at most two sites, the only seed having $N_5=1$ is $\{(0,1),(1,1)\}$, with $E=276$.
+\end{prop}
+\begin{proof}
+At every first visit try white and, if the budget allows it, black. At returns the stored color is forced. Reject a branch when the last five bits form \codeword. For a depth of 1024 the recursion in \code{prices/zero.py} continues the white alternative in place. The number of calls made with $0,1,2,3$ black choices is
+\[
+ 1,\quad 72,\quad 1757,\quad 35520 .
+\]
+The unique surviving prefix has three black first visits at times $228,240,246$, at the displayed sites. There is no remaining site to assign at any later time. Test~\eqref{p:tail} proves the stated infinite reading. For total 1 the mass-two counter is $(1,0,0)$ and there is no smaller witness. Its unique base gives the claimed sites.
+\end{proof}
+
+\section{The finite exclusion for lengths six through ten}\label{p:rect}
+We describe a second argument, independent of the two-site partition, for the rectangle $6\le r\le10$, $0\le n\le210$. For each pair choose a proposed upper witness from \code{prices/small/lookup.py}. Test~\eqref{p:tail} with the disagreeing predecessor verifies each entry and the complete price. To prove minimality we need a finite way to rule out an extra cell that could first be encountered arbitrarily late.
+
+\subsection{A delayed first change}
+Suppose the unmodified continuation is periodic from some time at least one full period before a proposed impact at time $t$. Write $d$ for its period displacement. Let $B_j$ be its actual black set at $t+104j$ and put $D=B_1\diff(B_0+d)$. Consecutive copies have translated flip sets, so
+\begin{align*}
+ B_{j+1}\diff(B_j+d)&=D,\\
+ B_j\diff(B_0+jd)&\subseteq\bigcup_{\ell=0}^{j-1}(D+\ell d).
+\end{align*}
+At time $t$ change a white cell under the head to black. Let $F$ be the read set of this changed segment up to a specified stopping time. If
+\begin{equation}\label{p:delay}
+ D\cap\bigcup_{k\ge1}(F+kd)=\varnothing,
+\end{equation}
+then the changed trajectory at any later \emph{first} hit of this phase is the translate of the simulated one up to that stop. Indeed, every discrepancy in the second equation misses $F+jd$, and the extra black cell itself is translated. The preceding $r-1$ letters agree as well. If the changed segment has acquired a certified permanent tail of the same drift, include its first full period in $F$. All subsequent positions belong to $F+\NN d$ with zero allowed, so the same test suffices forever. A candidate time with a visit to that cell during the preceding 104 steps cannot later become a first visit. There are only 22 candidate phases in each call below.
+
+\subsection{Search and stopping conditions}
+On blank the first 2745 reads have 211 completed six-letter failures. A single black site giving a total at most 210 in the rectangle must therefore be among the 503 sites visited in that prefix. Of these new starts 368 already exceed 210 by time 3042, and the other 135 have certified $E\le2902$. Check their prices against the proposed lower bounds.
+
+For each $r$ group the remaining targets by the mass $m+1$ claimed for them. If the group is nonempty, set $b$ equal to its largest target and branch through 900 reads. A node keeps the pose, current colors of visited sites, number of black first reads, most recent $r-1$ bits and number of failures completed so far. Extend by the forced color on a return and by either color at a new site. Prune above $m$ black choices or above $b$ complete failures. Every initial placement of mass at most $m$ contributing a target to this group must reach one of the leaves.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}clrr@{}}\toprule
+$r$&Pairs $(m,b)$&Leaves&One spare\\\midrule
+6&$(2,10),(3,2),(4,1)$&2&0\\
+7&$(2,17),(3,9),(4,4),(5,2)$&14&1\\
+8&$(2,29),(3,21),(4,6),(5,4),(6,1)$&55&2\\
+9&$(2,48),(3,30),(4,15),(5,8),(6,9),(9,2),(10,1)$&98&4\\
+10&$(2,170),(3,44),(4,20),(5,14),(6,11),$&1091&16\\
+&$(8,7),(9,6),(10,2),(12,1)$&&\\\bottomrule
+\end{tabular}
+\caption{Exclusions for the first 211 exact totals. The last column counts leaves at which one further black first read is possible within the mass bound.}\label{p:tree}
+\end{table}
+
+Two enumerators traverse 95102617 nodes in these 28 searches and give identical sets of 1260 leaves. No leaf has two spare sites. The unchanged continuations either exceed $b$ by time 1317 (363 leaves) or acquire certified permanent tails with $E\le1171$. None of the latter has a target in its group. At all 23 leaves with a spare site the original total is already known by time 900 and a full standard period has occurred. Apply~\eqref{p:delay} at the 22 phases in $[900,1004)$. Of the 506 possibilities, 479 exceed their bound within 427 altered reads. The remaining 27 acquire verified tails with the same drift and miss every target in their group. Thus no unresolved continuation is discarded. This argument also excludes a putative cheaper witness of infinite entry time.
+
+The prefix depth is a choice in the algorithm. The proof comes from closing every leaf, including the delayed changes. Full leaf records, delayed changes and the two enumerators are in \code{prices/small/}. For example, at $r=10$ the only targets in $[51,210]$ needing three sites are $52,54,100,170$. An example for 170 is $\{(-4,3),(1,0),(4,-1)\}$ with entry 572.

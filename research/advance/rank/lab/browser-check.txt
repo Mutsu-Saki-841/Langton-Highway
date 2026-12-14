@@ -1,0 +1,5 @@
+Chromium 159.0.4402.55 offline file test
+Viewport widths 320, 350, 360, 375, 385, 390, 412, 480, 540, 560, 561, 660, 735, 736, 760, 800, 880, 881, 920, 1024, 1090, 1091, 1260, 1440 plus touch at 385 CSS px / DPR 2
+Layout checks 88 with no chart clipping or horizontal page overflow.
+PASS. Examples, exact census, finite and delayed replays, step controls, canvas colours,
+defect selection, large period inputs, copy and TXT export. No network requests.

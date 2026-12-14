@@ -1,0 +1,98 @@
+\section{Proof records and reproduction}\label{et:audit}
+
+\lead{Physical evidence}
+Paths are relative to \code{advance/}. The geometric hypotheses of
+Section~\ref{et:project} are documented in \code{pair-audit/COVER.md},
+\code{normal/NORMAL.md} and \code{pair/PAIR.md}. The projection in
+\code{prescribe/tests-cross/project.cpp} reuses the walker, contact
+partition and cut checks of \code{pair/pair.cpp} and implements its
+own chart traversal and projection. The original tables use the
+separate \code{pair/check.cpp} route. These checks share the geometric
+lemmas. Generating the projection requires closure of all point, ray
+and quadrant tests, including the permanent tail at each base. A
+simulation stopped at a common time would not certify this step.
+
+\lead{Reading the certificates}
+In \code{prescribe/tests-cross/}, row $n$ of \code{atlas.txt.gz}
+is indexed from zero. Its 606 digits cover widths 5 through 610,
+with bit $j$ set for a witness with $j$ actual contacts. All
+$7502\cdot121$ short entries and the three distant rows are compared
+with the original projection. In the parent directory
+\code{two.txt} lists $\mathcal U_2$, \code{short-lists.txt} gives the
+20 shortest lists, and \code{columns.txt} together with
+\code{transversals.txt} specifies every minimal list. In those
+class records 1527 stands for all widths at least 1527. This longer
+presentation and the compression at 610 give the same classes.
+
+For budget one, \code{one-atlas.txt.gz} stores the 2,059 bases. It
+includes $E$, the 15 short counts and the finite match lengths,
+negating the lengths that grow. The lists in \code{one-triples.txt}
+and \code{one-eight.txt} give a prefix followed by a closed interval
+of possible last entries, with right endpoint $-1$ denoting infinity.
+The six count columns in \code{one-counts.csv.gz} use the exact
+maximum, so their prefix sums give $M_{1,k}$.
+
+\lead{Opposite direction of evaluation}
+A separate C++ computation, \code{dual.cpp}, reads the one-cell bases
+and expands the rays forward. It does not invert~\eqref{et:ray} or
+discard dominated rows. Every potentially valid list needs two
+widths at most 45. Even after any single deletion one such column
+remains. Its totals are at most 105,763, below the largest base entry
+106,258. Thus keeping all totals through 106,258 and widths through
+$106\,258+21=106\,279$ suffices. Ordered point and interval sets
+are intersected directly and final choices counted by interval
+differences. This search visits 4,349,967 nonterminal prefixes. All
+six counts agree separately at each maximum through 106,279.
+
+\lead{Commands}
+From \code{prescribe/tests-cross/} run \code{python -B check.py}
+with Python 3.10 or later for the combinatorial verification on the
+supplied projection, and \code{python -B boards/prefix.py} for the
+small prefix lemma. For a full C++17 rebuild and forward comparison,
+start in the same directory on a little-endian system and use a
+fresh working directory. The number 6 is the worker count and can
+be reduced to 1.
+\begingroup\small
+\begin{verbatim}
+mkdir work
+c++ -std=c++17 -O3 -pthread project.cpp -o work/project
+c++ -std=c++17 -O3 -pthread one.cpp -o work/one
+c++ -std=c++17 -O3 dual.cpp -o work/dual
+./work/project work/all 6
+./work/one work/roots.txt
+./work/dual work/roots.txt work/dual.csv
+python -B check.py --physical work/all --roots work/roots.txt \
+    --dual work/dual.csv
+\end{verbatim}
+\endgroup
+The comparisons require no modification of the supplied tables.
+See \code{README.md} and \code{ONE.md} for the formats and
+\code{checked.txt} for the full run.
+The complete list computation has not been formalized in a proof
+assistant. OpenAI Codex contributed to the mathematics, programs,
+figures and writing. This manuscript is supplied for independent
+verification.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{et:one} H. Ke.
+\href{https://doi.org/10.5281/zenodo.23844645}{Every One-Black-Cell
+Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof}.
+Version 0.2.2, 2026.
+\bibitem{et:two} imfinn.
+\href{\imurl/paper/TWO_BLACK_CELLS_REVISED.md}{Every Langton's ant
+start with at most two black cells reaches a translating period-104
+highway}. Revision 5, 5 October 2026.
+\bibitem{et:few} Companion manuscript. \emph{How many black cells are
+needed? Defect maxima and highway entry for Langton's ant}.
+This collection, \code{paper/few.tex}.
+\bibitem{et:ke} H. Ke.
+\href{https://doi.org/10.5281/zenodo.23844674}{Counting Defects:
+Semilinear Reachability and Resource Bounds for Langton's Ant}.
+Version 0.2.1, 2026.
+\bibitem{et:prescribe} Companion manuscript. \emph{Four black cells
+suffice. Exact defect totals at every width for Langton's ant}.
+This collection, \code{paper/prescribe.tex}.
+\bibitem{et:diag} Companion manuscript. \emph{When does a defect count
+recover highway entry in Langton's ant?}
+This collection, \code{paper/diagonal.tex}.
+\end{thebibliography}

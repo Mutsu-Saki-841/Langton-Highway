@@ -1,0 +1,5 @@
+Outgoing margin, both open, one open 8 5359 36694
+Compatible endpoint classes [(0, 'B', 6), (0, 'C', 6), (0, 'GT', 6), (1, 'GT', 6)] infinite legs []
+Incoming margin, both open, one open 4 1649 1154
+Compatible endpoint classes [('GT', 'T', 6)] infinite legs [('GT', 6)]
+PASS

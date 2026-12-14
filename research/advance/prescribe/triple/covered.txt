@@ -1,0 +1,6 @@
+checked {'short stationary': 214945, 'short double': 12, 'all r from 201': 69166, 'long double': 3393, 'long stationary': 2779, 'CRT classes': 601605, 'early CRT': 51, 'early in open classes': 40}
+absent primary classes 313 additional single classes 88
+remaining 297 widths 161 period counts [(3410480, 295), (6787140, 2)]
+first not covered (381637, 297)
+pairwise disjoint on n, density 1128667/13004160240
+PASS

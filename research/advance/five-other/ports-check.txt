@@ -1,0 +1,31 @@
+aligned W phases 208, wake masks 31122210213 31201222113 32102111223 32211120123
+sharp fresh times through height 8 10 38 72 126
+mask 0000 anchor (0,0)
+  0: local onset 9977 period 104 drift (-2, -2)
+  stable onset 0 * n + 9977 N5 199
+mask 0001 anchor (-137,-119)
+  0: local onset 9977 period 104 drift (-2, -2) lanes (-28, -18) alpha 6433 marker (-137, -119)
+  1: local onset 36 period 104 drift (-2, -2)
+  stable onset 104 * n + 16446 N5 199
+mask 597f anchor (-140,-123)
+  0: local onset 9977 period 104 drift (-2, -2) lanes (-28, -18) alpha 6415 marker (-138, -120)
+  1: local onset 26841 period 104 drift (2, 2) lanes (4, 14) alpha 4949 marker (-5, -11)
+  2: local onset 25393 period 104 drift (-2, -2) lanes (-50, -40) alpha 4951 marker (-133, -91)
+  3: local onset 66961 period 104 drift (2, 2) lanes (28, 38) alpha 3792 marker (4, -25)
+  4: local onset 5224 period 104 drift (-2, -2) lanes (-10, 0) alpha 1887 marker (-73, -63)
+  5: local onset 3171 period 104 drift (2, 2) lanes (48, 58) alpha 3078 marker (2, -49)
+  6: local onset 11517 period 104 drift (2, 2)
+  stable onset 624 * n + 174156 N5 3823
+mask 453a anchor (-145,-116)
+  0: local onset 9977 period 104 drift (-2, -2) lanes (-28, -18) alpha 6475 marker (-142, -116)
+  1: local onset 762 period 116 drift (2, 2)
+  cyclic N5 1
+  transverse span 12
+mask 4238 anchor (-146,-117)
+  0: local onset 9977 period 104 drift (-2, -2) lanes (-28, -18) alpha 6565 marker (-143, -117)
+  1: local onset 58822 period 104 drift (2, 2) lanes (40, 50) alpha 6005 marker (19, -22)
+  2: local onset 5682 period 104 drift (-2, -2) lanes (8, 18) alpha 5229 marker (-108, -116)
+  3: local onset 1293 period 104 drift (2, 2) lanes (24, 34) alpha 5989 marker (9, -17)
+  4: local onset 9631 period 2752 drift (-20, -20)
+  cyclic N5 63
+PASS

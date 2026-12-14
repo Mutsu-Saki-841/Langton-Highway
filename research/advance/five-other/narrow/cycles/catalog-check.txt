@@ -1,0 +1,16 @@
+Standard directions {'31122210213': -1, '31201222113': 1, '32102111223': 1, '32211120123': -1}
+Distinct primitive cycles 1345
+Same two lanes at 0 and 12 after translation {1780: (214, -6, 36), 2388: (431, -14, 30)}
+Columns: index p s H N5 N6 negative positive p+52sk
+Least span 214 1780 12 42 32 163 1 1 3028
+Shortest period 1 732 4 52 30 92 1 2 1356
+Fewest five-bit defects 8 800 10 52 15 65 2 1 2360
+Largest p/N5 1460/23 at 138 1460 10 70 23 120 2 2 3540
+Largest N6/N5 28/5 at 56 1120 8 106 20 112 4 4 4448
+Over 220 after formal standard passages, alternating signs possible 298
+With standard passages 35376/113 at 1091 4800 28 310 113 463 11 10 35376
+With standard passages 19496/65 at 579 2856 16 250 65 327 10 10 19496
+With standard passages 8059/28 at 902 3844 26 302 112 417 11 10 32236
+With standard passages 7443/26 at 809 3564 24 300 104 375 11 10 29772
+With standard passages 20252/71 at 561 2780 16 262 71 324 11 10 20252
+PASS

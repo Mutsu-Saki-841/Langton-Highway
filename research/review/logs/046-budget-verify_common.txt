@@ -1,0 +1,3 @@
+PASS. Independent onset-first audit of 207 trajectories through length 567
+exact [14, 18, 36, 52, 64, 67, 70, 73, 76, 87, 93, 97, 140, 188, 193]
+at_most [14, 15, 18, 19, 36, 70, 71, 72, 87, 97, 140, 193]

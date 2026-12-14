@@ -1,0 +1,11 @@
+Center, states, left-stop depths, right stops 4 134 {0: 386, 1: 346} {0: 40, 1: 7}
+Forward states, by remaining demand 268 {1: 268}
+Center, states, left-stop depths, right stops 7 209 {0: 583, 1: 518, 2: 36} {0: 92, 1: 73, 2: 54, 3: 35}
+Center, states, left-stop depths, right stops 8 234 {0: 627, 1: 557, 2: 42} {0: 111, 1: 92, 2: 73, 3: 54, 4: 35}
+Center, states, left-stop depths, right stops 9 259 {0: 665, 1: 590, 2: 48} {0: 130, 1: 111, 2: 92, 3: 73, 4: 54, 5: 35}
+Center, states, left-stop depths, right stops 10 284 {0: 697, 1: 617, 2: 54} {0: 149, 1: 130, 2: 111, 3: 92, 4: 73, 5: 54, 6: 35}
+Predecessor index, older-word tests 6 8
+Backward states, by remaining demand 82 {1: 82}
+Predecessor index, older-word tests 7 12
+Backward states, by remaining demand 47 {1: 47}
+PASS

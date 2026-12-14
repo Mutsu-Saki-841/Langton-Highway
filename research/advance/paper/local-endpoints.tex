@@ -1,0 +1,56 @@
+\section{Finite right endpoints and physical realizability}\label{sec:finite}
+\subsection{The cost of stopping}
+Put $a_r=r-13$ for $14\le r\le20$, $a_{21}=9$ and $a_r=r-11$ for $r\ge22$. The latter, deliberately simpler coefficient need not equal $c_r$.
+
+\begin{prop}
+For every physical finite word and $r\ge14$ one has $N_r\le a_rN_{14}+\beta_r$. With these particular multipliers the smallest possible remainders are
+\[
+\begin{array}{@{}lr@{\qquad\qquad}lr@{}}
+\toprule
+r&\beta_r&r&\beta_r\\
+\midrule
+14\text{--}20&0&44\text{--}46&26\\
+21\text{--}29&3(r-20)&47\text{--}70&r-20\\
+30\text{--}35&r-1&71\text{--}76&50\\
+36\text{--}43&69-r&77\text{--}123&126-r\\
+&&124\text{ and up}&3\\
+\bottomrule
+\end{array}
+\]
+In particular the best uniform remainder is 50.
+\end{prop}
+\begin{proof}
+Group consecutive bad 14-starts into maximal runs. A run of size $a$ can occur inside at most $r-14+a$ windows of length $r$. Counting these suffices up to length 20. Any additional bad window consists entirely of good 14-blocks and contains one of the exceptional 21-words in Theorem~\ref{t:guard}. Charge it to the next run.
+
+In the legal segment immediately before a run, count the exceptional positions, say $c$. Its extent includes the final thirteen letters after the last good starting position. For a run followed by at least one good start, the direct extension test gives $c\le3$, with $a\ge4$ if $c\ge2$. If $a=c=1$ the exception starts exactly nine positions before the run. To verify these tests, truncate from the first exception. By the 93-letter result there are at most 92 letters from that point through the legal segment. Enumerate all continuations through this length and, for $a\le3$, add $a$ bad completions and one good completion.
+
+At $r=21$ this gives $7+a+c\le9a$. For $r\ge22$ at most $r-20$ starts cover each exception. If $a=1$ and $c=1$, simultaneously covering the exception and avoiding the bad 14-block allows at most two extra starts. If $a\ge2$ and $c\le1$, or $a\ge4$ and $c\le3$, then $r-14+a+c(r-20)\le a(r-11)$. These estimates apply to every completed run.
+
+There is at most one uncharged legal segment. For a word ending in good starts it is the terminal legal segment. For a word ending in a bad run we use only $r-14+a$ for that last run and leave its preceding legal segment uncharged. This distinction matters because the extension test requires a following good start. Thus the smallest additive term equals the maximum of $N_r$ on \emph{purely} 14-legal finite words. Such words have $N_{14}=0$, so this upper prescription is also necessary.
+
+For completeness let $L$ and $R'$ count letters before the first and after the last exception, respectively. When $L<88$, the 93-letter result bounds the total length by $87+92=179$. Exhaustive extension gives at most three exceptions, always spaced 15 apart when more than one occurs. For one exception the coordinatewise maximal pairs $(L,R')$ in this range are
+\[
+ (87,8),(86,9),(72,28),(54,38),(52,39),(51,40),(50,41),(49,55),(19,71).
+\]
+For two they are $(69,10),(13,14)$ and for three $(13,0),(8,9)$. For $L\ge88$ the 112-letter test with 88 letters on the left and 3 on the right excludes even a first exception with a further three letters. There can be only one exception with $R'\le2$, for which arbitrary left extensions exist. Indeed $(W_{41})^n\texttt{10010000111101000010110}$ works. Its repeated displacement is $(2,2)$, and the spans of the blocks ensure every common cell lies in a segment of at most ten consecutive copies and the ending. Ten copies and the ending pass replay.
+
+For length $l$ and exceptional starts $J$, the remaining count is the size of
+\[
+ \bigcup_{j\in J}\bigl([j+21-r,j]\cap[0,l-r]\cap\ZZ\bigr).
+\]
+Taking the maximum on the listed pairs and the unlimited left family gives the table. The finite computation and replayed witnesses are in \code{sharp/audit/finite.py}.
+\end{proof}
+
+\subsection{A regularity threshold}
+Let $\mathcal L_k$ be the language of physically possible finite words whose $k$-blocks are all standard, with the usual empty condition below length $k$.
+
+\begin{prop}
+The language $\mathcal L_k$ is regular exactly for $k\ge13$. Within the 13-legal words, testing physical realizability on all subwords of length at most 177 is necessary and sufficient in the sense that the bound cannot be decreased. For 14-legal words the corresponding number is 117.
+\end{prop}
+\begin{proof}
+Use $A,B$ of Appendix~\ref{sec:fold} and let $R'=B[32:]$. All $R'A^nBA^m$, $m,n\ge4$, are 12-legal by a check at $n=m=4$, as a 12-block cannot cross an entire $A$. They are physical exactly when $m<n$. To verify this, start facing north. The first group of $A$ starts at $(1,9)$ facing south. Copy $j$ reads in $[1,4]\times[9+4j,14+4j]$. The second group starts at $(0,4n-2)$ facing north, with copy $j$ in $[-3,0]\times[4n-7-4j,4n-2-4j]$. The footprints of $R'$ and $B$ are contained in $[0,4]\times[-1,10]$ and $[-3,3]\times[4n-3,4n+11]$. All interactions other than the return of the second group to $R'$ are checked by replay of $R'A^2$ and $A^4BA^4$. On $x=0$, $R'$ visits only the origin, once, reading zero. If $m<n$ the later group stays at $y\ge1$. Otherwise its copy with index $n-1$ starts at $(0,2)$ and revisits the origin reading zero at time 8. For any $4\le n<n'$ the suffix $BA^n$ therefore distinguishes the prefixes $R'A^n$ and $R'A^{n'}$. This precludes a finite automaton for every $k\le12$.
+
+For $k=13,14$, replay inputs shorter than $k$ directly. Within a legal input of length at least $k$, each shorter factor lies in a standard $k$-block and is physical. Enumerate the minimal nonphysical factors of length at least $k$ among the legal words. Such a word has equal bits on consecutive visits to the same cell at the two endpoints, since a shorter conflicting pair would contradict minimality. The extension search through 150 letters gives 23 and 17 obstructions, respectively. For a longer minimal obstruction all 150-blocks are physical. Form the corresponding graphs as in Lemma~\ref{l:graph}. They have respectively $(732,735)$ and $(107,107)$ vertices and edges. The only cyclic components are single cycles, $W,U$ in the first graph and $W$ in the second.
+
+Set aside the final reading and enumerate paths without repeated vertices in the preceding part, keeping the initial 149 letters. There are $151320$ and $11134$ such paths. Inserting deleted full turns shifts the final position by their multiples of the cycle displacements. To close at the origin these multiples are unique when they exist, since the axial and diagonal vectors have determinant of absolute value eight. Reconstruct and replay each candidate with the required last letter, also checking both proper end deletions. There are five additional minimal obstructions in the first graph and none in the second. The complete list in \code{minimal-forbidden.csv} attains the stated maximum lengths. Avoidance of the finite list and the forbidden $k$-blocks is regular. For $k>13$ intersect $\mathcal L_{13}$ with the $k$-legality test on lengths at least $k$ and handle shorter words separately.
+\end{proof}

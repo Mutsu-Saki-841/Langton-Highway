@@ -1,0 +1,91 @@
+C++17 -O3, CPython with -B, LF data files
+
+$ python -B verify.py
+Witnesses 1158 finite (r,n) 25531 unbounded ranges 211
+Certified finite-block upper cutoffs {4: 137, 5: 79, 6: 58, 7: 47, 8: 40, 9: 36, 10: 32, 11: 14, 12: 7, 13: 0}
+Numbers of targets by selected maximum mass {3: 18, 4: 59, 5: 61, 6: 17, 7: 10, 8: 6, 9: 7, 10: 10, 11: 11, 12: 7, 13: 5}
+PASS
+
+$ python -B lower.py --binary ./bound --second ./independent
+u2 nodes 290579 hits 3
+u2 nodes 290579 hits 3
+u2 leaves 3 over budget 0 by 0 spare 0 slack None new cost None
+u3 nodes 8078432 hits 405
+u3 nodes 8078432 hits 405
+u3 leaves 405 over budget 81 by 715 spare 12 slack 38 new cost 46
+u4 nodes 36897380 hits 145
+u4 nodes 36897380 hits 145
+u4 leaves 145 over budget 14 by 676 spare 7 slack 11 new cost 46
+u5 nodes 58437388 hits 76
+u5 nodes 58437388 hits 76
+u5 leaves 76 over budget 1 by 613 spare 9 slack 13 new cost 46
+u10 nodes 80097351 hits 4
+u10 nodes 80097351 hits 4
+u10 leaves 4 over budget 0 by 0 spare 0 slack None new cost None
+u11 nodes 8662740 hits 3
+u11 nodes 8662740 hits 3
+u11 leaves 3 over budget 0 by 0 spare 0 slack None new cost None
+six4 nodes 824366 hits 0
+six4 nodes 824366 hits 0
+six4 leaves 0 over budget 0 by 0 spare 0 slack None new cost None
+six3 nodes 287083 hits 0
+six3 nodes 287083 hits 0
+six3 leaves 0 over budget 0 by 0 spare 0 slack None new cost None
+six2 nodes 313675 hits 2
+six2 nodes 313675 hits 2
+six2 leaves 2 over budget 0 by 0 spare 0 slack None new cost None
+Exact six-letter minima at targets 0 through 10 [5, 5, 4, 3, 3, 2, 3, 3, 3, 3, 3]
+Uniform mass exceeds entry minimum by one at 72 targets
+Lower certificates by mass {2: 2, 3: 27, 4: 30, 5: 11, 10: 1, 11: 1}
+PASS
+
+$ python -B rectangle.py --binary ./bound --second ./independent --five
+Blank bound 2745 sites 503 settled 135 last excess 3042
+r m b 6 2 10 nodes 314275 leaves 2 expired 0 spare 0
+r m b 6 3 2 nodes 287083 leaves 0 expired 0 spare 0
+r m b 6 4 1 nodes 824366 leaves 0 expired 0 spare 0
+r m b 7 2 17 nodes 230291 leaves 2 expired 0 spare 0
+r m b 7 3 9 nodes 1028324 leaves 11 expired 4 spare 1
+r m b 7 4 4 nodes 1551724 leaves 0 expired 0 spare 0
+r m b 7 5 2 nodes 2717341 leaves 1 expired 0 spare 0
+r m b 8 2 29 nodes 271259 leaves 4 expired 0 spare 0
+r m b 8 3 21 nodes 2482787 leaves 44 expired 20 spare 1
+r m b 8 4 6 nodes 1371467 leaves 0 expired 0 spare 0
+r m b 8 5 4 nodes 3104676 leaves 1 expired 0 spare 0
+r m b 8 6 1 nodes 1940661 leaves 6 expired 1 spare 1
+r m b 9 2 48 nodes 405870 leaves 23 expired 4 spare 1
+r m b 9 3 30 nodes 2692698 leaves 45 expired 20 spare 1
+r m b 9 4 15 nodes 3980785 leaves 11 expired 3 spare 1
+r m b 9 5 8 nodes 3428829 leaves 1 expired 0 spare 0
+r m b 9 6 9 nodes 21389554 leaves 18 expired 7 spare 1
+r m b 9 9 2 nodes 5201078 leaves 0 expired 0 spare 0
+r m b 9 10 1 nodes 2159899 leaves 0 expired 0 spare 0
+r m b 10 2 170 nodes 2736605 leaves 988 expired 278 spare 8
+r m b 10 3 44 nodes 3922397 leaves 64 expired 22 spare 2
+r m b 10 4 20 nodes 3812238 leaves 2 expired 0 spare 0
+r m b 10 5 14 nodes 6007666 leaves 1 expired 0 spare 0
+r m b 10 6 11 nodes 8286291 leaves 6 expired 0 spare 1
+r m b 10 8 7 nodes 7169409 leaves 0 expired 0 spare 0
+r m b 10 9 6 nodes 7226532 leaves 5 expired 0 spare 0
+r m b 10 10 2 nodes 361375 leaves 0 expired 0 spare 0
+r m b 10 12 1 nodes 197137 leaves 25 expired 4 spare 5
+Groups 28 prefix nodes 95102617
+Records {'S': 503, 'L': 1260, 'D': 506}
+Delayed changes below or at the cap 27
+Last expiry of modified trace after impact 427
+Prices above two for n in 51 to 210 [(10, 52, 3), (10, 54, 3), (10, 100, 3), (10, 170, 3)]
+Five-letter row agrees with the external one- and two-site bins
+PASS
+
+$ python -B make.py pool.txt
+Candidates 57325
+Seeds 1158 runs 6451
+PASS
+
+SHA-256
+5072490b4c1b8f09b3e2f40669dc0837e2bcfb7f72db14ee5a6ac7fad690d9c2  seeds.txt
+676e37b7f6a111ebee675d507a3f53c2695c427707a2c54ab9b53b0f6ef87cf6  runs.txt
+2a4235cb0e5cc1c118ae6e519184c06257af4dc16fb174b2ff67df8e5f11b2cc  leaves.txt
+2a22a58415213b96bb47c282829982d7cd230f5601336f795ed0ac234dd606bb  pointwise.txt
+45f7adcea1921d241621cdd6cfaf00ff00436da246eb4d27cb5517b3dc1280c6  short-leaves.txt
+acd04434f9a76e65742990f91a67c04dd88a47f7297e05c9806c0c7da98f0746  rectangle.txt

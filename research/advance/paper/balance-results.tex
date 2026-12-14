@@ -1,0 +1,103 @@
+\section{The intercept functions}\label{b:answers}
+
+We first state the formulas. Each line represents an upper bound valid at every length of a record. To attain a finite intercept the initial board is allowed to depend on the parameters.
+
+\begin{thm}[Joint penalties]\label{b:joint}
+For $c_j\ge0$ with $9\le j\le12$ put
+\[
+ S=\sum_j c_j,\qquad L=\sum_j(j-8)c_j .
+\]
+The inequality $D\le b+\sum_j c_jN_j$ holds for every physical record if and only if
+\begin{equation}\label{b:poly}
+ 2L\ge227,\qquad
+ b\ge\max\{322,436-L,380-2S\}.
+\end{equation}
+Checking physicality on subwords of length at most 265 gives exactly the same region.
+\end{thm}
+
+In particular, for $k=9,10,11,12$ the least slopes allowing \emph{some} finite intercept are $227/2,227/4,227/6,227/8$. At the least intercept 322, the least slopes are $114,57,38,29$. For example $D\le(227N_9+645)/2$ allows half a unit more in the intercept than $D\le114N_9+322$. Neither dominates the other on all counts.
+
+\begin{thm}[Middle lengths]\label{b:middle}
+For the data in Table~\ref{b:points} the exact local answer is
+\[
+ \bloc_k(a)=b_{k,s}(a)=
+ \begin{cases}
+ +\infty & a<A,\\
+ \max_{(x,y)\in V_k}(y-ax)&a\ge A .
+ \end{cases}
+\]
+All finite values are attained by physical words. For $k=13,14$ the same formula holds for $b_k$ on the full domain. At $k=15$ it holds for $a\le16$ and $a\ge661/41$. In between, Theorem~\ref{b:gap} gives the values down to $693/43$. We leave $16<a<693/43$ open for physical words.
+\end{thm}
+
+\begin{table}[htbp]\centering\small
+\caption{Each pair is a possible value of $(N_k,D)$. The column $s$ is a sufficient history length.}
+\label{b:points}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+$k$&$A$&$s$&$V_k$\\\midrule
+13&$121/6$&209&$(0,250),(1,322),(3,380),(13,596)$\\
+14&$653/37$&217&$(0,273),(1,302),(8,454),(15,596)$\\
+15&$661/41$&465&$(0,302),(14,546),(17,596),(49,1124),(78,1599)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\fig{penalties}{Finite parts of the local intercept functions at the three middle lengths. Each segment comes from one word in Table~\ref{b:points}. The last segment is horizontal.}{b:graphs}
+
+\begin{thm}[Short and long windows]\label{b:long}
+At $k\le8$ one has $b_k=\bloc_k=+\infty$ for all $a$. For $k\ge16$, put $l=k-1$ and use subscripts modulo eight on the vectors
+\[
+ h=(4,5,2,3,4,5,6,3),\qquad R=(52,65,49,39,52,65,78,62).
+\]
+For $a<16$ both intercepts are infinite. For $a\ge16$,
+\begin{equation}\label{b:longlaw}
+ b_k(a)=\bloc_k(a)=16l+
+ \max\left\{R_l,\ \max_{1\le i\le7}\{13h_{l+i}-(a-16)i\}\right\}.
+\end{equation}
+Every finite value is attained by a record in which no complete $k$-block is good, including the possibility that there are no complete blocks.
+\end{thm}
+
+\subsection{Upper certificates on finite graphs}\label{b:cert}
+
+An obstruction list $\mathcal B$ is a finite set of proposed impossible words. Check them one at a time by tracing the ant. The only exclusion needed is that each contains a pair of consecutive visits to one site with the same reading. Every record passing a subword test at least as long as the longest obstruction must avoid the list.
+
+For a single length $k$, store the longest suffix of the current word which is a prefix of a member of $\mathcal B\cup\FF_k$, including the empty word. All shorter matching suffixes are suffixes of that one. Detect any forbidden ending and any good $k$-ending before losing the older symbols. Omit forbidden transitions. This rule can be implemented by literal suffix tests or a trie with failure links~\cite{ac}.
+
+Start at the empty word and take the maximum initial deficit per state at exactly $k-1$ letters. For subsequent edges add $29$ or $-23$ for the new bit and subtract $a$ for a bad ending. In the joint problem use all four charges with their correct start times. After clearing denominators an upper certificate with bound $B$ consists of integer labels $p$ on all reachable states such that
+\begin{equation}\label{b:dual}
+ p(v)\ge d_v\ \text{at every start},\quad
+ p(v)\ge p(u)+w_{uv}\ \text{on each edge},\quad
+ p(v)\le B.
+\end{equation}
+Here $d_v$ is the scaled initial score and $w_{uv}$ the scaled increment. Telescoping proves the bound on every path. Shorter words are checked separately. Labels are obtained by propagation of maxima. Their verification uses only \eqref{b:dual}. In particular no bound on the number of iterations of the propagation procedure is assumed.
+
+\subsection{The finite part of Theorem~\ref{b:joint}}
+
+For the upper bound take the polyhedron in the five variables $(c_9,\ldots,c_{12},b)$ specified by the four sign conditions and the four inequalities of \eqref{b:poly}. Its recession cone is the nonnegative orthant. It suffices to prove the claim at its vertices, since an increase in any coordinate preserves the bound. To see this directly, move in both directions along a line in the smallest face of a nonvertex point. Either both ends meet lower-dimensional faces or one direction is a recession direction. No entire line lies in this polyhedron. Repeating the reduction gives a convex combination of vertices plus a nonnegative vector. Taking every independent set of five active rows and retaining feasible solutions gives fourteen vertices.
+
+Use the 764 physical eleven-letter words as initial states. Add all proper prefixes of the 253 obstructions of length at least twelve, meaning prefixes whose own length is at least twelve. Require each completed twelve-block to be physical. At each extension inspect the four windows before taking the longest state suffix. The initial labels include all charges already due. The check of \eqref{b:dual} succeeds for every vertex on 19,738 states and 30,505 edges. Histories shorter than eleven have $D\le290$.
+
+For necessity, three finite physical words give
+\[
+\begin{array}{@{}c|r|rrrr@{}}
+ \text{length}&D&N_9&N_{10}&N_{11}&N_{12}\\\hline
+ 90&322&0&0&0&0\\
+ 232&436&1&2&3&4\\
+ 92&380&2&2&2&2 .
+\end{array}
+\]
+The first is the previously known witness. Append two ones to obtain the last. This proves all three intercept inequalities. The slope restriction follows from the spiral in Section~\ref{b:coils}.
+
+\subsection{The finite part of Theorem~\ref{b:middle}}
+
+For $k=13,14,15$, the maximal deficit at length less than $k-1$ is respectively $215,244,273$ by the length calculation below. For longer words the graph checks are as follows. Each slope is tested with the exact intercept specified by the corresponding row of Table~\ref{b:points}.
+\begin{center}\small
+\begin{tabular}{@{}crrrl@{}}
+\toprule
+$k$&Obstructions&States&Edges&Slopes tested\\\midrule
+13&415&24\,899&38\,751&$121/6,108/5,29,72$\\
+14&320&17\,946&28\,027&$653/37,142/7,152/7,29$\\
+15&1\,006&86\,773&139\,968&$661/41,475/29,33/2,50/3,122/7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tests include $A$ and every breakpoint of the maximum of lines. Between successive tests, linear interpolation of the two inequalities gives the required bound. Above the last test use $N_k\ge0$. Each point in the table is verified by direct physical replay. We now establish the divergent cases.

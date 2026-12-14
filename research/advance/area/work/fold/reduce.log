@@ -1,0 +1,42 @@
+iter 0 28
+graph 70430 tests 951 strict 277 time 1.67
+time 3.94 bad 373 [(20, 23, 'bad'), (21, 23, 'bad'), (20, 24, 'bad'), (21, 24, 'bad'), (19, 25, 'bad'), (20, 25, 'bad'), (21, 25, 'bad'), (19, 26, 'bad')] ties 0 [] ex 0 []
+iter 1 54
+graph 72105 tests 951 strict 277 time 0.8
+time 3.38 bad 118 [(27, 30, 'bad'), (24, 31, 'bad'), (25, 31, 'bad'), (23, 32, 'bad'), (16, 46, 'bad'), (16, 47, 'bad'), (26, 47, 'bad'), (16, 48, 'bad')] ties 0 [] ex 0 []
+iter 2 76
+graph 73687 tests 118 strict 0 time 1.14
+time 1.52 bad 81 [(27, 30, 'bad'), (24, 31, 'bad'), (25, 31, 'bad'), (23, 32, 'bad'), (26, 47, 'bad'), (25, 48, 'bad'), (16, 50, 'bad'), (51, 61, 'bad')] ties 0 [] ex 0 []
+iter 3 96
+graph 74990 tests 81 strict 0 time 1.04
+time 1.27 bad 28 [(27, 30, 'bad'), (24, 31, 'bad'), (25, 31, 'bad'), (23, 32, 'bad'), (43, 64, 'bad'), (44, 64, 'bad'), (50, 64, 'bad'), (51, 64, 'bad')] ties 0 [] ex 0 []
+iter 4 103
+graph 75433 tests 28 strict 0 time 0.98
+time 1.07 bad 26 [(27, 30, 'bad'), (24, 31, 'bad'), (25, 31, 'bad'), (43, 64, 'bad'), (44, 64, 'bad'), (50, 64, 'bad'), (51, 64, 'bad'), (40, 65, 'bad')] ties 0 [] ex 0 []
+iter 5 113
+graph 76154 tests 26 strict 0 time 0.84
+time 0.93 bad 17 [(44, 64, 'bad'), (50, 64, 'bad'), (51, 64, 'bad'), (40, 65, 'bad'), (41, 65, 'bad'), (42, 65, 'bad'), (36, 66, 'bad'), (37, 66, 'bad')] ties 0 [] ex 0 []
+iter 6 122
+graph 76846 tests 17 strict 0 time 1.02
+time 1.09 bad 16 [(44, 64, 'bad'), (50, 64, 'bad'), (51, 64, 'bad'), (40, 65, 'bad'), (41, 65, 'bad'), (42, 65, 'bad'), (36, 66, 'bad'), (37, 66, 'bad')] ties 0 [] ex 0 []
+iter 7 132
+graph 77644 tests 16 strict 0 time 1.16
+time 1.22 bad 13 [(40, 65, 'bad'), (41, 65, 'bad'), (42, 65, 'bad'), (36, 66, 'bad'), (37, 66, 'bad'), (39, 66, 'bad'), (40, 66, 'bad'), (34, 67, 'bad')] ties 0 [] ex 0 []
+iter 8 140
+graph 78066 tests 951 strict 277 time 1.03
+time 3.82 bad 13 [(40, 65, 'bad'), (41, 65, 'bad'), (42, 65, 'bad'), (36, 66, 'bad'), (37, 66, 'bad'), (39, 66, 'bad'), (40, 66, 'bad'), (34, 67, 'bad')] ties 0 [] ex 0 []
+iter 9 146
+graph 78513 tests 13 strict 0 time 0.99
+time 1.04 bad 11 [(40, 65, 'bad'), (41, 65, 'bad'), (42, 65, 'bad'), (36, 66, 'bad'), (37, 66, 'bad'), (39, 66, 'bad'), (40, 66, 'bad'), (34, 67, 'bad')] ties 0 [] ex 0 []
+iter 10 151
+graph 78846 tests 11 strict 0 time 1.14
+time 1.2 bad 11 [(40, 65, 'bad'), (41, 65, 'bad'), (42, 65, 'bad'), (36, 66, 'bad'), (37, 66, 'bad'), (39, 66, 'bad'), (40, 66, 'bad'), (34, 67, 'bad')] ties 0 [] ex 0 []
+iter 11 154
+graph 78903 tests 11 strict 0 time 0.96
+time 1.02 bad 4 [(41, 65, 'bad'), (34, 67, 'bad'), (32, 68, 'bad'), (33, 68, 'bad')] ties 0 [] ex 0 []
+iter 12 158
+graph 79229 tests 4 strict 0 time 0.93
+time 0.96 bad 4 [(41, 65, 'bad'), (34, 67, 'bad'), (32, 68, 'bad'), (33, 68, 'bad')] ties 0 [] ex 0 []
+iter 13 162
+graph 79540 tests 4 strict 0 time 1.05
+time 1.07 bad 0 [] ties 0 [] ex 0 []

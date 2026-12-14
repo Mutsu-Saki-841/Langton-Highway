@@ -1,0 +1,12 @@
+Center, score, margin, tie-right, states 1 7 5 True 2339
+Left stop depths (older neighbor required, depth) {(False, 0): 1841, (False, 1): 538}
+Right attachments by index {0: 20}
+Older-neighbor tests by depth {}
+Forward states, by remaining demand 394 {6: 246, 7: 148}
+Backward states, by remaining demand 0 {}
+Center, score, margin, tie-right, states 0 12 5 True 7241
+Left stop depths (older neighbor required, depth) {(False, 0): 5356, (False, 1): 1503, (False, 2): 80, (True, 0): 180, (True, 1): 72, (True, 2): 20}
+Right attachments by index {0: 208, 1: 132, 2: 56}
+Older-neighbor tests by depth {0: 52, 1: 20}
+Forward states, by remaining demand 50693 {1: 1688, 2: 5513, 3: 8970, 4: 10116, 5: 11402, 6: 8455, 7: 4549}
+Backward states, by remaining demand 3991 {1: 3991}

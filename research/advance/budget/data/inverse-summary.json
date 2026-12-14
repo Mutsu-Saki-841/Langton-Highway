@@ -1,0 +1,119 @@
+{
+  "fibres": {
+    "at_most_198": 48515337,
+    "base_count": 17,
+    "exact_unbounded_count": 3158,
+    "extra_residues": [
+      0,
+      12,
+      16,
+      23,
+      26,
+      33,
+      36,
+      37,
+      38,
+      54
+    ],
+    "first_unbounded": 199,
+    "last_unbounded": 8011,
+    "period": 63,
+    "periodic_from": 8631
+  },
+  "last_infinite_fibre": {
+    "common_value": 1229653,
+    "cost": 8011,
+    "first_ordinary_level": 2974,
+    "ordinary_intercept": 285055,
+    "saturation": 809980,
+    "short_intercept": 914787,
+    "switch_length": 314866
+  },
+  "onset": {
+    "injective_from": 6623,
+    "last_collision": [
+      6622,
+      1361055,
+      [
+        59585,
+        -12190,
+        -12167
+      ],
+      [
+        37767,
+        -21668,
+        -21642
+      ]
+    ]
+  },
+  "windows": {
+    "diagonal_shift": -47114,
+    "first_diagonal_r": 786134,
+    "injective_from_except_listed": 8012,
+    "long_and_isolated": [
+      [
+        8605,
+        363088,
+        320197
+      ]
+    ],
+    "long_scaled_intercept": -9606024,
+    "low_exceptions": [
+      [
+        11,
+        -7596,
+        [
+          7400,
+          7419
+        ]
+      ]
+    ],
+    "low_long_isolated_swaps": [
+      [
+        8605,
+        6,
+        353
+      ]
+    ],
+    "lowest_short_E_intercept": -164921,
+    "lowest_short_unsaturated_intercept": -69823,
+    "min_short_over_isolated_gap_length_cost": [
+      21436,
+      6,
+      8110
+    ],
+    "min_top_two_gap_and_length": [
+      3,
+      6
+    ],
+    "minimum_short_over_long_margin_r6_104_and_length": [
+      4811,
+      6
+    ],
+    "order_at_15": [
+      "453A",
+      "1437",
+      "1CE8",
+      "1CFB",
+      "F273",
+      "9606",
+      "96CE",
+      "9602",
+      "9603",
+      "738C",
+      "639C",
+      "A3C8",
+      "1176",
+      "EFFC",
+      "E8C1",
+      "7DEF",
+      "6E3E"
+    ],
+    "reversed_pairs": [
+      [
+        4470,
+        61436
+      ]
+    ]
+  }
+}

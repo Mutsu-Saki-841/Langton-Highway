@@ -1,0 +1,32 @@
+Admits 0000000000000 0 0 76 W
+Admits 0000003112221 0 2 4 V
+Span, selected profiles, records 12 145 {'W': 76, 'V': 4}
+V first bad word (end, peak) {(52, 2): 4}
+Product closure {'products': 58123, 'lower': 5260, 'local_steps': 7385719, 'epochs': 145}
+Direct agreement {'boards': 2157282, 'steps': 103206341, 'hits': 34698}
+Admits 00000000000031 0 0 17 W
+Admits 13000000000000 1 1 18 W
+Span, selected profiles, records 13 158 {'W': 35}
+Product closure {'products': 30569, 'lower': 3822, 'local_steps': 7519481, 'epochs': 158}
+Direct agreement {'boards': 2130256, 'steps': 91136773, 'hits': 5420}
+Admits 000000000000000 0 0 42 W
+Admits 000000000000311 0 2 2 W
+Admits 000000000000312 0 0 2 W
+Admits 000000003112221 0 0 1 V
+Admits 000000311222102 0 0 1 V
+Admits 113000000000000 0 2 2 W
+Admits 123000000000000 0 0 2 W
+Span, selected profiles, records 14 187 {'W': 50, 'V': 2}
+V first bad word (end, peak) {(48, 0): 1, (52, 2): 1}
+Product closure {'products': 11846189, 'lower': 726019, 'local_steps': 2959068796, 'epochs': 196}
+Admits 0000000000000031 0 0 8 W
+Admits 0000000000003112 0 0 2 W
+Admits 0000003112221021 0 2 2 V
+Admits 1223000000000000 1 3 4 W
+Admits 1300000000000000 1 3 9 W
+Admits 1300000003112221 1 1 1 V
+Admits 1300000003221112 1 1 1 V
+Span, selected profiles, records 15 206 {'W': 23, 'V': 4}
+V first bad word (end, peak) {(51, 1): 1, (52, 2): 2, (61, 3): 1}
+Product closure {'products': 10848810, 'lower': 1131998, 'local_steps': 8094807249, 'epochs': 220}
+PASS

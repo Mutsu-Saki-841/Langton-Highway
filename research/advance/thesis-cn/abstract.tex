@@ -1,0 +1,28 @@
+\fronttitle{\texorpdfstring{摘\quad 要}{摘要}}
+兰顿蚂蚁在全白棋盘上经过 $9977$ 步后，每 $104$ 步重复一次平移运动。把一块有限黑格图形移远会延长蚂蚁到达它的时间，碰撞后的异常读数也可能随之增多。为区分两者，本文以 $E$ 表示永久进入标准周期的最早时刻，以 $N_r$ 统计不属于标准周期任何相位的连续 $r$ 位读数的起点数。
+
+对可装入 $4\times4$ 方框的非空黑格集，只按平移合并，得到 $57\,856$ 种图形。每一种图形的每一个摆放都最终入轨。对任一固定 $r\ge5$，恰有 $18$ 种图形能使 $N_r$ 随平移无界。只数五位词 \key{} 就能识别同一名单。证明把远端摆放分成离散射线，由有序穿越记录给出可重复插入的条带。扩大几何枚举后，无界缺陷所需的最小包围矩形面积为 $12$，要求共边连通时的最少格数为 $7$。在方框问题中，锚点半径从 $1664$ 起，每个半径下有一个摆放同时唯一最大化 $E$ 与所有 $r\ge5$ 的 $N_r$。若只要求 $N_5\le B$，则 $B\ge281$ 时 $N_{10}$ 的最大值为 $47B-5463$。
+
+取消方框限制后，若有限初态的整个未来都满足九位合法性，则必然入轨。初始黑格数 $m$ 至少为十一，且每个这样的 $m$ 都可行。最迟入轨时刻在奇、偶质量下分别为 $12m-97$ 和 $12m-106$。给定 $E=e$ 和固定正整数 $b$，若 $N_9\le b$，完整序列 $(N_r)_{r\ge1}$ 的种数与 $e^{b+11/2}$ 同阶。
+
+反过来，给定 $r\ge5$ 和 $n\ge0$，要求从最终入轨的有限初态实现 $N_r=n$。当 $n\ge137$ 时至多需要四格。对 $n\le381968$ 或 $r\notin[11,1411]$，本文确定最少格数。在仍未判定的数对上，已排除两格并给出四格构造。每个目标至多余一个这样的窗长。
+
+文中区分一般推导、计算机辅助排除与 Lean 形式化的覆盖范围。九位条件涉及无限未来，一般有限初态的高速公路猜想仍未解决。
+
+\par\vspace{8pt}\noindent\textbf{关键词}\quad 兰顿蚂蚁，周期词，局部缺陷，极值问题，计算机辅助证明
+
+\fronttitle{Abstract}
+\begingroup
+\linespread{1.21}\selectfont
+On a white grid, Langton's ant settles into a translating cycle of length 104 after 9977 steps. Moving a finite black patch farther away can prolong the journey to it and change the readings after contact. We distinguish the earliest permanent onset $E$ from the number $N_r$ of starts whose next $r$ readings are absent from every phase of the standard cycle.
+
+Up to translation, $57\,856$ nonempty shapes fit in a $4\times4$ square. Every placement of every shape reaches the highway. For each fixed $r\ge5$, exactly 18 shapes have unbounded $N_r$ over their translations. Counting \key{} selects the same list. Ordered crossing records allow the repeated insertion of strips along rays of remote placements. A wider census gives sharp minima of 12 for bounding area and seven for edge-connected cardinality. In the square problem, at each anchor radius from 1664 onwards a single placement uniquely maximizes $E$ and all $N_r$ for $r\ge5$. Under the sole additional constraint $N_5\le B$, the maximum of $N_{10}$ is $47B-5463$ for $B\ge281$.
+
+For finite seeds of unrestricted extent, legality of all future nine-letter windows implies eventual entry. Such a seed with $m$ black cells exists exactly for $m\ge11$. The latest onset is $12m-97$ for odd $m$ and $12m-106$ for even $m$. At fixed onset $e$ and a fixed positive budget $N_9\le b$, the number of distinct sequences $(N_r)_{r\ge1}$ has order $e^{b+11/2}$.
+
+Conversely, given $r\ge5$ and $n\ge0$, we seek the smallest finite seed with $E<\infty$ and $N_r=n$. Four cells suffice for every $n\ge137$. We determine the minimum whenever $n\le381968$ or $r\notin[11,1411]$. For each remaining pair the minimum is three or four, with at most one unresolved length per target.
+
+We state the scope of the finite exclusions and the Lean proofs separately. The nine-letter hypothesis concerns the entire future. The general finite-seed highway conjecture remains open.
+
+\par\vspace{8pt}\noindent\textbf{Keywords}\quad Langton's ant, periodic words, local defects, extremal problems, computer-assisted proof
+\par\endgroup

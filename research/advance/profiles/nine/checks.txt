@@ -1,0 +1,113 @@
+Graph 157114 164283 [24, 104, 34712]
+Predecessors of W 925 H marker distance 45 triples 31
+Count and histogram determinants 1 -1
+Token graph 89 253 maximum absolute potential 2
+Anchors [('A', ((0, 2, 3), 7)), ('B', ((1, 3, 0), 9)), ('C', ((0, 4, 0), 11)), ('D', ((-4, 0, 2), 11)), ('CDC', ((-4, 0, 2), 15)), ('CCDCC', ((-4, 0, 2), 23)), ('CAABB', ((-4, 0, 2), 15)), ('BBBCAB', ((0, 16, 3), 35)), ('BBCBAB', ((0, 16, 3), 35))]
+Joints {'Win': ((2, 2, 1), ((-1, 4), (0, 8))), 'J': ((2, 7, 0), ((0, 4), (0, 6))), 'S': ((0, 1, 3), ((-2, 1), (-1, 1))), 'axis': ((0, 2, 3), ((-2, 1), (-2, 2))), 'I': ((1, 0, 0), ((0, 1), (-2, 1))), 'Wout': ((-2, 2, 0), ((-8, 0), (-1, 4))), 'P': ((-1, 3, 0), ((-3, 0), (0, 2)))}
+Alternate seam [((-1, -1, 2), ((-1, 0), (0, 0))), ((-2, 0, 2), ((-2, 2), (-2, 1))), ((0, 1, 3), ((-1, 2), (0, 1))), ((-2, -2, 3), ((-4, 1), (-8, 0))), ((-3, -1, 3), ((-2, 0), (-3, 0)))]
+Local bad nine-starts [] [444] [1670]
+Short WP repetitions ((-3, 5, 0), ((-8, 0), (-1, 4))) checked K = 0, 1, 2, 3
+Example (86528, -431360, 0) 215744 18937323 [1724, 1782, 1893]
+Prescribed entry and shortest length 2912 residue combinations
+PASS
+Short H words (3,4,5,6) 33 96 270 686
+Near relations 38088, intersecting 796
+Interior exclusions 16459 14700 12351 9456 6931 5108 4237 4061 4044 4040
+Candidate computation 28529/30 25373/3 24810/0 24781/0
+Arbitrary separation 28529/30 25373/3 24810/0 24781/0
+PASS
+Independent regeneration matches 169280 bits
+Internal exclusions certified 4040
+Stage 1 new exclusions certified 9559
+Stage 2 new exclusions certified 3156
+Stage 3 new exclusions certified 563
+Stage 4 new exclusions certified 29
+All closed intersections excluded 796
+Five tables SHA-256 4d9dd12e80cdd377f3cedf7592c4479fd46708c5c6dce190bfafc1f4830bc3c2
+PASS
+Internal exclusions certified 4040
+Stage 1 new exclusions certified 9559
+Stage 2 new exclusions certified 3156
+Stage 3 new exclusions certified 563
+Stage 4 new exclusions certified 29
+All closed intersections excluded 796
+Five tables SHA-256 4d9dd12e80cdd377f3cedf7592c4479fd46708c5c6dce190bfafc1f4830bc3c2
+PASS
+Budget 3 turns (1, 1, 1, 1, 2, 2) c 215744
+Program 35 blocks before appending W forever
+Entry 18937323
+Finite standard lengths [1724, 1782, 1893]
+Literal replay 18939098 steps, initial black cells 3238603
+N9 3, E 18937323, finite lengths 1724 1782 1893
+PASS
+Literal replay 5001768 steps, initial black cells 824376
+N9 1, E 5000000, finite lengths 149
+PASS
+All 16 marker seams are unique. T and W gap lists [[], [28, 15, 61]]
+Two-loop graph 45 vertices, period 2. Closed walks through 300 312230
+Collision visits [(4, 0)] [(13, 0), (21, 1), (25, 0)] [(12, 0), (16, 1), (20, 0)]
+Finite checks on the five-turn family passed
+PASS
+Fold component B motion (1, 3, 0) ranges [(0, 3), (0, 2)]
+Fold component C motion (0, 4, 0) ranges [(-1, 2), (-1, 3)]
+Fold component D motion (-3, -5, 2) ranges [(-5, 1), (-4, 1)]
+One-fold positive word 111386 bits. Tested both collision families.
+PASS
+Two turn identities and twelve sparse inversions on 253 edges. Potential ranges [(-1, 2), (-1, 1), (-1, 0), (0, 1), (0, 1), (0, 0), (0, 0), (-1, 0), (-1, 0), (0, 1), (-1, 1), (-1, 1), (0, 1), (0, 0)]
+Straight clocks and 115-bit turn passed
+Ordered one-step subset kernel passed for H0=6
+Eight bends and N9=3, d 0 entry 398861
+Eight bends and N9=3, d 1 entry 400420
+Eight bends and N9=3, d 2 entry 401981
+Eight bends and N9=3, d 3 entry 403705
+PASS
+Four stage pairs, codings, offsets, optional initial joint passed
+E 235520 N9 1 d 0 lengths () identical 149-histogram for all pairs
+E 235521 N9 1 d 1 lengths (1725,) identical 149-histogram for all pairs
+E 235522 N9 3 d 1 lengths (1685,) identical 149-histogram for all pairs
+E 235523 N9 3 d 3 lengths (1724, 1678, 1685) identical 149-histogram for all pairs
+PASS
+Independent unit costs in all 27 B,C,X triples
+Internal exclusions certified 4040
+Stage 1 new exclusions certified 9559
+Stage 2 new exclusions certified 3156
+Stage 3 new exclusions certified 563
+Stage 4 new exclusions certified 29
+All closed intersections excluded 796
+One-sided pass 1 survivors / crossings 29419 31
+One-sided pass 2 survivors / crossings 25550 3
+One-sided pass 3 survivors / crossings 24813 0
+One-sided pass 4 survivors / crossings 24784 0
+One-sided pass 5 survivors / crossings 24781 0
+Six weighted tables SHA-256 137ff2859f700bb612d35bea893a6acc48cad2c9fb8ae10c103a2fb9374753d3
+PASS
+Resource charges A,B,C,D,T,W [-63, 0, 0, 84, -100, -770]
+Typical mass and area densities 0.14712099 0.52590036
+Mass and area congruence widths 17, 14
+PASS
+Two contact savings (m,v)=(1,3),(2,2). C band test 256 sites
+Box example E 740342 N9=1 d=0 (125282, 374759, -5037, 11626, -19917, 10065)
+Change f (-1, -3, 2, 2, 6, 6)
+Change q (-2, -2, 0, 0, 0, 0)
+Change a (0, 0, 0, 0, 0, -4)
+Change h (0, 0, 0, 0, 8, 4)
+Change k (0, 0, 0, 4, 8, 0)
+Change t (0, 0, 2, 5, 6, 6)
+Other stratum E 742066 N9 1 d 1 resources (125293, 375142, -5003, 11660, -19879, 10103)
+Other stratum E 742130 N9 3 d 1 resources (125303, 375162, -5036, 11627, -19957, 10065)
+Other stratum E 745416 N9 3 d 3 resources (125316, 375875, -5003, 11660, -19948, 10104)
+PASS
+Cut matrix checked on 81 rational test vectors
+Five-arm base statistics (40081, 142748, -8018, 6849, -7493, 5104)
+Cut 1 change (0, 0, 4, 4, 4, 4)
+Cut 2 change (0, 0, -4, -4, 4, 0)
+Cut 3 change (0, 0, 0, -4, -4, 0)
+Cut 4 change (0, 0, 0, 4, 0, 0)
+Fold, padded spiral and five-arm continuation E 2027626 statistics (300422, 1064341, -48443, 40664, -34612, 40865)
+PASS
+All forward and backward 150-words agree
+Backward 150-words 164283 vertices 157114
+Sorted big-endian zero-padded 19-byte words SHA-256 fcc06ed385dc82cabb2b5d6fa45d504c7cbdbe4b424ab7e1743d5c9c722b68f6
+Backward H markers 1376 max first offset 45 three-token words 31
+Cyclic classes [24, 104, 34712] ancestors of W 925 maximum number of acyclic vertices 360
+PASS

@@ -1,0 +1,7 @@
+sum=19 legal=0 H=19 D=19 K=12 guard=2048 split=42 workers=5
+prefixes=10656998 histories=323 states=404890 nodes=8072379978 elapsed=459.341
+prefixes=10656998 histories=323 states=407060 nodes=8299278185 elapsed=459.367
+prefixes=10656998 histories=323 states=400899 nodes=8048920230 elapsed=459.376
+prefixes=10656998 histories=323 states=403799 nodes=7890292430 elapsed=459.395
+prefixes=10656998 histories=323 states=401425 nodes=8043681177 elapsed=459.502
+TOTAL nodes=40354552000 repeats=1815 standard=1815 V=0 other=0 open=0 depth=574 height=18 elapsed=459.618

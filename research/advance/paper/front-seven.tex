@@ -1,0 +1,281 @@
+\section{Seven lanes and a return over their traces}\label{sec:front-seven}
+
+The construction has two large parameters. Increasing one lengthens
+the seven preliminary runs and the later return at the same time.
+Increasing the other lengthens only the runs. Both operations preserve
+the required number of first black visits. A third, local operation
+adds one to that number and removes eight moves.
+
+\subsection{The prescribed trajectory}
+
+Use the words \(\st L,\st A,\st R,\st P,\st Z,\st C\) of
+Appendix~\ref{sec:front-bits}, with sans-serif symbols to distinguish
+them from the shorter sweep words. Define
+\[
+ \st Y=\st R W^3\st R,\quad \st X=\st P W^5\st R,\quad
+ \st I=W_{[0,15)}\,\code{1},\quad
+ \st O=\st C_{[0,319)}\,\code{1010}.
+\]
+In this section poses are written in the order \((F,D,h)\), with
+headings numbered clockwise from north. Take
+\[
+ n\ge3,\qquad a\ge0,\qquad s\in\{0,1,2,47\},\qquad q=4n+a .
+\]
+Use as starting pose the result of following the first \(s\) bits of
+\(\st L\) from \((41+4q,23,1)\). Only this pose is carried over, not
+the state of any cells. The desired reading, with indices starting at
+zero, is
+\begin{equation}\label{eq:front-plan}
+\begin{aligned}
+ \st L_{[s,142)}\,
+ W^{25+q}\st A W^{42+q}\st Y W^{58+q}\st X W^{50+q}\st Z
+ W^{41+q}\st Y W^{42+q}\st A W^{19+q}\st I
+ \ \st C^n\st O\,W^\infty .
+\end{aligned}
+\end{equation}
+Assign the first bit at each visited square and put white elsewhere.
+Translate the actual initial position to zero and rotate its heading
+to north. We next prove that this gives a finite seed realizing
+\eqref{eq:front-plan}.
+
+\fig{front-lanes}{A path with \(n=6,\ a=s=0\). Seven runs prepare
+the board for the long return in teal. The four extra black sites
+at indices \(0,2,3,5\) each remove eight steps, using the alteration
+described in Section~\ref{sec:front-short}. Only the first two
+periods of the infinite tail are shown.}{fig:front-lanes}
+
+\begin{table}[htbp]\centering\small
+\caption{Pose and read ranges before the shifts in the text. The
+\(\st L\) row includes the omitted prefix for specifying the starting
+pose. The last row describes the first \(W\) after the exit.}
+\label{tab:front-lanes}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Piece&Start \((F,D,h)\)&End \((F,D,h)\)&\(F\) range&\(D\) range\\
+\midrule
+\(\st L\)&\((41,23,1)\)&\((41,21,3)\)&\([35,45]\)&\([18,28]\)\\
+\(\st A_-\)&\((-59,21,3)\)&\((-63,37,1)\)&\([-69,-57]\)&\([18,40]\)\\
+\(\st Y_+\)&\((105,37,1)\)&\((111,9,3)\)&\([105,119]\)&\([6,40]\)\\
+\(\st X_-\)&\((-121,9,3)\)&\((-125,49,1)\)&\([-133,-119]\)&\([6,52]\)\\
+\(\st Z_+\)&\((75,49,1)\)&\((75,57,3)\)&\([69,79]\)&\([46,64]\)\\
+\(\st Y_-\)&\((-89,57,3)\)&\((-95,85,1)\)&\([-103,-89]\)&\([54,88]\)\\
+\(\st A_+\)&\((73,85,1)\)&\((77,69,3)\)&\([71,83]\)&\([66,88]\)\\
+\(\st I\)&\((1,69,3)\)&\((-3,65,3)\)&\([-3,1]\)&\([66,72]\)\\
+\(\st C\)&\((-3,65,3)\)&\((13,65,3)\)&\([-7,23]\)&\([0,94]\)\\
+\(\st O\)&\((-3,65,3)\)&\((16,-4,0)\)&\([-3,23]\)&\([-3,65]\)\\
+Tail&\((16,-4,0)\)&\((16,-8,0)\)&\([9,19]\)&\([-14,-4]\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:front-lanes} follows from the elementary recurrence.
+The entries with subscript \(+\) and \(\st L\) shift in \(F\) by
+\(4q\), the entries with subscript \(-\) and \(\st I\) are fixed.
+Straight \(W\)'s between them start eastward for increasing height or
+westward for decreasing height. They translate by \(+4\) or \(-4\)
+in \(F\), maintaining \(D,h\), and their relative height intervals
+are \([0,10]\) or \([-10,0]\). The seven runs have constant starting
+rows \(21,37,9,49,57,85,69\), respectively.
+Copy \(j\) of \(\st C\), \(0\le j<n\), shifts in height by \(16j\).
+The exit \(\st O\) and the tail shift by \(16n\).
+The tail moves along decreasing \(D\) by four per period and is disjoint
+from every earlier read square. Its span of ten in \(D\) allows contact
+with at most two earlier tail periods. The four-period test of
+Section~\ref{sec:front-pass}, or the same recurrence from the last
+pose in the table, verifies this permanent continuation.
+
+\subsection{Two extensions by copying a strip}\label{sec:front-copy}
+
+For each \(s\), form the finite log of \eqref{eq:front-plan} for
+\(n=3,a=0\), stopping after four terminal copies of \(W\). To specify
+the finite check completely, begin with empty tables of first and last
+bits. At each pose require the new bit to differ from the last one if
+present, assign the first one if absent, and update the last one.
+The test succeeds. The first black squares number 47 at \(F<8\),
+15 at \(24\le F<72\), and all remaining first black squares satisfy
+\(F\ge76\). The middle fifteen are at \(58\le F\le66\),
+\(-10\le D\le0\). The total \(b_s\) and the radius offset \(r_s\)
+are as follows. The last column is the maximum distance of a first
+black square with \(F<8\) from the starting pose at \(n=3,a=0\).
+It is also the maximum over the whole seed.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(s\)&Starting pose before adding \(4q\) to \(F\)&\(b_s\)&\(r_s\)&Maximum\\
+\midrule
+0&\((41,23,1)\)&108&101&125\\
+1&\((40,24,2)\)&109&100&124\\
+2&\((39,23,3)\)&110&100&124\\
+47&\((40,22,2)\)&110&101&125\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Extending the return}
+First keep \(a=0\) and set \(\delta=16(n-3)\).
+Compare the ordered list of bits at each individual square with the
+base case. Below \(F=8\) it is unchanged. At \(F\ge24+\delta\) it is
+the list formerly at \(F-\delta\) on the same row. In
+\([8,24+\delta)\) take the list at the unique height in \([8,24)\)
+congruent to \(F\) modulo sixteen on that row.
+
+To verify this rule, only the seven runs and \(\st C\)'s meet the
+middle strip. On it each run is a restriction of its doubly infinite
+periodic extension. A missing period on the low side of a run has
+maximum height at most 1. A missing period on the high side has minimum
+height at least \(35+16n\). For \(\st C\), the hypothetical copy
+\(-1\) has maximum height 7 and the first omitted copy \(n\) has
+minimum \(16n-7>23+\delta\). The exit starts no lower than \(16n-3\).
+Thus all eight lists in the middle occur in the same order, with
+each list periodic in height by sixteen. On the low side no added
+copy of a growing piece reaches the strip \(F<8\). On the high side
+the discarded low copies of the translated return have maximum height
+\(23+16(n-4)<24+\delta\) when \(n>3\). The same run endpoint checks
+apply, and all the high connectors translate together. These facts
+prove the claimed equality of the ordered lists, including both seams.
+
+\lead{Extending only the seven runs}
+Next increase \(a\) from zero. Use the middle strip
+\([24+16n,28+16n+4a)\), reducing heights there modulo four into
+its first four levels. The motion below it is unchanged and the
+upper part translates by \(4a\). Indeed the exit has maximum height
+\(23+16n\), while all high connectors start at height at least
+\(35+16n+4a\). Only the seven runs meet this middle strip, and their
+directions and order are fixed. Their missing extreme periods are
+outside by the same checks.
+
+Both copied strips have no first black visit in the base logs. Hence
+both operations preserve alternation and do not add any initially black
+square. Explicitly, from the base seed before normalization, shift the
+three sets at \(F<8,\ 24\le F<72,\ F\ge76\) upward by
+\(0,\delta,\delta+4a\), respectively. This constructs the whole
+unmodified seed in bounded work independent of \(n,a\). The starting
+pose shifts by \(\delta+4a\). The low group's maximum distance increases
+by exactly \(\delta/2+2a\), and neither other group's maximum can
+increase by more. Therefore
+\[
+                         b=b_s,\qquad \rho=8n+2a+r_s .
+\]
+
+\subsection{One extra black square removes eight moves}\label{sec:front-short}
+
+At indices 255 through 263 the word \(\st C\) reads
+\(\code{000111101}\). Delete the first eight readings here to form
+\[
+           \st C'=\st C_{[0,255)}\st C_{[263,1020)} .
+\]
+Those eight moves return to the same pose. The list of visited squares
+in the unshifted copy is, in the order \((F,D)\),
+\[
+ (20,4),(21,5),(20,6),(19,5),(18,6),(19,7),(20,6),(19,5).
+\]
+Add black at \((20+16j,4)\) to use \(\st C'\) in copy \(j\).
+The first reading of that square now matches the reading after the
+deleted loop. It was untouched before the loop. All seven runs and
+their connectors have \(D\ge6\), the initial part of \(\st C\)
+avoids that square, and readings of \(\st C\) on \(4\le D\le7\)
+have heights between 9 and 21. Other return copies have disjoint
+height ranges there.
+
+Apart from the added square, the residual colour changes are confined
+to the translates of \((21,5),(18,6),(19,7)\).
+None is read in \(\st C_{[263,1020)}\), by a direct word check.
+On these rows the exit uses only heights of the next, higher copy.
+The tail has \(D\le-4\). The removed readings do not eliminate a
+required first black visit. All these squares lie above the low group
+and below the high group, away from the rows of the middle fifteen.
+Every other square in the eight-step list is read twice there, with
+no lost initial black requirement by the same bounds. Thus every
+choice is independent and every resulting seed is fully visited.
+The new points lie between \(F=20\) and \(F=4+16n\) on \(D=4\),
+so they cannot increase the radius.
+
+Select any \(t\) of the \(n\) copies. There are \(\binom nt\) distinct
+seeds. The final two bits of \(\st O\) are those of \(W\), and the
+third from last differs. Thus the earliest entry is two steps before
+the exit word ends, with common phase 102. Counting lengths yields
+\begin{equation}\label{eq:front-7e}
+              E=32\,051+3932n+728a-s-8t,\qquad b=b_s+t.
+\end{equation}
+
+\subsection{All window lengths}
+
+We show that the complete profile depends only on \(n,a,s,t\).
+For \(r\le45\) a start in \(\st C\) or \(\st C'\) has the same
+continuation for the test as on its own cycle, since either following
+copy and the exit share the first 44 bits. Earlier starts are also
+unaffected by the choices. Adding periods to the seven runs only
+inserts legal windows for these lengths, with the old boundary contexts
+unchanged. Write \(B_{r,s}\) for the number of defects in the base word
+at \(n=3,\ a=t=0\) through one terminal \(W\), minus \(3d_r(\st C)\).
+Then
+\[
+ N_r=B_{r,s}+n d_r(\st C)+t\big(d_r(\st C')-d_r(\st C)\big)
+                  \quad (1\le r\le45).
+\]
+In particular \(d_5,d_6\) are \(19,102\) on \(\st C\) and \(20,104\)
+on \(\st C'\). The base test gives
+\begin{equation}\label{eq:front-7def}
+                  N_5=25+19n+t,\qquad N_6=89+102n+2t.
+\end{equation}
+
+For \(r\ge45\) use the maximal consecutive runs of legal length-45
+starts. A run with \(l-44\) starts covers a standard stretch of length
+\(l\). Indeed two successive legal starts have compatible phases,
+because their overlap exceeds 20, for which all phases are distinct.
+Every longer legal word is covered by one of these stretches. Both
+cyclic return words have no legal 45-bit start by direct comparison.
+In the base check, using two copies of the terminal \(W\), the stretch
+lengths in time order are
+\[
+       3937,\ 5767,\ 463,\ 7459,\ 671,\ 6567,\ 5647,\ 463,\ 5809,\ 3343,\ 210.
+\]
+The final 210 is the part of the infinite stretch in the test. The
+seven largest entries contain the seven runs. Lengthening those runs
+in their interiors preserves more than 45 unchanged standard bits on
+each side and cannot change any other boundary test. The alterations
+in the return cannot create such a stretch. Consequently
+\begin{equation}\label{eq:front-7long}
+ N_r=E-\sum_{l\in\mathcal L}(l-r+1)_+,\qquad r\ge45,
+\end{equation}
+where the multiset \(\mathcal L\) contains \(463,463,671\) and the
+seven numbers
+\[
+              2689,\ 4519,\ 6211,\ 5319,\ 4399,\ 4561,\ 2095
+\]
+each increased by \(416n+104a\) for the latter seven only. This verifies
+the full profile. In particular, no observation at a very long window
+can reveal which copies were changed.
+
+\subsection{Prescribing two integers exactly}
+
+Given \(e,b\), choose the unique \(s\in\{0,1,2,47\}\) congruent to
+\(32\,051-e\pmod4\). Put
+\begin{equation}\label{eq:front-design}
+ t=b-b_s,\quad u=(e-32\,051+s+8t)/4,\quad
+ a\equiv182^{-1}u\pmod{983},\quad n=(u-182a)/983 ,
+\end{equation}
+with \(0\le a\le982\). The inverse exists since
+\(\gcd(3932,728)=4\). Equation~\eqref{eq:front-7e} now holds with
+the desired values, provided \(n\ge3,\ 0\le t\le n\).
+For example \(b\ge110\) and \(e\ge746\,947+3924 b\) suffice.
+In fact \(728\cdot982+32\,051=746\,947\), whence
+\(3932 n\ge3932 b-880\) and \(n\ge b\) by integrality.
+
+\begin{proof}[Proof of Theorem~\ref{thm:front-exact}]
+For a fixed \(b\ge111\), \(n=e/3932+O_b(1)\) and \(t\ge b-110\).
+The lower bound \(\binom nt\) proves the fixed-mass claim.
+The minimum \(F\) and minimum \(D\) among the initial black squares
+are fixed in the unrotated coordinates, since the low group lies
+below the changes and the middle group has \(D\le0\). Even allowing
+translations identifies no two of these seeds.
+For \(b\to\infty,\ b=o(e)\) we have \(t=b+O(1)\), \(n\sim e/3932\).
+The new points are collinear. Fixing the first and last indices,
+for instance at 0 and \(n-1\), fixes their convex hull along with
+that of the entire seed. Thus
+\[
+          \binom{n-2}{t-2}\le\KS_0(e,b)\le K(e,b)\le\binom{e+116}{b}.
+\]
+Using \(\binom Nj\ge(N/j)^j\) on the left proves
+\eqref{eq:front-exact}.
+\end{proof}

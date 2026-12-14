@@ -1,0 +1,57 @@
+\section{From a finite path to an infinite family}\label{a:fold}
+The computation is divided into positive evidence, used to attain prices, and a smaller collection of exhaustive tests for lower bounds. A positive record needs no assertion about the completeness of the search that found it.
+
+\lead{Permanent tails}
+Suppose that at time $e$ one full standard period in phase $p$ is verified, the heading returns to its old value and the displacement is $d=(\pm2,\pm2)$. Write $F$ for its set of read positions and $B_t$ for the black set just before step $t$. Require
+\begin{equation}\label{a:permanent}
+ B_e(z)=B_{e+104}(z+d),\qquad z\in F+\Zp d ,
+\end{equation}
+using indicator functions. These are finite tests. Group positions by their determinant with $d$ and the parity of their first coordinate. Such a group is one translate of $\ZZ d$. On it we compare from the earliest site of $F$ in the direction of $d$ until both sets are exhausted. All later positions are white in both states. Agreement on the rays implies that the next reads are the same after translation, and the comparison repeats since the shifted set of rays is contained in itself. At $e>0$ check the preceding bit differs from $W_{p-1}$. Since the 104 phases have distinct 20-letter prefixes this proves $E=e$. We also use the equivalent test on a subsequent complete period with every intervening bit checked.
+
+\lead{All lengths}
+Let a finite match be a maximal interval agreeing with one progression of positions in $W^\infty$, other than the infinite terminal interval. Write $\ell$ for its length. We only need the matches of length at least 20. Their overlaps have length at most 19 by phase uniqueness. A distinct failure is counted at every starting position, even across a change of phase. It follows that
+\begin{equation}\label{a:profile}
+ N_r=E-\sum_{\ell}(\ell+1-r)_+\qquad(r\ge20).
+\end{equation}
+One finds the lengths by joining adjacent good 20-letter starts with consecutive phases, extending a run of $v$ starts to its $v+19$ letters. The finite matches may run past time $E$ by up to 19 bits. Including the good start at $E$ closes the enumeration. The shorter windows are counted directly.
+
+\subsection{A strip insertion test}
+Fix $d_0\in\{(\pm1,\pm1)\}$ and an even positive height $D$. Write $H(z)=d_0\cdot z$ and $\tau=(D/2)d_0$. Low means $H<c$ and high means $H\ge c+D$. The original head is low and every initial black site is either low or high. The path is supplied with alternating disjoint passages, starting with a low-to-high passage. Between them all reads are on the current side. Each finite passage $[s,t)$ of sign $\sigma=\pm1$ comes with a period $P$ such that
+\begin{enumerate}
+\item $t-s\ge2P$ and the reads are a segment of a $P$-periodic word,
+\item each period restores the heading and translates by $\sigma\tau$,
+\item the first $P$ read positions lie on the departure side and the last $P$ on the arrival side.
+\end{enumerate}
+The standard infinite tail stays on the final side, or is itself one last infinite passage with the initial-side test only. This alternative can be checked on its first $26D$ steps. A drift away from or parallel to the strip leaves the tail on the same side. A drift towards it gives an infinite passage since $26D$ steps then have exactly the required displacement. All our values of $D$ are divisible by four.
+
+\begin{lem}[Folding]\label{a:foldlem}
+Translate the high black sites by $q\tau$, $q\ge0$ an integer. Keep the low path fragments unchanged, translate the high ones by $q\tau$ and extend each finite passage by $qP$ reads in its original phase. The proposed path is physical, and the entry increases by $q$ times the sum of the \emph{finite} passage periods.
+\end{lem}
+
+\begin{proof}
+The endpoint poses agree by the prescribed displacements. For a site $z$ of the new board put
+\[
+ j=\min\!\left(q,\max\!\left(0,\left\lfloor\frac{H(z)-c}{D}\right\rfloor\right)\right),
+ \qquad y=z-j\tau .
+\]
+If $j>0$ then $H(y)\ge c$. If $j<q$ then $H(y)<c+D$. This gives the original initial color at $y$ to $z$ in all cases, including the copied white strip. Each exterior visit to $y$ corresponds to the prescribed exterior visit to $z$. In a positive passage, at local time $u$ of a visit to $y$, $z$ is visited at $u+jP$. In a negative passage it is visited at $u+(q-j)P$.
+
+Conversely, subtract this offset at any visit to $z$ in the extended passage. In a positive passage a negative result would require $j>0$ and would put $y$ on the low side by extrapolating the first period backwards, which is impossible. A result past the right end requires $j<q$ and places $y$ on the high side by the last-period condition. For a negative passage the two contradictions exchange sides. An infinite passage needs only the first-end test. Thus the entire temporal list at each $z$ corresponds in order to that at $y$, with the same proposed bits. Since each read toggles its site, every read is correct. The infinite tail retains its phase and predecessor mismatch. Its own extension changes no elapsed time before entry.
+\end{proof}
+
+\begin{prop}[Counting under insertion]\label{a:count}
+For a passage word $V$ of length $P$ write $d_r(V)$ for its number of bad cyclic starts for width $r$. Assume the marked standard passages are maximal finite matches and every other marked word has no good cyclic start of width $h\ge20$. Assume also $P\ge h$ in every passage. Write $X_i$ for the marked standard lengths plus one and $Z_j$ for all other finite match lengths plus one. Then
+\[
+\begin{aligned}
+ N_r(q)&=N_r(0)+q\sum_{V}d_r(V)&& (r\le h),\\
+ N_r(q)&=E(q)-\sum_j(Z_j-r)_+
+                -\sum_i(X_i+qP_i-r)_+ && (r\ge h).
+\end{aligned}
+\]
+The sum in the first line runs over the finite nonstandard passages, including repeated occurrences.
+\end{prop}
+\begin{proof}
+Insert a whole period at an interior cut at least $P$ letters from either end. For widths through $h$ the contexts at the cut repeat. The new starts contribute precisely the circular count. In a nonstandard passage no match of length at least $h$ can cross the interior cut, and the two ends retain their old contexts. In a standard passage only its marked match lengthens, since any other match shares at most 19 letters with it. Equation~\eqref{a:profile} now gives the second line without any bound on the number of joins inside the window.
+\end{proof}
+
+We use $h=25$ for one type of return and $h=45,66$ or $265$ for longer ones. An inserted period may itself contain several primitive periods. All quantities are counted with their actual multiplicities in the inserted block.

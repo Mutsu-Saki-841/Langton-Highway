@@ -1,0 +1,8 @@
+mass 0 entry 9977
+mass 1 entry 9978
+mass 1 entry 29042
+mass 11 entry 176028
+ceiling 66001 breakpoints 1
+ceiling 150001 breakpoints 53
+ceiling 1000001 breakpoints 53
+PASS

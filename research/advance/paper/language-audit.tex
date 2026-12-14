@@ -1,0 +1,25 @@
+\section{Verification and scope}
+
+The directory \code{advance/language} contains all new enumerators, and \code{advance/local} contains shared elementary word operations. The following checks have different costs.
+
+\begin{itemize}
+\item Run \code{spiral.py} to check the joins, both collisions and the message queries. Use \code{memory.py} in the local directory to enumerate all minimal obstructions at 13 and 14.
+\item \code{ten.py} reconstructs the 150-letter graph, component phases, connectors and obstruction sites. \code{extent.py} independently evaluates each degree allowance from the finite lists of paths.
+\item \code{count.cpp} builds physical prefixes, without reading the graph. Run it for $10,12$ through length 4700 and pass the tables to \code{series.py --build}. The small file \code{counts.json} stores the numerators. \code{series.py --full} checks their pole orders, recomputes the regular cases, and checks the leading residue counts from the graph. This option alone does not regenerate the long physical census. A separate count of physical words through length 5200 agreed at every length.
+\end{itemize}
+
+For example the counts at length 5200 for $k=10,12,13,14$ are $47\,776\,581$, $45\,694\,955$, $30\,466$ and $107$. The supplementary code evaluates large indices by exact interpolation in a fixed residue class, using the proven finite starting index. Code, certificates and the proofs above are a research draft prepared with substantial assistance from OpenAI Codex in the constructions, analysis, programming, verification and writing. No external refereeing or comprehensive priority check is claimed.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{ke} H. Ke.
+\href{https://www.kehao.me/papers/langtons-ant-factors/}{Local Factor Rigidity and Mass--Defect Bounds for Langton's Ant}.
+Preprint (2026). Version 0.1.2, \href{https://doi.org/10.5281/zenodo.23844669}{doi:10.5281/zenodo.23844669}.
+\bibitem{kesource} H. Ke.
+\href{\keurl/factor_language/paper/main.tex}{Factor language, main source} and
+\href{\keurl/factor_language/paper/nine-mass.tex}{nine-letter chapter}.
+GitHub commit \texttt{b3429c2}, consulted 13 December 2026.
+\bibitem{memory} H. Ke.
+\href{https://www.kehao.me/papers/langtons-ant-memory-feedback/}{Finite-Memory Prediction and Remote Feedback in Langton's Ant}.
+Preprint, 26 October 2026.
+\end{thebibliography}

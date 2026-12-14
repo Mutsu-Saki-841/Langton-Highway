@@ -1,0 +1,15 @@
+\clearpage\thispagestyle{empty}
+\begingroup
+\newcommand{\closingline}[1]{{\CJKfontspec{Microsoft YaHei}\bfseries\fontsize{15}{22}\selectfont #1\par}}
+\newcommand{\closingsignature}[1]{{\kaishu\fontsize{13}{18}\selectfont #1\par}}
+\AddToShipoutPictureFG*{\AtPageCenter{\makebox[0pt][c]{%
+  \begin{minipage}[c]{\textwidth}
+    \centering
+    \closingline{愿这里的数学成为所有人的知识。}
+    \vspace{4mm}
+    \closingline{而这本书，留作我们共同探索过这片未知的纪念。}
+    \vspace{9mm}
+    \closingsignature{——群星}
+  \end{minipage}}}}
+\null\clearpage
+\endgroup

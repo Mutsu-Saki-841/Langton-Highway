@@ -1,0 +1,88 @@
+\section{Narrowing the remaining classes}\label{a:extra}
+A few additional families can be verified independently of the reduction to~\eqref{a:parents}. We give a complete specification of their contribution. This makes the density assertion reproducible without extrapolating from a finite scan of target numbers.
+
+\subsection{A single translated patch and a longer sequence of passages}
+There are 21 further three-site records with a standard passage and a return of period 116. Use $D=4$, $H=-x-y$ and $c=100$. In each row of \code{triple/compact.txt} the leading numbers are $E,t$. The marked intervals are
+\[
+ [9977,t),\qquad [E-14008,E-2988).
+\]
+The latter has exactly 95 periods. Every initial black site is high, and the minimum first passage length is 27053. For $46\le r\le1412$ the increment is therefore always 116, with $(x,y)$ shifted to $(x-2q,y-2q)$ for all three points. The entry increases by $220q$. For example, zero-based row 10 has $E=82143$ and $N_{297}=55329$. With $q=2813$ its sites are
+\[
+ (-6162,-6143),\quad(-6191,-6152),\quad(-6165,-6131).
+\]
+The resulting entry is 701003, and the only finite match of length at least 297 has length 319662. Direct substitution into~\eqref{a:profile} gives 381637.
+
+A different three-site realization at this target uses six successive passages. Take
+\begin{equation}\label{a:sample}
+ \{(-539-72q,560+72q),\ (-507-72q,589+72q),\ (12,11)\}.
+\end{equation}
+At $q=0$ the initial entry is 319157, phase 0. The exact intervals, primitive lengths $\ell$ and inserted lengths $P$ are
+\[
+\begin{array}{@{}rrrrrrr@{}}
+\toprule
+s&2092&59348&101837&177578&221486&285111\\
+t&30441&86132&174578&206134&248541&316493\\
+\ell&104&104&1780&2324&104&5212\\
+P&3744&3744&10680&4648&3744&5212\\
+\bottomrule
+\end{array}
+\]
+For $H=-x+y$, $c=227$, $D=144$, the first two sites are high and the third low. The lengths plus one of the marked standard matches are $28350,26785,27056$. The other finite matches have length at most 78. All nonstandard periods used here have no good 297-letter cyclic start. Consequently
+\[
+ E(q)=319157+31772q,\qquad N_{297}(q)=237857+20540q .
+\]
+At $q=7$ the sites are $(-1043,1064),(-1011,1093),(12,11)$, with $E=541561$. On the progression $381637+3410480k$, this family covers exactly $k=1027t$ by $q=7+170524t$ for $t\in\Zp$.
+
+\fig{sixpass}{The actual height in~\eqref{a:sample} before entry at $q=0$. Labels give the primitive lengths of the marked passages. The horizontal band is copied. Dots mark the first contacts with the three black sites.}{a:passes}
+
+The second example belongs to a list of 1,264 records in \code{cascade-cross/alt/}. Their heights $D$ lie in $\{24,48,72,144,240\}$. The actual primitive words are recovered by replay. No identification of different words by equal lengths is needed. All nonstandard cyclic matches have length at most 264 and every inserted period has length at least 265. The marked standard lengths plus one are at least 1412. By Proposition~\ref{a:count} each such record gives a progression $A+bq$ throughout the affected range $46\le r\le1412$. Here $b$ is the sum of the nonstandard cyclic failure counts, with all copies counted.
+
+\subsection{How many terms of each progression are covered?}
+Fix one row $(r,a,P)$ of~\eqref{a:parents}. A progression $A+bq$ can meet $a+Pk$ only if $g=\gcd(P,b)$ divides $A-a$. When it does, solve
+\begin{equation}\label{a:reduce}
+ h=b/g,\qquad k\equiv \frac{A-a}{g}(P/g)^{-1}\pmod h,\qquad
+ a+Pk\ge A .
+\end{equation}
+A modulus one is interpreted as the full class. Keep the earliest admissible $k$ for each congruence. After merging, the representatives in the two lists above all start at their least nonnegative residue. This last check matters for identifying the first missing target.
+
+For the 21 short returns, $g=4$ for both values of $P$, so $h=29$. Among the 297 rows, the numbers of classes hit modulo 29 are $3,4,5,6$ on respectively $87,18,123,69$ rows. Write $c_{r,a,P}$ for the number of such residues. The longer list gives 34,742 congruences before merging overlaps between distinct moduli. All 44 relevant values of $b$ are coprime to 29. Thus the two sets of restrictions are independent on the $k$ axis, in the exact sense of the Chinese remainder theorem.
+
+For clarity we give the computation of the remaining fraction $u_{r,a,P}$ for the longer list alone. Write $S_h$ for the covered residues at modulus $h$. Join moduli sharing a prime divisor. Different components contribute multiplicatively. For one component put
+\[
+ L=\operatorname{lcm}_{h\ne h'}\gcd(h,h'),\qquad
+ d_h=\gcd(h,L),\qquad v_h=h/d_h,
+\]
+using $L=1$ for a singleton. For each prime the second largest exponent has been absorbed by $L$, so the $v_h$ are pairwise coprime. On setting $k=i+Lj$, each residue $x\in S_h$ with $x\equiv i\bmod d_h$ rules out one distinct residue of $j\bmod v_h$. The remaining fraction of this component is therefore
+\[
+ \frac1L\sum_{i=0}^{L-1}\prod_h
+ \left(1-\frac{\#\{x\in S_h:x\equiv i\bmod d_h\}}{v_h}\right).
+\]
+All terms are rational, even when an explicit list within their common period would be too long to use.
+
+\lead{Later first contacts}
+In ten more records, the first two black sites have the form
+\[
+ (-276-2j,-257-2j),\qquad (-271-2j,-271-2j)
+\]
+with $84\le j\le88$ at the bases. They move by $(-12,-12)$ per increment. The low site is first encountered at the end of the fourth standard passage or 157 or 3730 steps later. A period of 1780 follows these passages. Each row gives $E(q)=E(0)+4276q$ and an increment of 1780 in the count on every affected width. Since $1780\mid P$, testing divisibility and the first price shows that 15 of the 297 parent progressions are now covered completely. The other rows have empty intersection with this list. See \code{cascade-cross/late/} for the seeds and individual checks.
+
+There are also 16 records in \code{cascade-cross/west/} where the third black site lies on $x-y=k$, with $k=-96$ or $-98$. The first three standard passages at phase zero have $x-y=-25,k+5,k-11$, heading west, east and west. The third site is read at the right endpoint of the second passage. Nine records add a period of 1780. Seven have both types of Section~\ref{a:main}, 1780 and 2324. The respective entry increments are 3652 and 13280. The increments in the count are 1780 for the former and either 7626 or 7664 for the latter, according to width. Each divides the corresponding $P$, and the base charges do not exceed $a$. Thus a hit at the first term covers the entire row, and a miss cannot be remedied by going further along the row. These records close 20 additional parents.
+
+\begin{proof}[Proof of Theorem~\ref{a:price}]
+Define $\gapset$ as the part of~\eqref{a:parents} left after all four extra tests. For the 262 parents remaining after these tests, the density of the projection of $\gapset$ is exactly
+\begin{equation}\label{a:density}
+ \sum_{(r,a,P)}\frac{(29-c_{r,a,P})u_{r,a,P}}{29P}
+  \ =\ 5.73953434665\ldots\times10^{-5}.
+\end{equation}
+Here the sum is evaluated with integer numerators and denominators. Pairwise disjointness of the projections justifies addition with no further correction. These parents use 142 widths. At 101 of the original first terms at least one further test succeeds. The first remaining pair is $(463,381969)$. Terms after the first in any parent start above that value. A four-site witness at this pair is
+\[
+ \{(-6368,-6340),(-6370,-6342),(-6365,-6332),(-7,22)\},
+ \qquad E=711722 .
+\]
+
+Every parent has $n\ge381637>267793+5\cdot1412$ and $r<1412$. For widths through 789, Proposition~\ref{a:p} excludes two sites. For the larger affected widths the projection must also allow positive motion. By~\eqref{a:caps}, there are at most five growing matches and the increase from a base at any $r\le1412$ is at most $5\cdot1412$. Thus no one- or two-site witness can reach even the first parent price. It follows that every successful three-site extension is optimal there. At every remaining pair Theorem~\ref{a:geom} still gives the upper bound four.
+
+Elsewhere use the short and small tables, the finite positive grid, Section~\ref{a:main} and Proposition~\ref{a:p}. Whenever the candidate mass is three, the last proposition either supplies a cheaper witness or excludes one. This gives all the asserted individual minima. Corollary~\ref{a:twoall} supplies the exact set of uniform two-site targets, and the uniform claim follows.
+\end{proof}
+
+\fig{leftover}{The first values of the 297 progressions in~\eqref{a:parents}. The vertical scale is logarithmic and the unit M denotes one million. A covered first term alone does not imply that the rest of the progression is covered.}{a:leftover}

@@ -1,0 +1,972 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=26mm,bottom=25mm,left=25mm,right=25mm,headheight=23pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{162F41}
+\definecolor{sea}{HTML}{006F65}
+\definecolor{muted}{HTML}{496170}
+\definecolor{pale}{HTML}{CAD8DB}
+\definecolor{rust}{HTML}{AD4026}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={A five-bit test for unbounded defects in translated patches of Langton's ant},
+  pdfsubject={Finite-state certificates, strip excursions and the 104-step highway}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}LANGTON'S ANT\enspace /\enspace Translated patches}
+\fancyhead[R]{\sffamily\small\color{sea}Extended manuscript\enspace /\enspace 2}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}14 December 2026\enspace\textperiodcentered\enspace Draft for independent verification}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{first}{\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrule}{}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt plus .4pt minus .3pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\renewcommand{\arraystretch}{1.08}
+\newcommand{\sect}[1]{\refstepcounter{section}{\sffamily\bfseries\color{ink}\fontsize{17}{20}\selectfont
+  {\color{sea}\thesection}\quad #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\note}[1]{\par\begingroup\small\color{muted}#1\par\endgroup}
+\newcommand{\fig}[3]{\par\vspace{2pt}\noindent\includegraphics[width=\linewidth]{#1.pdf}\par
+ \note{\textsf{\textbf{\color{ink}Figure #2.}}\enspace #3}}
+\newcommand{\tab}[2]{\par\begingroup\small\centering\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}
+\toprule #2\\ \bottomrule\end{tabular*}\par\endgroup}
+\newtheoremstyle{slim}{4pt}{4pt}{\itshape}{}{\sffamily\bfseries\color{sea}}{.}{.4em}{}
+\theoremstyle{slim}\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\renewcommand{\proofname}{\normalfont\bfseries Proof}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\vct}{v}
+\newcommand{\hx}[1]{\texttt{#1}}
+\newcommand{\key}{\texttt{01010}}
+\newcommand{\standard}{W^\infty}
+\newcommand{\smalllink}[2]{\href{#1}{#2}}
+\newcommand{\imurl}{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae}
+\newcommand{\olurl}{https://github.com/oliverboersma/langtons-ant-4x4/blob/5294c4ba3ab203abddeab4a8d3f7552e7d1423b0}
+\newcommand{\costmenu}{\mathcal P}
+\newcommand{\resid}{H_r^{\circ}}
+\newcommand{\bfact}{\mathrm{val}}
+\newcommand{\ufac}{\mathrm{uniq}}
+\newcommand{\supp}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{first}
+{\sffamily\bfseries\small\color{sea}DISCRETE DYNAMICS\quad / \quad COMPUTER-ASSISTED PROOF\par}
+\vspace{6pt}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont
+A five-bit test for unbounded defects\\
+in translated patches of Langton's ant\par}
+\vspace{6pt}
+{\sffamily\large\color{muted}Classification, sharp defect budgets and recovery of the initial patch\par}
+\vspace{7pt}{\color{sea}\hrule height .95pt}\vspace{6pt}
+\lead{Abstract}
+A fixed patch of black cells can be moved arbitrarily far from Langton's ant.
+Can the move create arbitrarily many local departures from the period-104 highway,
+even if the ant always returns to that highway?
+We prove that every translate of every $4\times4$ patch reaches the standard highway.
+For each fixed window length $r\ge5$, exactly 18 of the 57,856 nonempty shapes
+admit unbounded numbers of windows missing from the highway.
+Counting the single word \key\ detects the same 18 shapes at every such length.
+
+We prove this by decomposing a repeated strip into cycles of excursions.
+Across 2,192,517 certified branches only two cyclic words other than powers
+of the standard word occur. Both coincide with previously reported transients.
+An extended census gives sharp minima of 12 for bounding-rectangle area
+and seven for the number of edge-connected black cells.
+Within the square, from anchor radius 1,664 on, a single five-cell placement
+uniquely maximizes the onset time and every defect count of length $r\ge5$.
+Under $N_5\le B$, the sharp maximum of $N_{10}$ is $47B-5463$ from $B=281$.
+At all lengths we obtain the sharp inequality $N_r\le116N_5+6r+559$.
+
+\fig{patches}{1}{The two minimum-area examples (left) and the two five-cell examples
+inside a $4\times4$ square (right). Coloured cells are initially black. North is up.
+The ant starts at the origin, which can be arbitrarily far outside the picture.}
+\sub{A seven-cell example}
+Translate the first patch by placing its lower left corner at $(-42-2n,-15-2n)$.
+For every integer $n\ge0$, its earliest permanent onset $E$ and the numbers $N_r$
+of nonstandard length-$r$ windows satisfy
+\[
+  \boxed{\quad E=22\,875+220n,\qquad N_5=466+n,\qquad N_{10}=10\,308+47n.\quad}
+\]
+Here $0$ means white and $1$ means black, in the order in which the ant reads
+the cells. Each extra strip also leaves a stationary copy of the same 24 black cells.
+No smaller edge-connected patch has unbounded $N_5$ over its translations.
+Disconnected patches can use fewer cells. The universal finite-support highway
+conjecture remains open.
+
+
+\newpage
+\sect{What is being minimized?}
+Let $p_t$ denote the head position just before step $t$, and $b_t\in\{0,1\}$ the colour
+read there. Starting at $(0,0)$ facing north, turn right on white ($0$) or left
+on black ($1$), flip the cell and move one unit. East and north increase $x$ and $y$.
+A quarter turn of the whole configuration reduces any initial heading to this one.
+
+A nonempty finite set is written uniquely as $b+S$ with $\min_S x=\min_S y=0$.
+The anchor $b$ need not belong to the set. The width and height of $S$ count lattice
+sites, including both endpoints. We identify shapes up to translation only.
+For the square we encode $S$ by $\sum_{(x,y)\in S}2^{x+4y}$ in hexadecimal.
+A shape is connected if its cells are joined by shared edges. We use
+$\NN=\{0,1,2,\ldots\}$.
+
+\sub{Standard onset and local departures}
+We use the cyclic word $W$ of the initially white orbit in its phase at $t=9977$.
+The two lines below concatenate, with earlier reads on the left.
+\begin{center}\ttfamily\small
+1011000011011000011000011010000101111000010010000111\\
+1010000100001111010000101100111100110000110010110110
+\end{center}
+It has least period 104. For an orbit let $E$ be the least $e$ for which some $j$
+satisfies $b_{e+t}=W_{(j+t)\bmod104}$ for every $t\ge0$. Take $E=\infty$ if none exists.
+Let $\FF_r$ be the length-$r$ factors of $\standard$, and define
+\[
+ N_r=\#\{i\ge0:b_i b_{i+1}\cdots b_{i+r-1}\notin\FF_r\}.
+\]
+Overlapping windows count separately. For each fixed shape, unboundedness at length
+$r$ means $\sup_{b\in\ZZ^2}N_r(b+S)=\infty$. This quantifier allows each individual
+orbit to have just finitely many defects.
+
+\begin{thm}[Classification under translation]\label{main}
+Let $S$ fit a $4\times4$ square, have bounding area at most 12, or consist of
+at most seven connected cells. Every translate has finite $E$.
+For every fixed $r\ge5$, unboundedness holds precisely for the 17 masks
+in Section~\ref{short} and the mask \hx{4238} in Section~\ref{long}.
+For $1\le r\le4$ every orbit has $N_r=0$.
+\end{thm}
+\begin{cor}[Sharp sizes]\label{smallest}
+For any fixed $r\ge5$ the minimum bounding-square side for unboundedness is four,
+the minimum bounding-rectangle area is 12, and the minimum cardinality among
+connected shapes is seven. Within the $4\times4$ square the minimum cardinality
+without connectivity is five.
+\end{cor}
+The area minimizers are \hx{1176} and \hx{1437}. Only \hx{1176} minimizes connected
+cardinality. The five-cell square minimizers are \hx{9602} and \hx{4238}.
+Theorem~\ref{main} includes every shape that could yield a smaller value in any of
+these comparisons. The formulas in Sections~\ref{short} and \ref{long} give the matching upper bounds.
+
+\sub{Scope of the test}
+The criterion concerns a whole family of translates. Finding one occurrence of
+\key\ in a finite prefix says little about the ultimate dynamics. Even the blank
+grid produces 199 occurrences, all transient. Conversely, an arbitrarily long
+wait for onset can simply reflect the time to reach the patch. The count $N_r$
+does not charge a journey that follows the standard word until the collision.
+
+There is also a stronger simultaneous quantifier on the positive side.
+For any bound, a single placement of the connected seven-cell shape exceeds
+it at every $r\ge5$. Each occurrence of \key\ begins a missing factor at
+every one of those lengths.
+
+
+\newpage
+\sect{Permanent tails and active placements}\label{finite}
+\sub{Context}
+Gajardo, Moreira and Goles \cite{gmg} formulate the finite-configuration question.
+Ke \cite{one} analyzes a single black cell using 22 distant channels.
+The two-cell project \cite{two} treats arbitrary separation.
+Blaumueller \cite{blaum} proves attraction for all translates of a $3\times3$
+square and reports a sharp maximum $N_{10}=124\,042$ there.
+A separate $4\times4$ calculation \cite{box} puts the ant and the patch in
+one common square. Here their relative displacement is unrestricted.
+
+Our use of $N_{10}$ follows Ke \cite{mass,count}. Ke's six-cell example already
+has increments $(\Delta E,\Delta N_{10})=(220,47)$.
+A widely separated three-cell family \cite{wave} produces a 2,752-step transient.
+The same project \cite{markers} identifies \key\ as the unique shortest physical
+marker and places all 36 minimal markers of length at most ten in that transient.
+Ke \cite{count} fixes a defect target and studies reachability with bounded
+initial mass. We fix the shape, quantify over all targets, then optimize
+under a second observable (Sections~\ref{cost}--\ref{larger}).
+
+\sub{Certifying the infinite suffix}
+Suppose the ant has read $W$ starting at time $s$. Let $A,B$ be the black sets
+at $s,s+104$, let $d=p_{s+104}-p_s$, and let $X$ be the read set in that block.
+Check that the heading returns and $|d_x|=|d_y|=2$.
+Writing a set also for its indicator, a sufficient test \cite{blaum} is
+\[
+ U=\bigcup_{j\ge0}(X+jd),\qquad A(z)=B(z+d)\quad(z\in U).                    \tag{1}
+\]
+Indeed, starting with $B$ one block later, all reads in $X+d$ agree by induction
+on the steps. Equal translated flips preserve the comparison. Since $U+d\subseteq U$,
+the next two starts satisfy the same comparison one translate farther on.
+Induction proves permanence. Only the finite set $A\mathbin{\triangle}(B-d)$
+can violate (1). An equivalent implementation scans one ray per class of $X$
+modulo $\ZZ d$, reconstructing $A$ from $B$ by undoing the block's odd flips.
+
+To obtain $E$, begin at $e=s$ and decrement while $e>0$ and $b_{e-1}=b_{e+103}$.
+All reads from $e$ onward follow one phase. A mismatch rules out every earlier
+period-104 start. No window starting at or after $E$ is defective.
+
+\sub{Reduction to a finite list and parallel rays}
+For the blank orbit (1) succeeds at $E=s=9977$ with $v=(-2,-2)$,
+$N_5=199$ and $N_{10}=4542$. Its read set is
+$T\cup\bigcup_{j\ge0}(X+jv)$, with $|T|=1376$ before $s$ and $|X|=40$.
+Until the first read in $b+S$, the perturbed and blank walks coincide.
+Thus a placement is active exactly when $b=z-u$ for some blank read $z$ and
+some $u\in S$. All other placements have the entire blank read word.
+
+Put $h(x,y)=-x-y$, so $h(v)=4$, and $m(b)=\min_{u\in S}h(b+u)$.
+On $T\cup X$ the maximum of $h$ is 21. For $m(b)<256$ the difference set above
+is enumerated and deduplicated up to that cutoff. The remaining anchors partition
+into disjoint rays $b_0+\NN v$ whose representatives have $256\le m(b_0)<260$.
+Each ray comes from $X-u$ by advancing to that interval.
+
+The index set can be recovered without tracing any perturbed walk. The tile
+contains both $x$ parities at all eleven offsets $x-y=-28,\ldots,-18$.
+Equality of $x-y$ and $x$ parity is exactly equality modulo $\ZZ v$.
+Thus the ray count for $S$ is twice the size of the union of these eleven-point
+intervals translated by $-(u_x-u_y)$ for $u\in S$. For the square the intervals
+overlap, giving $2(11+\max_S(x-y)-\min_S(x-y))$ rays.
+
+
+\newpage
+\sect{Repeating a white strip}\label{pump}
+Fix a representative with finite $E>0$. On a ray we may first certify finitely
+many placements separately, and split the ray into residue classes of step
+$kv$. Choose $c>0$ and let $a=c+4k\le m(b)$. The strip is $c\le h<a$.
+The initial black cells lie beyond it and the ant starts below it.
+The crossing-history argument is adapted from \cite{wave}.
+
+A cut at $j$ separates $h<j$ from $h\ge j$. For every crossing record, in time
+order, the arrival coordinate $x-y$, the new heading, up to nine preceding
+bits with their length, and a phase tag. At time $t<E$ the tag is a special
+symbol. At $t\ge E$ it is $(t-s)\bmod104$ for the alignment in (1).
+Together with the cut level these data specify the arrival position, since
+$h$ changes by one at each step. The nine bits include the departing read.
+
+\begin{lem}[Strip insertion]\label{splice}
+Suppose the complete crossing records at $c$ and $a$ coincide, the final periodic
+walk eventually stays in one exterior, and $p_{E-1}$ is outside the strip.
+On translating the patch by $nkv$, for every $n\ge0$,
+\[
+   E(n)=E(0)+nA,\qquad N_{10}(n)=N_{10}(0)+nD.
+\]
+Here $A$ counts departures in the strip before $E$, and $D$ counts defective
+windows whose last read is in the strip, over the whole walk.
+\end{lem}
+\begin{proof}
+Keep the walk on $h<a$ and join it at $a$ to a copy of the walk on $h\ge c$
+translated by $kv$. These two half-planes have the required initial colours.
+Between crossings the active half follows its own next excursion. The other
+half is unchanged. At the next crossing the recorded arrival matches the
+waiting excursion on the opposite side. Induction consumes the two finite
+crossing lists in order. A final infinite excursion stays on the same side
+as prescribed in the original walk.
+
+The joined walk uses each original departure once and each strip departure
+twice. The inserted copy has identical ordered records on both edges, so
+the construction iterates. Give each departure its original phase tag.
+Every successor has the prescribed arrival tag, by the matching lists
+at a seam. The sole transition from unmarked to periodic starts at
+$p_{E-1}$, which occurs only once because it lies outside the strip.
+Its bit disagrees with the cyclic predecessor of the marked phase.
+This proves minimality.
+The history register charges every completed ten-bit window correctly,
+even across a seam. The two increments now follow by counting departures.
+\end{proof}
+\fig{cut}{2}{Left, the first 22,874 moves of the seven-cell example in $(h,x-y)$ coordinates.
+Right, the 60 arrivals at each of $h=22$ and $26$ give the same plotted series.
+The history and phase fields are also compared.}
+
+
+\newpage
+\sect{What happens at other window lengths?}\label{cycles}
+The crossing test records nine previous bits. A second argument extracts
+information at \emph{every} fixed length from the very same finite strip.
+
+\sub{A permutation of the excursions}
+Index the crossings at each cut from 1 to $q$. Because the walk starts below
+both cuts, odd crossings go toward larger $h$ and even crossings go toward
+smaller $h$. Thus for each index $i$ there is exactly one entry into the strip
+and one exit, on opposite boundaries. The strip excursion beginning at entry $i$
+ends at exit $\pi(i)$. Record in $u_i$ all its reads at departures in the strip,
+including the read that causes the exit. The walk eventually stays outside the strip,
+so $\pi$ is a permutation. In an array of copies, exit $\pi(i)$ leads to entry
+$\pi(i)$ in the adjacent copy, unless it leads to an exterior instead.
+
+Read around each cycle of $\pi$ and concatenate its $u_i$ in order. This gives a
+cyclic word $C$, defined up to rotation. For any such word put
+\[
+ d_r(C)=\#\{0\le i<|C|: C^\infty[i,i+r)\notin\FF_r\}.
+\]
+The length counts multiplicity, even if $C$ is itself a power.
+
+\begin{thm}[Excursion formula]\label{rings}
+Under the hypotheses of Lemma~\ref{splice}, let $n$ count inserted copies.
+For every fixed $r\ge1$ and all sufficiently large $n$,
+\[
+       N_r(n+1)-N_r(n)=\sum_{\text{cycles }C}d_r(C).                          \tag{2}
+\]
+It suffices that $n+1\ge2\lceil(r-1)/(4k)\rceil$. For $r\le10$ (2) holds from $n=0$.
+\end{thm}
+\begin{proof}
+Index a departure by its copy number and its position in the original
+ordered strip log, or by its position in an exterior log. These identities
+and the local orders persist under insertion. To recover the preceding read,
+move back within the excursion or follow the paired crossing to the neighboring
+log. Each backward step passes at most one interface.
+
+Set $l=\lceil(r-1)/(4k)\rceil$. In an array of at least $2l$ strips, set aside
+$l$ strips at each end. Every remaining departure has its preceding $r-1$
+reads inside the array, since a step changes $h$ by one. Following predecessors
+gives the cyclic history from $\pi^{-1}$. Summing within such a copy gives
+the right side of (2). Counting a window at its last letter simply rotates
+the cyclic index by $r-1$.
+
+The exterior logs and the strips set aside, indexed from their nearer end,
+have unchanged histories. No backward query of length $r-1$ from these regions
+can reach the other exterior. Truncation at time zero is also unchanged.
+Only finitely many charges are nonzero, since the suffix is standard.
+Adding one copy therefore adds exactly one interior contribution.
+
+For $r\le10$ the recorded history already makes the increment constant at
+every insertion, by the last part of Lemma~\ref{splice}. It must equal the
+eventual increment.
+\end{proof}
+\lead{Why five bits suffice}
+As in the marker calculation \cite{markers}, all 16 four-bit words
+occur in $\FF_4$. The missing five-bit words are
+\texttt{00000}, \key, \texttt{01110}, \texttt{10001} and \texttt{11111}.
+In four of them the middle three turns agree. The four moves then close a
+unit square and the fifth read must differ from the first, contradicting
+the listed word. Hence $N_5$ counts exactly \key\ on every physical orbit.
+
+
+\newpage
+\sect{Exhaustion and the classification}\label{census}
+The $4\times4$ masks must meet both the bottom row and the left column.
+Inclusion--exclusion gives $2^{16}-2\cdot2^{12}+2^9=57\,856$.
+For area at most 12 the only dimensions still needed have shorter side
+one or two and longer side at least five. A spanning tree on $m$ connected
+cells of width $w$ and height $l$ has at least $w-1$ horizontal edges and
+$l-1$ vertical edges. Consequently $w+l\le m+1$. For $m\le7$, just the tight
+$3\times5$ and $5\times3$ seven-cell cases remain. Growing shapes one neighbor
+at a time independently recovers all 1,067 connected shapes, including 760
+with seven cells.
+
+\tab{lrrrrr}{
+Group & Shapes & $m(b)<256$ & Rays & Extra & Branches\\ \midrule
+$4\times4$ & 57,856 & 210,200,761 & 1,832,960 & 2,939 & 1,832,969\\
+$1\times(5\text{--}12)$ & 2,040 & 9,221,070 & 85,808 & 120 & 85,808\\
+$(5\text{--}12)\times1$ & 2,040 & 9,008,948 & 85,808 & 164 & 85,808\\
+$2\times(5\text{--}6)$ & 2,832 & 10,412,551 & 91,424 & 147 & 91,424\\
+$(5\text{--}6)\times2$ & 2,832 & 10,346,209 & 91,424 & 135 & 91,424\\
+$3\times5$ & 83 & 294,070 & 2,542 & 0 & 2,542\\
+$5\times3$ & 83 & 293,221 & 2,542 & 10 & 2,542\\ \midrule
+Total & 67,766 & 249,776,830 & 2,192,508 & 3,515 & 2,192,517}
+\note{Table 1.\enspace The near column counts active placements. Extra counts individual
+ray placements before a strip test succeeds. Branches counts the certified starting
+placements after subdivision. The last two rows require edge connectivity.}
+
+\lead{Finite calculation}
+The 251,972,862 replays in the three placement columns all pass (1).
+For each ray, try $k=1$ except on the \hx{4238} ray with $b_x-b_y=-29$
+and $b_x$ even. Split that ray into all ten residues with $k=10$.
+Try successive placements in a residue until a pair of cuts passes
+Lemma~\ref{splice}. A failed pair never disposes of a placement.
+Every branch succeeds. To certify the last crossing, bound $h$ over a
+whole future block. All later blocks shift that interval by $h(d)$ each time,
+so containment on an exterior side with no drift back is permanent.
+
+\lead{Cycle calculation}
+Across these branches 2,376,726 excursion cycles are rotations of $W^k$.
+The rest are 17 copies of a primitive word $V$ of length 116 and ten copies
+of a primitive word $G$ of length 2,752, up to rotation. They match the
+words of Ke \cite{count} and imfinn \cite{wave}, respectively.
+The following values follow from cyclic comparison.
+\tab{lrrrrrrrr}{
+$r$ & 5 & 6 & 7 & 8 & 9 & 10 & 25 & $\ge45$\\ \midrule
+$d_r(V)$ & 1 & 7 & 16 & 24 & 36 & 47 & 116 & 116\\
+$d_r(G)$ & 63 & 250 & 521 & 817 & 1,096 & 1,324 & 2,517 & 2,752}
+
+\lead{Proof of Theorem~\ref{main}}
+Each branch with only standard cycles has eventual increment zero for every
+fixed $r$ by (2). Finitely many prefixes and rays give a uniform bound per
+shape. Every other branch has positive increment at five, hence also at all
+larger lengths by extension of a missing factor. The next two sections list
+all these branches. The short-length assertion follows from $\FF_4$.
+\hfill$\square$
+
+\sub{Which ten-bit words can have unbounded multiplicity?}
+Equation (2) applies to a single missing word by charging just that word.
+Enumerate the 1,024 ten-bit strings, enforcing alternating colours on
+revisits. That is sufficient, since each first visit prescribes just one
+initial colour. Of 448 possible strings, 84 occur on the highway, leaving
+364 defect types \cite{markers}. Of these, 44 occur cyclically in both $V$ and
+$G$, two only in $V$ and 258 only in $G$. Thus exactly 304 types have
+unbounded multiplicity within the square. The other 60 remain uniformly
+bounded. The two types unique to $V$ are \texttt{0001001010} and \texttt{0100101011}.
+A minimal marker has no shorter missing subword. Of the 36 such physical
+markers of length at most ten, $V$ contains 17 and $G$ contains all 36.
+
+
+\newpage
+\sect{Seventeen patches with a common future}\label{short}
+For each row, place the mask at $b+n v$, where $b=(x,y)$ is the indicated
+anchor, $v=(-2,-2)$ and $n\ge0$. Each strip has cuts at $22,26$ and 60
+matching crossings per cut. Its two excursion cycles are $W$ and $V$ up to
+rotation. The three quantities have the exact values
+\[
+ (E,N_5,N_{10})=(e,f,d)+n(220,1,47).
+\]
+\tab{lrrr rrr}{
+Mask & Cells & $x$ & $y$ & $e$ & $f$ & $d$\\ \midrule
+\hx{1176} & 7 & $-144$ & $-117$ & 34,095 & 517 & 12,705\\
+\hx{1437} & 7 & $-143$ & $-117$ & 25,051 & 290 & 8,064\\
+\hx{1CE8} & 7 & $-147$ & $-116$ & 25,943 & 299 & 8,290\\
+\hx{1CFB} & 10 & $-147$ & $-116$ & 25,939 & 299 & 8,292\\
+\hx{453A} & 7 & $-145$ & $-116$ & 25,047 & 285 & 7,932\\
+\hx{639C} & 8 & $-145$ & $-118$ & 27,719 & 356 & 9,385\\
+\hx{6E3E} & 10 & $-141$ & $-122$ & 49,799 & 976 & 20,978\\
+\hx{738C} & 8 & $-145$ & $-118$ & 27,179 & 339 & 9,065\\
+\hx{7DEF} & 13 & $-141$ & $-120$ & 43,939 & 852 & 18,056\\
+\hx{9602} & 5 & $-141$ & $-124$ & 25,959 & 310 & 8,437\\
+\hx{9603} & 6 & $-141$ & $-124$ & 25,955 & 312 & 8,445\\
+\hx{9606} & 6 & $-141$ & $-124$ & 25,951 & 309 & 8,430\\
+\hx{96CE} & 9 & $-141$ & $-124$ & 25,947 & 309 & 8,433\\
+\hx{A3C8} & 7 & $-143$ & $-122$ & 33,359 & 498 & 12,212\\
+\hx{E8C1} & 7 & $-144$ & $-121$ & 35,995 & 599 & 13,611\\
+\hx{EFFC} & 13 & $-142$ & $-122$ & 32,339 & 504 & 11,795\\
+\hx{F273} & 10 & $-147$ & $-118$ & 25,355 & 299 & 8,094}
+\note{Table 2.\enspace The north-facing convention fixes the orientation. A mask is
+listed only once. For each shape in this table, every other active ray has
+bounded $N_r$ at each fixed $r$.}
+
+\sub{An earlier connected witness}
+The first mask has support
+\[
+ S=\{(1,0),(2,0),(0,1),(1,1),(2,1),(0,2),(0,3)\}.
+\]
+Take $b=(-42,-15)$, which is 51 translation steps earlier than its tabulated
+anchor. The direct replay gives $s=22\,880$ and $E=22\,875$. At $E-1$ the
+head is at $(-11,23)$ facing north. The $h<22$ side contains 846 black
+cells. The remaining future stays on this side, with displacement $(-2,2)$
+per period after onset. At the same cuts $22,26$ the strip contributes 220
+pre-onset reads and 47 defective ten-bit windows. The initial $N_{10}$ is
+10,308. There are 466 occurrences of \key, and each insertion contributes one.
+This proves the formula on the first page, including the earlier placements.
+
+For all 17 rows and all $n$, at their respective times $E-1$ the entire
+head state and the field restricted to $h<22$ agree with this earlier
+witness. This is a finite comparison at the 17 roots followed by strip
+insertion. Thus the future positions and headings coincide in absolute
+coordinates. The black cells beyond the cut need not coincide.
+
+
+\newpage
+\sect{A five-cell patch with ten residue classes}\label{long}
+The remaining mask, \hx{4238}, has support
+$\{(3,0),(0,1),(1,1),(1,2),(2,3)\}$. Take $b=(-146,-117)$ and
+$n=10q+j$ with $0\le j<10$. At anchor $b+n v$ we obtain
+\[
+    (E,N_5,N_{10})=(e_j,f_j,d_j)+q(6912,63,1324).
+\]
+\tab{rrrrrrrr}{
+$j$ & $e_j$ & $f_j$ & $d_j$ & $j$ & $e_j$ & $f_j$ & $d_j$\\ \midrule
+0 & 142,388 & 3,060 & 61,814 & 5 & 143,616 & 2,998 & 61,079\\
+1 & 125,481 & 2,599 & 52,277 & 6 & 137,776 & 2,861 & 58,322\\
+2 & 141,339 & 3,024 & 61,029 & 7 & 149,312 & 3,183 & 64,484\\
+3 & 128,776 & 2,637 & 53,682 & 8 & 138,972 & 2,873 & 58,188\\
+4 & 125,320 & 2,532 & 51,532 & 9 & 180,588 & 3,992 & 81,873}
+\note{Table 3.\enspace Values at the first ten anchors. The residue $j=7$ needs one separate replay before the repeating strip is certified.}
+
+\fig{residues}{3}{Exact values at the first 60 translations. Points on a line
+are ten translations apart. The highlighted residue $j=9$ eventually determines
+the onset and every defect maximum of length at least five.}
+\sub{Why the stride is ten}
+Each certificate uses the cuts 65 and 105, with 145 matching crossings on
+each. Four excursion cycles carry rotations of $W^{10}$, two in each direction,
+and the fifth carries $G$. All strip departures precede $E$.
+Hence $4\cdot1040+2752=6912$ reads are added per copy.
+The periodic suffix stays beyond the upper cut. For $j=7$ the suffix
+at $n=7$ obstructs this choice of strip. A direct check handles that
+placement. At $n=17$ the three values are $(156\,224,3246,65\,808)$
+and the same strip works forever.
+
+Suppose a positive shift $p$ eventually adds a constant $a$ to $E$.
+Application of the shift ten times gives $10a=6912p$. Thus $5\mid p$.
+If $p$ is an odd multiple of five, subtract whole ten-step increments
+to get the necessary difference $e_5-e_0=3456$. The actual difference
+is 1228, repeated every ten translations. The same argument for
+$N_{10}$ requires $d_5-d_0=662$ but gives $-735$. For $N_5$, $10a=63p$
+already forces $10\mid p$. Therefore ten is the least possible positive
+eventual constant-increment stride in all three cases.
+
+
+\newpage
+\sect{What a repeated strip leaves behind}\label{ink}
+The short families have a stronger invariant than the agreement of their
+numerical increments. They leave the same small black pattern in each strip,
+at exactly specified absolute positions.
+
+\begin{prop}[Stationary pattern]\label{frozen}
+For every row of Table 2 and every $n\ge0$, consider the $n+1$ strips
+\[
+        22+4i\le h<26+4i,\qquad 0\le i\le n .
+\]
+Up to time $E-1$ the ordered list of reads in each strip is the same
+220-event list translated by $iv$, including the incoming heading, the
+previous nine colours and the current colour. Within each strip exactly
+47 length-ten defects end. From time $E-1$ onward, the black sites of each
+strip are permanently the same 24-site set translated by $iv$.
+\end{prop}
+\begin{proof}
+Project the read log of each Table 2 root onto $h<26$ using the steps
+strictly before $E-1$. The finite lists agree with the corresponding
+projection of the earlier seven-cell example. They have 11,604 events,
+of which 11,384 occur below 22. Filtering gives the claimed event list.
+In the insertion proof the projection onto the first strip is unchanged.
+The log on $h\ge26$ is the previous log on $h\ge22$ translated by $v$.
+Induction gives every strip, including the original one.
+
+At time $E-1$ the common black set below 26 has 870 sites, of which 846
+lie below 22. The difference has 24 sites. The initial strip is white,
+so its terminal black sites can also be recovered by taking visit parities
+in the 220-event list. The future stays below 22, leaving all copies fixed.
+\end{proof}
+\fig{frozen}{4}{Six copies from mask \hx{1176} with $n=5$ in Table 2.
+In panel A the horizontal coordinate is $h$. Alternating colours distinguish
+copies of the same black pattern. Grey sites are white. Panel B counts
+departures, ten-bit defects ending there and black sites after the last visit.}
+
+\lead{A direct description}
+In copy zero the possible transverse coordinates $x-y$ of the frozen
+black sites, listed in increasing $h$ from 22 through 25, are
+\[
+\begin{array}{rl}
+22 & -34,-30,-28,-24,-22,-18\\
+23 & -33,-31,-29,-25,-23\\
+24 & -34,-32,-30,-26,-24,-22,-20,-18\\
+25 & -31,-29,-27,-23,-19 .
+\end{array}
+\]
+
+
+\newpage
+\sect{Exact worst cases at large distances}\label{extreme}
+For the $4\times4$ square, let $H(R)$ and $F_r(R)$ maximize $E$ and $N_r$
+over normalized shapes and anchors with $\|b\|_\infty\le R$, where $R$ is
+a nonnegative integer. The radius refers to the lower left corner of the
+tight bounding box. Set $q(R)=\lfloor(R-164)/20\rfloor$.
+
+\begin{thm}[Eventual maxima]\label{max}
+Both thresholds below are sharp. In their respective ranges
+the maximizing placement is unique.
+\[
+\begin{aligned}
+ H(R)&=180\,588+6912q(R) &&(R\ge864),\\
+ F_{10}(R)&=81\,873+1324q(R) &&(R\ge1564).
+\end{aligned}
+\]
+For each fixed $r\ge5$, $F_r(R+20)-F_r(R)=d_r(G)$ for all sufficiently
+large $R$. In particular $F_r(R)=d_r(G)R/20+O_r(1)$.
+\end{thm}
+
+\begin{proof}
+Every branch root lies in the negative quadrant. Its successive radii
+are $t+2kn$ where $t$ is its initial radius. On each step-one branch with
+increment $A$, $E\le AR/2+C_A$, with $C_A$ the largest $E(0)-At/2$ in
+that class. The square data give the following bounds.
+\tab{rrr@{\hspace{1cm}}rrr}{
+$A$ & Branches & $C_A$ & $A$ & Branches & $C_A$\\ \midrule
+104 & 1,740,216 & 259,958 & 416 & 410 & 218,424\\
+208 & 84,866 & 165,336 & 520 & 14 & 157,772\\
+220 & 17 & 34,289 & 624 & 1 & 130,476\\
+312 & 7,435 & 281,042 & & &}
+At $864\le R\le883$ every displayed bound is strictly below 422,508.
+The largest $E$ over the finite list of replays in this square is 320,197.
+On increasing $R$ by 20 each displayed bound increases by at most 6,240.
+The residue $j=9$ of Table 3 has initial radius 164 and leads all others,
+even allowing them one extra increment, since $149\,312+6912<180\,588$. At $R=863$ the
+\hx{8FB5} branch, from $(-143,-120)$ with $A=312$, attains 415,670.
+The proposed formula gives only 415,596 there.
+
+The maximum of $N_{10}$ over the finite replays is 173,750, attained
+at \hx{B2F3} at $(-92,-75)$. The 17 short branches obey $N_{10}\le47R/2+17\,664.5$.
+At $164\le R\le183$ this is below 81,873, and its increase per 20 is 470.
+The residue $j=9$ wins since $64\,484+1324<81\,873$. It first exceeds
+the finite maximum at radius $164+20\lceil(\text{173750}-81\,873)/1324\rceil=1564$.
+At radii 1563 and 1564 the long branch gives 173,229 and 174,553.
+The finite witness is available at both.
+
+Finally $d_r(G)>10d_r(V)$ for $r=5,\ldots,9$ by the table in Section~\ref{census},
+and $d_r(G)\ge1324>10\cdot116$ for $r\ge10$. Each of the ten long branches
+eventually gains $d_r(G)$ per 20 radius units by (2). All other branches
+gain strictly less. For each residue of $R$ modulo 20 we take the maximum
+of finitely many eventually affine functions. The largest slope eventually
+prevails.
+\end{proof}
+\fig{thresholds}{5}{The red staircase is the residue $j=9$ of \hx{4238}.
+Teal is the best value outside its ray. Dots mark the radii from which the
+staircase stays ahead. The left panel illustrates the final reversal at $R=863$.}
+
+
+\newpage
+\sect{One placement maximizing every length}\label{simultaneous}
+Write $X_{j,t}$ for the placement in Section~\ref{long} at $n=10t+j$.
+Let $I_j(r)=N_r(X_{j,0})$, $g_r=d_r(G)$ and $z_+=\max(z,0)$.
+The 100 rows of \texttt{data/long-law.csv} give $I_j(r)$ and $g_r$ through length 104,
+starting at five.
+
+\begin{thm}[Common maximizer]\label{sharp}
+For every integer $R\ge1664$, put $q=q(R)$. The unique maximizer of $E$ and of
+each $N_r$, $r\ge5$, is \hx{4238} at $(-164-20q,-135-20q)$. This threshold is sharp.
+The maximum of $N_r$ is
+\[
+ F_r(R)=L_r(q)=
+ \begin{cases}
+ I_9(r)+g_r q,&5\le r<104,\\
+ H(R)-\displaystyle\sum_{a\in\{6165,6925,6941,7501\}}(1040q+a-r+1)_+,& r\ge104 .
+ \end{cases}                                                               \tag{3}
+\]
+The first length for which $F_r(R)=H(R)$ is $1040q+7502$.
+\end{thm}
+
+\begingroup\fontsize{10.45}{12.65}\selectfont
+\sub{From excursions to contiguous words}
+Start each cycle at its least entry ordinal (Section~\ref{tree}) and expand it into
+$l$ individual departures. Let $s_i$ be the
+net change of strip index before departure $i$, starting at $s_0=0$, and
+$\epsilon=s_l$ the change after one turn. We have $|\epsilon|=1$. Thus the labels
+$(\epsilon z+s_i,i)$, ordered by $z\in\ZZ$ and then $0\le i<l$,
+visit every pair of a copy and an event once in successor order in a
+doubly infinite array.
+
+In $M$ copies numbered $0,\ldots,M-1$, the complete turns form one interval
+of $(M-D)_+$ turns, where $D=\max_{i<l}s_i-\min_{i<l}s_i$. Their events are
+consecutive in the walk. Phase status is constant around the cycle because
+the one switch occurs outside the strip. On the long branches $D=1$ for
+all five cycles. For $M\ge2$ the two partially retained turns keep the
+events with the higher offset at one edge and the lower at the other.
+Contract each complete run to a vertex. The partial turns, the attachments
+by crossing ordinal and both exterior logs are now fixed. Increasing $M$
+by one inserts a turn in each run, leaving all gap words unchanged.
+
+\sub{Four growing matches}
+All 104 phases of $W$ are distinguished by 20 letters. A match of at least
+20 letters thus extends uniquely to a maximal match. Two distinct maximal
+matches overlap in at most 19 letters. A finite match cannot extend 20
+letters into the periodic suffix. Its phase would then force agreement at
+the last mismatch. Every matching start before $E$ belongs to exactly one
+finite match for $r\ge20$, and every contained length-$r$ window in such a
+match starts before $E$. Hence, with $\mathcal L$ listing the finite lengths,
+\[
+              N_r=E-\sum_{l\in\mathcal L}(l-r+1)_+\qquad(r\ge20).
+\]
+
+On $X_{j,t}$ the lengths at least 104 are $5229,5989,6005,6565$ each increased
+by $104(10t+j)$, and also 241 if $j=2$. For $0\le t\le6$ this and
+$N_r=I_j(r)+t g_r$ for $5\le r\le104$ are checked by \texttt{tools/longlaw.py}.
+At $t=5$ each standard run lies in a different long match and every run has
+at least four complete turns. Insert a turn inside each run with a full turn
+on both sides. Each standard match grows by 1040 with the same boundary
+mismatches. No length-104 match can reach the insertion inside $G$, since
+every 45-letter factor there is missing. For $r\le104$ all old starts keep their
+windows, and the inserted starts contribute $g_r$. Induction gives both
+claims at every $t$. See \texttt{LONGWINDOWS.md} for details.
+
+\lead{Computing a single instance}
+A repeated entry ordinal within the array identifies a cycle. Skip whole turns
+until the next one would reach an exterior. Each resulting word power can be
+processed by repeated squaring. With 19 letters of right context, a 20-letter
+lookup gives a phase or a missing symbol at each start. A run of $m$
+consecutive phases gives a match of length $m+19$. At each join at most
+two boundary runs merge. See \texttt{QUERY.md} for the algorithm.
+\par\endgroup
+
+
+\newpage
+\sect{Why the last reversal is at radius 1,664}\label{exclude}
+\begingroup\fontsize{10.45}{12.65}\selectfont
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+The last section gives (3) at $X_{9,q}$. Within a residue, each count grows
+strictly with $t$, even for $r\ge104$ since the four losses can grow by at
+most 4160 in total. For $j<9$ we can allow $t=q+1$. Through length 104 the
+least $I_9(r)-I_j(r)-g_r$ is 746. For longer windows, $X_{9,q}$ has an onset
+advantage of at least 24,364 and every subtracted term is at least as large
+on the rival. This proves strict dominance on the long ray.
+
+\lead{Lengths 5 to 10}
+Let $P_r$ be the maximum over the finite square replays. It occurs at
+\hx{0CA3} at $(20,-5)$ for length five and at \hx{B2F3} at $(-92,-75)$
+otherwise. The last row gives the first radius with $L_r(q)>P_r$.
+\tab{lrrrrrr}{
+$r$ & 5 & 6 & 7 & 8 & 9 & 10\\ \midrule
+$P_r$ & 8,630 & 34,715 & 67,408 & 109,416 & 145,469 & 173,750\\
+$I_9(r)$ & 3,992 & 16,214 & 31,785 & 51,515 & 68,447 & 81,873\\
+Radius & 1,644 & 1,664 & 1,544 & 1,584 & 1,584 & 1,564}
+Ordinary branches, those with only standard cycles, have constant counts here.
+Short branches have $N_r\le B_r+d_r(V)R/2$, where $B_5=976$ and $B_r=20\,978$
+otherwise. At $R=1683$ each bound is below $P_r$ and gains less than $g_r$
+per 20. Both finite witnesses are available from radius 92. Thus for $R\ge92$,
+\[
+ F_r(R)=\max\{P_r,I_9(r)+g_r q\},\qquad 5\le r\le10.
+\]
+If $q<0$ the second term is below $P_r$ and all available long residues
+are also below $P_r$. At $R=1663$ the unique onset maximizer has
+$N_6=34\,714$, losing by one. At $R=1664$ its successor has $N_6=34\,964$.
+
+\lead{Bounds from standard cycles}
+A 104-step cycle on a step-one branch changes $h$ by $\pm4$, so its span
+is at most 54 and $D\le\lceil54/4\rceil=14$. With $n$ insertions, each such
+cycle gives at least $(n-14)_+$ consecutive periods. Only the last $r-1$ starts
+in each run can be defective. An ordinary branch has $p=A/104\le6$ pre-onset
+cycles. A short one has one such standard cycle and $116n$ other added starts. Thus
+\[
+ N_r\le E(0)+p(1456+r)\ \text{(ordinary)},\qquad
+ N_r\le49\,799+1456+58R+r\ \text{(short)}.
+\]
+
+\lead{Lengths 11 to 103}
+At $q=75$, $L_{11}=206\,038$ and $L_{22}=324\,017$.
+The short bound at $R=1683,r=103$ is below $L_{11}$ and gains 1160 per 20,
+less than 1509. All finite cases have $E\le320\,197$. Ordinary roots have
+$E(0)\le303\,350$, so the ordinary bound is at most 312,704.
+This suffices from 22 on.
+
+For $11\le r\le21$, (2) gives zero increment on ordinary branches from
+$n=9$, since $2\lceil20/4\rceil=10$. If $E(0)<190\,000$, use
+$N_r\le190\,000+9\cdot624=195\,616$. To cover larger onsets, select all
+270 masks whose finite maxima reach 190,000. Replaying 983,652 near and
+136 extra cases finds respectively 801 and 11 reaching the cutoff.
+There are also 31 ordinary roots at or above it. Check $n=0,\ldots,9$ for
+each. A prefix trie gives the longest legal prefix up to 21 at each start.
+At every length the largest screened value is at least 9,260 below $L_r(75)$.
+
+\lead{Lengths at least 104}
+Finite onsets and the short bound $49\,799+110R$ are below $L_{104}$.
+For $p\le4$ use $E(0)\le320\,197$, and for $p=5,6$ use 195,472 and 174,156.
+Subtract the ordinary bound from (3) on $[104,1040q+7502]$. The difference
+is concave in $r$. At $q=75$ the endpoint gaps are as follows.
+\tab{lrrrrrr}{
+$p$ & 1 & 2 & 3 & 4 & 5 & 6\\ \midrule
+$r=104$ & 38,111 & 36,551 & 34,991 & 33,431 & 156,596 & 176,352\\
+$r=85\,502$ & 291,833 & 204,875 & 117,917 & 30,959 & 68,726 & 3,084}
+The gaps gain 2752 and $6912-1040p>0$ per unit of $q$. Beyond this interval,
+(3) has reached $H(R)$ and strict onset dominance suffices. For the finite
+inequalities and their witnesses see \texttt{SHARP.md}.
+\end{proof}
+\endgroup
+
+
+\newpage
+\sect{When the window grows with distance}\label{joint}
+The fixed-length result admits a uniform version. It explains why the
+coefficient for long windows does not approach the onset coefficient.
+
+\begin{thm}[Joint scaling]\label{uniform}
+For all integers $r\ge5$ and $R\ge1$, with a remainder bounded independently
+of both parameters,
+\[
+ \boxed{\displaystyle F_r(R)=\frac{d_r(G)}{20}R+4\min\{r,52R\}+O(1).}       \tag{4}
+\]
+In particular if $r/R\to\lambda>0$ as $R\to\infty$, the limit of $F_r(R)/R$
+is $137.6+4\min\{\lambda,52\}$.
+\end{thm}
+\begin{proof}
+Let $R\ge1664$. For $r\ge104$ the long-window part of (3) becomes
+\[
+ F_r(R)=153\,052+2752q+
+ \sum_{a\in\{6165,6925,6941,7501\}}\min\{r,1040q+a+1\}.
+\]
+Here $q=R/20+O(1)$. Each minimum differs from $\min\{r,52R\}$ by a bounded
+amount since truncation at $r$ cannot increase a difference. Also
+$d_r(G)=2752$ throughout this range. There are only finitely many smaller
+lengths, so the first line of (3) gives (4) for them as well. For the
+remaining radii use $F_r(R)\le H(1664)$ and the boundedness of the other
+terms. This proves the uniform estimate. At a positive limiting ratio,
+$r$ eventually exceeds 104, giving the stated limit.
+\end{proof}
+
+\sub{Where the slopes come from}
+A step of 20 in the available radius adds 2,752 letters of $G$ and four
+standard stretches of 1,040 letters each. At a fixed large window length,
+each stretch has a bounded number of bad starts near its end. As the
+window grows, an increasing part of each stretch can see the next disruption.
+Once the window exceeds even the longest match, every pre-onset start
+contributes. The four distinct endpoints in (3) merge at the same limiting
+ratio $1040/20=52$.
+
+\sub{Order of limits}
+One further consequence concerns worst cases. For $r\ge E+104$ every window
+starting before $E$ contains the unequal reads at $E-1$ and $E+103$, so
+$N_r=E$ on that orbit. Consequently $F_r(R)=H(R)$ once $r\ge H(R)+104$.
+By Theorems~\ref{max} and \ref{uniform}, the two orders give different limits.
+\[
+ \lim_{r\to\infty}\lim_{R\to\infty}\frac{F_r(R)}R=\frac{2752}{20},\qquad
+ \lim_{R\to\infty}\lim_{r\to\infty}\frac{F_r(R)}R=\frac{6912}{20}.
+\]
+
+\fig{scaling}{6}{Limits of $F_r(R)/R$. With $r$ fixed, the limit saturates at 137.6
+from $r=45$ onward. At a positive limiting ratio, four standard stretches
+also contribute and the curve levels off at 345.6.}
+
+
+\newpage
+\sect{Random placement and rare long delays}\label{random}
+Uniformly choose one of the $M=57\,856$ normalized square shapes, then choose
+its anchor independently and uniformly from $[-R,R]^2\cap\ZZ^2$.
+This sampling gives every translated shape class the same weight.
+Let $C_R$ be the event of reading any of the initially black cells.
+
+\begin{prop}\label{density}
+Let $K=1\,832\,960$ be the number of active rays before subdivision.
+List their effective onset increments $a_i$ using the seven step-one classes in
+Section~\ref{extreme} and one additional value $6912/10$.
+Then
+\[
+ \Prob(C_R)=\frac{K}{8MR}+O(R^{-2})=\frac{895}{226R}+O(R^{-2}).
+\]
+The onset $E$ converges in probability to 9977, while
+\[
+\begin{aligned}
+ \lim_{R\to\infty}\Exp E
+    &=9977+\frac{\sum_i a_i}{32M}
+      =\frac{23\,340\,593\,989}{2\,314\,240}\simeq10\,085.64,\\
+ \lim_{R\to\infty}\frac{\operatorname{Var} E}{R}
+    &=\frac{\sum_i a_i^2}{96M}
+      =\frac{36\,396\,875\,021}{8\,678\,400}\simeq4193.96 .
+\end{aligned}
+\]
+\end{prop}
+\begin{proof}
+Each active ray contributes $R/2+O(1)$ anchors. On it the onset at
+index $n$ is $a_i n+O(1)$, including the bounded oscillation among the
+ten residues of the single subdivided ray. Inactive placements give exactly
+the blank sequence. Summing the number of active placements and dividing
+by $M(2R+1)^2$ gives the first claim and convergence in probability.
+For each integer $p\ge1$, summing powers gives
+\[
+ \Exp[(E-9977)^p]=
+  \frac{\sum_i a_i^p}{M(p+1)2^{p+3}}\,R^{p-1}+O_p(R^{p-2}).
+\]
+The finitely many extra terms have total weight $O(R^{-2})$. Use $p=1,2$
+and subtract the square of the bounded first moment for the variance.
+\end{proof}
+\sub{The conditional law}
+Let $\tau$ be the first contact time. On each ray, for all sufficiently
+large indices, $\tau=104n+O(1)$. Indeed a finite patch has finitely many
+possible contact phases in the blank tile, and advancing a deep anchor by
+$v$ advances each matching time by 104. Their minimum does the same.
+
+Given $C_R$, the ray index tends to a uniform choice $I$ from the $K$
+active rays. On each ray $2n/R$ tends in law to a uniform variable $U$ on
+$[0,1]$, independent of $I$. Consequently
+\[
+   (\tau/R,E/R,(E-\tau)/R)\mid C_R
+     \ \Longrightarrow\
+   (52U,\ a_I U/2,\ (a_I-104)U/2).
+\]
+Most placements never affect the ant. A fraction of order $1/R$ produces
+delays of order $R$, accounting for the gap between the typical onset and
+its limiting mean.
+
+\sub{Random defect counts}
+For fixed $r\ge5$ write $N_r^0$ for the blank count. Replace $a_i$ in the first
+moment calculation by the eventual increment of $N_r$ per ray index.
+Only 17 short rays and the one subdivided ray have a nonzero increment.
+Using (2) gives
+\[
+ \lim_{R\to\infty}\Exp N_r
+ =N_r^0+\frac{17d_r(V)+d_r(G)/10}{32M}.
+\]
+For length five the excess above 199 is about $1.26\cdot10^{-5}$. For length
+ten the excess above 4542 is about $5.03\cdot10^{-4}$. Thus even the limiting
+mean is close to the blank count in these two examples, despite the linear
+growth of the maximum.
+
+
+\newpage
+\input{tr-order}
+\input{tr-budget}
+\input{tr-envelope}
+\input{tr-joint}
+\input{tr-inverse}
+\input{tr-exact}
+\input{tr-extension}
+\newpage
+\sect{Verification and scope}\label{audit}
+\lead{Finite coverage}
+The accompanying \texttt{census.cpp} writes one summary per mask and one
+row per branch. A replay aborts on a read outside $[-1024,1023]^2$ or if no
+certificate has been found in 600,000 updates. The cut search also has a finite
+guard. Exhausting a guard cannot certify a case. All reported cases completed
+with zero unresolved placements. The replay total, counting $s+104$ per
+placement and excluding crossing reconstructions, is 4,056,474,277,912.
+
+The independent \texttt{counts/verify.py} uses blank-visit parity and
+inclusion--exclusion. Its incidence lists agree coordinate by coordinate with
+the direct enumeration. The second dynamics implementation in
+\texttt{audit/check.cpp} starts at blank first-contact snapshots.
+It checks all branch records. All direct cases are recomputed and compared
+by mask counts, total steps, extrema and witnesses. All 29 units passed.
+The square's maxima at lengths five through ten are also checked per mask in
+\texttt{audit/window-check.cpp}. The program \texttt{cycles.cpp} forms the permutation explicitly. The supplements give
+the checks for (3), including \texttt{peaks.cpp} and \texttt{tools/sharp.py}.
+The standalone \texttt{tools/placement.py} evaluates a single arbitrary translation
+using finite replay and powers of excursion words, without any census tables.
+
+\lead{Checks against smaller cases}
+The $3\times3$ subfamily reproduces 400 shapes, 11,168 rays and the maximum
+$N_{10}=124\,042$ of \cite{blaum}. For the six oriented connected triominoes,
+18,333 near placements and 152 rays give maximum $N_{10}=50\,522$, attained
+by mask \hx{0031} at $(11,-11)$. Every ray there has zero defect increment.
+
+\lead{Formal scope}
+The Lean 4 sources prove the blank orbit's least onset and period,
+the infinite short and long families, the seven-cell construction, the five-bit
+identity, the stationary patterns and the exact stride tests. The congruence and pumping arguments are
+parametric. Closed finite checks use \texttt{native\_decide}, which adds trust
+in compiled evaluation. \texttt{formal/Audit.lean} prints dependencies.
+A second development now proves the exhaustion and all of
+Theorem~\ref{main} in Lean. The next page distinguishes that result
+from the other comparisons in this paper.
+
+\lead{Status}
+OpenAI Codex assisted with mathematical exploration, software, formal proofs,
+verification and drafting. The independent implementations share the problem
+specification and were developed within the same research session. This draft
+has not undergone external peer review.
+
+\input{tr-audit}
+\newpage
+\sub{References}
+\begingroup\small
+\renewcommand{\refname}{}
+\makeatletter\renewcommand{\section}{\@ifstar{\discardtitle}{\discardtitle}}\makeatother
+\newcommand{\discardtitle}[1]{}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{gmg} A. Gajardo, A. Moreira and E. Goles.
+\href{https://doi.org/10.1016/S0166-218X(00)00334-6}{Complexity of Langton's ant}.
+\emph{Discrete Applied Mathematics} 117 (2002), 41--50.
+\bibitem{one} H. Ke.
+\href{https://doi.org/10.5281/zenodo.23844645}{Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof}.
+Zenodo, version 0.2.2, 2026.
+\bibitem{two} imfinn. \href{\imurl/paper/TWO_BLACK_CELLS_REVISED.md}{Every Langton's ant
+start with at most two black cells reaches a translating period-104 highway}.
+Revision 5 and \href{\imurl/exact_two_black/ExactTwoBlack.lean}{exact-word supplement}, 2026.
+\bibitem{blaum} R. Blaumueller.
+\href{https://doi.org/10.5281/zenodo.24661988}{Highway attraction and remote perturbations for Langton's ant}.
+Research preprint dated 28 November 2026, Theorems 1.1 and 9.1.
+\bibitem{box} oliverboersma. \href{\olurl/lean/README.md}{Langton's ant, $4\times4$ sweep}.
+Lean project, revision \texttt{5294c4b}, 2026.
+\bibitem{mass} H. Ke.
+\href{https://doi.org/10.5281/zenodo.23844669}{Local Factor Rigidity and Mass--Defect Bounds for Langton's Ant}.
+Zenodo, version 0.1.2, 2026.
+\bibitem{count} H. Ke.
+\href{https://doi.org/10.5281/zenodo.23844674}{Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant}.
+Zenodo, version 0.2.1, 2026, Theorem 5.1.
+\bibitem{wave} imfinn.
+\href{\imurl/positive_speed/WAVE.md}{A long detour from three black cells}.
+See also \href{\imurl/positive_speed/Langton/WaveCut.lean}{the strip proof}.
+Revision \texttt{55d4e6d}, 2026.
+\bibitem{markers} imfinn. \href{\imurl/positive_speed/MARKERS.md}{A 36-word test for
+Langton's ant}. Marker dictionary and physical-word enumeration, revision
+\texttt{55d4e6d}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

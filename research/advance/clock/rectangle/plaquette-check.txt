@@ -1,0 +1,4 @@
+Signed period [-5, 5, 5, -5] after paired free spins [0, 0, 0, 0] single gains 4
+Two-arm geometries 42 retained triple occurrences 17852
+Exact rational parameter pairs 224 symbol comparisons 1344
+PASS

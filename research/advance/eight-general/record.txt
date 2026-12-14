@@ -1,0 +1,2 @@
+cap 8 nodes 5499373481 top 545 closed 10903
+max entry 229 max dead 432 max wing 422

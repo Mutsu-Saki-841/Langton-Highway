@@ -1,0 +1,5 @@
+T(0) 5..10 630 2561 4995 8102 10741 12781
+Remainder after subtracting the 5-letter gap
+minimum through r=6..44 5130
+r >= 45, guaranteed intercept and slope 27458 1500
+PASS

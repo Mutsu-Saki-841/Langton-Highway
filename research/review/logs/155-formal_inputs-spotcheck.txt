@@ -1,0 +1,7 @@
+connected <=6         307 shapes     1,054,012 direct      8,742 rays
+connected =7          760 shapes     2,716,587 direct     22,844 rays
+square             57,856 shapes   215,079,866 direct  1,832,960 rays
+union              67,766 shapes   255,403,993 direct  2,192,508 rays
+18 distinct roots and 18 further placements passed onset, N5, N10 and infinite-tail checks.
+Connected witness passed the 22880-step ledger, the paid window and both 60-entry logs.
+PASS  Geometry and witnesses only. Run check.py for the exclusion proofs.

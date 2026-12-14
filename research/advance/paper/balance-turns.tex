@@ -1,0 +1,58 @@
+\section{Why fifteen is exceptional}\label{b:turns}
+
+We retain $(u,v)=(x-y,x+y)$ and $U=W[16:]W[:16]$. The 250-letter word $P$ makes a half-turn with displacement $(18,20)$ and read box $[-2,27]\times[-4,24]$. The geometry changes the kind of exclusion needed.
+
+\subsection{Every fixed local test admits excessive scores}
+
+In $U^j P U^j$, the two straight portions have vertical ranges $[-1,9]$ and $[11,21]$. Taking the origin at the beginning of $P$, at most six copies nearest $P$ on either side can touch its box. Replaying $U^6 P U^6$ proves that arbitrarily long single reversals are physical. The deficit is 1322 and there are 82 bad fifteen-letter starts, unchanged by extending the straight runs.
+
+Given $s$, choose $104j>s+624$. Every subword of $(P U^j)^m$ of length at most $s$ meets at most one half-turn and is therefore physical. Its enclosing record has $D=1322m$ and $N_{15}\le82m$. Consequently $\bloc_{15}(a)$ is infinite below $1322/82=661/41$. This completes the divergence claim of Theorem~\ref{b:middle} for the local test.
+
+\subsection{A regular exclusion for genuine records}
+
+Define the two sets
+\[
+ \mathcal L=\{P[84:],X[41:]\},\qquad
+ \mathcal R=\{P[:171],Y[:193]\}
+\]
+using the words in the appendix. Here $X,Y$ are separate from the shorter witnesses used in Section~\ref{b:cert}.
+
+\begin{lem}\label{b:forbid}
+No physical word contains a factor
+\[
+ L U^i P U^j R,\qquad L\in\mathcal L,\quad R\in\mathcal R,\quad i,j\ge0 .
+\]
+\end{lem}
+\begin{proof}
+Put $F_h=U^h P U^h$. Since the turn is a half-turn, every $F_h$ has exactly the endpoint and heading of $P$. Its entire path of reads stays in $u\ge-2$. Indeed the outgoing copies have this lower bound, the turn begins at $4h$, and on the return the smallest possible horizontal coordinate in the last copy is $18+4-8=14$.
+
+If $1\le i\le j$, exclude the prefix $L F_i$. If $i>j$, exclude the suffix $U F_j R$. For $i=0$ the words $L P U$ and $L P R$ fail direct replay. For the two families, replay excludes the required cases $h<10$. For $h=10$ we give specific collisions in Table~\ref{b:collision}. Each pair of visits lies on opposite sides of the middle $P$. In the frame of the start of $F_{10}$, all four collision sites have $u\le18$. For every $h\ge10$ replace the middle $P$ by $F_{h-10}$. This preserves the entire exterior path with its proposed readings. All new intermediate reads have $u\ge40-2=38$. The two equal readings at the collision site remain consecutive visits.
+\end{proof}
+
+\begin{table}[htbp]\centering
+\caption{Two visits of the same color. Indices are relative to the beginning of each listed word. Coordinates are in the frame of $F_{10}$.}
+\label{b:collision}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Record&First&Second&Color&$u$\\\midrule
+$P[84:]F_{10}$&0&2328&0&18\\
+$X[41:]F_{10}$&0&2332&0&18\\
+$UF_{10}P[:171]$&76&2604&1&0\\
+$UF_{10}Y[:193]$&82&2626&1&$-4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Closing the interval of slopes}
+
+Use the graph of Section~\ref{b:cert}, now with 2381 replayed obstructions of maximum length 625. Also mark suffixes from $\mathcal L$. At each mark start a possible match for $U^* P U^* \mathcal R$. Before the middle $P$, retain all partial matches of $U$ or $P$ and reset the current partial match on finishing a $U$. A completed $P$ switches the match to a second stage, now looking for $U$ or a member of $\mathcal R$. Completing such a member rejects the word by Lemma~\ref{b:forbid}. Retain all active partial matches, including fresh ones at later marks. The finite set of partial matches serves as a state in the product with the obstruction graph.
+
+At slope $693/43$ the reachable product has 280,976 states and 454,756 edges. The integer inequalities \eqref{b:dual} give
+\begin{equation}
+ 43D-693N_{15}\le14723 .
+\end{equation}
+The physical word $XU^3Y$ has length 809, $D=2921$ and $N_{15}=160$. It attains equality. At $a=661/41$ it ties the pair $(78,1599)$, since
+\[
+ 2921-160\cdot661/41=1599-78\cdot661/41=14001/41.
+\]
+Interpolating the two upper inequalities yields the line of this same witness throughout $[693/43,661/41]$. This proves the strict gap claimed in Theorem~\ref{b:gap}. In particular the sequence of local suprema can be identically infinite even though every inconsistent individual word eventually fails a sufficiently long local test.

@@ -1,0 +1,195 @@
+\input{article}
+\newcommand{\ShortTitle}{Escape times and clock ranges}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Escape times and the limits of fixed clocks for Langton's ant}}
+\begin{document}
+\topmatter{Escape times and the limits of fixed clocks\\for Langton's ant}{%
+Start the ordinary two-colour ant anywhere inside a square of
+$n$ by $n$ sites, with any heading and any colouring. Including
+the exit move, the ant leaves within $18\alpha^n$ updates, where
+$\alpha=(3+\sqrt{17})/4$. For a strip of fixed height $H$
+and length $N$ we obtain $O_H(N^{1+\lfloor(H+2)/4\rfloor})$.
+For any fixed $a,b>1$ satisfying $(a-1)(b-1)(a+b+3)=4$ we
+obtain $O_{a,b}(a^{N/2}b^{H/2})$ on rectangles. An exact
+finite certificate works on this whole curve.
+At each fixed aspect ratio, minimizing this last exponential
+rate gives the least possible rate of the range of a fixed
+additive clock whose correction is bounded at each site.
+The obstruction persists for several classes of nonlinear
+colour interactions. It concerns the proof method and leaves
+the growth rate of the actual worst-case exit time open.}
+\noindent{\small\textbf{Keywords.} Langton's ant, first exit, cellular automata, weighted sums, finite certificates.}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+
+\section{The questions and the scope of the answers}\label{ee:intro}
+
+On $\ZZ^2$ an ant turns right on white and left on black,
+inverts the colour it has read, and moves one lattice step in
+its new heading. The first incoming heading is part of the
+initial state. Write $S(N,H)$ for the maximum number of reads
+before leaving $[0,N-1]\times[0,H-1]$. The initial position
+can be any site of the rectangle, the heading any cardinal
+direction and the colouring any assignment of the two colours.
+Our convention counts the update that first steps outside.
+Equivalently the estimates bound the number of consecutive reads
+confined to the rectangle in any orbit. No assumption of finite
+initial support or eventual highway motion enters an upper bound.
+
+\begin{thm}[Residence times]\label{ee:residence}
+For arbitrary initial data as above the following estimates hold.
+\begin{enumerate}
+\item For $\alpha=(3+\sqrt{17})/4=1.7807764064\ldots$,
+\[
+ S(n,n)\le18\alpha^n,\qquad
+ \limsup_{n\to\infty}\frac{S(n,n)}{\alpha^n}
+     \le\frac{6\alpha}{(\alpha-1)^2}<17.53.
+\]
+There is also a proof by hand with $5400$ in place of $18$ in
+the first inequality.
+\item For each fixed height $H$,
+$S(N,H)=O_H(N^{1+\lfloor(H+2)/4\rfloor})$.
+\item Let $a,b>1$ satisfy $(a-1)(b-1)(a+b+3)=4$. In a
+nonempty finite set $D$ the length of every segment of
+consecutive reads is at most
+\[
+ C_{a,b}\sqrt{\bigg(\sum_{(x,y)\in D} a^x b^y\bigg)
+                   \bigg(\sum_{(x,y)\in D}a^{-x} b^{-y}\bigg)}.
+\]
+Thus $S(N,H)=O_{a,b}(a^{(N-1)/2}b^{(H-1)/2})$, with no extra
+factor growing with the dimensions. One may interchange the
+axes and choose their signs independently.
+\end{enumerate}
+\end{thm}
+
+\lead{Previous estimates}
+Ke's integer clock~\cite[Theorems 1.1 and 2.1]{keclock}
+gives a square bound with leading term $(13/6)3^n$ and a
+rectangle bound
+\[
+ \tfrac92(NH+16)(4N+1)^{\lfloor H/2\rfloor}+3.
+\]
+We use the checkerboard relation, weighted colour field and heading
+correction of that work. For the square we exploit short forbidden
+direction strings before evaluating the weights. For general
+rectangles we also need a return constraint with no fixed length
+cutoff. Etse~\cite[Section 4.3.1, Lemma 6 and Figure 9]{etse}
+studied repeated column crossings of a strip of two rows.
+Section~\ref{ee:rect:s2} identifies the sequence of horizontal signs
+on a return through the side of entry and uses it to pair the
+large terms in a first moment calculation.
+
+For comparison with specialised strip bounds, Etse's
+Theorems 7 and 8 give linear bounds in two and three rows.
+His Theorem 12 gives degrees $H-1$ for even $H$ and $H-2$ for
+odd $H$. Ke~\cite[Theorem 1]{kefourrows} obtained the exact
+four-row maxima, including $S(N,4)=34N-150$ for $N\ge13$.
+Our improvement of the polynomial degree over those strip
+estimates starts at $H=5$. The new exponent as a function of
+$H$ comes from a recurrence advancing by two pairs of rows.
+The constant in the product-weight estimate need not stay bounded
+as a parameter tends to one, so the polynomial result has its own proof.
+
+\subsection{A different extremal problem}
+
+A clock is a real quantity that gains at least one per update.
+A bound on its range therefore bounds a residence time. To ask
+how much this method can improve, fix once and for all a function
+$F:\ZZ^2\to\mathbb R$. At a read at $(x,y)$ with incoming heading
+$h$ set $\kappa=x+y+|h_x|\bmod 2$, a conserved parity.
+Write $B$ for the black set. For either fixed $\kappa$ consider
+\[
+ \Phi=-(-1)^\kappa\sum_{(x,y)\in B}(-1)^{x+y}F(x,y)+J.
+\]
+For the obstruction we require the unit gain on all finite-support
+initial boards and all starting sites and headings compatible
+with this $\kappa$. The correction may depend on the board and
+history. At each fixed ant position $P$, we require $|J|\le C_P$
+uniformly over all such data. The bounds may grow arbitrarily
+as $P$ varies. A history may be initialised at the start of a path.
+
+\begin{thm}[Rate for a fixed field]\label{ee:optimal}
+For fixed $u,v>0$ put
+\[
+ D_R=[-uR,uR]\times[-vR,vR]\cap\ZZ^2,\qquad
+ \Lambda(u,v)=\min_{\substack{a,b>1\\(a-1)(b-1)(a+b+3)=4}}
+                         (u\log a+v\log b).
+\]
+Then every such clock satisfies
+\[
+ \liminf_{R\to\infty}\frac1R\log
+          \sum_{P\in D_R}(1+|F(P)|)\ \ge\ \Lambda(u,v).
+\]
+The same lower rate holds for the range of the clock on
+initial boards supported inside $D_R$, even with a fixed central
+pose. A fixed clock from the product construction attains the
+rate for each chosen aspect ratio. In particular
+$\Lambda(1,1)=2\log\alpha$.
+\end{thm}
+
+The field may have arbitrary signs and arbitrary dependence on
+both coordinates. The proof uses long paths with controlled
+endpoints as tests on its coefficients. It places no restriction
+on arguments that choose a new field separately for each size.
+In particular, the existence of a clock with exponential range
+and a lower bound on the range of all clocks in its class say
+nothing about whether a polynomial upper bound on $S(n,n)$ could
+be proved by some other method.
+
+\lead{Organisation}
+Section~\ref{ee:rect} proves the strip recurrence by hand.
+Sections~\ref{ee:curve} and~\ref{ee:square} prove the two certified
+bounds. The hand argument for the square is in
+Sections~\ref{ee:hand} and~\ref{ee:sharp}.
+Section~\ref{ee:profile} gives a separate obstruction for a
+fixed scalar coordinate, allowing irrational slopes.
+Section~\ref{ee:field} proves Theorem~\ref{ee:optimal}.
+Section~\ref{ee:depend} explains the further clock classes,
+the layout of the supporting proofs and the verification files.
+All logarithms are natural.
+
+\input{escape-rect}
+\input{escape-curve}
+\input{escape-square}
+\input{escape-profile}
+\input{escape-field}
+\input{escape-depend}
+\appendix
+\input{escape-hand}
+\input{escape-sharp}
+\input{escape-even}
+\input{escape-lines}
+\input{escape-plaquette}
+\input{escape-triples}
+\input{escape-mixed}
+\input{escape-rows}
+\input{escape-cross}
+\input{escape-rigid}
+
+\section*{Preparation}
+OpenAI Codex assisted extensively with proof development, programming,
+checking and writing. The independent implementations are checks
+within the project. The results have not undergone external peer
+review or complete proof-assistant verification.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{etse}
+K. R. Etse. How Long Can the Escaping Ant Be Confined?
+\emph{51st International Symposium on Mathematical Foundations
+of Computer Science (MFCS 2026)}, LIPIcs 386, Article 49.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2026.49}{DOI 10.4230/LIPIcs.MFCS.2026.49}.
+\bibitem{keclock}
+H. Ke. \href{https://www.kehao.me/papers/langtons-ant-clock/paper-v0.4.1.pdf}
+{An Ant on the Clock}. Preprint, version 0.4.1 (2026).
+\bibitem{kefourrows}
+H. Ke. \href{https://www.kehao.me/papers/langtons-ant-four-row-escape/}
+{Exact Escape Times of Langton's Ant in Four Rows}. Preprint, version 0.1.1 (2026).
+\end{thebibliography}
+\end{document}
+

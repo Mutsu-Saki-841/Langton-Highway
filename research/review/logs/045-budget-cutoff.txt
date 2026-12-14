@@ -1,0 +1,2 @@
+PASS. Uniform prefix for exact costs: lengths 6 through 1279366
+Cost 7172 preserves its common winner through 1279365 and loses it at 1279366

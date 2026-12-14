@@ -1,0 +1,44 @@
+\section{Why one residue has a different slope}\label{d:large}
+We state the exact input from the one- and two-site calculation. A site that is initially black but never read can be deleted. On the remaining sites the partition in~\cite{few} has a finite list of base readings. Every family has zero, one or two nonnegative integer parameters. Each increase inserts whole standard periods into designated finite standard matches. In particular:
+\begin{enumerate}
+\item All entries are finite. There are 2,036 isolated one-site types and 22 one-site rays. Among these 2,058 bases $E\le106258$, and every base has $N_r=E$ at $r\ge3210$. The blank has $E=9977$ and saturates at width 72.
+\item On 21 rays just one match grows, by 104 per increment. If $e$ is the base entry and $x$ the growing length plus one at the base, then the residue $j=e\bmod104$ and $c_j=e-x$ are the entries of Theorem~\ref{d:last}. All $e\le45555$ on these rays.
+\item On the remaining one-site ray $e=75309$ and two growing lengths plus one are $3106,3193$. Every fixed secondary length in the one-site rays is at most 106.
+\item For each residue modulo 104 there exists a two-site ray of the first kind with $e\le11808$, $e-x\ge10012$ and no other finite match as long as 105. Also $\lambda(n)\le2$ for $n\ge955$ and $\lambda(n)\le3$ for $n\ge211$.
+\end{enumerate}
+The first three items can alternatively be computed by tracing the 2,058 base cases from~\cite{tests}. The last comes from a projection of the complete partition and a much smaller entry calculation. Section~\ref{d:audit} gives verification paths.
+
+\lead{Translation into price functions}
+For $r\ge20$, let $\ell$ range with multiplicity over maximal finite matches of the reading with a single standard phase progression. Good $r$-windows are counted without duplication, since different maximal matches share at most 19 letters. Thus
+\begin{equation}\label{d:price}
+ N_r=E-\sum_\ell(\ell+1-r)_+,\qquad y_+=\max(0,y).
+\end{equation}
+For $r\ge222$ the 21 single-match rays consequently give
+\begin{equation}\label{d:ray}
+ E=e+104k,\qquad N_r=\min\{e+104k,\ r+c_j\},\qquad k\ge0 .
+\end{equation}
+The exceptional one-site ray gives
+\begin{equation}\label{d:tworay}
+ E=75309+208k,\qquad
+ N_r=\min\{75309+208k,\ r+72116+104k,\ 2r+69010\}.
+\end{equation}
+We use two distinct features. A ray can realize an entry time by choosing exactly the right $k$. It can also realize a fixed count by taking $k$ so large that the count no longer changes.
+
+\begin{proof}[Proof of the large-target assertions of Theorem~\ref{d:last}]
+For $n\ge106259$ no isolated one-site example can have that entry or count. The entry residues of~\eqref{d:ray} are distinct. As $75309\equiv13\bmod208$, the last ray introduces a second mechanism for one of the same residues. For every other residue outside the table, two sites are necessary and sufficient for $E=n$.
+
+Suppose first $n=75309+208k$. At $r_0=3193+104k$ both matches of~\eqref{d:tworay} saturate, so this and every larger width give $\ex_r(n)=1$. At $r=r_0-1$ the same $k$ gives $n-1$ and smaller parameters do no better. All larger parameters give $2r+69010=n+85$. Every capped value in~\eqref{d:ray} is too small because $n-r=72117+104k$ exceeds the largest $c_j$. Hence $Q(n)=r_0=(n-68923)/2$.
+
+Suppose next that $j$ is in the table and $n\not\equiv13\bmod208$. The entry choice in~\eqref{d:ray} yields $n$ for $r\ge n-c_j$. Just before this, a capped value can supply the target if $c_j+1$ is another tabulated offset. This happens only at $j=14$, when $10012$ is followed by $10013$ and then a gap. No additional hit comes from~\eqref{d:tworay}. Its entry residue fails, and a value strictly below entry is at least $2r+68923$. This follows from $r<3193+104k$ and the middle term in~\eqref{d:tworay}. At both tested widths this lower bound exceeds $n$, since $r\ge n-42375$ and $n\ge106259$. The other one-site entry residues are distinct. This proves the second formula.
+
+Finally take \emph{any} $n\ge13222$ with $\lambda(n)=2$. At $r=n-10012$, the ray with offset 10012 attains $n$ at sufficiently large $k$. At larger widths, which are at least 3211, the base cases cannot help a one-site competitor. Every cap in~\eqref{d:ray} exceeds $n$, and the same is true of a count below entry in~\eqref{d:tworay}. No one-cell entry equals $n$. The two-site ray from item 4 with $e\equiv n\bmod104$ gives $E=N_r=n$ by taking $k=(n-e)/104$. This proves $Q(n)=n-10011$. The sharp lower endpoint follows from the finite comparison at 106258 below.
+\end{proof}
+
+\begin{cor}
+The set of limit points of $Q(n)/n$ is exactly $\{1/2,1\}$. The targets on the branch of slope $1/2$ have natural density $1/208$. The least eventual period for the affine constituents of $Q$ is 208.
+\end{cor}
+\begin{proof}
+The formulas prove the first two facts. If the function eventually agreed with an affine polynomial on every class modulo $p$, the class containing $13\bmod208$ would have to retain its limiting ratio on translation by $p$. This forces $208\mid p$.
+\end{proof}
+
+For a concrete instance of the different roles of the cap and the entry, at $n=13222$ the single site $(-75,-57)$ has entry 13222 and becomes saturated at width 3210. A different single site $(-79,-53)$ gives 13222 at width 3209 with entry 13251. No one-site reading gives 13222 at width 3208. Thus $Q(13222)=3209$ although an entry witness that works for every subsequent width starts one width later.

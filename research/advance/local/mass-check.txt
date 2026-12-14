@@ -1,0 +1,8 @@
+loss: symbolic 9-legal <=4; physical <=min(2K+5,3K+4) for length>=9
+loss: maximum over lengths 0..8 = 6
+spiral: G,C,GG,GC,CG verified; examples k=1..12 checked
+physical 150 graph: vertices=157114 edges=164283, short maximum=322
+forbidden=7 extra states=409 vertices=157523 edges=164727
+long maximum=322 maximum over all runs=322
+entries=154 adjusted=17 bad transitions=183 maximum charge=227
+D <= 227*N9 + 322. The physical 90-letter 9-legal witness attains 322.

@@ -1,0 +1,77 @@
+\section{Numerical bounds and the fraction of revisits}\label{sec:numeric}
+
+This section proves two numerical estimates used below. The bridge comparison, the reconstruction results without the 0.49 restriction, and the assertion of computability do not rely on these large finite counts.
+
+\subsection{A renewal calculation}
+
+An intermediate level of a bridge, $0<j<F_n$, supplies a cut if the path stays at or above $j$ from its first arrival there. This is equivalent to never crossing down from $j$ to $j-1$. The two pieces are bridges after normalizing the second heading. Conversely any product as in~\eqref{eq:product} has such a cut. Cutting at every eligible level is therefore a unique factorization into bridges with no intermediate cut. Let $I_n$ count the latter. Then
+\begin{equation}\label{eq:renew}
+ B_0=1,\qquad B_n=\sum_{j=1}^n I_j B_{n-j}.
+\end{equation}
+If $\sum_{j=1}^m I_j x^{-j}>1$ for $x>0$, the finite alphabet of these indecomposable pieces has growth factor strictly greater than $x$. Indeed increase $x$ slightly and the sum still exceeds one. The series of all concatenations diverges at that reciprocal, while $\sum B_n z^n$ converges for $0\le z<1/\mu$. Thus $\mu>x$.
+
+The following finite test uses $m=62$.
+\begin{equation}\label{eq:ilower}
+ \sum_{j=1}^{62} I_j\,1000^j\,1625^{62-j}>1625^{62}.
+\end{equation}
+To reproduce it, store at each read site the last read, initially unspecified. Write $s_t$ for the sign of the change in $F$ in step $t$, with $s_{-1}=+1$. Step $t$ is horizontal for even $t$ and vertical for odd $t$. Its read bit is
+\[
+ (t\bmod 2)\mathbin{\mathrm{xor}}[s_t\ne s_{t-1}].
+\]
+Try both signs subject to alternation at the site and nonnegative resulting level. Record every level crossed downwards. Upon reaching a strict new maximum, count one indecomposable bridge if every strictly intermediate positive level has been crossed downwards. Continue even after a success.
+
+The sole distance pruning is as follows. Write $p$ for the running maximum and $f$ for the current level after $t$ steps. Let $z$ be the largest integer such that levels $1,\ldots,z$ have all been crossed downwards. To complete a longer indecomposable bridge one must exceed $p$, and if $f>z$ one must also go down to $z$ first. Thus prune if
+\[
+ t+p+1-f+2(f-z)_+>62.
+\]
+A second program enumerates the original turns directly, without this pruning, for all $A_j,B_j$ through 50. It recovers the same $I_j$ by~\eqref{eq:renew}. The early rows include
+\[
+\begin{array}{r|rrrrr}
+ j & 5&10&15&20&30\\\midrule
+ A_j&28&448&6192&81498&13325634\\
+ B_j&3&29&289&3092&374462\\
+ I_j&0&1&4&68&4925
+\end{array}
+\]
+
+\subsection{An automaton and two positive vectors}
+
+A minimal forbidden word begins and ends with two equal readings of the same site, with no visit to that site in between. Otherwise a smaller factor already fails alternation. Conversely, if the path up to the last read is physical and this first return fails, removing either endpoint leaves a physical word. This gives a direct generator. Start with zero and all its possible physical continuations. At the first return to the origin append zero, record the word and its bitwise complement, and stop that branch. To reach the origin requires at least $\max\{|F|,|D|\}$ further steps. Any return time is divisible by four, since the numbers of horizontal and vertical steps are equal and both even.
+
+Keep just these forbidden words up to length $b$. For a compact graph record the bits of successive differences modulo two. The bitwise complement has the same differences. A word avoids the selected list exactly when its differences avoid the corresponding shorter list. The state is the longest suffix which is a proper prefix of some word on the difference list, including the empty state. An edge appends one difference without completing a forbidden word. The multiplicity two for the initial bit does not affect the rate. Here are the counts of obstructions of each exact length before complementation is factored out.
+\[
+\begin{array}{c|rrrrr}
+ j&5&9&13&17&21\\\midrule
+ \#&4&8&24&96&456\\[2pt]
+ j&25&29&33&37&41\\\midrule
+ \#&2792&17264&106616&671524&4286656
+\end{array}
+\]
+Give every edge weight one, except that at a source with just one outgoing edge we give its edge weight $u\in(0,1]$. Write $T_u$ for the weighted adjacency matrix, acting by summation over successors. We use two positive integer vectors $v$, specified by the algorithms below.
+\begin{equation}\label{eq:numbers}
+\begin{array}{r|rrrl}
+ b&\text{forbidden words}&\text{states}&u& \text{inequality}\\\midrule
+ 41&5085440&21049207&1&T_1 v\le(1656636/10^6)v\\
+ 37&798784&3334317&1/2&T_{1/2}v\le(1599/1000)v
+\end{array}
+\end{equation}
+For either inequality, iteration bounds the sum of all weights of length-$t$ paths from any one vertex by $\max v/\min v$ times the $t$th power of the multiplier. The first row proves the stated upper bound on $\mu$.
+
+For clarity, here are full vector generation instructions. Initialize all entries to one. To advance, take the ceiling of each weighted successor sum, then if its global maximum exceeds $2\cdot10^{12}$ halve all new entries with upward rounding. For the first row the input to step 80 gives the vector. For the second take the output of step 100, then repeatedly sweep the states. For each $j$ raise $v_j$ if needed to
+\[
+ \left\lceil\frac{1000\lceil(T_{1/2}v)_j\rceil}{1599}\right\rceil .
+\]
+Stop at an unchanged sweep, explicitly checking all inequalities. Full state ordering, including both branches at equal depth, is specified by \code{forbidden.cpp} and \code{transfer.cpp}. Only the final inequalities matter. The code uses integer arithmetic with checked bounds.
+
+\begin{lem}\label{l:mass}
+For some $\eta>0$, all but $O((\mu-\eta)^n)$ physical $n$-words visit at most $0.977n$ distinct sites among their $n$ read positions.
+\end{lem}
+\begin{proof}
+On a physical path a single permitted extension can occur only at a revisit. At a fresh site both bits would give physical extensions, neither of which can be forbidden by the limited list. If fewer than $0.023n$ steps are revisits, the path weight in the second row is at least $2^{-0.023n}$. Thus the number of such words is at most a constant times
+\[
+ \big(1.599\cdot 2^{23/1000}\big)^n.
+\]
+The base is strictly less than $1.625$, as can be checked by raising to the power 1000. Apply~\eqref{eq:ilower}.
+\end{proof}
+
+This argument controls the frequency of revisits for word counting. It makes no assertion about typical initial conditions in an independent random field. Different realizable words can have very different probabilities in that model.

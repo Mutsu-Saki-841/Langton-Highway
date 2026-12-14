@@ -1,0 +1,13 @@
+graph 78451 profiles 70 pairs 1182 time 2.12
+turn 0 time 6.82 bad 13 [(16, 46, 178, 19), (16, 47, 179, 19), (16, 48, 180, 19), (16, 49, 181, 19), (16, 50, 182, 19), (40, 65, 69, 38), (41, 65, 207, 118), (42, 65, 314, 185), (36, 66, 207, 97), (37, 66, 207, 101)] +filter 10 fresh 0 cycles 0 []
+graph 79153 profiles 70 pairs 1182 time 1.93
+turn 1 time 6.48 bad 5 [(16, 50, 411, 43), (40, 65, 69, 38), (41, 65, 207, 118), (36, 66, 209, 98), (37, 66, 209, 102)] +filter 4 fresh 0 cycles 0 []
+graph 79450 profiles 70 pairs 1182 time 1.85
+turn 2 time 7.12 bad 4 [(40, 65, 69, 38), (41, 65, 207, 118), (36, 66, 209, 98), (37, 66, 209, 102)] +filter 2 fresh 0 cycles 0 []
+graph 79503 profiles 70 pairs 1182 time 1.92
+turn 3 time 6.43 bad 1 [(41, 65, 263, 150)] +filter 2 fresh 0 cycles 0 []
+graph 79674 profiles 70 pairs 1182 time 2.16
+turn 4 time 6.73 bad 1 [(41, 65, 205, 117)] +filter 2 fresh 0 cycles 0 []
+graph 79881 profiles 70 pairs 1182 time 1.89
+turn 5 time 6.85 bad 0 [] +filter 0 fresh 0 cycles 0 []
+Done!

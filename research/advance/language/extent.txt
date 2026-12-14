@@ -1,0 +1,22 @@
+10 vertices 6501 edges 6605 components [24, 104, 366] connectors {(0, 1): 2, (0, 2): 12, (1, 2): 4}
+  4 (0, (0, 2), '00001000011110100001011', (-4, 0), (-54, 92, 3, -1, 0))
+  4 (0, (0, 2), '00001011', (0, 4), (-14, 76, 1, 1, 0))
+  4 (0, (2, 0), '00001011', (0, 4), (-54, 92, 3, -1, 0))
+  4 (1, (2, 2), '11', (0, 4), (-94, 76, 1, 1, 0))
+without cyclic component 355
+0 initial (78, 195, 20) final (2402, 177, 24)
+1 initial (956, 316, 28) final (699, 128, 17)
+2 initial (6118, 331, 38) final (875, 41, 9)
+to first H-zero (6118, 415, 40) H suffix after last return (56767, 141, 18)
+T to H-zero (12, 237, 26) W to short H-end (551, 227, 20)
+via W (956, 331, -27, 5)
+via TW (156, 355, -29, 5)
+A-B core including lap endpoints 1 -15 5
+A-B core including lap endpoints -1 -19 7
+no H, T and/or W 587 88 4607
+H alone 760 78 4108
+TH, incomplete H 496 67 1652
+TH, completed H 484 86 3896
+WH or TWH, incomplete H 582 54 3258
+WH or TWH, completed H 600 54 4620
+PASS

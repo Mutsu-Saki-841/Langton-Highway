@@ -1,0 +1,7 @@
+Reversed reflected snakes 12
+Ratios 3/2 4/3 widths 1 3 span 3 odd shapes including singleton 4 event contexts 16
+Positive P contexts 64 exact support cycles 64
+Ratios 4 9/8 widths 1 2 span 6 odd shapes including singleton 32 event contexts 25
+Ratios 9/8 4 widths 1 2 span 6 odd shapes including singleton 32 event contexts 25
+Ratios 7/4 7/4 widths 1 2 span 7 odd shapes including singleton 64 event contexts 29
+PASS

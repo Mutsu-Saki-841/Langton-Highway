@@ -1,0 +1,14 @@
+Highest square score 3356
+9-legal graph: edges / vertices / SCCs 164283 157114 122277
+Cycling component T: 24 24
+Cycling component W: 104 104
+Cycling component H: 34712 36277
+condensation depth 362
+W predecessors, all 10-legal: 925
+Distinct nonzero local change specifications 654
+Maximum graph height 27722 reward 1 relaxations 262014
+Parallel-strip masks with zero score: 102
+Incompatible interior T input masks: [1290, 2565]
+H length <= 22018716 * |E| + 8028575
+E=1 eight/legal nine/illegal witness, first nine reads: 001011000
+PASS

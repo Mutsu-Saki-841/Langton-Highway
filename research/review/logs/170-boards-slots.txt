@@ -1,0 +1,14 @@
+pair at 12 0 0 E M N5 791437 514 53 deck 1248
+pair at 12 3 14 E M N5 833989 500 157 deck analytic
+pair at 12 22 38 E M N5 1103485 476 751 deck analytic
+pair at 13 0 0 E M N5 915483 550 56 deck analytic
+pair at 13 3 15 E M N5 960831 535 164 deck analytic
+pair at 13 22 41 E M N5 1248035 509 779 deck analytic
+pair at 23 0 0 E M N5 2635543 915 86 deck analytic
+pair at 23 3 25 E M N5 2708851 890 234 deck analytic
+pair at 23 22 71 E M N5 3173135 844 1059 deck analytic
+pair at 38 0 0 E M N5 6888697 1463 131 deck analytic
+pair at 38 3 40 E M N5 7003945 1423 339 deck analytic
+pair at 38 22 116 E M N5 7733849 1347 1479 deck analytic
+independent C++ True
+PASS

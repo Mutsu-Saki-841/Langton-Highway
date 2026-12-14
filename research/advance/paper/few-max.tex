@@ -1,0 +1,43 @@
+\section{All window lengths and all maximizing placements}\label{sec:sharp}
+Write $v=(-2,-2)$ and, for $n\in\NN=\{0,1,\ldots\}$, consider the seeds
+\begin{align*}
+ A&=\{(7,7)\},&
+ B(n)&=\{(-77,-58)+nv\},\\
+ C&=\{(-36,-11),(-2,-58)\},\\[-2pt]
+ D(n)&=\{(7,19),(-107,-88)+nv\},\\[-2pt]
+ F(n)&=\{(-77,-55),(-56,-69)\}+nv .
+\end{align*}
+In $D$ only one site moves, while $F$ translates a fixed pair. We distinguish a single seed from a family whose maximum may require more distant positions as the window grows.
+
+\begin{thm}[Sharp envelope]\label{t:max}
+For $r\ge5$, all maximizers in the fixed frame are given in Table~\ref{tab:main}. At $r=18624$ both relevant rows apply. No other tie between rows occurs. The blank value is $H_0(r)=N_r(\varnothing)$, which reaches $9977$ at $r=72$. The fixed profiles at $A$ and $C$ first reach their respective plateaux $106258$ and $267793$ at lengths $99$ and $975$.
+\end{thm}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}crlcl@{}}
+\toprule
+$m$&Window $r$&$H_m(r)$&Seed&Allowed $n$\\\midrule
+1&$5\ldots18624$&$N_r(A)$&$A$&\\
+1&$\ge18624$&$69010+2r$&$B(n)$&$n\ge\lceil(r-3106)/104\rceil$\\
+\addlinespace[3pt]
+2&$5\ldots5739$&$N_r(C)$&$C$&\\
+2&$5740\ldots94046$&$250574+3r$&$D(n)$&$n\ge\lceil(r-2466)/104\rceil$\\
+2&$\ge94047$&$62481+5r$&$F(n)$&$n\ge\lceil(r-1325)/104\rceil$\\
+\bottomrule
+\end{tabular}
+\caption{Sharp defect counts for arbitrary positions. Each parameter range includes all larger integers.}\label{tab:main}
+\end{table}
+
+\fig{pairmax}{The best counts in three particular two-site families. Panel A shows their early growth. In panel B the thick portions attain the global maximum. Lengths in the right panel begin at 1000. The labels give the first length at which the new family wins.}{f:pair}
+
+The notation $N_r(A)$ and $N_r(C)$ keeps the table short. Section~\ref{sec:profile} gives a finite formula for these numbers and the accompanying data give all coefficients. For illustration,
+\[
+\begin{array}{c|rrrrrr}
+r&5&9&10&14&21&104\\\hline
+H_0&199&3794&4542&6862&8634&9977\\
+H_1&2850&46989&56163&81215&96870&106258\\
+H_2&7501&122604&146154&209675&246479&266614 .
+\end{array}
+\]
+The strict inequalities $H_0<H_1<H_2$ hold for every $r\ge5$. Consequently, a maximizing seed for a positive mass bound in the table uses every cell and the ant reads all of them. As an example, no extra cell hidden off the path can change a one-cell maximizer into a two-cell maximizer.
+

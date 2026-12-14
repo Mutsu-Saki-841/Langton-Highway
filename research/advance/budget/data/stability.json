@@ -1,0 +1,200 @@
+{
+  "lengths": {
+    "6": {
+      "best_from": 285,
+      "first_permanent_row": [
+        6,
+        285,
+        1409,
+        1406,
+        3,
+        1,
+        5175,
+        -133,
+        -107
+      ],
+      "previous_row": null,
+      "second_intercept": -589,
+      "second_slope": 7,
+      "second_unique_from": 285,
+      "second_value_from": 285,
+      "smallest_margin_row": [
+        6,
+        285,
+        1409,
+        1406,
+        3,
+        1,
+        5175,
+        -133,
+        -107
+      ],
+      "tail_margin": 3
+    },
+    "7": {
+      "best_from": 282,
+      "first_permanent_row": [
+        7,
+        283,
+        2857,
+        2842,
+        15,
+        1,
+        5175,
+        -129,
+        -103
+      ],
+      "previous_row": [
+        7,
+        282,
+        2841,
+        2829,
+        12,
+        1,
+        48543,
+        -11,
+        6
+      ],
+      "second_intercept": -1686,
+      "second_slope": 16,
+      "second_unique_from": 283,
+      "second_value_from": 283,
+      "smallest_margin_row": [
+        7,
+        282,
+        2841,
+        2829,
+        12,
+        1,
+        48543,
+        -11,
+        6
+      ],
+      "tail_margin": 15
+    },
+    "8": {
+      "best_from": 300,
+      "first_permanent_row": [
+        8,
+        300,
+        4992,
+        4981,
+        11,
+        1,
+        5175,
+        -163,
+        -137
+      ],
+      "previous_row": null,
+      "second_intercept": -2219,
+      "second_slope": 24,
+      "second_unique_from": 300,
+      "second_value_from": 300,
+      "smallest_margin_row": [
+        8,
+        300,
+        4992,
+        4981,
+        11,
+        1,
+        5175,
+        -163,
+        -137
+      ],
+      "tail_margin": 11
+    },
+    "9": {
+      "best_from": 284,
+      "first_permanent_row": [
+        9,
+        285,
+        6419,
+        6383,
+        36,
+        1,
+        17722,
+        -143,
+        -114
+      ],
+      "previous_row": [
+        9,
+        284,
+        6383,
+        6382,
+        1,
+        1,
+        48543,
+        -11,
+        6
+      ],
+      "second_intercept": -3877,
+      "second_slope": 36,
+      "second_unique_from": 285,
+      "second_value_from": 285,
+      "smallest_margin_row": [
+        9,
+        284,
+        6383,
+        6382,
+        1,
+        1,
+        48543,
+        -11,
+        6
+      ],
+      "tail_margin": 36
+    },
+    "10": {
+      "best_from": 281,
+      "first_permanent_row": [
+        10,
+        282,
+        7791,
+        7744,
+        47,
+        1,
+        17722,
+        -137,
+        -108
+      ],
+      "previous_row": [
+        10,
+        281,
+        7744,
+        7701,
+        43,
+        1,
+        48543,
+        -11,
+        6
+      ],
+      "second_intercept": -5510,
+      "second_slope": 47,
+      "second_unique_from": 282,
+      "second_value_from": 282,
+      "smallest_margin_row": [
+        10,
+        281,
+        7744,
+        7701,
+        43,
+        1,
+        48543,
+        -11,
+        6
+      ],
+      "tail_margin": 47
+    }
+  },
+  "row_fields": [
+    "r",
+    "B",
+    "best",
+    "second",
+    "gap",
+    "second_multiplicity",
+    "mask",
+    "x",
+    "y"
+  ]
+}

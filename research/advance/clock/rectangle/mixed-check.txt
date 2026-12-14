@@ -1,0 +1,8 @@
+Slack polynomial (7, 7) positive monomials 112 176
+Period 34 38 max odd interval 5
+Period 38 46 max odd interval 7
+Period 46 62 max odd interval 11
+Period 54 78 max odd interval 15
+Horizontal two-arm counts 63 in 32 widths
+Tail prescriptions at crossings 256
+PASS

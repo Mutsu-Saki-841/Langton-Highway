@@ -1,0 +1,9 @@
+Fold: legal through length 12, minimal obstruction length 56n+153.
+Long return: 9-legal, consecutive visits separated by 112n+348.
+13 simple paths 151320 closed equal-bit candidates 23 long minimal obstructions 5
+13 minimal obstructions by length [(29, 2), (41, 2), (45, 2), (61, 3), (65, 1), (81, 1), (93, 2), (97, 2), (101, 1), (105, 1), (109, 1), (113, 4), (117, 1), (161, 2), (165, 1), (177, 2)]
+13 largest gap between consecutive visits 160
+14 simple paths 11134 closed equal-bit candidates 13 long minimal obstructions 0
+14 minimal obstructions by length [(41, 2), (61, 3), (65, 1), (93, 1), (97, 2), (101, 1), (105, 1), (109, 1), (113, 4), (117, 1)]
+14 largest gap between consecutive visits 116
+PASS

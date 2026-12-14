@@ -1,0 +1,84 @@
+\input{article}
+\newcommand{\ShortTitle}{Counting attainable totals}
+\newcommand{\am}[1]{A_{#1}}
+\newcommand{\capmu}{\widetilde\mu}
+\newcommand{\rate}{\mathcal B}
+\hypersetup{pdftitle={Wider windows can give fewer defect totals in Langton's ant}}
+\begin{document}
+\topmatter{Wider windows can give fewer\\defect totals in Langton's ant}{%
+For one initial board the number of windows absent from the standard highway is nondecreasing in the window length $r$. With two black sites allowed, the number of distinct attainable totals can decrease by an arbitrarily large amount in one step. Eventually exactly 100 of every 208 steps decrease it. We give the last tie and an exact quasipolynomial of least period 6240. Its leading coefficient takes 108 values. We also fix the target and vary the width. For one infinite sequence of targets the minimum mass changes just 149 times, whereas reducing each target by one gives an unbounded number of changes. The proof counts unions of truncated arithmetic progressions derived from a finite classification of placements on the whole plane.}
+\noindent{\small\textbf{Keywords.} Langton's ant, factor languages, inverse problems, quasipolynomial, computer-assisted proof.}
+
+\section{Monotonicity on a board and loss of possible totals}
+A Langton ant starts at $(0,0)$ facing north. It turns right at a white site, left at a black one, flips the color and advances by a unit step. Let $S$ be the finite set of initially black sites. Read the colors before the flips, white as 0 and black as 1. With $S=\varnothing$ the bit sequence is periodic from time 9977, with period word
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+A window is good if it occurs in $W^\infty$ in any phase. Count all other windows of length $r$ by their starting positions, with overlap. Denote the count by $N_r(S)$. Write $E(S)$ for the first time from which the reading follows $W^\infty$ in one phase. We require finite entry. This holds for every board with at most two initially black sites~\cite{two,few}.
+
+Fix $r\ge5$. With no radius or separation constraint, put
+\[
+\begin{gathered}
+ A_m(r)=\{N_r(S):|S|\le m,\ E(S)<\infty\},\\
+ a_m(r)=|A_m(r)|,\qquad \mu_r(n)=\min\{m:n\in A_m(r)\}.
+\end{gathered}
+\]
+The targets are nonnegative integers. A bad start remains bad at any greater width. Thus each $N_r(S)$ is nondecreasing in $r$. Different boards can nevertheless merge at the same value. Counting every total just once gives the following behavior.
+
+\begin{thm}[Changes in the number of totals]\label{s:turn}
+For each integer $q\ge0$,
+\[
+\begin{aligned}
+ a_2(312150+6240q)-a_2(312151+6240q)&=11755+267q,\\
+ a_2(312098+6240q)-a_2(312097+6240q)&=12265+275q.
+\end{aligned}
+\]
+The last equality $a_2(r)=a_2(r+1)$ occurs at $r=1322826$, with common value $4140457$. Starting at $r=1322827$, in any 208 consecutive increments the count goes down 100 times and up 108 times. The sign pattern has least period 208.
+\end{thm}
+
+\fig{scale-change}{The leading coefficient of $a_2(r+1)-a_2(r)$ multiplied by 6240. Only classes 30 and 191 have zero leading coefficient. There the bounded terms decide the sign.}{s:bar}
+
+\begin{thm}[Cardinality and first missing total]\label{s:card}
+The functions $a_1$ and $a_2$ are affine on residue classes with least quasiperiods 208 and 6240, starting at $r=96247$ and $217974$, respectively. For one site the slope is $43/208$. For two sites the slope depends only on $r\bmod208$ and takes 108 distinct values, with
+\[
+ \liminf_{r\to\infty}\frac{a_2(r)}r=\frac{393}{130},\qquad
+ \limsup_{r\to\infty}\frac{a_2(r)}r=\frac{604}{195}.
+\]
+The minimum slope occurs in classes $64,168,187$, the maximum only in class 98.
+
+Let $g(r)=\min\{n\ge955:n\notin A_2(r)\}$. From $r=142320$, $g(r)-2r$ has least period 3120. Its range has 453 values. The extreme values and their complete attainment conditions in this range are
+\[
+\begin{array}{@{}ll@{}}
+ 79244 & r\equiv275\pmod {312},\\
+ 86321 & r\equiv384\pmod {624}.
+\end{array}
+\]
+The bounds $79244\le g(r)-2r\le86321$ already hold for $r\ge82068$. All stated starting points are sharp.
+\end{thm}
+
+The threshold 955 has an independent meaning. Every entry time from 955 on can be achieved with at most two sites, while 954 needs three~\cite{few}. The maximum attainable with two sites is $5r+62481$ for $r\ge94047$~\cite{few}. The first missing total above the entry threshold is thus far from the maximum.
+
+\lead{Keeping the target fixed}
+For $n\ge1872000$ let $T(n)$ count the widths $r\ge5$ at which $\mu_{r+1}(n)\ne\mu_r(n)$. This count is finite since for sufficiently large $r$ the price equals the least mass $\lambda(n)$ giving $E=n$~\cite{diag}. It need not be at all small.
+
+\begin{thm}[Switches]\label{s:switch}
+For every integer $k\ge0$,
+\[
+\begin{aligned}
+ T(1877087+6240k)&=20920+60k,& T(1877088+6240k)&=149,\\
+ T(1872569+6240k)&=183837+640k,& T(1872305+555360k)&=43.
+\end{aligned}
+\]
+For every $n\ge1872000$, $T(n)\ge43$. On each residue class modulo 6240, $T(n)/n$ has a limit. There are 28 different limits, ranging from zero to $4/39$. The upper extreme occurs exactly for $n\equiv569\bmod624$.
+\end{thm}
+
+The proof of the switch theorem separates a complete statement about the first two budgets from the remaining uncertainties in the higher-budget inverse problem~\cite{targets}. In particular, no conjectural resolution of a three-site case enters the four displayed identities.
+
+\input{scale-pieces}
+\input{scale-sweep}
+\input{scale-switches}
+\input{scale-audit}
+\end{document}

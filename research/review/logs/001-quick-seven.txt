@@ -1,0 +1,3 @@
+PASS. 60 paired crossings, 220 strip reads and 24 frozen black sites.
+anchor=(-42,-15)
+E=22875 N5=466 N10=10308

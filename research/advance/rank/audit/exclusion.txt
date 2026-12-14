@@ -1,0 +1,8 @@
+single: all k=7..39, first sites 22 reads 187 min f -2
+k 7 targets(t>=2) (2, 2, 2, 2, 2, 2, 1) nodes 4641603 leaves 1088515 depth 267 min f -12
+k 8 targets(t>=2) (4, 4, 4, 4, 4, 4, 2, 2, 1) nodes 23373107 leaves 5486613 depth 272 min f -14
+k 9 targets(t>=2) (6, 6, 6, 6, 6, 6, 6, 5, 2) nodes 2920675 leaves 775492 depth 187 min f -12
+k 10 targets(t>=2) (7, 7, 7, 7, 7, 7, 7, 7) nodes 240537 leaves 67872 depth 163 min f -8
+k 13 targets(t>=2) (11, 11, 11, 11, 11, 11, 11, 11) nodes 56143 leaves 18840 depth 127 min f -6
+k 14 targets(t>=2) (13, 13, 13, 13, 13, 13, 13, 13) nodes 75373 leaves 26508 depth 126 min f -7
+PASS. See README.md for extension to all k and large masses.

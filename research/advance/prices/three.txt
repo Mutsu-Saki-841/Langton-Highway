@@ -1,0 +1,19 @@
+A root E 13615 H seeds (37, 52) W ((5, 15), (41, 51)) middle (32, 61) V ((28, 41), (6, 17)) end (-19, 15)
+  first reads 11048 11032 12105
+  b >= 225 N6-7b, N10-47b, E-220b, L-104b -556 -5274 -37205 -22969
+B root E 14611 H seeds (71, 78) W ((5, 15), (69, 79)) middle (68, 83) V ((64, 76), (6, 17)) end (-19, 15)
+  first reads 11796 11803 11782 11758 11903
+  b >= 218 N6-7b, N10-47b, E-220b, L-104b -554 -5218 -36209 -22243
+C root E 14679 H seeds (73, 77) W ((5, 15), (65, 75)) middle (68, 85) V ((64, 73), (6, 17)) end (-19, 15)
+  first reads 11701 11666 11731 11660 11658 11760 11655
+  b >= 218 N6-7b, N10-47b, E-220b, L-104b -542 -5154 -36141 -22346
+X root E 13167 H seeds (40, 44) W ((5, 15), (34, 43)) middle (36, 57) V ((32, 42), (6, 17)) end (-19, 15)
+  first reads 10928 10836 10930 11019 10933 11029 11030
+  b >= 225 N6-7b, N10-47b, E-220b, L-104b -586 -5463 -37653 -23165
+  difference A X min-short 30 long endpoints 252 448
+  difference B X min-short 32 long endpoints 522 1444
+  difference C X min-short 44 long endpoints 693 1512
+  difference C B min-short 12 long endpoints 171 68
+  difference B A min-short -12 long endpoints 270 996
+  difference C A min-short 14 long endpoints 441 1064
+PASS

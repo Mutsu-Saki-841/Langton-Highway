@@ -1,0 +1,40 @@
+Finite inputs: 160055 SHA256 ad2023a72449489281383c83ed1f39f430df99320ca7ff9af1b6aadb6c54aa1a
+backward states 1383, required black sites at phase zero 13
+rows 161645 total steps 3110802020 total E 3094594284 saved transients 530
+Finite entry times: 3041739536 seed masses {1: 201, 2: 157641, 3: 2213}
+Address SHA256 (concatenated, increasing r) 71614aeeb09f4c1b1592a9b6925901804bea276074e6322a7914ca14464a8851
+All 5882633 addresses match. Mass counts {1: 37601, 2: 5819167, 3: 25865}
+Finite minimum slacks 220n-E, 2n-R, 220n-dE, 2n-dR: 37531 405 -24178 -556
+Column 201 maximal finite match and maximal 110R-E: 199 555
+Seams (arrivals, outward sites, return sites, shared sites): {(60, 22, 25, 13): 454, (50, 22, 25, 13): 36, (72, 22, 25, 13): 32, (38, 22, 25, 13): 8}
+Moved fourth cell: 79 stationary fourth: 451
+Entry sum 17307316 period-116 least rotation 00001000010000111101111010000111101001111001000011110100001011000011000011010000100101011000011010010110000110101111
+Increments r=5..25: [1, 7, 16, 24, 36, 47, 58, 68, 79, 87, 93, 96, 99, 102, 104, 106, 109, 111, 113, 115, 116]
+Largest non-designated match by rank, 1..6: [3146, 134, 103, 103, 100, 99]
+Verified moved seeds at copy counts (0, 1, 7)
+Clean long rows 503 / 530, separator interval 536234 540915
+Uniform threshold 48275 initial E cap 48494 rows congruent to the last gap [235]
+Last length attaining 48274 is 17887 row 66 copies 110
+Progression-to-constant changes 37892 from r=3147 through r=17888
+Reverse target sweep agrees for all 14742 lengths from 3147 through 17888
+Last reachable lengths for target 48274 by residue lie between 13018 and 17887
+Largest coverage threshold (last gap + 1) over each interval:
+  5..10 -> 8194 (first at 10)
+  11..15 -> 17713 (first at 14)
+  16..25 -> 21991 (first at 25)
+  26..45 -> 28989 (first at 42)
+  46..200 -> 32000 (first at 90)
+  201..3146 -> 30863 (first at 3146)
+  3147..17887 -> 48275 (first at 13134)
+  17888..17888 -> 48275 (first at 17888)
+First length with threshold 48275 : 13134
+Independent direct-union probes 88
+Threshold CSV SHA256 a97b83ae998d547016d0dcf88766f498cca150056e76e97a5bec32510fb23791
+Strip minimum slacks 220n-dE, 2n-dR, E-110R: 30689 354 6166
+Sharp common saturation cutoff 26n-55r <= 540969
+Next level: E_min(13888,50185) = 52431 and E_min(13889,50185) = 50185
+Independent inversion probes including integers of size 10^60: PASS
+Fixed-bank minimum-E jumps: -18577 17662 finite residue cases: 1503670
+  n=50046, r=8063->8064: 68623->50046
+  n=50219, r=9007->9008: 50293->67955
+PASS: every length r >= 5 and target n >= 211 is covered with at most four black sites.

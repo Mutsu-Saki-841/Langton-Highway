@@ -1,0 +1,92 @@
+\chapter{读数的熵与重构}\label{crx:chapter}
+
+给出永久入轨时刻、入轨相位、初始黑格数和半径，再给出每一种窗口长度的缺陷总数，能否复原蚂蚁入轨前的读数？本章证明，当入轨时刻为 $n$ 时，即使这些数据全部相同，仍可能有指数多条不同读数。进一步给出所有长度不超过 $k$ 的连续子词各自出现的次数后，剩下的可能性有多大，取决于 $k$ 相对于 $n$ 的增长速度。特别地，对每个 $n\ge7$，保证唯一重构的最小长度恰为 $\lfloor n/2\rfloor+1$。
+
+\section{读数、最小种子与观测量}\label{crx:intro}
+
+蚂蚁从原点朝北出发，在每一步转向前读出当前位置的颜色，白为 $0$，黑为 $1$。读白右转，读黑左转，翻色后前进一步。称一个二进制词为\emph{物理可行词}，如果有一种初始着色能产生这个词。对有限词，允许先不限制着色的支撑。因为读数逐位确定路径，可行的充要条件是每个位置上历次读到的颜色交替出现。必要性来自翻色规则。反过来，按照每个位置的首次读数赋初色即可。有限词只访问有限个位置，故每个有限可行词都有有限种子。
+
+设 $A_n$ 是长度为 $n$ 的物理可行词数。可行词的任意因子仍然可行，只需把起点平移到原点并把初始方向转为朝北。于是 $A_{n+s}\le A_nA_s$。以自然对数计，次可加性给出极限
+\begin{equation}\label{crx:entropy}
+                  h=\lim_{n\to\infty}\frac{\log A_n}{n},
+                  \qquad \mu=\exp h .
+\end{equation}
+本章的 $\mu$ 是可行词的指数增长常数。Gajardo 研究过兰顿蚂蚁的符号投影，在包括方格情形的模型中证明了正熵\cite{gajardo}。以下比较自由的有限读数和指定入轨时刻的无限读数。
+
+记标准周期为 $W$，长度为 $104$。为固定相位编号，以下两行首尾相接，第一位编号为零。
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+记 $W_a$ 为从相位 $a$ 起的循环移位，$\FF_j$ 为 $W^\infty$ 的所有 $j$ 位因子组成的集合。对无限读数 $w$，用 $w[i,i+j)$ 表示从时刻 $i$ 起读出的 $j$ 位。令
+\[
+ \begin{aligned}
+ E&=\min\{i\ge0:w[i,\infty)=W_a^\infty\text{ 对某个 }a\text{ 成立}\},\\
+ N_j&=\#\{i\ge0:w[i,i+j)\notin\FF_j\}.
+ \end{aligned}
+\]
+若相应后缀不存在，规定 $E=\infty$。直接比较可知，$W$ 的 $104$ 个二十位循环因子各不相同，故有限入轨时的相位唯一。
+
+记 $C_n$ 为由有限种子产生、恰在 $E=n$ 入轨的不同无限读数的条数。对每条这样的读数，首次读到黑色的位置全体构成唯一按包含关系最小的种子 $S_*(w)$。每个产生该读数的种子都必须包含它，而删去所有未访问位置上的初始黑格不改变读数。定义
+\[
+ M=|S_*(w)|,\qquad R=\max_{z\in S_*(w)}\|z\|_\infty ,
+\]
+空集的半径取零。这样，改动未访问位置不能人为增加读数的条数。
+
+\begin{thm}[相同的指数增长率]\label{crx:free}
+常数 $\mu$ 可计算，且
+\[
+ \begin{gathered}
+ 1.625<\mu\le1.656636,\\
+ \log A_n=hn+O(\sqrt n),\qquad
+ \log C_n=hn+O(\sqrt n).
+ \end{gathered}
+\]
+对任意 $b(n)\to\infty$，把 $C_n$ 限制在 $M\le0.49n$、$R\le b(n)\sqrt n$ 的读数上，所得条数的对数仍为 $hn+o(n)$。若要求 $R=o(\sqrt n)$，则至多有 $\exp(o(n))$ 条不同读数。
+\end{thm}
+
+\subsection{在同一组统计量下计数}
+
+固定 $E=n$，记入轨前缀为 $u=w[0,n)$。令 $\mathcal D_k(u)$ 记录所有长度 $1$ 至 $k$ 的二进制词在 $u$ 内部各自出现的次数。允许重叠出现，所计窗口必须完整地落在前缀内。$k=0$ 时不记录任何次数。两个词具有相同的 $\mathcal D_k$，即通常所说的 $k$ 阶阿贝尔等价\cite{cf:kab,cf:card}。
+
+我们同时固定以下数据，
+\begin{equation}\label{crx:data}
+               E=n,\qquad a,\qquad M,\qquad R,\qquad
+               (N_j)_{j\ge1},\qquad \mathcal D_k(u).
+\end{equation}
+在所有可能的数据取值中，记同一组数据所对应的不同无限读数的最大条数为 $L(n,k)$。因为相位已经给定，这也就是同一组数据下不同入轨前缀数的最大值。
+
+\begin{thm}[重构的精度]\label{crx:all}
+在式~\eqref{crx:data} 的观测条件下，有以下结论。
+\begin{enumerate}
+\item $\log L(n,0)=hn+O(\sqrt n)$。对任意正整数序列 $k=o(n)$，
+\begin{equation}\label{crx:asym}
+             \log L(n,k)\sim\min\{hn,(n/k)\log n\}.
+\end{equation}
+当 $k=O(\log n)$ 时，即使另加定理~\ref{crx:free} 中的质量和半径限制，式~\eqref{crx:asym} 仍成立。
+\item 对固定实数 $c\ge2$，若 $k=n/c+O(1)$，则
+\[
+                   L(n,k)=\Theta(n^{\lceil c\rceil-2}).
+\]
+隐含常数可以依赖于 $c$ 和加性误差的上界。
+\item 对 $n\ge7$，使 $L(n,k)=1$ 的最小非负整数 $k$ 为 $\lfloor n/2\rfloor+1$。对 $n=0,\ldots,6$，相应的最小值依次为 $0,0,0,0,0,2,3$。
+\end{enumerate}
+\end{thm}
+
+当 $1\le k\le n$ 时，$\mathcal D_k$ 还能还原前缀的首、末各 $k-1$ 位。设 $k\ge2$，记 $c_u(v)$ 为词 $v$ 在 $u$ 中的出现次数。对任意 $k-1$ 位词 $v$，
+\begin{equation}\label{crx:suffix}
+ c_u(v)-c_u(v0)-c_u(v1)
+       =\mathbf 1_{\{v\text{ 是 }u\text{ 的后缀}\}} .
+\end{equation}
+把右延伸换成左延伸就得到首段。$k=1$ 时两段均为空。结合给定的尾相位，所有从入轨前开始但跨过入轨点的长度至多 $k$ 的窗口也都确定了。若 $k>n$，整个前缀已经给出。
+
+一般有限词在 $n\le2k-1$ 时的唯一性界已有证明\cite[引理 2.4]{cf:kab}，等价类大小也已有系统研究\cite{cf:card}。这里的下界还要满足路径上的翻色条件、精确入轨以及式~\eqref{crx:data} 中各项完全相同的要求。本章只计可行读数，不假设任意有限初态都能入轨。
+
+\input{reconstruct-bridge}
+\input{reconstruct-count}
+\input{reconstruct-pack}
+\input{reconstruct-info}
+\input{reconstruct-deck}
+\input{reconstruct-audit}

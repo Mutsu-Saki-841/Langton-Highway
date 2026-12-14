@@ -1,0 +1,10 @@
+mass 1 through 97 nodes 18325 excluded edges 99 depth 514
+mass 2 through 43 nodes 244992 excluded edges 2842 depth 624
+mass 3 through 45 nodes 1437356 excluded edges 32681 depth 284
+mass 4 through 38 nodes 3489507 excluded edges 145343 depth 256
+mass 5 through 40 nodes 11494562 excluded edges 692927 depth 208
+mass 6 through 32 nodes 24412870 excluded edges 2096937 depth 217
+mass 7 through 37 nodes 50050544 excluded edges 5429740 depth 224
+mass 8 through 36 nodes 85465451 excluded edges 11371030 depth 222
+mass 9 through 22 nodes 22031568 excluded edges 4051942 depth 253
+mass 10 through 25 nodes 5124820 excluded edges 1248717 depth 233

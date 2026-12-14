@@ -1,0 +1,37 @@
+\section{证书输入与交叉核验}\label{car:audit}
+
+本章有限计算集中在复现包的 \code{advance/area/ratio/} 目录。使用 Python 3.10 或更新版本的标准库，保留断言，每项可独立运行。表~\ref{car:auditlist} 所列程序均以固定的词表和规则为输入。与程序同名的输出文本以及 \code{audit/check.txt} 只供对照。
+
+\begin{table}[htbp]
+\centering\small
+\caption{换算系数的可重复检查}\label{car:auditlist}
+\begin{tabular}{@{}ll@{}}
+\toprule
+命令 & 主要核对项目\\
+\midrule
+\code{python -B verify.py} & 十五行、永久延拓、两族折返与 $951$ 项标号\\
+\code{python -B short.py} & 短窗反例、等号例子及两个无限着色\\
+\code{python -B folds.py} & 仅用两臂规则证明 $5N_{12}\le9N_{11}$\\
+\code{python -B three.py} & 两臂、三臂及两项十二位上界\\
+\code{python -B audit/fold.py} & 改用逆步回放和不同高度界核对全部折返\\
+\code{python -B audit/graph.py} & 逐步核对识别、商图标号与两个有限等号例子\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+长窗口计算还需 \code{ratio.py}、\code{forbidden.txt} 和 \code{witnesses.txt}。短窗口的两批表分别以 \code{finite11}、\code{finite10} 开头，后缀为 \code{-bad.txt} 或 \code{-folds.txt}。第一批折返表每行给出 $X,p,q,Z$，补成两臂且 $Y=D$。第二批每行给出臂数、$X,p,Y,q,Z$，其中 $p,q$ 是左右臂的 $B$ 块数目条件。程序重新检查输入词的几何可行性或不可行性，随后重建图和标号。
+
+\paragraph{几何部分的复算。}
+复核程序从终点先按当前朝向退一格，再撤销转向，以此独立生成前置块的访问次序。两臂平局时先处理右臂，截断时多保留一行。三臂的低处接入线改用 $-5$，额外初始化高度 $-5,-4$，从 $-3$ 起的等待分支尝试 $f$ 至 $f+4$。两臂和三臂分别得到 $9715$ 和 $42636$ 个状态，均无法完成。这些状态数对应不同的保留范围和生长顺序，所核对的是同一批禁词。
+
+\paragraph{反向图与下界的复算。}
+另用尚未读完的字面前缀和后继选择来表示匹配状态。与原位集合逐步同步，逐个核对可达转移的拒绝决定。合并在新表示下相同的状态并检查后继一致性，得到 $68115$ 点、$124847$ 边的商图。将原边权取负，从标准根求最短路，所有距离非负，两组距离的最大值分别为 $86,51$。逐边核对三角不等式后，同样得到式~\eqref{car:two}。
+
+对 $36$ 格和 $78$ 格的等号初态，再直接正演。设标准尾第一周起止时的黑格集为 $J_0,J_1$，该周读点集为 $S$，位移为 $v$。两例都从第一周起满足朝向复原且
+\[
+           \bigl(J_0\mathbin{\triangle}(J_1-v)\bigr)
+                \cap\bigcup_{n\ge0}(S+nv)=\varnothing .
+\]
+此条件只须对有限差集中的各格与 $S$ 中各格判断位移差是否为 $v$ 的非负整数倍。平移后一切未来能读到的格均同色，因而可按周归纳。它提供了与七周投影判据不同的延拓核对。
+
+给定窗长时，\code{python -B ratio.py 10 12 --sites} 返回有限初态的最优倍数与一个取等棋盘。加 \code{--arbitrary} 改查任意着色。对于只能逼近的情形，如 \code{python -B ratio.py 21 22 --sites --repeat 20}，列出的棋盘是逼近族的一员。程序的系数查询由显式分类直接给出，查询本身不能替代上述几项证明核验。

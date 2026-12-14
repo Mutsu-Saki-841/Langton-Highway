@@ -1,0 +1,55 @@
+\section{Finite checks, examples and scope}\label{sec:audit}
+
+\input{nine-audit}
+
+\lead{Scores and examples}
+Run \code{python -B growth.py} for another check of the twelve
+sparse formulas by direct potential propagation. Two optional
+literal replays use the alternative placement of the final
+straight reserve described in Section~\ref{sec:build}.
+{\small\begin{verbatim}
+c++ -O3 -std=c++17 example.cpp -o example
+python -B spiral.py --program | ./example
+python -B spiral.py --short   | ./example --short
+\end{verbatim}}
+The first example has $N_9=3$, $E=18937323$, finite lengths
+$1724,1782,1893$ and 3238603 black first sites. The second has
+$N_9=1$, $E=5000000$, just the length 149 and 824376 black first
+sites. For example the input to the second program is specified by
+{\small\begin{verbatim}
+from spiral import prescribe, entry, lengths
+args = prescribe(5000000, 149, (), (0, 0, 1, 1, 2, 2), 20000, 16, 16)
+print(entry(*args), lengths(args[0], args[6]))
+\end{verbatim}}
+The function solves the two congruences for a prescribed entry
+and shortest length and checks the clearance conditions for the
+supplied parameters. Neither example is needed for an asymptotic
+estimate.
+
+\lead{Limits}
+These are counts of observations with no common bound on seed
+size. The proof gives orders and uniform logarithmic errors.
+It does not determine a leading constant in the fixed-budget
+power law or a sharp equivalent in the crossover range
+$b\asymp\sqrt n$. The arguments concern the selected readings
+with finite $E$. They do not imply that every finite seed has
+finite $E$.
+
+\lead{Preparation}
+OpenAI Codex was used extensively for the constructions, proofs,
+programs, verification and writing. Independent computations here
+are checks within the project. The manuscript has not been
+externally refereed or fully formalized.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\input{nine-refs}
+\bibitem{kes}
+H. Ke. \emph{Counting Defects: Semilinear Reachability and
+Resource Bounds for Langton's Ant}. Preprint (2026).
+\href{\keurl/defect_synthesis/paper/main.tex}{Source at GitHub
+revision \texttt{b3429c2}}.
+\bibitem{profiles}
+\emph{Counting complete defect profiles of Langton's ant}.
+Companion research manuscript, 14 December 2026.
+\end{thebibliography}

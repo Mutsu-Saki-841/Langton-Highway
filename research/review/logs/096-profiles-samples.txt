@@ -1,0 +1,6 @@
+k 4 102 permitted residues covered. Total E 1818597
+k 5 101 permitted residues covered. Total E 1801112
+k 6 88 permitted residues covered. Total E 1568006
+k 7 60 permitted residues covered. Total E 1066783
+k 8 32 permitted residues covered. Total E 570968
+PASS

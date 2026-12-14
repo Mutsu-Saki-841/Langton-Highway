@@ -1,0 +1,173 @@
+\section{Four movable bends on the linear scale}\label{sec:cuts}
+
+To retain many realizations at a higher threshold, we will
+spend only $O(R_n(t))$ letters on the two contacts.
+The four extrema must still vary on scale $n$. Here we obtain
+them by moving four bends in a long high-weight word.
+
+\subsection{A supply of cuts}
+Take a large even bit length $L\asymp n$ and write
+\[
+             T_0=L/(12\ell),\qquad
+                  \alpha_0=p,\qquad \beta_0=4-p
+\]
+with $p,q,\ell$ from~\eqref{eq:lambda}. For a complete
+straight word $V$ of $M_1$ tokens and bit length $L$, put
+\[
+ P(j)=\#\{B\text{ in the first }j\text{ tokens}\},\qquad
+ Q(j)=4j-P(j).
+\]
+The northward displacement at token boundary $j$ is exactly
+$(P(j),Q(j))$. Assign $V$ the weight
+\[
+      w_{\rm str}(V)=
+         \exp(\xi(2\#B+5\#C)+\zeta(10\#B+14\#C)).
+\]
+
+Take $r\ge149$ fixed, $s_0\ge\max(128,r)$ an integer, and
+$\eta>0$ small in terms of $p$. There is a set of such words
+of total weight at least $c\lambda^L$ with both properties
+below.
+\begin{enumerate}
+\item For all $j\le M_1$, $|P(j)-pj|\le\eta T_0$.
+In particular $M_1=12T_0+O(\eta T_0)$ by
+$L=28M_1-10P(M_1)$.
+\item In each of the four token-index intervals of radius
+$\eta T_0$ around $T_0,3T_0,6T_0,10T_0$ there are at least
+$c T_0$ cuts with at least $s_0$ consecutive copies of $C$
+on each side.
+\end{enumerate}
+For proof take independent tokens with probabilities $p,q$.
+The probability of hitting $L$ is bounded away from zero by
+Section~\ref{sec:charges}, each successful word having probability
+$\lambda^{-L}w_{\rm str}(V)$. Up to $\lceil20T_0\rceil$ tokens
+a deviation above $\eta T_0$ has probability $O_\eta(1/T_0)$
+by the first-crossing second-moment argument of
+Section~\ref{sec:steer}. A word hitting $L$ has
+$M_1\le L/18<20T_0$. In each cut interval take a fixed
+positive fraction of its integer centres with disjoint
+$2s_0$-token tests. Their successes are independent with
+probability $q^{2s_0}>0$. Chebyshev's inequality gives failure
+probability $O(1/T_0)$ for attaining half the expected number.
+For large $L$, on the deviation bound all the tests are within
+the prefix hitting $L$ whenever there is such a hit. Subtract
+the exceptional probabilities to obtain the claim.
+
+Choose a cut $j_i$ in each interval, in order. At each insert
+$G=BBBCAB$, adding 460 bits in total. For each $V$ there are
+$\gg n^4$ lists of cuts. The four $A$ tokens locate the four
+insertions, since the original word had only $B,C$ tokens.
+Each insertion changes the internal $r$-word multiset by the
+same signed vector. Only $G$ and the adjacent $C$ buffers are
+visible where the multiset changes.
+
+\subsection{Geometry and signed extrema}
+The five arm directions are north, west, south, east and north.
+Their numbers of tokens are within $O(\eta T_0)$ of
+$(1,2,3,4,2)T_0$. Use the similarity of Section~\ref{sec:steer}
+sending $(\alpha_0,\beta_0)$ to $(0,1)$. In that frame the
+successive ideal vertices divided by $T_0$ are
+\[
+        (0,0),\quad (0,1),\quad (-2,1),\quad
+                          (-2,-2),\quad(2,-2),\quad(2,0).
+\]
+By the prefix and cut bounds, the paths stay within
+$O(\eta T_0+1)$ of these sides before division, including the
+bounded bend displacements. Thus nonincident arms have disjoint
+footprints for small enough $\eta$. The straight and corner
+checks apply at every join, since the cuts have their full
+buffers.
+
+\fig{nine-cuts}{The five arms in the similarity frame and the
+original Cartesian frame. Four widely separated bends move
+within long straight words. In Cartesian coordinates the second
+through fifth endpoints control, in order, the top, left,
+bottom and right of the minimal seed up to bounded errors.
+The standard tail stays on the high side of a diagonal through
+the last endpoint, up to fixed local deviations.}{fig:cuts}
+
+For the signed extrema return to the original Cartesian frame
+of the first arm. The five ideal vertices after the start, in
+units of $T_0$, are
+\[
+ \begin{array}{@{}crr@{}}
+       &x&y\\\midrule
+  1&\alpha_0&\beta_0\\
+  2&\alpha_0-2\beta_0&\beta_0+2\alpha_0\\
+  3&-8&2\alpha_0-2\beta_0\\
+  4&2\beta_0-2\alpha_0&-8\\
+  5&2\beta_0&-2\alpha_0 .
+ \end{array}
+\]
+The largest $y$, smallest $x$, smallest $y$ and largest $x$
+are at vertices 2 through 5 respectively, with strict gaps
+to all other vertices since $0<p<1$. The same choices hold
+under the small relative errors when $\eta$ is small enough.
+Both true coordinates are monotone at token boundaries along
+each straight arm. Thus each extremum agrees to $O_b(1)$ with
+the \emph{actual} endpoint value at that vertex. The bound
+holds for essential black sites too. A bounded distance from
+a corner on the incoming buffer there are isolated straight
+tokens with black first visits. A terminal $C^{16}$ buffer
+serves the same purpose at vertex 5.
+
+The last endpoint has $x+y=(2\beta_0-2\alpha_0)T_0$ in the
+ideal model, strictly greater than the maximum $4T_0$ through
+the first four arms since $p<1$. Therefore the terminal
+$C^{16}$ followed by the suffix of~\eqref{eq:ends} is safe
+although the fifth endpoint is below the top of the rectangle.
+The final $W$ periods preserve $x+y$ in displacement and the
+$P$ words increase it. Deviations within any one period are
+bounded. On the fifth arm itself the height advances and only
+the local terminal tests are needed. After a bounded part of
+the standard tail there are no more black first reads.
+
+All these assertions still hold with an earlier path contained
+in a sufficiently small fixed multiple of $T_0$ about the start,
+provided the first northbound arm continues above that path with
+only the tested straight contacts. This is how we will use them.
+
+\subsection{Bounded ambiguity at the lattice scale}
+The approximation by ideal vertices alone does not give a bound
+independent of $n$ for the number of cuts producing the same
+extrema. For that bound put $P_i=P(j_i)$ and $Q_i=Q(j_i)$.
+Write $X_i,Y_i$ for endpoint coordinates after the first $i$
+straight pieces, adding their exact displacements in the
+indicated frames and omitting only the fixed bend displacements.
+Direct addition gives
+\begin{equation}\label{eq:fourcoords}
+ \begin{aligned}
+         Y_2&= Q_1-P_1+P_2,\\
+         X_3&=4j_1-(Q_2-P_2)-P_3,\\
+         Y_4-Y_2&=Q_2-(Q_3-P_3)-P_4,\\
+         X_5-X_3&=-Q_3+(Q_4-P_4)+P(M_1).
+ \end{aligned}
+\end{equation}
+For two cut lists in the same word put
+\[
+        p_i=\frac{P(j_i)-P(j_i')}{j_i-j_i'}
+\]
+when the denominator is nonzero and $p_i=0$ otherwise.
+Set $a_i=4-2p_i$, $q_i=4-p_i$. Then $0\le p_i\le1$ and
+$a_i\ge2$. The vector of differences of~\eqref{eq:fourcoords}
+is the following matrix times the vector of cut differences.
+\begin{equation}\label{eq:matrix}
+ \begin{pmatrix}
+                 a_1&p_2&0&0\\
+                 4&-a_2&-p_3&0\\
+                 0&q_2&-a_3&-p_4\\
+                 0&0&-q_3&a_4
+ \end{pmatrix}
+\end{equation}
+Its leading principal determinants satisfy
+\[
+ D_1=a_1,\quad D_2=-a_2D_1-4p_2,\quad
+ D_3=-a_3D_2+p_3 q_2D_1,\quad D_4=a_4D_3-p_4 q_3D_2.
+\]
+In particular $D_4\ge16$. All entries are bounded, hence the
+inverse is uniformly bounded. For fixed $V$ and fixed incoming
+frame, equality of the four signed extrema forces bounded
+differences of~\eqref{eq:fourcoords}, and therefore bounded
+differences of all four integer cut positions. Thus any one
+extremal vector comes from only $O_b(1)$ of the $\gg n^4$
+cut lists.

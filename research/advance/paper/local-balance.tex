@@ -1,0 +1,57 @@
+\section{Sharp deficit penalties on finite intervals}\label{sec:deficit}
+In a finite physical reading $v$ write $\Delta=\#0-\#1$. This is the net change in black population on a finite-support board, and is defined by the same finite count on any board. Measure the deficit from the highway rate by
+\[
+ \mathcal D(v)=3|v|-26\Delta=-23\#0+29\#1.
+\]
+The next result concerns all finite readings, with no condition on the future. Ke gives $\mathcal D\le1033N_9+1004$ and $\mathcal D\le351N_{10}+322$, and a sharp witness for the latter intercept~\cite{ke,kesource}.
+
+\begin{thm}\label{t:deficit}
+For $k=9,10,11,12$ the least possible intercept in a bound $\mathcal D\le a_kN_k+b$ is $b=322$. At that intercept the smallest coefficients, respectively, are
+\begin{equation}
+ (a_9,a_{10},a_{11},a_{12})=(114,57,38,29).
+\end{equation}
+\end{thm}
+\begin{proof}
+Use a short list $\mathcal B$ of physically impossible words. There are 114 for $k=9$ and an additional 43 for each of the other tests. Each is independently replayed to two successive visits of the same color at the same cell. There is no claim that these lists exhaust the forbidden words.
+
+Take as states the physically possible histories of length $k-1$, together with all proper prefixes of words of $\mathcal B$ of length at least $k$. Start with any history. Append a bit $a$ only if the last $k$ bits are physically possible and no listed forbidden word has just ended. Move to the longest suffix in the state set. This retains the last $k-1$ bits and every suffix that is a relevant partial match, because all shorter matching suffixes are suffixes of the longest. In particular the construction keeps every physical word of length at least $k-1$.
+
+An edge has weight $w=\mathcal D(a)-a_k\ind_{\{\text{new }k\text{-block is bad}\}}$. The certificate constructs integer labels $g$ satisfying $g(v)\le322$, $g(h)\ge\mathcal D(h)$ at the initial histories, and $g(v)\ge g(u)+w$ on every edge $u\to v$. The four checked graphs have the following sizes.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & Histories & Physical $k$-words & States & Edges & $\min g$\\
+\midrule
+9  &154 &262 &9\,186 &14\,382 &$-158$\\
+10 &262 &448 &11\,820&18\,159 &$-194$\\
+11 &448 &764 &11\,958&18\,401 &$-213$\\
+12 &764 &1\,300&12\,223&18\,858 &$-195$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Summing the edge inequalities proves the upper bounds. For shorter words use $29(k-2)\le290$.
+
+The literal witnesses in \code{deficit.py} are replayed from their black first reads. The 90-letter witness has no defect at any of the four lengths and changes the mass from 28 to 26, giving 322. A 232-letter one changes it from 60 to 70, giving 436. Its sole bad nine-block begins at 75. At lengths ten and eleven the starts are $\{74,75\}$ and $\{73,74,75\}$. These give the first three sharp coefficients. Appending a one to the 90-letter word yields a physical 91-letter word with one bad 12-block, beginning at 79, and deficit 351. This gives the fourth.
+\end{proof}
+
+The optimization fixes the intercept first. A different question allows a larger additive constant. The following construction explains part of the obstruction in that problem and shows why even a bound on net loss fails at length eight.
+
+\begin{prop}[Expanding turns]\label{p:spiral}
+For each $k\ge1$ there is a physical 8-legal word of length $7k^2+32k$ with $\Delta=-k$. Any bound $\mathcal D\le a N_9+b$ with a fixed finite $b$ requires $a>42$.
+\end{prop}
+\begin{proof}
+Set $G=\texttt{00001101101011}$, $C=\texttt{0011110011000011001011011}$, $M_n=G^n C$, and concatenate $M_1\cdots M_k$. In coordinates $(u,v)=(x-3y,3x+y)$, $G$ advances by $(10,0)$ without turning the frame and $C$ by $(3,9)$ with a counterclockwise quarter turn. Their respective read footprints are inside $[-1,13]\times[-8,3]$ and $[-2,9]\times[-7,12]$. Thus $M_n$ reads within $[-1,10n+9]\times[-8,12]$. Only adjacent constituent blocks inside one such run can meet.
+
+For $j=4h+r>0$ the origin of $M_{n+j}$ relative to $M_n$, with its frame rotated by $r$ quarter turns, is
+\[
+\begin{array}{c|rr}
+ r &u&v\\\hline
+ 0&-20h&-20h\\
+ 1&10n+3+20h&9-20h\\
+ 2&10n-6+20h&10n+22+20h\\
+ 3&-29-20h&10n+13+20h.
+\end{array}
+\]
+Comparing the rectangles excludes $j\ge2$ except for $j=4$ on row $v=-8$. There only the later $C$ can reach the row, at $u\ge10n+18$. At $j=1$ the later block starts reading at heights at least 8, and after its first $G$ the minimum is at least 18. Thus only $C$ and the next $G$ can meet at that join. Direct replay of $GG,GC,CG$ checks all interactions and all eight- and nine-letter factors. With $t=k(k+1)/2$ there are $t$ copies of $G$, $k$ of $C$, and $t+k-1$ joins. The initial mass is $5t+7k+1$, the final mass $5t+6k+1$, $N_8=0$ and $N_9=t+2k-1$. Hence $\mathcal D=42t+101k$ and $\mathcal D-42N_9=17k+42$. Even equality at 42 is impossible.
+\end{proof}
+The construction concerns finite pieces. It does not decide whether an 8-legal \emph{entire} future on finite support must eventually be standard.

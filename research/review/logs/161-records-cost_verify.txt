@@ -1,0 +1,5 @@
+ExCostNear 265 batches, 52701.82 process-seconds
+ExCostRays 67 batches, 4025.55 process-seconds
+417 Lean source digests matched, including ExAudit.
+45 Lean source digests matched, including ExAudit.
+PASS: supplementary source digests, table and any supplied logs.

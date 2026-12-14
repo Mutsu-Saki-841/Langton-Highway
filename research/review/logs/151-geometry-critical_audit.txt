@@ -1,0 +1,7 @@
+Canonical JSON SHA-256 ca2e1b26b88e85287f32a76f998947dc374ab4e662d8690fade10d6ecebcf4be
+NFA subset states with axis, edges 1256 1692
+Laurent labels, vertices 209 1469
+Coverage checks, strict 1934 462
+Equality edges with g=+1,-1 780 692
+Reachable vertices after 0 to 14 changes [1469, 1014, 721, 483, 278, 213, 105, 74, 50, 38, 18, 12, 10, 5, 0]
+PASS

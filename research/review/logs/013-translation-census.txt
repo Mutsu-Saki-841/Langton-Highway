@@ -1,0 +1,3 @@
+PASS 29 units x 21 exact fields, excluding threads and seconds.
+PASS summaries, local table checks and recorded digests.
+placements 251972862 steps after first contact 1727756947188 radial keys 3900

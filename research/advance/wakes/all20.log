@@ -1,0 +1,14 @@
+sum=20 legal=0 H=20 D=20 K=12 guard=2048 split=42 workers=12
+prefixes=24095759 histories=323 states=746754 nodes=46260858727 elapsed=1985.91
+prefixes=24095759 histories=323 states=733508 nodes=44031593915 elapsed=1985.93
+prefixes=24095759 histories=323 states=731673 nodes=43455282396 elapsed=1986.02
+prefixes=24095759 histories=323 states=728621 nodes=44112366140 elapsed=1986.06
+prefixes=24095759 histories=323 states=735420 nodes=45514487888 elapsed=1986.09
+prefixes=24095759 histories=323 states=741806 nodes=45794559882 elapsed=1986.38
+prefixes=24095759 histories=323 states=734563 nodes=45107215843 elapsed=1986.46
+prefixes=24095759 histories=323 states=737212 nodes=45312332491 elapsed=1986.72
+prefixes=24095759 histories=323 states=745403 nodes=46243821157 elapsed=1986.73
+prefixes=24095759 histories=323 states=732476 nodes=43913125367 elapsed=1986.96
+prefixes=24095759 histories=323 states=745505 nodes=46227652237 elapsed=1987.18
+prefixes=24095759 histories=323 states=748119 nodes=45242165029 elapsed=1988.08
+TOTAL nodes=541215461072 repeats=66275 standard=66275 V=0 other=0 open=0 depth=638 height=20 elapsed=1988.25

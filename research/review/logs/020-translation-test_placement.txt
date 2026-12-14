@@ -1,0 +1,3 @@
+PASS. Direct and spliced computations agree across 17 profiles.
+Additional tests include a separate residue prefix, the radius switch,
+periodic visits after onset, shifts of 10^70 and windows beyond 10^68.

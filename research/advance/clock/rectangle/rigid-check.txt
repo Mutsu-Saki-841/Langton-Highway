@@ -1,0 +1,5 @@
+Reciprocal 1/2 span 7 positive words 128 odd moments 64 mass -1/2
+Reciprocal 9/16 span 7 positive words 128 odd moments 64 mass 1/112
+Reciprocal 2/3 span 7 positive words 128 odd moments 64 mass 4/3
+Reciprocal 8/11 span 7 positive words 128 odd moments 64 mass 86/33
+PASS

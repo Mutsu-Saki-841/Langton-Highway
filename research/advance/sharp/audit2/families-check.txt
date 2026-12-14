@@ -1,0 +1,27 @@
+intersections of last G with next four R [13, 0, 0, 0]
+witness 53 10 281 282 283 284
+witness 58 11 309 310 311 312
+witness 64 16 448 450 452 454
+witness 107 23 646 648 650 652
+witness 158 56 1564 1572 1580 1588
+family 1 front back near free 3 1 1 3
+family 1 cyclic (1, 28, 28, 28, 28, 28, 28) after 7
+family 1 box gap AA 246
+family 1 box gap RR 6
+family 1 box gap AR 3
+family 1 box gap RA 251
+sample 1 1 53 10 280 281 282 283 284 285
+sample 1 2 112 24 672 674 676 678 680 682
+sample 1 4 290 64 1792 1796 1800 1804 1808 1812
+sample 1 7 707 154 4312 4319 4326 4333 4340 4347
+family 2 front back near free 3 1 1 3
+family 2 cyclic (6, 166, 167, 168, 169, 170, 171) after 1
+family 2 box gap AA 347
+family 2 box gap RR 6
+family 2 box gap AR 3
+family 2 box gap RA 370
+sample 2 1 53 10 280 281 282 283 284 285
+sample 2 2 180 68 1888 1898 1908 1918 1928 1938
+sample 2 4 698 328 9088 9140 9192 9244 9296 9348
+sample 2 7 2135 1078 29848 30023 30198 30373 30548 30723
+PASS

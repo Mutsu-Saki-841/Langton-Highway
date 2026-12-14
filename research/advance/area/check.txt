@@ -1,0 +1,18 @@
+W classes 22 visits [25, 32, 27, 20] final-black [[-6, 0, 2], [-7, 3], [-2], [-7, -5, -3, -1, 1, 3]]
+A length mass d f h (214, 25, 8, 2, 2) D F outMax (-3, 15) (-4, 14) 6
+B length mass d f h (218, 15, -16, 14, 2) D F outMax (-19, 3) (0, 20) 14
+K length mass d f h (103, 15, 3, 7, 1) D F outMax (-3, 9) (0, 14) 6
+Y length mass d f h (36, 18, 0, 8, 0) D F outMax (-6, 3) (0, 14) 6
+J length mass d f h (167, 24, 17, 21, 1) D F outMax (-3, 23) (0, 28) 6
+pump P X Q, d ranges [-7,5], [3,7]+2i, [1,31]+2j
+A defects 8 9 14 21 (0, 7, 59, 110) all core hits bad at 45
+B defects 8 9 14 21 (0, 6, 49, 72) all core hits bad at 45
+K defects 8 9 14 21 (0, 1, 8, 21) all core hits bad at 45
+J defects 8 9 14 21 (0, 8, 62, 85) all core hits bad at 45
+Y defects 8 9 14 21 (0, 4, 19, 33) all core hits bad at 45
+X added defects 8 9 14 21 45 [0, 1, 7, 8, 8]
+sample {'t': 2, 'spacing': None, 'inserts': 0, 'mass': 197, 'radius': 95, 'N8': 0, 'N9': 55, 'N21': 762, 'E': 32589, 'saturation': 6183}
+sample {'t': 2, 'spacing': 8, 'inserts': 19, 'mass': 539, 'radius': 95, 'N8': 0, 'N9': 131, 'N21': 1389, 'E': 29321, 'saturation': 1680}
+sample {'t': 3, 'spacing': None, 'inserts': 0, 'mass': 289, 'radius': 107, 'N8': 0, 'N9': 93, 'N21': 1222, 'E': 54141, 'saturation': 7431}
+sample {'t': 6, 'spacing': 17, 'inserts': 51, 'mass': 1483, 'radius': 143, 'N8': 0, 'N9': 411, 'N21': 4285, 'E': 139977, 'saturation': 2720}
+PASS

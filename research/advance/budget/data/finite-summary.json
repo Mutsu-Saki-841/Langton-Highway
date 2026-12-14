@@ -1,0 +1,51 @@
+{
+  "colliding_costs": 301,
+  "colliding_pairs": 623,
+  "compared_pairs": 4908,
+  "first_cost_tested": 3795,
+  "first_single_length_for_full_threshold": 14,
+  "intrinsic_ties_excluded_from_list_length_comparison": true,
+  "isolated_placements": 2966,
+  "last_infinite_tie_cost": 3795,
+  "last_multiple_lower_points": 8605,
+  "minimum_number_of_lengths_threshold_changes": [
+    [
+      1,
+      5711
+    ],
+    [
+      2,
+      5090
+    ],
+    [
+      4,
+      4018
+    ],
+    [
+      408,
+      3943
+    ],
+    [
+      754,
+      3796
+    ]
+  ],
+  "multiple_lower_points_at": 736,
+  "pairs_tied_at_infinitely_many_lengths": 6,
+  "single_window_thresholds": {
+    "6": 4296,
+    "7": 4195,
+    "8": 4149,
+    "9": 4003,
+    "10": 4345,
+    "11": null,
+    "12": 4184,
+    "13": 4759,
+    "14": 3796,
+    "15": 3796,
+    "16": 4707,
+    "17": 4374,
+    "18": 3796,
+    "19": 3796
+  }
+}

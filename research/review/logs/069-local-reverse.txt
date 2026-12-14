@@ -1,0 +1,6 @@
+All forward and backward 150-words agree
+Backward 150-words 164283 vertices 157114
+Sorted big-endian zero-padded 19-byte words SHA-256 fcc06ed385dc82cabb2b5d6fa45d504c7cbdbe4b424ab7e1743d5c9c722b68f6
+Backward H markers 1376 max first offset 45 three-token words 31
+Cyclic classes [24, 104, 34712] ancestors of W 925 maximum number of acyclic vertices 360
+PASS

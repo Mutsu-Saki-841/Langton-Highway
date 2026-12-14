@@ -1,0 +1,175 @@
+\section{Sharpness and realization of the triangle}\label{sec:front-limits}
+
+\subsection{The three time scales}
+
+For \(W^\infty\) from \(A_W\), one period advances four levels.
+The settled counts of drawdowns \(0,\dots,9\), obtained on the second
+period, are
+\[
+                  (10,19,20,14,15,12,6,3,3,2).
+\]
+The first period also stays within nine. All initial black squares are
+read in the first period. Hence \(Z_9(T)=13\) for \(T\ge104\), while
+\(Z_7(T)\) grows linearly. This proves the failure at nine and the
+sharp linear order at seven.
+
+In Proposition~\ref{prop:front-pass} set \(n_i=m\) for every \(i\).
+Then \(b=18m+12\), \(\rho=O(m)\), \(J_8(E)=0\) and
+\(E=116m^2+18m-2\). It follows that the quadratic order in
+\eqref{eq:front-eight} cannot be lowered. Also \(N_5(E)=4m^2+O(m)\)
+since at most four defects cross the truncation. Consequently
+\(E/N_5(E)\to29\) while \(b/E\to0\). This proves the remaining
+sharpness assertions in Theorems~\ref{thm:front-time}
+and~\ref{thm:front-law}.
+
+There is an optimization within the variable-width construction.
+Let \(G(B')\) denote the largest finite \(E\) of a seed of mass at most
+\(B'\) with \(J_8(E)=0\) in some direction, taking zero if none.
+By \eqref{eq:front-eight} this is \(O((B'+1)^2)\), and
+\begin{equation}\label{eq:front-growth}
+                 \liminf_{B'\to\infty}G(B')/(B')^2\ \ge\ 58/159 .
+\end{equation}
+Indeed set \(m=8k,\ n_i=\min(9k+i-1,10k)\). Then
+\(b=159k+12\), \(S=(159k^2-k)/2\), \(E=9222k^2+86k-2\).
+Take \(k=\lfloor(B'-12)/159\rfloor\).
+Conversely, if the widths increase strictly \(d\) times, then
+\(b=8n_m+10m-d+12\) and \(S\le mn_m-d(d+1)/2\). Even placing the
+increases as early as possible loses this much width relative to
+the last pass. Consequently
+\[
+ S\le\frac{m(b-12)}8-\frac{159m^2}{128}
+               -\frac12(d-m/8)^2\le\frac{(b-12)^2}{318}.
+\]
+Thus \(58/159\) is the best quadratic coefficient within
+\eqref{eq:front-pass}. Its optimality among arbitrary seeds remains open.
+
+\lead{An example on seventeen rays}
+Omit the terminal highway and take \(n_i=i\) indefinitely. In normalized
+Cartesian coordinates the first pass requires seventeen black squares.
+The four from \(B_L\cup A_0\) recur by adding \((-5,3)\) each pass.
+The other thirteen recur by adding \((-1,7)\). This follows directly
+from the list of additions and \eqref{eq:front-transform}. Each addition
+was previously unread, so the seventeen rays of lattice points are
+pairwise disjoint. After \(m\) passes time is \(58m^2+76m\) and the
+number of black discoveries is \(17m\). Here \(J_8\) vanishes identically,
+\(M(T)=\Theta(\sqrt T)\), and the height is unbounded and of order
+\(\sqrt T\). The reading word cannot be eventually periodic. After at
+most four copies of any eventual period the heading would repeat, giving
+a fixed displacement per such group, incompatible with that height growth.
+
+\subsection{Changing the record on a return sweep}
+
+We now realize the three different labelled return laws on compatible
+passes. Keep \(P,Q,L\) unchanged and replace \(R\) with one of these
+three connectors, of type \(i=0,1,2\).
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+&Word&Length&Top \(F\)&First black\\
+\midrule
+\(R_0\)&\code{01010110101101010}&17&8&9\\
+\(R_1\)&\code{01010110101010101101011010100}&29&14&15\\
+\(R_2\)&\code{010101101010101010000101011010100}&33&15&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each starts at \((1,3)\) facing east and ends at \((0,8)\) facing
+north. Their minimum \(F\) is two and the \(D\)-ranges are respectively
+1 to 7, 1 to 7 and 1 to 8. Choose any sequence of types
+\(a_1,\ldots,a_m\), with the single restriction that the width may
+increase only after a pass of type zero. The first black requirements
+of each new connector are given by its log, so no geometric guesses
+are needed.
+
+For equal widths the last old \(U\) and the new connector share
+\((1,3),(2,2)\) in new coordinates, inheriting black only at \((2,2)\).
+An old connector of type zero does not meet the next pass. If its type
+is one or two, the next width is equal. Only the new connector can
+overlap it. In new coordinates the common set and the inherited black
+set, for all six of these ordered pairs, are respectively
+\[
+ \{(3,3),(4,2),(7,5),(6,6)\},\qquad \{(4,2),(7,5)\}.
+\]
+All the indicated input and output colours agree by the recurrence
+of Section~\ref{sec:front-check}. The row ranges exclude the terminal
+highway from the changed connectors. Even the highest old connector
+lies below the minimum two passes later. This accounts for all the
+new contacts.
+
+Put \(c=(9,15,14)\), \(h'=\#\{j<m:a_j>0\}\), and retain \(S,z\) from
+Proposition~\ref{prop:front-pass}. The parameters are now
+\begin{align*}
+ b&=8n_m+2m+13+z-2h'+\sum_{j=1}^m c_{a_j},\\
+ E&=116S+\sum_{j=1}^m(|R_{a_j}|+5)-2,\qquad J_8(E)=0,\\
+ J_7(E)&=3(S-m)+\sum_{j:a_j=2}(3n_j+2).
+\end{align*}
+For the mass, each equal width saves one black connector input and
+requires two more black inputs among the eight-row groups compared
+with an increase of zero in the growth formula. A preceding high
+connector saves two more black inputs. The relative record at the
+start of a pass is in \(\{3,5,6,7\}\). Run a first \(P\) from each
+of those four records, then the repeated \(P\)'s at record nine.
+Run the connector, the first \(Q\), then all subsequent \(Q\)'s and
+\(L\) at record \(13+a_j\). The finite check gives the stated counts
+of drawdown eight, and no larger drawdown. The last two readings of
+\(L\) have height greater than seven, so neither is charged in
+\(J_7\) even when the peak is fifteen.
+
+Away from the first \(P,Q\) and the connectors, each pass has precisely
+the labels of \(P^*,Q_{a_j}^*\). For any fixed \(k\) the contribution
+of a pass of width \(n\) to the block counts is therefore
+\(116n(V_{a_j})_k\) with error \(O_k(1)\) uniformly on events.
+With \(m\) passes all of width \(m\), choose the proportions of the
+three types to approach any desired probability vector. This realizes
+every point of \(\Delta\) along finite seeds at times \(E\), with
+\(Z_8(E)=O(m)=o(E)\).
+
+\subsection{All compact connected limit sets on one colouring}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm:front-simplex}]
+The one-time histograms in Section~\ref{sec:front-intro} give an affine
+homeomorphism between the probability triangle on three symbols and
+\(\Delta\). Work with the inverse image \(K\) of a prescribed nonempty
+compact connected subset.
+
+Choose \(p_j\in K\) such that \(\|p_{j+1}-p_j\|\to0\) and the set of
+accumulation points is \(K\). For example, for each integer \(r\ge1\)
+visit a finite \(1/r\)-net in \(K\) using chains in \(K\) of steps
+less than \(1/r\), including a chain from the preceding endpoint.
+For a fixed starting point the points accessible by such chains and
+their complement are both relatively open, so connectedness ensures
+that the required chains exist. Repeating a point is allowed.
+
+Omit the terminal highway. In group \(j=0,1,\dots\) use \(2^j\) passes,
+each of width \(2^j\), forcing the last type to zero to permit the next
+increase. Assign types in blocks of \(\lceil2^{j/2}\rceil\) passes by
+rounding the proportions \(p_j\), with any short final block and the
+last forced zero. For every prefix of a group, the vector of type counts
+differs from its length times \(p_j\) by \(O(2^{j/2})\). This follows
+from a bounded rounding error per full block and the length bound on
+the incomplete block.
+
+These prescriptions define a single infinite colouring by first visits.
+The preceding contact checks apply to every finite concatenation, and
+the minimum height goes up by eight each pass. The cumulative time
+through group \(j\) has order \(4^j\), the number of black discoveries
+has order \(2^j\), and all drawdowns are at most eight. The same
+orders hold during that group by comparison with the preceding one,
+so \(M(T)=\Theta(\sqrt T)\) throughout.
+
+Fix \(k\). Uniformly in the stopping point of group \(j\), an unfinished
+pass costs at most \(O(2^j)\) readings and the boundary errors of all
+passes together are \(O_k(2^j)\). Rounding the labels changes the
+weighted counts by \(O(\sum_{i\le j} 2^{3i/2})=o(4^j)\).
+Thus the empirical law differs by \(o(1)\) from the mixture of the
+targets for the completed groups and the part of the current group
+used, weighted by the total widths used in each. This holds in the
+full metric by first truncating the sum over \(k\).
+
+For fixed \(r\), even at the beginning of group \(j\) the weight of
+groups earlier than \(j-r\) is \(O(4^{-r})\). The last \(r+1\) targets
+approach \(p_j\) uniformly as \(j\to\infty\), by the vanishing step
+condition. Let \(j\to\infty\) and then \(r\to\infty\). The empirical
+law throughout group \(j\) is asymptotic to the image of \(p_j\). Its
+accumulation set is exactly the image of \(K\).
+\end{proof}

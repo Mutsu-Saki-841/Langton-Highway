@@ -1,0 +1,198 @@
+\section{Encoding information on the two sides of one reversal}
+\label{sec:fold}
+
+We turn to recognition. A single $D$ suffices for both the grammar
+and the memory obstructions. We build a family with a central
+part controlling two independent geometric clearances, and two
+outer parts encoding independent input strings.
+The same family proves both assertions even at one prescribed
+profile and one prescribed local histogram per length.
+
+\subsection{A collision detected by two reads}
+Take the anchor immediately before $D$ as origin and its incoming
+heading north. In Cartesian coordinates relative to that anchor
+put
+\[
+                         U=-x,\qquad V=(3x-y)/4.
+\]
+Travel backwards on the old arm from the fold and forwards on
+the new one. The old arm starts at $(0,0)$ and the new at
+$(4,-3)$ since $D$ shifts the anchor by $(-4,0)$ and turns
+the ant south. On both arms $B$ now moves by $(1,0)$ and $C$
+by $(0,1)$ in the $(U,V)$ plane. The transformation has
+maximum-norm operator norm one. The read sites of $B,C,D$ are
+each within 6 of their own starting anchor in the original frame.
+These statements follow by direct replay.
+
+Suppose an old $B$ string and a new $C$ string have a common
+interior anchor, with a margin of at least 16 from each end
+and with all other intervening pieces more than 16 away.
+Normalize the old true pose there to $(0,0)$ north. Equality
+of anchors puts the later true pose at $(1,-5)$ south.
+The site $(1,-3)$ is local $(2,0)$ in the preceding northward
+$B$ and local $(0,2)$ in the preceding southward $C$.
+The first token has just the read $0$ at offset 4 there.
+The second has reads $0,1,0$ at offsets $12,16,20$.
+No other copy of these straight strings reaches the site by
+the height ranges in Section~\ref{sec:ports}. Thus there are
+consecutive equal requests at this site. No initial board or
+continuation can repair the contradiction.
+
+\subsection{Two clearances}
+Fix an integer $g\ge128$ and use the seven variable powers
+\begin{equation}\label{eq:seven}
+              B^{l_1}C^{l_2}B^{u_0}C^{v_0}
+                          D B^{u_1}C^{v_1}B^{l_3}.
+\end{equation}
+For the positive examples choose integers $L,N>4g$ and take
+\begin{equation}\label{eq:positive}
+    l_1=l_2=l_3=L,\qquad u_0=v_0=N,\qquad
+           u_1+4=N+g,\qquad v_1-3=N+L-g .
+\end{equation}
+In order away from $D$, the old and new paths have successive
+corners and endpoints
+\begin{align*}
+ &(0,0),\ (0,N),\ (N,N),\ (N,N+L),\ (N+L,N+L),\\
+ &(4,-3),\ (N+g,-3),\ (N+g,N+L-g),\
+                              (N+L+g,N+L-g).
+\end{align*}
+The new vertical lies $g$ to the right of the end of the lower
+old ledge, and the last new horizontal lies $g$ below the upper
+old ledge. All opposite segments have clearance at least $g$ in
+maximum norm apart from the old first vertical and the new first
+horizontal near $D$. Their contacts are precisely in the region
+tested by $C^{128}D B^{128}$. Along each arm the straight-token
+test applies. Thus the word is physical and nine-legal. The two
+outer endpoints differ by $(g,-g)$.
+
+\fig{nine-fold}{The two independent clearances. The old path is
+traced backwards from the reversal and the new path forwards.
+Extending the lower ledge without moving the new vertical creates
+the first crossing. Extending the new vertical without lifting
+the upper ledge creates the second. All coordinates are in the
+$(U,V)$ plane.}{fig:fold}
+
+\subsection{Stages for two input strings}
+Use the two stage words of equal bit length $92g$,
+\[
+                   R_0=B^{2g}C^{2g},\qquad R_1=C^{2g}B^{2g}.
+\]
+For bit strings $x,y$ of the same length $m$ prepend
+$R_{x_m}\cdots R_{x_1}$ to~\eqref{eq:seven} and append
+$R_{y_1}\cdots R_{y_m}$. Use the values~\eqref{eq:positive}.
+The resulting word is nine-legal for all inputs. It is physical
+if and only if $x_i y_i=0$ for all $i$.
+
+Indeed the old stage $i$, traced backwards, starts at
+\[
+                 (N+L,N+L)+(i-1)(2g,2g),
+\]
+and its new partner starts at displacement $(g,-g)$ from there.
+In coordinates local to the old start, the old stage goes from
+$(0,0)$ to $(2g,2g)$ via $(0,2g)$ for $x_i=0$, via $(2g,0)$
+for $x_i=1$. The new stage goes from $(g,-g)$ to $(3g,g)$
+via $(3g,-g)$ for $y_i=0$, via $(g,g)$ for $y_i=1$.
+
+\fig{nine-stages}{All four stage pairs, with $g$ as the unit.
+The terminal displacement is again $(1,-1)$. Only the last pair
+has a crossing, at the common interior anchor $(1,0)$.
+In time order the old array is traversed toward the fold and
+the new array away from it.}{fig:stages}
+
+If $x_i y_i=0$ the two stage paths have maximum-norm clearance
+at least $g$. For unequal indices a later new stage is separated
+in $U$, or a later old stage in $V$, by at least $g$. The same
+holds between the stages and the central part on the other arm.
+Exterior $C$ rays also preserve separation. The old ray lies
+above the last new stage by $g$, and the new ray to the right
+of the last old stage by $g$. This proves physicality in the
+positive case, including a two-sided extension in $X_H$.
+If both bits are one, the old horizontal $B$ and the new vertical
+$C$ cross at $(g,0)$, with margins $g$ and no other intervening
+piece nearby. The site contradiction applies.
+
+\subsection{One histogram for every message pair}
+For two $k$-bit messages $X,Y$ encode each bit as follows,
+so $m=5k$.
+\begin{equation}\label{eq:code}
+ \begin{array}{@{}lcc@{}}
+       &0&1\\\midrule
+ X\text{ to }x&\texttt{00101}&\texttt{01001}\\
+ Y\text{ to }y&\texttt{00010}&\texttt{01000}
+ \end{array}
+\end{equation}
+There is a simultaneous one exactly at the second position of a
+block with $X_i=Y_i=1$. On either row the two words have the
+same initial and final bits, the same single-bit counts and the
+same counts of each ordered adjacent pair. This remains true for
+the reversed old array. Consequently any window of at most $92g$
+bits within an array sees only a single stage or two adjacent
+stages with their multiplicities fixed. At the two ends the
+outermost stages themselves are fixed. When the surrounding
+pieces are fixed, the histogram of all such words is independent
+of both messages, including occurrences across the ends of
+the arrays.
+
+Choose $g$ with $92g\ge\max(149,r)$ for the requested fixed
+histogram length $r$. For every sufficiently large input length
+$n$ take
+\[
+            k=\left\lfloor\frac{n}{3680g}\right\rfloor,\qquad
+            N=\lfloor n/800\rfloor,\qquad L=\lfloor\sqrt n\rfloor .
+\]
+The arrays together use $920gk$ bits. The middle~\eqref{eq:seven}
+uses $92(N+L)+58-10g$ bits. For the first recognition problem,
+complete to length $n$ using an initial segment of the right
+$C$ ray. The positive examples are in $\Lang(X_H)$ and the
+negative ones fail physicality internally.
+
+For a fixed pre-entry stratum put
+$\alpha=\ind_{\{d=b\}}$ and $t=d-\alpha$. Before the old
+array place $(W^{16}J)^\alpha C^g$. After the new array place
+\begin{equation}\label{eq:fixedend}
+        C^c B^j C^{16} S(T')^{16}I
+                    (WP)^{b-1-t}(W^{16}P)^t W^\infty .
+\end{equation}
+Delete $s=0$ or 1 initial bits. The intended pre-entry cut is at
+the start of the final $W^\infty$ if $b=1$ and seven bits earlier
+otherwise. Its index is
+\begin{align}
+ n={}&920gk+92(N+L)+18g+912+1725\alpha\notag\\
+     &\quad +118(b-1)+1560t-7\ind_{\{b>1\}}+28c+18j-s .
+                                                   \label{eq:coupled}
+\end{align}
+Choose $s$ by parity and $16\le j\le29$ by the remaining
+congruence modulo 28. Then $c$ grows linearly and exceeds $3g$.
+These choices do not depend on the messages.
+
+For physicality, let $y_0$ be the original Cartesian height of
+the first anchor of the old stage array in chronological order.
+Since the Cartesian coordinates are $(-U,-3U-4V)$, the final
+new anchor is $g$ to
+the west and $g$ higher. The initial $C^g$ approaches from
+below and, if present, $W^{16}J$ stays within 64 of the bottom
+of this column by the initial join check. Its horizontal distance
+from the outgoing column is at least $g-64$ in anchor coordinates,
+and it is below all intervening stages. The outgoing $C^c$
+ends at height at most $y_0-11g$. All subsequent joins are the
+ordinary terminal checks of Section~\ref{sec:ports} rotated by
+two right angles, now heading below the old path. The common
+contacts at the fold and within the straight arms are already
+covered. Thus all positive instances come from finite seeds.
+
+Every candidate, including a negative one, has the asserted
+\emph{formal} entry time and costs under the prescribed phase.
+There is no standard 149-word within the $B,C,D$ portion.
+The marker gaps there are at least 18, whereas a standard
+149-word contains two markers 15 apart. Each remaining join is
+as in Lemma~\ref{lem:account}. This gives $N_9=b$ and exactly
+$d$ finite lengths. The full multiset of 149-words starting
+before the cut is fixed, so all shorter match scores are fixed
+as a histogram. The long intervals come entirely from the fixed
+exterior and are unchanged. We thus obtain the same profile
+$\pi_n$ and prescribed histogram $D_n$ for every message pair.
+The common continuation begins with $W$ or with its rotation by
+the last seven letters. The position of the split just before
+$D$ is independent of the messages. The codes and fixed cuts
+also show that the $3^k$ disjoint pairs give distinct pre-entry
+words.

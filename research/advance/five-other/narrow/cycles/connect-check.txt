@@ -1,0 +1,3 @@
+Last W entry, fresh gap, L suffix and permanent W exit verified
+Combined tests 45
+PASS

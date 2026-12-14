@@ -1,0 +1,118 @@
+\section{The intermediate budgets}\label{sec:middle}
+
+For $9\le k\le13$ the nonstandard part of a trajectory can have long stretches with no $k$-defect at all. One must count that source of variation too.
+
+\begin{thm}\label{t:middle}
+Fix integers $9\le k\le13$ and $B\ge0$. Put $d=\lfloor B/(k-8)\rfloor$.
+\begin{enumerate}
+\item For $k=10,11,12$ the profile count $P_{k,B}(e)$ is eventually quasipolynomial. If $d>0$ every constituent has degree $d+1$. If $d=0$ the count is bounded and positive.
+\item For $k=13$ it is eventually quasipolynomial of degree $d$ on all classes if $d>0$, and eventually zero otherwise.
+\item For $k=9$ and $B\ge1$ we have
+\[
+ e^{B+3}\ll_B P_{9,B}(e)\ll_B e^{B+9}.
+\]
+\end{enumerate}
+\end{thm}
+
+\subsection{Separating standard runs}
+
+Consider consecutive maximal standard intervals of length at least 149, including the infinite one, with earlier end $t$ and later start $s$. Endpoints here are half-open. A bad nine-window must start at some $j$ with
+\[
+ t-8\le j<s.
+\]
+Indeed, otherwise all the 150-letter edges between the last standard 149-word of the first interval and the first of the next would belong to the reverse closure of Section~\ref{sec:nine}. A path leaving its standard component and returning is impossible. All $k-8$ starts from $j-k+9$ to $j$ are bad at $k$, and these lists are disjoint for successive pairs. Hence there are at most $d$ finite intervals of length at least 149.
+
+For $d=0$ the suffix starting at time $k-9$ is 9-legal since every later bad nine-window alone would cost $k-8$. Section~\ref{sec:nine} bounds the number of suffix profiles. The initial $k-9$ starts have bounded match lengths for sufficiently large $e$ by the preceding separation argument. This gives the claimed bounded count, positive for $k\le12$ by Theorem~\ref{t:small}. For $k=13$ each extra axial period in the suffix costs two defects by the same histogram translation, so $e$ is bounded.
+
+\subsection{Why only two more variables are needed}
+
+For fixed $B$, cutting out the at most $B$ bad $k$-starts leaves at most $B+1$ pieces of a $k$-legal word. One can simply take the single letters at the bad starts as separate pieces. Each remaining segment is legal on its complete internal windows. We use the following bounded description, recording its short verification because formal language recognition is not required here.
+
+Use the graph of all physical $k$-legal 150-words, with 149-letter source and target, now labeled by the appended bit. For $k=10$ it has 6501 vertices, 6605 edges and three cyclic components. Two are the simple $W,T$ cycles. The third, on 366 vertices, projects to a 102-cycle with one shortcut. For $k=11,12$ use the same graph as an upper description. For $k=13$ there are 732 vertices and 735 edges, and the only cyclic components are simple $W,U$ cycles. Here
+\[
+ U=\texttt{0010111100001001000011110100}.
+\]
+The 102-cycle and its shorter option can be written as
+\[
+ \begin{aligned}
+ Q&=\begin{array}[t]{@{}l@{}}
+ \texttt{0011110011000011001011011010110000110100001011110000}\\
+ \texttt{10010000111101000010111100001001000011110100001011},
+ \end{array}\\
+ A&=1Q[75:]=\texttt{1100001001000011110100001011}.
+ \end{aligned}
+\]
+$A$ is a rotation of $U$. These axial structures are from Ke~\cite{mass}. The phase projection is checked by assigning phase 0 to a branching vertex, propagating the next-bit labels around $Q$ and allowing an extra 1-edge from phase 0 to 75. Every full return to phase 0 reads $A$ or $Q$.
+
+Three occurrences of $Q$ in this return sequence are impossible. In a physical $A^pQA^qQA^r$ one needs $q>p+r$. Otherwise trim the outer powers so that $q=p+r$. A direct geometry check gives two consecutive equal readings. In the north-facing frame for $p>0$ they occur at $(-2,0)$, at times 4 and eight before the end. For $p=0$ they occur at $(0,2)$, at times 32 and twenty before the end. To see that there is no intermediate visit, $A$ descends four units inside $[-3,0]\times[-5,0]$ and $Q$ goes to $(1,11)$ facing south inside $[-2,4]\times[-2,12]$. The only offsets at $(-2,0)$ in $A$ and $(0,2)$ in $Q$ are 4 and 32. With $p>0$, the middle ascending $A$ copies are in columns at least 1. The second $Q$ starts at $(1,11+4r)$ facing south. It reaches $(-2,0)$ at offset 94 for $r=0$, and misses it for $r>0$. Then the last $A$ at height four reaches it at offset 20. With $p=0$ the middle copies again miss column zero. The second $Q$ reaches $(0,2)$ at offset 82 if $r=0$. Otherwise the last $A$ reaches it at offset 8. The two offending readings are zero. Applying the strict inequality to the two overlapping pairs in $QA^iQA^jQ$ requires both $i>j$ and $j>i$.
+
+Thus every piece has a description by bounded words and boundedly many powers of rotations of $W,T,U$, with $T$ omitted at 13. Each long power of $T$ or $U$ adds its cyclic match histogram per full copy. A uniform bound on the relevant match lengths follows by checking that these periodic words have no standard factor of length 149. At boundaries, the contributions through 149 are determined by bounded contexts. To formalize this, fix the exponents of short powers and retain 149 letters at each end of the remaining powers. Use the histogram of longest matches \emph{capped at 149} for all starts before $e$. Within a $W$ power the unbounded part contributes only to the capped coordinate. This coordinate equals the sum of $\ell-148$ over the at most $d$ long intervals, by~\eqref{eq:lengths}.
+
+Up to finitely many bounded contributions, the profile is therefore determined by those at most $d$ lengths, the total number of $U$ laps and, below 13, the total number of $T$ laps. The sum of the histogram is $e$, eliminating one variable. This gives the asserted degree upper bounds. Eventual quasipolynomiality follows from the same Presburger projection used in Section~\ref{sec:budget}. The bounded templates now include axial powers. Their displacements are constant and they restore heading. For capped counts one can split the occurrences by their offsets in the interior copies and the bounded ends, so their counts are affine on each template. List only intervals of length at least 149, together with these capped counts. This gives one tuple per profile. Longer counts follow from the list, and the list follows from the profile by differences.
+
+\subsection{Independent variations attaining the degrees}
+
+Write
+\[
+\begin{array}{ll}
+ D=\texttt{000011000011011000011011},&
+ C=\texttt{1111000010010000111101000010},\\
+ X=\texttt{010000111101000010},&
+ I=\texttt{00001100001},\\
+ J=W[:61],&L=C[:3]W[26:].
+\end{array}
+\]
+Here $D,C$ are rotations of $T,U$. For $d>0$ take the reading
+\begin{equation}\label{eq:axes}
+ D^a I\,W^{n_1}P W^{n_2}P\cdots P W^{n_d}J\, C^b L\, W^\infty,
+\end{equation}
+omitting $D^a I$ at 13. For $d=1$ there is no $P$. Use exponents at least 16. Delete $s=0,1,2$ or 3 leading bits to select a time residue. Put $\epsilon=1$ if the initial axial part is present and zero otherwise.
+
+For verification the rows give the heading before and after each piece, the change of $F=x+y$, and its read range relative to its initial position.
+\[
+\begin{array}{c|rrrrrrrr}
+ &D&I&W&P&J&C&L&X\\\midrule
+\text{in}&N&N&E&E&E&N&N&N\\
+\text{out}&N&E&E&E&N&N&E&N\\
+\Delta F&2&-1&4&4&9&4&-1&4\\
+\min F&-3&-3&0&0&0&-2&-4&0\\
+\max F&3&1&10&4&10&5&5&5
+\end{array}
+\]
+The table separates nonadjacent joints. All contacts about a joint occur in its replay with 16 copies of the preceding and following words. The local checks are in \code{middle.py}. Truncating on the left preserves physicality. The last 78 letters of $L$ start the permanent phase, with a discrepancy just before them. The times and counts are
+\begin{align*}
+ e&=\epsilon(24a+11)+104\sum n_i+14(d-1)+64+28b-s,\\
+ N_j&=(j-8)d\quad(9\le j\le12),\\
+ N_{13}&=5d+\epsilon(2a+2-\ind_{s=3}),\\
+ N_{14}&=6d+b+1+\epsilon(4a+4-(s-1)_+).
+\end{align*}
+In particular the cost at $k$ is $(k-8)d$. The long intervals have lengths
+\[
+ 104n_i+7\ind_{i>1}+
+ \begin{cases}14&i<d,\\61&i=d,\end{cases}
+ \quad\text{less }s\text{ for }i=1\text{ when }\epsilon=0.
+\]
+These formulas follow by the same local comparisons, using $W[61]\ne C[0]$, $I[-1]\ne W[-1]$ and the seven-bit overlap at $P$. A $D$ or $C$ run has no standard 149-block. Short boundary matches cannot be confused with the displayed lengths.
+
+Fixing the entry thus leaves $d+\epsilon$ freely varying exponents up to order $e$. Specifically, $s$ handles the residue modulo four, the coefficients after division by four have gcd one, and each exponent can be kept in a positive interval of linear length. Choose all but one in sufficiently small such intervals, restricting their residues modulo the last coefficient to make the remaining exponent integral. The remaining exponent is positive and linear in $e$. The short counts recover $a,b$ when present. The multiset of lengths leaves at most $d!$ choices for their order. This proves the degree lower bounds.
+
+\subsection{Bounds at nine}
+
+Here $d=B$. For a lower bound keep $D^aI$ and replace $C^b$ by
+\[
+ C^b X^c C^{16}(XC)^f C^{16}.
+\]
+Every triple of $X,C$ passes alternation and the 9-test. The range table shows nonadjacent copies cannot interact. The long intervals and bad nine-starts are unchanged. At match lengths $9,12,13,26$ the histogram increments per added copy of $D,C,X,XC$ form the rows
+\[
+ \begin{pmatrix}
+ 0&2&2&1\\0&0&1&1\\1&1&1&1\\1&1&2&1
+ \end{pmatrix}
+ \quad\text{of determinant }-2 .
+\]
+They are independent. The previous counting argument now uses $d+4$ exponents with one length equation, adjusting parity by at most one deletion. This gives the lower bound.
+
+For the upper bound generate the same overlap graph at nine. It has 157114 vertices and 164283 edges. The only cyclic components are $T,W$ and a component $H$ of 34712 vertices. For every vertex of $H$, the longest initial match has length between 9 and 59. Attach its unit histogram $c(v)$ in these 51 coordinates. In $H$ take a directed spanning tree from the lexicographically first vertex. Let $z(v)$ be the sum of the labels at the sources of the tree edges on the path to $v$. For every internal edge form
+\[
+ z(v)+c(v)-z(u)\qquad (v\to u).
+\]
+Integer elimination gives rank nine, or ten with the $T$-histogram adjoined. Thus path sums with prescribed endpoints lie in translates of a single rational space of dimension ten, since the $z$ terms telescope. This upper bound permits graph paths even when they do not realize a physical reading. Split at the bounded number of defects and discard at most 149 end letters per piece into the bounded data. The other components outside $W,T,H$ are acyclic. Over all pieces the nonstandard counts lie in a finite union of translates of the same space. The at most $B$ standard lengths supply at most $B$ additional coordinates. Fixing $e$ eliminates one dimension since the coordinate sum includes the nonzero total of the $T$-histogram. Integer points of a fixed-dimensional rational affine space in a box of side $O(e)$ are bounded by projection to independent coordinates. This proves the upper estimate and completes Theorem~\ref{t:middle}.

@@ -1,0 +1,65 @@
+$ project all 6
+mass 0 charts 1 0 0 maximum N5 199
+mass 1 charts 2036 22 0 maximum N5 2850
+mass 2 charts 2274567 82675 506 maximum N5 7501
+growth lengths 788..9848 projected far parameters 439927 physical second-site steps 60465921657
+parents 2058/2058 PASS
+
+$ dual roots.txt dual.csv
+Forward profiles 2059, rays 22, largest E at base 106258, largest price through 45 105763.
+Common core size 67, all prices retained through 106258.
+Unpruned price-family nodes 4349967.
+Size 3, count through 106279 = 2975001, slope 28, last difference 4120.
+Size 4, count through 106279 = 778008215, slope 7315, last difference 16745.
+Size 5, count through 106279 = 6376225845, slope 60258, last difference 21281.
+Size 6, count through 106279 = 885893106, slope 8352, last difference 15242.
+Size 7, count through 106279 = 10936606, slope 103, last difference 3071.
+Size 8, count through 106279 = 212257, slope 2, last difference 292.
+
+$ python -B -O check.py --physical all --roots roots.txt --dual dual.csv
+Physical partition and projected table match. Raw bits SHA256 9ec4d3d78e508234d1730ad3cc772b3ee05673cc4d9dbed8d846c632107876c6
+Full table text SHA256 5c04a3d58ab3f0958fd8c1c3e27e4bb1229219188e4c2f712edaec19a76d6f8c
+Stable full columns by essential mass: [16, 106, 610] last two-cell change at 610: [954]
+Distant (price, successes 126..1527, stable onset): [(786, 22, 442), (954, 42, 610), (1506, 1385, 152)]
+Common prices: 3354 range 395 7501
+Unrestricted inclusion-minimal price obstructions: 59
+Every two-cell screen also works at masses 0 and 1, via 5, 21, 22.
+Singleton prices: 42 disjoint extra rows: (906, 1022, 1039, 1046, 1058, 1094, 1126, 1225)
+Options evaluated: 1152 minimum length count: 50 solutions: 20 largest tests: {95: 2, 97: 12, 101: 6}
+Present in every shortest list: 5 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 43 45 46 47 49 51 52 53 54 56 57 59 62 64 65 66 69 70 71 72 77 95
+Independent hitting-set search nodes: 9055
+Inclusion-minimal patterns: 6374 tail patterns: {51: 46, 52: 161, 53: 295, 54: 204, 55: 140, 56: 16}
+Exact counts with maximum <=R, R>=609. Columns: size, constant at 609, slope, count at 1527.
+50 20 0 20
+51 22423 46 64651
+52 150297 291 417435
+53 336994 701 980512
+54 349253 729 1018475
+55 265276 590 806896
+56 34720 80 108160
+Total at 609 1158983 slope 2437
+Total at 608 1157461 increment at 609 1522
+Maximum <=95, all inclusion-minimal: {50: 2, 51: 28, 52: 44, 53: 20, 54: 2}
+Minimum pair intersection 5, exact cases: {(5, 50): [310, 406, 442, 566, 945], (5, 96): [310, 406, 442, 481, 945]}
+One-cell clipped common tail from 46 has 67 values and meets every column.
+First-pair upper limits for i=5..40: 41 40 41 40 40 40 41 40 41 41 41 40 41 41 41 44 41 41 41 41 41 40 41 41 41 40 41 43 41 40 45 41 41 44 41 41
+Maximal first pairs in both coordinates, with minimal extensions: [(35, 45, 46, 55), (38, 44, 45, 72), (40, 41, 42, 66)]
+One-cell short pairs: 820 different candidate prices: 13307
+All empty triples: pairs with any completion 89 maximal intervals 558 infinite tails 28
+Infinite intervals: [(5, 8, 101), (5, 14, 99), (5, 16, 101), (5, 17, 90), (5, 18, 90), (5, 19, 73), (5, 21, 78), (5, 22, 92), (5, 24, 75), (5, 25, 99), (5, 26, 96), (5, 27, 74), (5, 28, 95), (5, 29, 57), (5, 30, 95), (5, 31, 56), (5, 32, 82), (5, 33, 82), (5, 34, 76), (5, 36, 83), (5, 38, 95), (5, 39, 94), (5, 41, 74), (6, 17, 100), (6, 19, 99), (7, 20, 103), (7, 28, 4121), (7, 34, 100)]
+Triple count at 125: 2596 affine from 4120 constant 114549 slope 28
+One-cell Pareto optima (size,maximum): (3,13), (4,10), (5,9).
+One-cell triples among compulsory two-cell lengths: 458
+One-cell rows before and after dominance: 13308 7894 terminal columns: 62867 21282
+Ordered private-price nodes: 640825 {2: 820, 3: 17416, 4: 301977, 5: 301163, 6: 18620, 7: 770, 8: 57, 9: 2}
+One-cell inclusion-minimal sets by size. Columns: size, count through 21282, slope, last exceptional maximum, least maximum, count at that maximum.
+3 595085 28 4120 13 1
+4 156255160 7315 16745 10 2
+5 1254476619 60258 21281 9 1
+6 175998162 8352 15242 32 13
+7 2181915 103 3071 51 1
+8 42263 2 292 59 2
+One-cell totals through 21281 1589473146 last two increments 76057 76058
+Infinite eight-test blocks: [(35, 36, 39, 41, 56, 64, 88, 176, -1), (35, 36, 39, 41, 56, 64, 112, 176, -1)]
+Agreement with forward, unpruned C++ count for every maximum 5..106279.
+PASS

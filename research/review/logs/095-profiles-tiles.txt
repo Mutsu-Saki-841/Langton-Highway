@@ -1,0 +1,8 @@
+history - 5
+history W 11
+history P 5
+history WW 11
+history WP 7
+history PW 11
+history PP 5
+PASS

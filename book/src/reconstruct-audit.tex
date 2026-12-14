@@ -1,0 +1,39 @@
+\section{有限证书与复算范围}\label{crx:audit}
+
+本章的程序位于 \code{advance/reconstruction/}，使用 Python 3.10 或更高版本和支持 C++17 的六十四位编译器。下面区分几何回放、算术核对和完整的大规模计数。
+
+\subsection{几何与重构的回放}
+
+\code{bridges.py} 实现展开和解码。它遍历至十四位的全部可行词，核对先编码再解码确实还原原词，并对一批更长读数作附加检验。\code{pack.py} 实现两种折返和指定入轨时刻的行进带排列。在小规模示例中选取最大的同参数桥类，不要求它满足引理~\ref{crx:mass} 的渐近限制。\code{decks.py} 核验短长度例外、双臂构造和二位词标记的排列实例。
+
+\begin{quote}\small\ttfamily
+python -B bridges.py\\
+python -B pack.py\\
+python -B decks.py\\
+python -B decks.py --entry 48 --out examples
+\end{quote}
+
+最后一行重建图~\ref{crx:stairsfig} 所用的两张棋盘。几何回放中的无限延拓检验比较一周期前后的黑格集。设该周期的位移为 $v$、读取位置集为 $U$，前后黑格集分别为 $S,S'$。若朝向恢复，且
+\[
+       \mathbf 1_S(z)=\mathbf 1_{S'}(z+v)
+       \qquad\bigl(z\in U+\ZZ_{\ge0}v\bigr),
+\]
+则平移归纳给出整条未来。两黑格集均有限，沿 $v$ 的投影在每次平移后严格增加，所以只需有限次比较。因而证书的有效性不依赖于观察若干周期后猜测以后不再偏离。
+
+\subsection{大规模计数的依赖}
+
+运行 \code{python -B check.py} 可读取已归档的整数记录，核对更新方程、不同算法在共同长度下的计数、式~\eqref{crx:ilower} 和重访估计所用的千次幂比较。这个快速检查不重新建立两千余万状态的自动机。若要从头计数，可将同名 C++ 源编译成下列可执行文件，在独立工作目录中运行。第二个参数在前三条计数命令中表示线程数。
+\begin{quote}\small\ttfamily
+./words 50 1\\
+./primitive 62 1\\
+./renewal 62 1\\
+./forbidden 41 words41.txt\\
+./transfer words41.txt 130\\
+./forbidden 37 words37.txt\\
+./transfer words37.txt 100 1 2 1599000
+\end{quote}
+第一项程序直接枚举可行词与桥。第二项按高度变化的正负号计数不可分桥，第三项从每一步的转向出发另作核实。后两种算法至 $62$ 位的结果逐项相同。三组输出分别见 \code{words.txt}、\code{primitive.txt} 和 \code{renewal.txt}。
+
+程序 \code{forbidden.cpp} 生成给定截断内全部最小禁词，\code{transfer.cpp} 建立差分自动机并逐项核验整数正向量。长度至 $41$ 时，禁词法还给出与直接枚举完全相同的可行词数。两份正向量证书的运行记录分别见 \code{upper41.txt} 和 \code{weight37.txt}。
+
+有限更新方程 $\sum_{j=1}^{62}I_j x^{-j}=1$ 的正根严格位于 $1.625166$ 和 $1.625167$ 之间。这是截断方程的根区间，不能把右端当作 $\mu$ 的上界。定理~\ref{crx:free} 的两项数值界之间仍有空隙。唯一重构所恢复的是读数及其最小种子，始终未被访问的格子仍可以任意着色。

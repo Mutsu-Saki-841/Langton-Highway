@@ -1,0 +1,1 @@
+{"n":1872569,"entry_minimum":2,"changes_at_one":42,"changes_at_two":183795,"switches_capped_at_three":183837,"widths_above_two":700180,"widths_disagreeing_with_entry":700202,"switches_lower":183837,"switches_upper":183837,"uncertain_at":[]}

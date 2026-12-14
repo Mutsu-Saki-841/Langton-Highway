@@ -1,0 +1,16 @@
+Parity 0
+  10549 9433   0xE512  (-145, -119)
+  10515 9522   0x54DA  (-142, -120)
+  10432 9559   0x51C4  (-140, -122)
+  10427 9564   0x595D  (-139, -123)
+  10414 9672   0xCDE8  (-139, -123)
+  Earlier endpoint checks 214
+Parity 1
+  10549 9485   0xE512  (-145, -119)
+  10453 9493   0x0172  (-143, -117)
+  10447 9522   0x02B5  (-141, -121)
+  10427 9616   0x595D  (-139, -123)
+  10414 9724   0xCDE8  (-139, -123)
+  Earlier endpoint checks 214
+Direct seed replays, distinct placements 318
+PASS. Five pairs per parity for R>=25 and r>=100. Alternation from R=56.

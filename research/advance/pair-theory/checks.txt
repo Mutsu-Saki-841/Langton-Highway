@@ -1,0 +1,54 @@
+python -B build.py
+radial boundaries {'tail': 268, 'point_radius': 238, 'active_radius': 268, 'single_radius': 79, 'raw_radius': 140}
+profiles 85241 entry distributions checked 85239
+uncompressed sha256 306da25512d294aa3e04c8aaa02b6fee9a1f86779bc416de626aea15b889f639
+PASS
+
+python -B verify.py
+single previous radius 28 actual 1506
+pair previous radius 91 actual 2963395
+integer half-plane counts checked 3000
+single fixed rivals 2035 strict short/start, end or slope gap 707 14745 0
+single ray rivals 21 strict short/start, end or slope gap 665 19370 1
+pair rays early rivals 82674 strict short/start, end or slope gap 670 1947 1
+pair rays late rivals 82674 strict short/start, end or slope gap None 1 1
+pair corners rivals 505 strict short/start, end or slope gap 323 1016 0
+thresholds 18623 {'point1': 106258, 'ray1': 106256, 'point2': 267793, 'ray2': 306443, 'corner2': 217436}
+thresholds 18624 {'point1': 106258, 'ray1': 106258, 'point2': 267793, 'ray2': 306446, 'corner2': 217440}
+thresholds 18625 {'point1': 106258, 'ray1': 106260, 'point2': 267793, 'ray2': 306449, 'corner2': 217444}
+thresholds 5739 {'point1': 106258, 'ray1': 80488, 'point2': 267793, 'ray2': 267791, 'corner2': 165900}
+thresholds 5740 {'point1': 106258, 'ray1': 80490, 'point2': 267793, 'ray2': 267794, 'corner2': 165904}
+thresholds 94046 {'point1': 106258, 'ray1': 257102, 'point2': 267793, 'ray2': 532712, 'corner2': 519128}
+thresholds 94047 {'point1': 106258, 'ray1': 257104, 'point2': 267793, 'ray2': 532716, 'corner2': 519132}
+classes [(('rectangle', 2, 1, 0), 21), (('rectangle', 2, 2, 0), 1), (('triangle', 1, 0, 1), 16), (('triangle', 1, 1, 0), 448), (('triangle', 1, 1, 1), 13), (('triangle', 1, 2, 0), 6), (('triangle', 2, 1, 1), 1)]
+slope weights [(2, 464), (3, 61), (4, 3)]
+moment weights 959 30 134 saturated coefficient 3965/99
+saturation affine offsets {(2, 0): 384, (2, 1): 436, (1, 0): -742, (1, 1): -690} max static lengths [(1, 106), (2, 6433)]
+PASS
+
+python -B verify_law.py
+independent unrestricted radius-2 shells [((1, 0), 1), ((1, 1), 8), ((1, 2), 16), ((2, 1), 36), ((2, 2), 261)]
+fixed count [(1, 2036), (2, 2274567)] sum E [(1, 27779222), (2, 56419235134)]
+max fixed matches [3105, 8808]
+fixed pair witnesses 228
+direct profile-box sums 538 classes 20
+weight 1 [22, 0, 0, 0, 0, 8697, 37085, 72187, 118569, 158112, 189549, 216219, 240629, 264046, 282315, 297694, 309976, 319933, 328774, 336457, 402296, 23] fixed-length maximum 106
+weight 2 [528, 0, 0, 0, 0, 369923, 1550699, 3021384, 4933312, 6580393, 7892564, 8993856, 9990352, 10928767, 11657021, 12265398, 12746957, 13134292, 13479794, 13776293, 16279878, 1123] fixed-length maximum 1305
+saturation changes 1 [(0, 72), (1, 103), (4, 374), (10, 506)]
+saturation changes 2 [(0, 0), (1, 101), (2, 106), (3, 384), (4, 686), (7, 775), (10, 805), (12, 1320), (21, 1633), (27, 1698), (28, 2361), (39, 2397), (46, 2487), (48, 2591), (50, 2695), (52, 2799), (54, 2903)]
+PASS
+
+python -B verify_population.py
+unrestricted R=2 mass 1 count, sum E, sum N10, saturated 25 150703 69508 0
+unrestricted R=2 mass 2 count, sum E, sum N10, saturated 300 1318044 595943 0
+R 0 r 72 ranked 1 one 0 both 0
+R 1 r 103 ranked 9 one 0 both 36
+R 23 r 99 ranked 1362 one 1386814 both 693641
+R 79 r 100 ranked 2069 one 47606205 both 2558769
+R 105 r 3018 ranked 2355 one 98613481 both 3459284
+R 268 r 5000 ranked 4148 one 1176416277 both 11133309
+R 419 r 12347 ranked 5809 one 4050823151 both 21378793
+large-box mass 1 mean E within 1e-10 of 40207/4
+large-box mass 2 mean E within 1e-10 of 20253/2
+PASS
+

@@ -1,0 +1,14 @@
+five local turns, matching lengths and the one-cell change OK
+inlet and six-level crossing through one auxiliary lane OK
+horizontal splices, entry, exit and all short counts OK
+h 12 r 6 all b from 62 strict from 4502 mass through 500
+h 23 r 10 all b from 117 strict from 11925 mass through 874
+all-window formula and integer thresholds OK
+h n t 12 0 9 M R E 500 571 791277 N5 N6 N10 62 288 1695 excess -179 -1477 PASS
+h n t 12 147 38 M R E 471 1747 2876325 N5 N6 N10 4501 31539 182238 excess -1 -29567 PASS
+h n t 12 148 9 M R E 500 1755 2890509 N5 N6 N10 4502 31664 183291 excess 117 -28561 PASS
+h n t 23 0 31 M R E 874 1044 2635223 N5 N6 N10 117 541 3092 excess -311 -2665 PASS
+h n t 23 287 71 M R E 834 3340 9648355 N5 N6 N10 11924 93075 560686 excess 9574 0 PASS
+h n t 23 288 31 M R E 874 3348 9672791 N5 N6 N10 11925 93277 562388 excess 9769 1655 PASS
+cases 125 independent C++ True steps 218884733
+PASS

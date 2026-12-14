@@ -1,0 +1,11 @@
+j=0: root span D=1, q=0..6 verified, q=5 lengths [10429, 11189, 11205, 11765]
+j=1: root span D=1, q=0..6 verified, q=5 lengths [10533, 11293, 11309, 11869]
+j=2: root span D=1, q=0..6 verified, q=5 lengths [241, 10637, 11397, 11413, 11973]
+j=3: root span D=1, q=0..6 verified, q=5 lengths [10741, 11501, 11517, 12077]
+j=4: root span D=1, q=0..6 verified, q=5 lengths [10845, 11605, 11621, 12181]
+j=5: root span D=1, q=0..6 verified, q=5 lengths [10949, 11709, 11725, 12285]
+j=6: root span D=1, q=0..6 verified, q=5 lengths [11053, 11813, 11829, 12389]
+j=7: root span D=1, q=0..6 verified, q=5 lengths [11157, 11917, 11933, 12493]
+j=8: root span D=1, q=0..6 verified, q=5 lengths [11261, 12021, 12037, 12597]
+j=9: root span D=1, q=0..6 verified, q=5 lengths [11365, 12125, 12141, 12701]
+PASS: ten long roots, 70 finite replays, 100 window lengths, simultaneous bounds.

@@ -1,0 +1,1 @@
+{"r":312150,"at_most_1":{"totals":65911,"change_to_next":1,"asymptotic_slope_in_class":"43/208","blocks":[60922,4656,333,0,0,0]},"at_most_2":{"totals":1053141,"change_to_next":-11755,"asymptotic_slope_in_class":"9617/3120","blocks":[311792,312150,306621,110808,11639,131]},"first_missed_from_955":703794}

@@ -1,0 +1,4 @@
+Minimal forbidden words ['00000', '01010', '01110', '10001', '11111'] ['010011', '101001', '110111', '111011']
+W cyclic drawdowns [(0, 10), (1, 19), (2, 20), (3, 14), (4, 15), (5, 12), (6, 6), (7, 3), (8, 3), (9, 2)]
+States 164535260 read attempts 2645391548
+PASS parameters and stored statistics only

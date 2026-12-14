@@ -1,0 +1,28 @@
+\section{Reproduction and scope}
+The certificates separate existence, exclusion and extension. Individual coordinates can be used without trusting a search method. For a minimum, the negative information about all cheaper starts also matters. For the infinite families one needs the insertion lemma in addition to finite checks.
+
+\lead{Computing a minimum}
+All paths here are relative to the \code{advance} directory in the supplement. Run \code{python -B prices/triples/short.py 10 1000000} for the worked example. The output gives the initial sites, mass, entry time and phase. For any $5\le r\le10$ the query uses integer arithmetic for arbitrarily large targets. The data for the displayed six rows total a few megabytes. Rebuilding them requires more computation.
+
+\lead{Exclusion certificates}
+The two full enumerations described in~\cite{few} use a Cartesian walk with a suffix table and a walk in diagonal coordinates with an automaton. Here \code{prices/recount.py} and \code{prices/project.py} export counts of each dimension from the two respective runs. The numbers of simulated steps are $60\,465\,921\,657$ and $60\,603\,438\,933$. The independent comparison of all six histograms includes every bin, with multiplicities. The small-target procedures are in \code{prices/zero.py} and \code{prices/small/}. The latter folder contains both prefix enumerators, their surviving leaves, the impact checks and a witness lookup. The geometric comparisons in Section~\ref{p:compare} additionally use the companion translation classification. Every input to the exact-target theorem itself concerns starts of at most two sites, the small exceptions, or the explicit constructions.
+
+\lead{Insertion certificates}
+The full affine data for the patches come from \code{prices/three.py}. A separate geometric derivation and Lean checks for these four families are documented in \code{prices/cross/}. The 918 rows are checked by \code{prices/triples/verify_short.py} and by a separate C++17 program. The latter is useful for verifying all physical reads before computing the shifts. Every arithmetic coverage test uses explicit lower endpoints and complete residue lists. See \code{prices/README.md} for commands and relative paths.
+
+\lead{Limits}
+The results do not imply convergence on every three-site board. They assert realization by particular finite-entry starts, and exclusion below the claimed masses even if an alternative start were never to enter. The exceptional rows at small prices therefore have a stronger quantifier than an upper construction alone. The full theorem and the programs used to generate its tables have not been formalized in Lean.
+
+\lead{Preparation}
+OpenAI Codex was used extensively for the mathematical derivations, implementations, computational cross-checks, figures and writing. This is a research draft for independent verification. The independent implementations in the supplement do not constitute external peer review.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{ke} H. Ke. \emph{Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant}. Version 0.2.1, 2026. \href{https://doi.org/10.5281/zenodo.23844674}{Zenodo 23844674}. See also \href{\keurl/defect_synthesis/paper/main.tex}{the source at revision b3429c2}.
+\bibitem{mass} H. Ke. \href{https://doi.org/10.5281/zenodo.23844669}{Local Factor Rigidity and Mass--Defect Bounds for Langton's Ant}. Version 0.1.2, 2026.
+\bibitem{two} imfinn. \href{\imurl/paper/TWO_BLACK_CELLS_REVISED.md}{Every Langton's ant start with at most two black cells reaches a translating period-104 highway}. Revision 5, 5 October 2026. GitHub, \code{langton-two-black}, commit \code{55d4e6d}.
+\bibitem{wave} imfinn. \href{\imurl/positive_speed/WAVE.md}{A long detour from three black cells}. GitHub, \code{langton-two-black}, commit \code{55d4e6d}, with \href{\imurl/positive_speed/Langton/WaveCut.lean}{the wave cut formalization}.
+\bibitem{markers} imfinn. \href{\imurl/positive_speed/MARKERS.md}{A 36-word test for Langton's ant}. Marker dictionary and enumeration of physical words, commit \code{55d4e6d}.
+\bibitem{blaum} R. Blaumueller. \href{https://doi.org/10.5281/zenodo.24661988}{Highway attraction and remote perturbations for Langton's ant}. Research preprint, 28 November 2026.
+\bibitem{few} Companion manuscript. \emph{How many black cells are needed? Defect maxima and highway entry for Langton's ant}. This collection, \code{few.pdf}, with \code{pair/PAIR.md}.
+\bibitem{translate} Companion manuscript. \emph{A five-bit test for unbounded defects in translated patches of Langton's ant}. This collection, \code{translation.pdf}. See in particular the enlarged geometric catalogue and its common winners.
+\end{thebibliography}

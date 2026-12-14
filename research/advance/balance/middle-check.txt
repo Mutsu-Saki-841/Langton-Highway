@@ -1,0 +1,24 @@
+13: Q, two-block replay and projection OK
+14: U, T, box and joins OK
+15: single half-turn and joins OK
+15: expanding turns and two sample sizes OK
+13 attained (0, 250) (1, 322) (3, 380) (13, 596)
+13 obstructions 415 trie 25662 starts 481
+13 slope 121/6 bound 2003/6 states 24899 edges 38751
+13 slope 108/5 bound 1576/5 states 24899 edges 38751
+13 slope 29 bound 293 states 24899 edges 38751
+13 slope 72 bound 250 states 24899 edges 38751
+14 attained (0, 273) (1, 302) (8, 454) (15, 596)
+14 obstructions 320 trie 18648 starts 544
+14 slope 653/37 bound 12257/37 states 17946 edges 28027
+14 slope 142/7 bound 2042/7 states 17946 edges 28027
+14 slope 152/7 bound 1962/7 states 17946 edges 28027
+14 slope 29 bound 273 states 17946 edges 28027
+15 attained (0, 302) (14, 546) (17, 596) (49, 1124) (78, 1599)
+15 obstructions 1006 trie 88211 starts 650
+15 slope 661/41 bound 14001/41 states 86773 edges 139968
+15 slope 475/29 bound 9321/29 states 86773 edges 139968
+15 slope 33/2 bound 631/2 states 86773 edges 139968
+15 slope 50/3 bound 938/3 states 86773 edges 139968
+15 slope 122/7 bound 302 states 86773 edges 139968
+PASS

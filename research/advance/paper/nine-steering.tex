@@ -1,0 +1,193 @@
+\section{Many independent durations in a widening spiral}\label{sec:steer}
+
+Here is the construction for the matching lower bound. We give it
+for arbitrary fixed probabilities $p,q>0$ with $p+q=1$.
+Each free array of straight tokens has weight
+$p^{\#B}q^{\#C}$. The fixed buffers, bends and joins are kept
+outside this weight. The distinction permits us to vary the number
+of tokens, and hence the set of random variables, from one arm
+to another.
+
+\subsection{A confined array}
+In $m$ independent tokens let $D_i$ be the number of $B$ among
+the first $i$ tokens minus $pi$. Given fixed $C_0,\eta>0$, there
+are constants $A_0,C_1$ such that, for all sufficiently large $s$,
+all $m\ge s^2$ and $|t|\le C_0s$,
+\begin{equation}\label{eq:tube}
+ \Pr\left\{|D_m-t|\le\eta s,\quad\max_{i\le m}|D_i|\le A_0s\right\}
+                              \ge \exp(-C_1 m/s^2).
+\end{equation}
+Split the steps into $\lfloor m/s^2\rfloor$ blocks of nearly
+equal integer lengths $L\asymp s^2$. Ask for $|D|\le\eta s$
+at each intermediate block endpoint and the stated condition
+at the last one. From any allowed preceding value the next
+endpoint condition has probability bounded below by a constant
+$c>0$. Indeed every integer within $C_2\sqrt L$ of $pL$ has
+binomial probability $\gg_{C_2}L^{-1/2}$. Chebyshev's inequality
+finds a fixed mass in an enlarged interval about the mean and
+hence one such integer of sufficient probability. Throughout
+the enlarged interval adjacent probability ratios
+$(L-i)p/((i+1)q)$ are $1+O_{C_2}(L^{-1/2})$. Their products
+over $O_{C_2}(\sqrt L)$ places are bounded above and away from
+zero. There are $\gg_\eta\sqrt L$ eligible integers.
+
+Within a block the probability of a centred increment ever exceeding
+$A's$ in absolute value is at most $Lpq/(A's)^2$. To prove this,
+partition by the first crossing and use the independent mean-zero
+remainder. On each crossing the conditional second moment of
+the final increment is at least $(A's)^2$. Choose $A'$ large
+enough that the exceptional probability is below $c/2$, then
+take $A_0=A'+\eta$. Multiplication of the conditional lower
+bounds proves~\eqref{eq:tube}. These constants can be taken
+uniformly for $p,q$ bounded away from zero.
+
+\subsection{Shape of the arms}
+For a north-facing array the displacement after $i$ tokens is
+\[
+                  i v+(1,-1)D_i,\qquad v=(p,4-p).
+\]
+Use the orientation-preserving linear similarity $\mathcal S$
+taking $v$ to the unit north vector $e_y$. It commutes with
+quarter turns and $\|\mathcal S^{-1}\|_2=\|v\|_2\le4$.
+Put $d_0=\mathcal S(1,-1)$, a vector independent of $e_y$.
+In these coordinates the displacement reads $i e_y+d_0D_i$.
+
+Pick a multiple of four $j$ with
+$16\le j\le c_2\sqrt n$, for a sufficiently small constant $c_2$.
+Put
+\begin{equation}\label{eq:width}
+             w=\left\lfloor\frac{n}{1000j^2}\right\rfloor,\qquad
+             s=\epsilon_0\min\{w,\sqrt{jw}\}.
+\end{equation}
+The constants are chosen so that $w$ and $s$ are sufficiently
+large. In similarity coordinates take ideal successive arms of
+lengths $(j+i)w$ for $i=1,\ldots,j$, starting north and turning
+left after each arm. After $4h$ arms the vertex is $(2h,-2h)w$.
+The next four sides successively extend the extremes to
+\[
+      y=(j+2h+1)w,\quad x=-(j+2h+2)w,\quad
+      y=-(2h+2)w,\quad x=(2h+2)w .
+\]
+Each nonincident pair of sides has maximum-norm clearance at least
+$w$, since the intervening side has extended the relevant extreme.
+The exit goes north from $(j/2,-j/2)w$ to the right of every
+side except the last.
+
+\fig{nine-tubes}{Left, the ideal spiral in similarity coordinates.
+Each arm extends an extreme and leaves space between nonincident
+sides. Right, correcting the previous endpoint error in two
+directions. The duration controls the coordinate in direction
+$e_y$, and the centred token count controls direction $d_0$.
+The error region in this diagram is enlarged for visibility.}
+{fig:tubes}
+
+\subsection{Correcting both coordinates}
+Use $G=BBBCAB$ and the following actual arm, including its bend,
+\begin{equation}\label{eq:steering}
+                         C^{128}U_i C^{128}G .
+\end{equation}
+Here $U_i$ is a free $B,C$ array of $m_i$ tokens. Maintain
+Euclidean endpoint error at most $s$ in similarity coordinates,
+starting at zero. Express the preceding error in the current
+local frame and add $\mathcal S(0,1040)$ for the two buffers
+and the bend. Write the sum as $\alpha e_y+\beta d_0$. Then
+$|\alpha|,|\beta|\le C_0s$ for a fixed $C_0$ when $s$ is large.
+Choose any integer $m_i$ within $\eta s$ of $(j+i)w-\alpha$,
+where $\eta(1+\|d_0\|_2)<1$. Require
+\[
+                    |D_{m_i}+\beta|\le\eta s,\qquad
+                       \max_{h\le m_i}|D_h|\le A_0s .
+\]
+The triangle inequality restores the endpoint bound.
+Every allowed history has at least $c s$ different durations,
+all in $[jw/2,3jw]$, with $m_i\ge s^2$.
+For each duration~\eqref{eq:tube} gives weight at least
+$\exp(-Cjw/s^2)$.
+
+At every intermediate point, the displacement formula, the
+previous error and the duration bound put the actual path and
+all its reads within $C_3s+O(1)$ of the ideal segment.
+The constants $C_0,\eta,A_0,C_3$ can be chosen before $\epsilon_0$.
+Take $\epsilon_0$ so small that this last distance is less than
+$w/10$, then decrease $c_2$ to make the lower bounds on $s,w$
+hold throughout the range.
+
+After $j$ arms the heading is again north. Use the straight exit
+\[
+                     C^{128}U_* C^{128},\qquad
+                         \#\text{tokens in }U_*=100jw .
+\]
+Apply~\eqref{eq:tube} at $t=0$. The exit contributes weight at
+least $\exp(-Cjw/s^2)$ and remains within $w/10$ of the ideal
+exit line, reducing $\epsilon_0$ if necessary. At its end we
+are above the spiral even in Cartesian coordinates. Indeed the
+spiral is in a square of radius $3jw$ in the similarity frame,
+so its original heights have magnitude at most $18jw$, and the
+exit advances in original height by at least $300jw$.
+
+\subsection{Checking physicality and the endpoints}
+The nonincident sides have disjoint footprints by the clearance.
+At a bend, use the incoming Cartesian frame and the initial anchor
+of the bend as origin. On the incoming side the anchors increase
+in height up to zero and, before the final buffer, have height
+at most $-512$. The outgoing side goes west from height 16
+with nondecreasing height, with horizontal coordinate at most
+$-512$ beyond its initial buffer. The fixed neighbourhood
+$C^{128}G C^{128}$ therefore covers all local contacts.
+The straight and bend tests in Section~\ref{sec:ports} prove
+physicality and nine-legality. Their triple lists also preclude
+a standard 149-window in the interior. After the exit append a
+free straight filling word $V$ followed by $C^{16}$.
+
+For a finite word in $\Adm_0$ stop here. To prescribe the stratum
+$\Ent_{b,d}$ at fixed $b\ge1$, use~\eqref{eq:scheme} with $S_*=S$,
+$\alpha=\ind_{\{d=b\}}$, $r=d-\alpha$, $u=b-1-r$, and all standard
+and axial exponents 16. The optional initial $W^{16}J$ arrives
+from below and has only the tested contacts with the initial $C$
+buffer. Its bounded footprint stays clear of the other sides
+for $w$ sufficiently large. The final joins advance upwards above
+the spiral. Lemma~\ref{lem:account} gives exact $b,d$ and a finite
+seed.
+
+Delete zero or one initial bit for the target parity. This choice
+depends only on the fixed data, since all free tokens have even
+length and the $j$ bends together have even length. The initial
+pose may be restored by a rigid motion. Before adding $V$ the
+prescribed length is at most half of $n$ for large $n$. Indeed
+there are at most $3j^2 w+100jw$ free tokens outside $V$, each
+of length at most 28, and $O_b(j+1)$ fixed bits, with $j\ge16$.
+Choose $V$ at precisely the remaining even bit length. At every
+sufficiently large even length the total weight of such $V$ is
+bounded below by a positive constant. Its recurrence is
+$u_l=p u_{l-18}+q u_{l-28}$ for $l>0$, with $u_0=1$, $u_l=0$
+for $l<0$. Use the 14 positive even starting values from 224
+as for the unweighted concatenation count.
+
+\subsection{Injectivity and total weight}
+Restore the known deleted bit and remove fixed exterior pieces.
+By prefix-freeness the $A,B,C$ code parses uniquely. Each $A$
+locates a single $G$ at a prescribed offset, so the fixed buffers
+identify all $U_i$ and their durations. The fixed token count
+of $U_*$ then identifies $V$. This argument uses only the
+pre-entry bits. Multiplying and summing the uniform conditional
+bounds over the successive choices gives
+\begin{equation}\label{eq:sumweight}
+       \sum_{\text{constructed words}}
+         p^{\# B_{\rm free}}q^{\# C_{\rm free}}
+                  \ \ge\ (c s)^j\exp(-Cj^2 w/s^2).
+\end{equation}
+The counts in the exponents refer only to the free arrays
+$U_i,U_*,V$. Different durations contribute different summands
+by the decoding argument, even though their requirements may
+overlap as events in an infinite independent trial.
+
+For $j=4\lfloor\delta a_n/4\rfloor$ with fixed $\delta>0$,
+eventually $s=\epsilon_0 w$ and
+\[
+             \log s=(1/3+o(1))\log n,\qquad
+             j^2w/s^2=O(\delta^3 j\log n).
+\]
+Choosing $\delta$ small after the other constants, the right
+side of~\eqref{eq:sumweight} exceeds $\exp(c' F_n)$ for some
+$c'>0$. It still does so, with a smaller $c'$, after a loss of
+$\exp(O_b(j+1))$.

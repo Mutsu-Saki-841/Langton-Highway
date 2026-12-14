@@ -1,0 +1,12 @@
+93-letter guard 18151 nodes 202 survivors
+cost at most 5 nodes 2527 deepest excluded phase 212
+cost at most 6 nodes 4961 deepest excluded phase 240
+k 14 nodes 4961 longest eliminated phase 240 unique survivor
+k 15 nodes 3518 longest eliminated phase 157 unique survivor
+k 16 nodes 3843 longest eliminated phase 130 unique survivor
+k 17 nodes 5007 longest eliminated phase 129 unique survivor
+k 18 nodes 7020 longest eliminated phase 128 unique survivor
+k 19 nodes 10291 longest eliminated phase 75 unique survivor
+k 20 nodes 15964 longest eliminated phase 75 unique survivor
+k 21 nodes 23969 longest eliminated phase 73 unique survivor
+PASS

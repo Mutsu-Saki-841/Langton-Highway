@@ -1,0 +1,20 @@
+Upper bank 1562 seeds, 7021 intervals, 1009 seeds in the middle range.
+Middle masses [(1, 54), (2, 1608), (3, 8652), (4, 7967), (5, 3838), (6, 460), (7, 469), (8, 347), (9, 210), (10, 306), (11, 219), (12, 81), (13, 54)]
+Outer rows and pointwise maxima agree with small/lookup.py.
+Replaying stored leaves only. The exhaustive search is skipped.
+m nodes leaves over spare reentries 1 50325 8 0 0 0
+m nodes leaves over spare reentries 2 1551225 366 74 3 5
+m nodes leaves over spare reentries 3 5774055 161 26 3 2
+m nodes leaves over spare reentries 4 25262462 62 2 3 0
+m nodes leaves over spare reentries 5 33638259 36 0 4 0
+m nodes leaves over spare reentries 6 43444196 11 2 1 0
+m nodes leaves over spare reentries 7 78310381 11 0 1 0
+m nodes leaves over spare reentries 8 84282668 0 0 0 0
+m nodes leaves over spare reentries 9 130532713 9 0 0 0
+m nodes leaves over spare reentries 10 142129440 16 0 2 0
+m nodes leaves over spare reentries 11 2481063 11 0 1 0
+m nodes leaves over spare reentries 12 360500 24 2 5 0
+Nodes 547817287 records {'G': 12, 'L': 715, 'D': 506}
+Base failures 106 latest stop 1472
+Delayed excesses 499 latest lag 300
+PASS. Upper bank and saved leaf continuations only.

@@ -1,0 +1,5 @@
+W phases in both diagonal directions 208 distinct fields 4 span 10 lag [9]
+0000111101 1000 -> 0001 span 3 lag 3 missing factors ['101000011']
+0000101111 1110 -> 0111 span 3 lag 3 missing factors ['110000101']
+short-period check through 9 complete
+physical nine-letter edges 88 reach at 52,64,80,92 steps 20 22 28 30

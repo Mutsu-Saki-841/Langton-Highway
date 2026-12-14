@@ -1,0 +1,22 @@
+{
+  "at_most_H198": 12065,
+  "at_most_H198_first_N5_mask_x_y": [
+    194,
+    5139,
+    0,
+    16
+  ],
+  "at_most_H198_winner_count": 1,
+  "at_most_infinite_from": 199,
+  "exact_infinite_at": 3158,
+  "exact_last_infinite": 8011,
+  "exact_table_through": 8631,
+  "exact_tail_anchor_at_threshold": [
+    -15599,
+    -15570
+  ],
+  "exact_tail_from": 8012,
+  "exact_tail_intercept": -37653,
+  "exact_tail_mask": 17722,
+  "exact_tail_slope": 220
+}

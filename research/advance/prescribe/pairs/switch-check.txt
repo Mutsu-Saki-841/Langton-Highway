@@ -1,0 +1,14 @@
+layer 2 always possible 5354 always excluded 0 switch range 0 112 period 6240
+layer 3 always possible 357 always excluded 0 switch range 0 32 period 2080
+layer 4 always possible 12 always excluded 6228 switch range 0 0 period 1
+direct base comparison 6240
+independent shifted projection 6240
+changes slopes 28 periods 6240 6240 min,max,mean 0 4/39 7261/389376
+zero-slope classes 357 maximum intersection 10
+missed by two slopes 36 periods 6240 6240 min,max,mean 1/5 251/624 2163841/6489600
+price disagreement slopes 37 periods 6240 6240 min,max,mean 1/5 1 9058123/19468800
+exact progression 1872305 555360 switches 43 0
+exact progression 1872569 6240 switches 183837 640
+exact progression 1877087 6240 switches 20920 60
+exact progression 1877088 6240 switches 149 0
+PASS

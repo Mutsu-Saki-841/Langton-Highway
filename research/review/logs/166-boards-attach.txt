@@ -1,0 +1,10 @@
+balanced codes and long turns 630
+direct equality of entire decks at lengths 46, 92, 138 16
+lead 112 n 0 M R E N5 N6 2758 441 149597 [2385, 4841]
+lead 112 n 1 M R E N5 N6 2758 453 165837 [2440, 5105]
+lead 112 n 4 M R E N5 N6 2758 489 214557 [2605, 5897]
+lead 113 n 0 M R E N5 N6 2758 442 149598 [2386, 4842]
+lead 113 n 1 M R E N5 N6 2758 454 165838 [2441, 5106]
+lead 113 n 4 M R E N5 N6 2758 490 214558 [2606, 5898]
+boards 48 replay steps 8484872 independent C++ True
+PASS

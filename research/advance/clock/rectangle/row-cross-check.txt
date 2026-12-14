@@ -1,0 +1,4 @@
+Reversed reflected periods 5
+Column geometries 33
+Subcritical rational pairs 153 largest chosen width 11
+PASS

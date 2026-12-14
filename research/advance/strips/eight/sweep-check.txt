@@ -1,0 +1,26 @@
+whole-period limit=104 half-length reach=20
+pure u=2 length=104 word=00001000011110100001011001111001100001100101101101011000011011000011000011010000101111000010010000111101
+candidate u=4 length=40 word=0000111101000011110100001111010000111101
+pure u=2 length=104 word=00001111010000100001111010000101100111100110000110010110110101100001101100001100001101000010111100001001
+candidate u=5 length=50 word=00001111010000111101000011110100001111010000111101
+candidate u=6 length=60 word=000011110100001111010000111101000011110100001111010000111101
+candidate u=7 length=70 word=0000111101000011110100001111010000111101000011110100001111010000111101
+candidate u=8 length=80 word=00001111010000111101000011110100001111010000111101000011110100001111010000111101
+candidate u=9 length=90 word=000011110100001111010000111101000011110100001111010000111101000011110100001111010000111101
+span=30 lag=30 maxsteps=72 arbitrary=1 traces=434 states=2944 nodes=71594 repeat=0 good=0 bad=14 unresolved=0 length=72 height=15 joins=28670 linked=8881 pure=2 P=7 Q=7
+whole-period limit=128 half-length reach=22
+span=30 lag=30 maxsteps=96 arbitrary=0 traces=434 states=720 nodes=664185 repeat=0 good=0 bad=0 unresolved=0 length=96 height=5 joins=40695 linked=6608 pure=0 P=0 Q=0
+whole-period limit=160 half-length reach=28
+span=30 lag=30 maxsteps=128 arbitrary=0 traces=434 states=5208 nodes=46618874 repeat=0 good=0 bad=0 unresolved=0 length=128 height=7 joins=1436864 linked=215359 pure=0 P=0 Q=0
+span=10 lag=9 maxsteps=1024 arbitrary=0 traces=429 states=320 nodes=25646 repeat=2 good=2 bad=0 unresolved=0 length=406 height=14
+span=14 lag=12 maxsteps=1024 arbitrary=0 traces=434 states=3191 nodes=46207494 repeat=4 good=4 bad=0 unresolved=0 length=428 height=16
+span=18 lag=10 maxsteps=1024 arbitrary=0 traces=434 states=9114 nodes=48031895 repeat=4 good=4 bad=0 unresolved=0 length=418 height=14
+span=16 lag=13 maxsteps=1024 arbitrary=0 traces=434 states=6596 nodes=318375646 repeat=373 good=373 bad=0 unresolved=0 length=706 height=20
+span=12 lag=16 maxsteps=1024 arbitrary=0 traces=434 states=1495 nodes=325411741 repeat=4 good=4 bad=0 unresolved=0 length=532 height=20
+span=22 lag=10 maxsteps=1024 arbitrary=0 traces=434 states=28801 nodes=536630144 repeat=48 good=48 bad=0 unresolved=0 length=616 height=16
+span=10 lag=20 maxsteps=1024 arbitrary=0 traces=429 states=448 nodes=181778670 repeat=4 good=4 bad=0 unresolved=0 length=636 height=24
+whole-period limit=184 half-length reach=30
+span=30 lag=30 maxsteps=152 arbitrary=0 traces=434 states=15336 nodes=1300763054 repeat=0 good=0 bad=0 unresolved=0 length=152 height=7 joins=59988265 linked=12956277 pure=0 P=0 Q=0
+span=26 lag=26 maxsteps=2048 arbitrary=0 traces=434 states=8363 nodes=177786170 repeat=4 good=4 bad=0 unresolved=0 length=532 height=20 sum=26
+span=29 lag=29 maxsteps=2048 arbitrary=0 traces=434 states=15894 nodes=1843049217 repeat=418 good=418 bad=0 unresolved=0 length=706 height=24 sum=29
+span=31 lag=31 maxsteps=2048 arbitrary=0 traces=434 states=27626 nodes=18209168166 repeat=24847 good=24847 bad=0 unresolved=0 length=756 height=26 sum=31

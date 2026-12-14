@@ -1,0 +1,2 @@
+PASS. Additional lengths 6..19, sharp thresholds: [4296, 4195, 4149, 4003, 4345, 'none', 4184, 4759, 3837, 4152, 4707, 4374, 3796, 3796]
+The 139 N18 rays absorb exactly 3,063 earlier points. The first suitable length is 18.

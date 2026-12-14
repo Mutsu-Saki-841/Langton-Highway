@@ -1,0 +1,205 @@
+\section{Counting the large classes}\label{sec:many}
+
+We prove the lower half of Theorem~\ref{thm:many} throughout
+the parameter range of Theorem~\ref{thm:weight}.
+Fix $r\ge149$. For smaller specified lengths take prefixes
+of the common 149-words.
+The word will have three successive parts before the fixed
+terminal pieces.
+\begin{enumerate}
+\item A prefix $P_0$ using the two contacts of
+Section~\ref{sec:box}.
+\item An optional widening spiral $P_1$ giving a positive
+correction in the logarithmic count.
+\item A long straight word $V$ with four inserted bends as in
+Section~\ref{sec:cuts}.
+\end{enumerate}
+We reserve the symbol $t$ for the threshold in~\eqref{eq:many}.
+
+\subsection{Two independent contact lengths}
+Take $N=\lfloor\delta R_n(t)\rfloor$ for a sufficiently small
+constant $\delta>0$ to be chosen. In~\eqref{eq:six} fix
+$a,h,k,t_0$ at any eligible values and let $f,q_0$ vary
+independently in $[N/4,N/3]$. Use~\eqref{eq:box} up to but
+excluding $V C^{16}$. Keep the optional initial $W^{16}J$
+of~\eqref{eq:ends} and the prescribed deletion of at most
+one bit. This is $P_0$.
+
+The length $1412N+O_b(1)$ is independent of $f,q_0$.
+The footprint is within $C_b N$ of the endpoint.
+The last northbound straight run is above all earlier turns
+by a linear margin at its end. By~\eqref{eq:save}, for a
+fixed continuation beginning with further straight tokens and
+making no other contacts with $P_0$, the two resources depend on
+the contact lengths only through
+\begin{equation}\label{eq:tworesources}
+                         -f-2q_0+O_b(1),\qquad -3f-2q_0+O_b(1).
+\end{equation}
+The internal $r$-word multiset of $P_0$ and both of its
+$r$-letter ends are independent of $f,q_0$. The total powers
+by token type are constant and every variable power has length
+above $r$ for large $n$, since $R_n(t)\ge F_n$ uniformly.
+
+\subsection{Allowing room for the initial contacts}
+For $t\ge F_n$ use empty $P_1$. The four inserted bends in
+$V$ add an even number of bits. By~\eqref{eq:boxlength}
+and a parity deletion the bit length $L$ of the original
+$V$ is even with $L=n-1412N+O_b(1)\asymp n$.
+Choose $\delta$ so small that the prefix fits within the
+required small multiple of $T_0$ in Section~\ref{sec:cuts}.
+The good words there have total weight
+$\sum_V w_{\rm str}(V)\ge c\lambda^{n-1412N-O_b(1)}$.
+
+For $0\le t<F_n$ include a spiral with
+\[
+                 j=4\lfloor\delta_0 a_n/4\rfloor,\qquad
+                 w=\left\lfloor n/(1000j^2)\right\rfloor
+\]
+as in Section~\ref{sec:steer}, with $\delta_0$ fixed sufficiently
+small before choosing $\delta$. Include the long straight exit
+but stop just before that construction's filling word.
+This will be $P_1$. We must check the earlier prefix fits
+inside it, since $N$ can exceed the original spacing $w$.
+
+Add a common $\Delta_{\rm pad}=C_0N$ to the ideal lengths of all sides
+from the third onwards, in similarity coordinates. The upper
+and left extremes of each group of four sides are unchanged.
+The lower extreme moves down and the right extreme moves right
+by $\Delta_{\rm pad}$, by adding the four successive displacements.
+In particular the first horizontal bottom side has height
+$-2w-\Delta_{\rm pad}$ and the first return to a northward side is at
+$x=2w+\Delta_{\rm pad}$. Taking $C_0$ large compared with the footprint
+constant for $P_0$ in this frame keeps these sides clear of
+the prefix. The upper and left sides are distant already, since
+$N=O(F_n)=o(jw)$. The first side continues the northbound
+run of $P_0$.
+
+Nonincident sides remain separated by at least $w$.
+All durations still lie in $[jw/2,3jw]$ for large $n$.
+Thus the same confinement and weight estimates apply uniformly.
+The exit ends well above the earlier path and $P_0P_1$ has
+diameter $O(jw)=o(n)$, fitting within the required multiple
+of $T_0$. Every choice of $P_1$ works for every pair $f,q_0$.
+
+Let $w_1(P_1)$ be $\exp(\xi m+\zeta v)$ for $P_1$ in
+isolation, using finite-word counts. The same notation gives
+weight one for the empty word. The proof of~\eqref{eq:sumweight}
+before appending a filling word gives
+\[
+                 \sum_{P_1}w_1(P_1)\lambda^{-|P_1|}
+                                   \ge\exp(c_1F_n)
+\]
+in the nonempty case. Indeed the $j$ duration factors and all
+confinement probabilities have already been gained. The
+fixed buffers and bends and their contact errors cost only
+$\exp(O(j+1))$ in the comparison to independent weights.
+Each such word parses uniquely by its $A$ locations and
+the fixed-size exit. Its bit length is even and below $n/2$.
+Choose a single length $l$ retaining at least $1/(n+1)$ of
+the displayed sum. By the parity deletion we now have
+\[
+                    L=n-1412N-l+O_b(1)\asymp n
+\]
+even for $V$. Its good words from Section~\ref{sec:cuts} can
+be used for every preceding choice. The five arms have the
+required clearance from the earlier path and begin with a
+straight continuation of its exit.
+
+\subsection{Grouping the long words}
+Put $\Xi(P_1,V)=w_1(P_1)w_{\rm str}(V)$. Before choosing the
+two contact lengths or any of the four movable cuts we have
+shown
+\begin{equation}\label{eq:Xi}
+  \sum_{P_1,V}\Xi(P_1,V)\ \ge\ c\lambda^{n-1412N-O_b(1)}
+     \begin{cases}
+        \exp(c_1F_n)/(n+1)&0\le t<F_n,\\
+        1&t\ge F_n .
+     \end{cases}
+\end{equation}
+Group these pairs by the following data.
+\begin{itemize}
+\item The internal $r$-word multisets and the first and last
+$r$ bits of each word, using empty data for the empty word.
+\item The mass and area of $P_1$ in isolation, and the total
+$B,C$ counts of $V$.
+\end{itemize}
+There are at most $(n+1)^{O_r(1)}$ groups. Choose one with
+largest total weight. Write $D$ for its cardinality and
+$\Xi_0$ for the common weight of one member.
+
+For each member use all the allowed $f,q_0$ and all admissible
+cut lists. After the five arms append the remaining $C^{16}$
+and terminal pieces of~\eqref{eq:ends}. All readings have the
+same $r$-word multiset for starts before entry. This follows
+from the group data, the common end words of $P_0$, the
+identical changes at the four movable cuts and the fixed
+exterior including the tail. The only long intervals are
+the fixed ones in Lemma~\ref{lem:account}. Thus their entire
+profiles coincide with exactly the desired $n,b,d$ and their
+tails agree. The checks in the three constructions cover
+all read contacts. In particular the tails are safe by the
+diagonal separation in Section~\ref{sec:cuts}.
+
+All the readings are distinct. Undo the fixed deletion,
+recover the contact parameters from the initial powers as in
+Section~\ref{sec:box}, and use the fixed lengths of $P_0,P_1$.
+The four isolated $A$ letters in the five arms locate the
+insertions of $G$. Removing them gives $V$ and the four
+original cuts.
+
+The weight of each resulting reading is at least
+\begin{equation}\label{eq:minimum}
+                              \Xi_0\exp(-C_b(N+1)).
+\end{equation}
+Indeed the initial piece costs $O_b(N+1)$ letters and the
+contacts across its far end are local. The isolated resources
+of $P_1$ have already been included. Splitting $V$ at the
+four bends and adding the bounded terminal joins changes its
+straight counts by only $O_b(1)$ in the two resources.
+These comparisons work for either sign of each parameter.
+
+Choose $\delta>0$ small enough for the clearance conditions
+above and then smaller if necessary in~\eqref{eq:Xi}
+and~\eqref{eq:minimum}. Since $N\le2\delta F_n$ for $t<F_n$
+and $N\le2\delta t$ otherwise, we get
+\begin{equation}\label{eq:D}
+    D\Xi_0\exp(-C_b(N+1))\ge
+          \begin{cases}
+            \lambda^n\exp(c_2 F_n)&0\le t<F_n,\\
+            \lambda^n\exp(-t/2)&t\ge F_n
+          \end{cases}
+\end{equation}
+for a fixed $c_2>0$. Here the loss from grouping is logarithmic
+in the exponent and $F_n/\log n\to\infty$.
+
+\subsection{Counting many large tuples at once}
+Across this whole group the two resource values are fixed
+centres plus~\eqref{eq:tworesources}. The possible pairs number
+$O_b(N^2)$ and all six-tuples number $O_b(n^4 N^2)$.
+For a \emph{fixed} member $(P_1,V)$, any one six-tuple comes
+from only $O_b(1)$ choices of contact lengths and cuts. Indeed
+\eqref{eq:tworesources} determines $f,q_0$ up to bounded choices
+by determinant $-4$. Once they are fixed, the incoming pose
+of $V$ is known and~\eqref{eq:matrix} bounds the ambiguity of
+the four cuts. This applies also in the original prescribed
+coordinate frame, since the frame change is a known rigid motion.
+
+Each member gives $\gg n^4N^2$ choices. There are therefore
+$\gg D n^4N^2$ distinct readings on $O_b(n^4N^2)$ tuples,
+with at most $O_b(D)$ per tuple. It follows that $\gg n^4N^2$
+tuples each have $\gg D$ realizations. To see this directly,
+the tuples with fewer than $\epsilon D$ realizations supply
+at most $C_b\epsilon D n^4 N^2$ in total. Choose $\epsilon$
+small and use the upper bound per remaining tuple.
+
+By~\eqref{eq:D} each of these many tuples has total weight at
+least $\lambda^n\exp(c_b F_n-t)$ for sufficiently small fixed
+$c_b>0$. The fixed fraction in $\gg D$ is absorbed by reducing
+$c_b$. Since $N\asymp R_n(t)$ this proves the desired order.
+For projections divide by the number of omitted coordinate
+choices in this group, at most $O_b(N)$ per omitted resource
+and $O(n)$ per omitted extremum. A given maximum-norm radius
+allows only $O(n^3)$ choices for all four signed extrema since
+one must have the prescribed absolute value. These arguments
+preserve the threshold on each retained tuple. Together
+with~\eqref{eq:delta} this proves Theorem~\ref{thm:many}.

@@ -1,0 +1,81 @@
+{
+  "first_finite_cost_above_198": 2309,
+  "high_cost_margins": {
+    "6": {
+      "at_cost": 2309,
+      "lowest_intercept": -2721,
+      "minimum_margin": 3828,
+      "slope": 7
+    },
+    "7": {
+      "at_cost": 2309,
+      "lowest_intercept": -7583,
+      "minimum_margin": 10630,
+      "slope": 16
+    },
+    "8": {
+      "at_cost": 2309,
+      "lowest_intercept": -10524,
+      "minimum_margin": 14270,
+      "slope": 24
+    },
+    "9": {
+      "at_cost": 2309,
+      "lowest_intercept": -17767,
+      "minimum_margin": 24560,
+      "slope": 36
+    },
+    "10": {
+      "at_cost": 2309,
+      "lowest_intercept": -24894,
+      "minimum_margin": 34789,
+      "slope": 47
+    },
+    "11": {
+      "at_cost": 2352,
+      "lowest_intercept": -32519,
+      "minimum_margin": 3467,
+      "slope": 58
+    },
+    "12": {
+      "at_cost": 2309,
+      "lowest_intercept": -39476,
+      "minimum_margin": 14399,
+      "slope": 68
+    }
+  },
+  "last_infinite_cost": 8011,
+  "low_costs_with_common_optimizer": {
+    "at_most": [
+      14,
+      15,
+      18,
+      19,
+      36,
+      70,
+      71,
+      72,
+      87,
+      97,
+      140,
+      193
+    ],
+    "exact": [
+      14,
+      18,
+      36,
+      52,
+      64,
+      67,
+      70,
+      73,
+      76,
+      87,
+      93,
+      97,
+      140,
+      188,
+      193
+    ]
+  }
+}

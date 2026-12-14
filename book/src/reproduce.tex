@@ -1,0 +1,124 @@
+\chapter{复现包与分级核验}\label{app:reproduce}
+
+\section{从随书资料开始}
+
+进入随书仓库内的 \code{research} 目录。全书所引程序和证书的路径均相对于这个目录，以下命令也从这里执行。其下的 \code{START-HERE.md} 指向本书前身的综合研究稿，所列页码沿用旧稿，\code{README.md} 和 \code{REPRODUCE.md} 保留初稿的目录组织与普查命令。首轮检查用 Python 3.10 或更新版本的标准库即可。若系统以 \code{python3} 调用解释器，相应替换命令中的 \code{python}。须开启断言。
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B review/check.py files
+python -B review/check.py quick
+python -B review/check.py --list
+\end{verbatim}
+\endgroup
+
+第一条按 \code{REVIEW-SHA256SUMS} 逐文件核验。清单不收录自身，新增的本地日志不影响核对。仓库顶层另附全书和随书资料的散列清单。第二条只运行短例，第三条列出可选组及其命令。出现失败时先保留报错的输入和文件，重新解压到空目录再试。若原始文件有出入，不应靠重新写一份散列清单消除错误。
+
+\begin{table}[htbp]\centering\small
+\caption{综合复现包的阅读顺序}\label{rep:dirs}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+路径 & 内容\\
+\midrule
+\code{advance/thesis-cn/} & 原综合稿源文件、矢量图及附录检验程序\\
+\code{advance/paper/} & 英文专题稿源文件和图\\
+\code{output/pdf/companions/} & 英文专题稿的排印版\\
+\code{review/} & 原综合稿审计报告、核验命令、复算记录\\
+\code{data/}、\code{counts/} & 主普查压缩表、图形与几何计数\\
+\code{tools/}、\code{audit/} & 单点查询、普查重建和独立重放\\
+\code{formal/}、\code{advance/lean*/} & 初稿与各专题的 Lean 证明、构建脚本\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+以七格构造为例，初值的 $E,N_5,N_{10}$ 依次为 $22875,466,10308$，平移一次后为 $23095,467,10355$。附录~\ref{app:check} 的十行词表给出另一种核对方式。还可以运行两次 \code{twins.py}，比较编码 $(0,1)$ 和 $(1,0)$ 的两张棋盘。两者均有 $3946$ 个黑格、半径 $401$ 和 $E=247333$。这一检查只比较选定窗长的数值。
+
+本书的排版源文件另存于仓库顶层的 \code{book/src/}。各章与原始材料的对应关系见 \code{guide/chapters.md}。
+
+\section{按结论选择检查}
+
+每个组可单独运行，也可在一次调用中列出多组。下面的 \code{--jobs 2} 表示同时执行至多两条命令。日志目录应为尚不存在的新目录。表~\ref{rep:groups} 给出各组与正文的对应。逐条命令和参数见 \code{review/checks.txt}。
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B review/check.py translation budget --jobs 2 --log run-a
+python -B review/check.py local conversion profiles --log run-b
+python -B review/check.py targets geometry --log run-c
+python -B review/check.py formal_inputs records --log run-d
+\end{verbatim}
+\endgroup
+
+\begin{table}[htbp]\centering\small
+\caption{统一检查入口覆盖的部分结论}\label{rep:groups}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+组名 & 主要核对项目\\
+\midrule
+\code{translation} & 初稿归约表、半径门槛两侧、条带与联合极值\\
+\code{budget} & 五位费用表、反演、并列、公共最优位置\\
+\code{local} & 有限支撑、评分、延迟与局部语言\\
+\code{conversion} & 窗长换算、禁词、费用表和转弯约束\\
+\code{profiles} & 缺陷谱的拼接、实例和维数计算\\
+\code{targets} & 任意窗长反演、两格分区、计数与切换\\
+\code{geometry} & 延迟、重构、旧带约束与有限区域记录\\
+\code{formal_inputs} & 覆盖规模、固定检查点及证明输入\\
+\code{records} & 根据源码和数据核对形式化记录\\
+\code{negative} & 篡改临时证书，核对程序能否拒绝\\
+\code{boards} & 以独立的逐格程序重放两块构造\\
+\code{html} & 离线交互页与独立查询程序的比较\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+末三组另有环境要求。\code{negative} 和 \code{boards} 使用 C++17，默认调用 \code{c++}，也可用 \code{--cxx} 指定编译器，或用 \code{--zig} 传入 Zig 可执行文件路径。\code{html} 要求 Node.js 18 或更新版本。交互页可直接在浏览器中本地打开。只阅读页面不需要 Node.js。
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B review/check.py negative boards html --log run-e
+python -B review/check.py all --jobs 2 --log run-all
+\end{verbatim}
+\endgroup
+
+第二条已含前述各组。它不调用 Lean，也不重新生成所有大规模枚举。临时证书中的计数、入轨时间及并列位置会被有意改动，每次都要求核验器拒绝相应错误，同时必须接受原始证书。这个测试能查出某些读表或比较错误，不能证明程序对一切输入正确。
+
+\section{复核一个反演结论}
+
+下面两行分别重放表~\ref{aud:two} 的两个输入。每次依次打印所选窗长的结果、对全部窗长的界和实走结果。
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B advance/prescribe/total.py 297 381637 --uniform --replay
+python -B advance/prescribe/total.py 463 381969 --uniform --replay
+\end{verbatim}
+\endgroup
+
+第二次的 \code{minimum_proved} 为假，\code{unresolved_windows} 为只含 $463$ 的列表。最后一行即使打印 \code{PASS}，也只说明四格见证通过实际重放。参数 \code{--certificate} 请求另带几何保证的构造，输出字段与默认查询不同，详见第~\ref{ca:chapter}~章。
+
+对第~\ref{wa:wakes}~章的记录，应先检查 \code{advance/wakes/README.md} 所列的六组参数和原始日志。宽度与回撤量之和不超过 $19$ 的前三项另行复算。后面三项保留原始计算记录和重建命令。复算时可改变线程数，核对总结行中的搜索结点、标准及返回词计数、未决数和其他重复数。保护深度属于检查条件，不能把达到该深度的轨迹当作自动排除。
+
+\section{从源码重建与依赖审计}
+
+可用以下三行分别比较两次完整重放的存档、复核汇总程序和错误输入、从头执行独立轨迹重放。后两行各自创建新目录，要求 C++17 和 Node.js 18 或更高版本。第二行只对小组实走，并用存档汇总全域。也可按附录~\ref{app:check} 和 \code{audit/README.md} 分步重做。
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B review/census.py
+python -B review/census.py --prepare control-run
+python -B review/census.py --rebuild replay-run --jobs 4
+\end{verbatim}
+\endgroup
+第~\ref{ch:verification}~章给出应核对的总数和比较粒度。完整主程序重算和第二套轨迹程序重算各需独立的输出目录。保留失败单元，以便检查失败发生在几何生成、有限重放还是最后汇总。
+
+\clearpage
+形式化使用官方 Lean 4.30.0 发行版。以下每行从\code{research} 目录启动，\code{lean} 应位于可执行文件搜索路径，或给相应命令添加 \code{--lean} 和完整路径。第一条核验九位判据，第二条只核验基础排除中的通用引理。后两条逐批执行全域有限计算，所需资源显著增加。使用较少工作线程可降低并发内存占用。
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B advance/lean-nine/check.py --replay
+python -B advance/lean-exclusion/check.py --mode kernel --replay
+python -B advance/lean-exclusion/check.py --mode all --jobs 2 --replay
+python -B advance/lean-radius/full_check.py --mode all --jobs 2 --replay
+\end{verbatim}
+\endgroup
+
+三组证明分别保留各自的最终声明清单和依赖说明。精确费用、固定观察清单等补充证明另有脚本，见 \code{lean-exclusion} 下的 \code{COST.md} 和 \code{OBSERVER.md}。只需要审阅某个结论时，先找到主声明，再逐层查看它引用的归约和封闭计算。重建时请保留全部相邻目录，以免共用模型、标准词或图形列表缺失。

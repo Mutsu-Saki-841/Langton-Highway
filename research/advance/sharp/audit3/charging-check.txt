@@ -1,0 +1,9 @@
+175 individual returns, positive starts 29 553
+175 states, cut/B/tail caps 224 21 0 11
+176 individual returns, positive starts 34 546
+176 states, cut/B/tail caps 336 42 30 22
+177 individual returns, positive starts 24 385
+177 states, cut/B/tail caps 216 13 9 7
+178 individual returns, positive starts 9 152
+178 states, cut/B/tail caps 87 70 0 36
+PASS

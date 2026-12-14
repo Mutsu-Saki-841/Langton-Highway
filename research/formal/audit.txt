@@ -1,0 +1,246 @@
+Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Checking AffinePeriod.lean
+Checking Ant.lean
+Checking Standard.lean
+Checking Splice.lean
+Checking Transfer.lean
+Checking BlankPeriod.lean
+Checking Replay.lean
+Checking ReplayWindows.lean
+Checking Translation.lean
+Checking WideBase.lean
+Checking ReplayGeometry.lean
+Checking Tail.lean
+Checking Accounting.lean
+Checking DeepReplay.lean
+Checking WideTransfer.lean
+Checking Pump.lean
+Checking DeepGeometry.lean
+Checking WideAccounting.lean
+Checking WideSplice.lean
+Checking Seven.lean
+Checking WidePump.lean
+Checking Continuation.lean
+Checking MotifCore.lean
+Checking ShortReplay.lean
+Checking FastCert.lean
+Checking Short.lean
+Checking Deep.lean
+Checking ShortVisits.lean
+Checking MotifReplay.lean
+Checking ShortBands.lean
+Checking Motif.lean
+Checking MotifFive.lean
+Checking Blank.lean
+Checking Audit.lean
+'Langton.pump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.pumpRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Cert.Data.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.cost_eq_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.unbounded_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_bad._native.native_decide.ax_1_1,
+ Langton.replay1176_cost._native.native_decide.ax_1_1,
+ Langton.replay1176_cross._native.native_decide.ax_1_1,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.replay1176_steps._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1]
+'Langton.Short.exact_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1,
+ Langton.Short.checked._native.native_decide.ax_1_1✝]
+'Langton.Short.common_future26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_cross._native.native_decide.ax_1_1,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1,
+ Langton.Short.checked._native.native_decide.ax_1_1✝]
+'Langton.Short.band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_cross._native.native_decide.ax_1_1,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1,
+ Langton.Short.checked._native.native_decide.ax_1_1✝]
+'Langton.Short.band_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_bad._native.native_decide.ax_1_1,
+ Langton.replay1176_cross._native.native_decide.ax_1_1,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.replay1176_steps._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1,
+ Langton.Short.checked._native.native_decide.ax_1_1✝]
+'Langton.Short.bandInk_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_cross._native.native_decide.ax_1_1,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1,
+ Langton.Short.checked._native.native_decide.ax_1_1✝]
+'Langton.Short.bandInk_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Short.sharedInk_size._native.native_decide.ax_1_1,
+ Langton.Short.counted._native.native_decide.ax_1_1✝]
+'Langton.Deep.five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Deep.certified._native.native_decide.ax_1_1,
+ Langton.Deep.certified7._native.native_decide.ax_1_1,
+ Langton.Deep.cost_7._native.native_decide.ax_1_1,
+ Langton.Deep.checked._native.native_decide.ax_1_1✝]
+'Langton.Deep.exact_stride_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Deep.exact_stride_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Motif.five_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Motif.no_short_defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Motif.count_le' depends on axioms: [propext, Quot.sound]
+'Langton.Motif.seven_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_bad._native.native_decide.ax_1_1,
+ Langton.replay1176_cost._native.native_decide.ax_1_1,
+ Langton.replay1176_cross._native.native_decide.ax_1_1,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.replay1176_steps._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1,
+ Langton.Motif.checked._native.native_decide.ax_1_1✝]
+'Langton.Motif.short_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1,
+ Langton.Motif.checked._native.native_decide.ax_1_1✝,
+ Langton.Short.checked._native.native_decide.ax_1_1✝]
+'Langton.Motif.deep_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Deep.certified._native.native_decide.ax_1_1,
+ Langton.Deep.certified7._native.native_decide.ax_1_1,
+ Langton.Deep.cost_7._native.native_decide.ax_1_1,
+ Langton.Deep.checked._native.native_decide.ax_1_1✝,
+ Langton.Motif.checked._native.native_decide.ax_1_1✝]
+'Langton.Motif.all_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.replay1176_bad._native.native_decide.ax_1_1,
+ Langton.replay1176_cost._native.native_decide.ax_1_1,
+ Langton.replay1176_cross._native.native_decide.ax_1_1,
+ Langton.replay1176_run._native.native_decide.ax_1_1,
+ Langton.replay1176_steps._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bad._native.native_decide.ax_1_1,
+ Langton.Tail.intro_bits._native.native_decide.ax_1_1,
+ Langton.Tail.intro_fee._native.native_decide.ax_1_1,
+ Langton.Tail.intro_stays._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_1,
+ Langton.Tail.one_tile._native.native_decide.ax_1_2,
+ Langton.Tail.stays._native.native_decide.ax_1_1,
+ Langton.Tail.tile_cost._native.native_decide.ax_1_1,
+ Langton.Tail.tile_reads._native.native_decide.ax_1_1,
+ Langton.Motif.checked._native.native_decide.ax_1_1✝]
+'Langton.Motif.exact_stride_N5' depends on axioms: [propext, Quot.sound]
+'Langton.Motif.exact_stride_N5_all' depends on axioms: [propext, Quot.sound]
+'Langton.Blank.period_iff' depends on axioms: [propext, Quot.sound]
+'Langton.Blank.primitive' depends on axioms: [propext, Quot.sound]
+'Langton.Blank.reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Blank.verified._native.native_decide.ax_1_1✝]
+'Langton.Blank.first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Blank.verified._native.native_decide.ax_1_1✝]
+'Langton.Blank.phases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Blank.verified._native.native_decide.ax_1_1✝]
+'Langton.Blank.periodic_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Blank.verified._native.native_decide.ax_1_1✝]
+'Langton.Blank.displacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Blank.verified._native.native_decide.ax_1_1✝]
+'Langton.Blank.milestones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Blank.verified._native.native_decide.ax_1_1✝]
+'Langton.Blank.total10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Blank.verified._native.native_decide.ax_1_1✝]
+'Langton.Blank.total5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Langton.Blank.verified._native.native_decide.ax_1_1✝]
+'Langton.Blank.defects_ten' depends on axioms: [propext, Quot.sound]
+PASS. 34 modules built from source in an empty directory.

@@ -1,0 +1,46 @@
+\section{Thirteen letters restore finite memory}\label{sec:high}
+
+For $k=13,14$ we enumerate minimal obstructions in two stages. The purpose of the second stage is to justify completeness beyond any trial length. For an input of length at least $k$, every shorter factor is already physical as a factor of a legal $k$-word. Test any shorter input separately.
+
+First, start with the legal $k$-words, extend each physical word by both letters, and test its new $k$-suffix. Keep feasible extensions. A failed extension is a minimal obstruction exactly when deleting its first letter restores physicality. Through length 150 this gives 23 and 17 minimal obstructions respectively.
+
+Next build the overlap graph on physical 150-letter records as before. Any longer minimal obstruction has every 150-block physical and thus follows a path. Set its final reading aside. Enumerate all simple paths for the preceding part, including the initial vertex of 149 letters. The graph statistics are
+\[
+\begin{array}{@{}crrcrrr@{}}
+\toprule
+ k&\text{vertices}&\text{edges}&\text{cycles}&\text{simple paths}&
+ \text{closed candidates}&\text{new failures}\\\midrule
+ 13&732&735&W,U&151320&23&5\\
+ 14&107&107&W&11134&13&0\\\bottomrule
+\end{array}
+\]
+All cyclic components are simple cycles. A path visits each at most once, so deleting its full turns leaves a simple path. Let the reduced path including its 149-letter start have displacement $z$. Reinsert $i,j$ laps only in visited cycles. Their displacements $d_W,d_U$ in the frame of the path are computed at the first visit to the respective component. They preserve the heading. Closure at the final reading requires
+\[
+ z+i d_W+j d_U=0 .
+\]
+The two coordinates of $d_W$ have absolute value 2. The absolute coordinates of $d_U$ are 0 and 4 in some order. Their determinant has absolute value 8, so the pair of nonnegative integers, if it exists, is unique. The cases with just one or neither cycle are immediate. Reinsert the laps, test the last edge with equal endpoint bits, then replay the full word and both end deletions. This exhausts all lengths. The five extra obstructions have lengths $161,161,165,177,177$.
+
+Consequently the entire lists have 28 and 17 words, with greatest lengths 177 and 117. Avoiding the lists inside the legal language is a finite-state test. Neither length can be decreased since all proper factors of a minimal obstruction are physical. The same computation using opposite endpoint bits and requiring no interior visit to the origin gives maximal consecutive-visit gaps of 160 and 116 \emph{steps}, respectively. This distinguishes the largest possible visit separation from the largest obstruction length.
+
+For $14\le k\le20$, direct dictionary comparison shows that two legal overlapping $j$-words with overlap $j-1$ force a legal $(j+1)$-word for $14\le j<20$. Hence for inputs of length at least $k$ their tests agree with the 14-test. For $k\ge21$ all legal words of length at least $k$ are standard, since the 104 twenty-letter factors are distinct and overlapping 21-blocks synchronize. Thus all the remaining languages are regular.
+
+\lead{The convention for short inputs}
+For completeness the least check length among \emph{all} $k$-legal words when $k\ge21$ is $4\lfloor(k-2)/4\rfloor+1$. Any minimal failure returns at its endpoints. Alternating horizontal and vertical steps require a closed path length divisible by four. Below length $k$ all words are legal, and all inputs of length at least $k$ already pass. To attain every candidate length $4j+1$ with $j\ge3$, use the step pairs
+\[
+ (\mathrm E,\mathrm N)^2(\mathrm W,\mathrm N)^{j-2}
+ (\mathrm W,\mathrm S)^2(\mathrm E,\mathrm S)^{j-2}.
+\]
+Even times follow a simple rectangle in $((x+y)/2,(y-x)/2)$. Odd times on its first and third sides have second coordinate $-1/2$ and $j-3/2$, and those on its second and fourth sides have first coordinate $3/2$ and $1/2$ with second coordinate strictly between the first two levels. Thus only the origin repeats. Request its original color on the final visit.
+
+\subsection{Counting the regular cases}
+
+Use physical legal blocks of the longest obstruction length $m=177,117$ as edges on $(m-1)$-letter overlaps. All paths now give physical words. The two graphs have $(862,865)$ and $(123,121)$ vertices and edges. Count paths with the all-ones vector on both ends, starting at one edge for length $m$. Count all shorter inputs directly, since a physical $(m-1)$-word need not lie on an edge.
+
+For $k=13$ the counts beginning at 177 are
+\[
+\begin{array}{@{}rrrrrrrrrrrrrr@{}}
+865&868&871&877&883&889&896&903&910&917&924&931&939&947\\
+956&965&972&979&986&992&997&1002&1007&1012&1017&1020&1023&1027.
+\end{array}
+\]
+The difference over 28 steps is 165 on the first 863 indices starting there. By Cayley--Hamilton this continues indefinitely, since the difference minus 165 is an output of a linear system of dimension at most $862+1$, using a constant coordinate. At 176 the difference is different. The slope $165/28$ in lowest terms also forces the least affine period 28. For $k=14$ the values at lengths 123 through 126 are $110,109,108,107$. The same dimension argument with $123+1$ successive terms proves constancy thereafter. This completes the proof of both theorems.

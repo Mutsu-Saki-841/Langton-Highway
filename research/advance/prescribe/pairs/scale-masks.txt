@@ -1,0 +1,18 @@
+mass at most 1 distinct patterns 1 least width period 1
+layer 0 patterns 1 target periods [(104, 208)] width period 1 density period 1 range 1260 1260
+layer 1 patterns 1 target periods [(208, 208)] width period 1 density period 1 range 30 30
+layer 2 patterns 1 target periods [(1, 208)] width period 1 density period 1 range 0 0
+layer 3 patterns 1 target periods [(1, 208)] width period 1 density period 1 range 0 0
+layer 4 patterns 1 target periods [(1, 208)] width period 1 density period 1 range 0 0
+mass at most 2 distinct patterns 208 least width period 208
+layer 0 patterns 1 target periods [(1, 208)] width period 1 density period 1 range 6240 6240
+layer 1 patterns 1 target periods [(1, 208)] width period 1 density period 1 range 6240 6240
+layer 2 patterns 208 target periods [(624, 3), (1248, 118), (3120, 1), (6240, 86)] width period 208 density period 208 range 5745 6149
+layer 3 patterns 104 target periods [(416, 10), (2080, 198)] width period 104 density period 104 range 567 687
+layer 4 patterns 1 target periods [(520, 208)] width period 1 density period 1 range 12 12
+distinct pairs 21528 minimum symmetric difference 16 one-sided 8 inclusion pairs 0
+leave 345 64 681 22 average 25609/324480
+enter 365 92 645 97 average 25609/324480
+symmetric 786 16 1215 83 average 25609/162240
+increase -267 150 275 97 average 0
+differences of adjacent slopes Counter({1: 107, -1: 99, 0: 2})

@@ -1,0 +1,5 @@
+r 6 runner gap 3 value/identity from 285 285 minimum gap after winner stabilizes 3 at 285
+r 7 runner gap 15 value/identity from 283 283 minimum gap after winner stabilizes 12 at 282
+r 8 runner gap 11 value/identity from 300 300 minimum gap after winner stabilizes 11 at 300
+r 9 runner gap 36 value/identity from 285 285 minimum gap after winner stabilizes 1 at 284
+r 10 runner gap 47 value/identity from 282 282 minimum gap after winner stabilizes 43 at 281

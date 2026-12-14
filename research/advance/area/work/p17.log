@@ -1,0 +1,25 @@
+0 61 71470 1.73 1.75 failed [40, 48, 105, 110] +filters 4 ratio (19, 1, 'F', False)
+1 65 71769 0.88 0.89 failed [] +filters 0 ratio (19, 1, 'F', False)
+40 7 1 C False
+48 8 1 F False
+57 9 1 F False
+64 47 5 F False
+74 47 5 F False
+90 54 5 F False
+98 111 10 F False
+105 111 10 F False
+110 34 3 F False
+115 107 9 F False
+120 112 9 F False
+125 13 1 F False
+130 122 9 F False
+140 44 3 F False
+150 142 9 F False
+158 50 3 F False
+164 52 3 F False
+169 161 9 F False
+172 164 9 F False
+175 167 9 F False
+177 169 9 F False
+178 170 9 F False
+179 19 1 F False

@@ -1,0 +1,7 @@
+Marker-free words 96. Histories 4. Return lengths 15 18 28 46 61.
+E predecessors and the two possible ten-letter defects verified.
+Triple pruning 49 37 36 33
+Score table 172 nonzero half-turn classes. One black site costs at most 8000.
+Verified 12 heights and all 33 integer edge bounds.
+Eliminated bits 937 maximum joint scope 8 assignment tests 61548
+PASS. Every nonstandard infinite nine-legal trace has lower radial density >= 7/800.

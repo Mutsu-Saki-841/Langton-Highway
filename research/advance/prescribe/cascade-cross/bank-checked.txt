@@ -1,0 +1,65 @@
+Initial packing and comparison
+original 104761 rows reproduced byte for byte, added 11343
+joined.double.dat.gz uncompressed SHA256 eada3589e5ffff2d4bb5bdacf9d1f0b2c1513e35cf3f60df1c498976d3b7d6b2
+original.ids.gz uncompressed SHA256 d1537cd38977feca80b485b82d4cae77303a4cb64f4787dfaea35a521d369665
+todo.txt uncompressed SHA256 39ffaa6925c1c437aafb535cc385bd262b549219953fa96c6439a3b3579123e7
+independently matched 116104 N46, N66, phase and unmarked length records
+old 104761 complete profiles matched after renumbering
+full scores SHA256 c969bc98328947682b54c7d1745bb31ddaf1fc04ced680c2bd8c244b529ff65d
+selected scores SHA256 7fe4a6be6f92363f2a8107d3b3e249eb986db72dde259e17ec286aeda1ec0352
+bank.txt.gz uncompressed SHA256 76b14d5c7f9d67a5740c68ceafbb140152f01e577aeba6122231591071b1ba08
+full-gaps.txt uncompressed SHA256 13dc6eeca3eb31cda4dc24c4d75529f8ecf477615b3c5fb78c439cf085565474
+full-finite.txt uncompressed SHA256 b6e98a2d68f78be128cd6cdd0286075f3e1e23dfb29506d5a64833913a74cb90
+joint projection full gaps 419 finite 87 last (356, 157420)
+gaps.txt uncompressed SHA256 13dc6eeca3eb31cda4dc24c4d75529f8ecf477615b3c5fb78c439cf085565474
+finite.txt uncompressed SHA256 b6e98a2d68f78be128cd6cdd0286075f3e1e23dfb29506d5a64833913a74cb90
+joint projection selected gaps 419 finite 87 last (356, 157420)
+
+Physical and arithmetic runs
+verified 5701 roots, total E 742385440, returning tails 250 (first id 14), m/count 4/4970 5/566 6/164 7/1
+verified 42376 roots, total E 3223584225, returning tails 409 (first id 251), m/count 3/37039 4/5031 5/297 6/9
+rows 42376, shortened 0
+rows 5701, shortened 0
+missing first classes 313, joint CRT classes 419, finite gaps >=119166 87, from missing first classes 51
+verified 116104 roots, total E 16440284371, returning tails 4608 (first id 472), m/count 4/89701 5/21395 6/4987 7/21
+rows 42376, shortened 0
+rows 116104, shortened 0
+missing first classes 313, joint CRT classes 419, finite gaps >=119166 87, from missing first classes 51
+rows 42376, shortened 0
+rows 116104, shortened 0
+reachable CRT progressions 601186, absent 419, repaired nonempty classes 3513, pinned points 12, coalesced conditions 604692
+rows 116104, edges 8384522
+method 0, forced 582, initial 5842, after pruning 5816
+method 1, forced 582, initial 5730, after pruning 5716
+method 2, forced 582, initial 5715, after pruning 5701
+selected 5701
+
+pinned 68 133639 root 4220 q 6 E 176502 phase 0
+pinned 68 146099 root 2841 q 3 E 178363 phase 0
+pinned 68 154999 root 4188 q 8 E 205570 phase 99
+pinned 68 158559 root 2939 q 13 E 229634 phase 0
+pinned 68 165679 root 3761 q 15 E 239676 phase 24
+pinned 120 110723 root 1580 q 3 E 146992 phase 0
+pinned 183 158757 root 4842 q 11 E 223074 phase 103
+pinned 183 164097 root 5586 q 6 E 212592 phase 103
+pinned 183 167657 root 2162 q 5 E 208490 phase 99
+pinned 183 169437 root 349 q 11 E 238029 phase 31
+pinned 183 174777 root 1066 q 8 E 230888 phase 0
+pinned 183 176557 root 5317 q 13 E 250604 phase 0
+queries 136824 all-affine through 7025
+CRT progressions 601186 absent 419 finite on absent first classes 51 signature 48cc5ac129e62c14867f8e6566181451a3c5e5976523a2d4f683a0c838a4d5a5
+physically verified 12 pinned expansions
+gaps.txt uncompressed SHA256 13dc6eeca3eb31cda4dc24c4d75529f8ecf477615b3c5fb78c439cf085565474
+finite.txt uncompressed SHA256 b6e98a2d68f78be128cd6cdd0286075f3e1e23dfb29506d5a64833913a74cb90
+joint projection selected gaps 419 finite 87 last (356, 157420)
+original 104761 rows reproduced byte for byte, added 11343
+joined.double.dat.gz uncompressed SHA256 eada3589e5ffff2d4bb5bdacf9d1f0b2c1513e35cf3f60df1c498976d3b7d6b2
+original.ids.gz uncompressed SHA256 d1537cd38977feca80b485b82d4cae77303a4cb64f4787dfaea35a521d369665
+full-gaps.txt uncompressed SHA256 13dc6eeca3eb31cda4dc24c4d75529f8ecf477615b3c5fb78c439cf085565474
+full-finite.txt uncompressed SHA256 b6e98a2d68f78be128cd6cdd0286075f3e1e23dfb29506d5a64833913a74cb90
+joint projection full gaps 419 finite 87 last (356, 157420)
+full first CRT prices 48cc5ac129e62c14867f8e6566181451a3c5e5976523a2d4f683a0c838a4d5a5
+full scores SHA256 c969bc98328947682b54c7d1745bb31ddaf1fc04ced680c2bd8c244b529ff65d
+selected scores SHA256 7fe4a6be6f92363f2a8107d3b3e249eb986db72dde259e17ec286aeda1ec0352
+bank.txt.gz uncompressed SHA256 76b14d5c7f9d67a5740c68ceafbb140152f01e577aeba6122231591071b1ba08
+OK

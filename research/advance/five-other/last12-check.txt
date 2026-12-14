@@ -1,0 +1,3 @@
+0000003112221 phase 2 states 290485322 steps 7832312128 peak 14 reaches_16 0 locks 0 delayed 0 max_onset 0 max_before -1 halves 69656 311804 tiles 313882
+0000000000000 phase 0 states 463167703 steps 12791182189 peak 15 reaches_16 703286 locks 703286 delayed 0 max_onset 0 max_before -1 halves 135304 733168 tiles 461940
+PASS

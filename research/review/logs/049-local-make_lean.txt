@@ -1,0 +1,6 @@
+Score table 172 nonzero half-turn classes. One black site costs at most 8000.
+NineScoreDataA.lean 26738 bytes
+NineScoreDataB.lean 83171 bytes
+NineScoreDataC.lean 98310 bytes
+NineScoreDataD.lean 44007 bytes
+NineScore.lean 1236 bytes

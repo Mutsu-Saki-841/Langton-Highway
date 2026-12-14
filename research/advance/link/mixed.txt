@@ -1,0 +1,11 @@
+k+H up to 0 codes 1 fields 3
+k+H up to 1 codes 3 fields 9
+k+H up to 2 codes 7 fields 21
+k+H up to 3 codes 15 fields 45
+k+H up to 4 codes 31 fields 93
+k+H up to 5 codes 63 fields 189
+k+H up to 6 codes 127 fields 189
+k+H up to 7 codes 255 fields 210
+additional codes 5
+boards 215 predicted step total 85997187 independent C++ replay True
+PASS

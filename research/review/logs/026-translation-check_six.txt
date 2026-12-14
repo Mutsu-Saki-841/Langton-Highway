@@ -1,0 +1,9 @@
+PASS. Aggregate census bounds and the unique six-cycle root.
+PASS. 0x597F: eight replays, six lifted cycles, growing matches and one of length 104.
+p=0: five times the margin at the crossing = 823811
+p=1: five times the margin at the crossing = 801425
+p=2: five times the margin at the crossing = 945754
+p=3: five times the margin at the crossing = 46503
+p=4: five times the margin at the crossing = 33152
+p=5: five times the margin at the crossing = 11531
+PASS. Strict exclusion of the finite and remaining ordinary competitors at r>=104.

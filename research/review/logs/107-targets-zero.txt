@@ -1,0 +1,6 @@
+first-read calls [(0, 1), (1, 72), (2, 1757), (3, 35520)]
+default steps [(0, 231), (1, 5867), (2, 125635), (3, 2371950)]
+maximum read length [(0, 231), (1, 419), (2, 625), (3, 1024)]
+unique survivor at length 1024 ((-2, -4), (0, -6), (1, -5))
+E 451, phase 103 N5..N10 0 5 19 34 54 76
+PASS

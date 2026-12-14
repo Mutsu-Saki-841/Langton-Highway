@@ -1,0 +1,8 @@
+profiles 9 244 244 nonlocking peak at most 11
+profiles 10 305 93 nonlocking peak at most 12
+profiles 11 372 110 nonlocking peak at most 15
+blank 16 closure 1492019 53146401 high signatures 3
+boundary 4 98321244294376378795824469 visits 14616 phase 45
+boundary 4 98321244294376378795820372 visits 22636 phase 45
+boundary 4 5926111203096090920017 visits 3536 phase 55
+PASS

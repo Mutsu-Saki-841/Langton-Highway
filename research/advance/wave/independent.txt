@@ -1,0 +1,7 @@
+j 0 E 192508 N5 2748 N10 57150 longest finite match 30128 histogram bins 30125
+j 1 E 199420 N5 2811 N10 58474 longest finite match 31168 histogram bins 31165
+j 2 E 206332 N5 2874 N10 59798 longest finite match 32208 histogram bins 32205
+j 5 E 227068 N5 3063 N10 63770 longest finite match 35328 histogram bins 35325
+j 13 E 282364 N5 3567 N10 74362 longest finite match 43648 histogram bins 43645
+j 37 E 448252 N5 5079 N10 106138 longest finite match 68608 histogram bins 68605
+PASS. Direct physical replay, infinite ray tests, exact onset and every length.

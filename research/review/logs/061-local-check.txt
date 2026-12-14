@@ -1,0 +1,5 @@
+Period G has displacement (1,1) and one forbidden nine-letter factor.
+Integer combination 205 strips using 13 periods.
+All 271 nonwhite mask classes have positive coefficients. Minimum 4
+Exact identity on all nonwhite score columns. Finite pattern classes 218 weight range 1 7562 sum 15041
+PASS

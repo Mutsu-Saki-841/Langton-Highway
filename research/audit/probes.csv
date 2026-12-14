@@ -1,0 +1,24 @@
+unit,probe,expected_check,status
+r3x5,unmodified ray unit,clean,PASS
+n3x5,unmodified near unit,clean,PASS
+r3x5,E,ray E/S/D/drift,PASS
+r3x5,S,ray E/S/D/drift,PASS
+r3x5,D,ray E/S/D/drift,PASS
+r3x5,dx,ray E/S/D/drift,PASS
+r3x5,dy,ray E/S/D/drift,PASS
+r3x5,c,nonidentical crossing words,PASS
+r3x5,delay,cut statistics,PASS
+r3x5,extra,cut statistics,PASS
+r3x5,cross,cut statistics,PASS
+r3x5,all,cut statistics,PASS
+r3x5,k,ray width or height,PASS
+r3x5,omitted ray,missing ray residue,PASS
+r3x5,duplicate ray,repeated ray residue,PASS
+r3x5,radial maximum,radial maximum mismatch,PASS
+r3x5,step sum,per-mask steps,PASS
+r3x5,D witness,per-mask D/witness,PASS
+r3x5,delay distribution,per-mask delay histogram,PASS
+n3x5,hit mask,anchor mismatch,PASS
+n3x5,omitted mask,omitted mask,PASS
+n3x5,near E witness,per-mask E/witness,PASS
+n3x5,near step sum,per-mask steps,PASS

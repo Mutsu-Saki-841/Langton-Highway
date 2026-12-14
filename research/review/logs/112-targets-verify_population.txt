@@ -1,0 +1,12 @@
+unrestricted R=2 mass 1 count, sum E, sum N10, saturated 25 150703 69508 0
+unrestricted R=2 mass 2 count, sum E, sum N10, saturated 300 1318044 595943 0
+R 0 r 72 ranked 1 one 0 both 0
+R 1 r 103 ranked 9 one 0 both 36
+R 23 r 99 ranked 1362 one 1386814 both 693641
+R 79 r 100 ranked 2069 one 47606205 both 2558769
+R 105 r 3018 ranked 2355 one 98613481 both 3459284
+R 268 r 5000 ranked 4148 one 1176416277 both 11133309
+R 419 r 12347 ranked 5809 one 4050823151 both 21378793
+large-box mass 1 mean E within 1e-10 of 40207/4
+large-box mass 2 mean E within 1e-10 of 20253/2
+PASS

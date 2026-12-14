@@ -1,0 +1,213 @@
+{
+  "common_radius": 1664,
+  "first_q": 75,
+  "first_anchor": [
+    -1664,
+    -1635
+  ],
+  "last_obstruction": {
+    "radius": 1663,
+    "r": 6,
+    "best": 34715,
+    "long": 34714
+  },
+  "short_lengths": [
+    {
+      "r": 5,
+      "finite": 8630,
+      "mask": "0x0CA3",
+      "anchor": [
+        20,
+        -5
+      ],
+      "intercept": 3992,
+      "growth": 63,
+      "threshold": 1644,
+      "previous": 8591,
+      "first": 8654
+    },
+    {
+      "r": 6,
+      "finite": 34715,
+      "mask": "0xB2F3",
+      "anchor": [
+        -92,
+        -75
+      ],
+      "intercept": 16214,
+      "growth": 250,
+      "threshold": 1664,
+      "previous": 34714,
+      "first": 34964
+    },
+    {
+      "r": 7,
+      "finite": 67408,
+      "mask": "0xB2F3",
+      "anchor": [
+        -92,
+        -75
+      ],
+      "intercept": 31785,
+      "growth": 521,
+      "threshold": 1544,
+      "previous": 67213,
+      "first": 67734
+    },
+    {
+      "r": 8,
+      "finite": 109416,
+      "mask": "0xB2F3",
+      "anchor": [
+        -92,
+        -75
+      ],
+      "intercept": 51515,
+      "growth": 817,
+      "threshold": 1584,
+      "previous": 108705,
+      "first": 109522
+    },
+    {
+      "r": 9,
+      "finite": 145469,
+      "mask": "0xB2F3",
+      "anchor": [
+        -92,
+        -75
+      ],
+      "intercept": 68447,
+      "growth": 1096,
+      "threshold": 1584,
+      "previous": 145167,
+      "first": 146263
+    },
+    {
+      "r": 10,
+      "finite": 173750,
+      "mask": "0xB2F3",
+      "anchor": [
+        -92,
+        -75
+      ],
+      "intercept": 81873,
+      "growth": 1324,
+      "threshold": 1564,
+      "previous": 173229,
+      "first": 174553
+    }
+  ],
+  "intermediate": [
+    {
+      "r": 11,
+      "screened": 196778,
+      "other_bound": 195616,
+      "winner": 206038
+    },
+    {
+      "r": 12,
+      "screened": 216939,
+      "other_bound": 195616,
+      "winner": 229014
+    },
+    {
+      "r": 13,
+      "screened": 234978,
+      "other_bound": 195616,
+      "winner": 249078
+    },
+    {
+      "r": 14,
+      "screened": 248580,
+      "other_bound": 195616,
+      "winner": 265262
+    },
+    {
+      "r": 15,
+      "screened": 259451,
+      "other_bound": 195616,
+      "winner": 278500
+    },
+    {
+      "r": 16,
+      "screened": 267644,
+      "other_bound": 195616,
+      "winner": 289131
+    },
+    {
+      "r": 17,
+      "screened": 273958,
+      "other_bound": 195616,
+      "winner": 297319
+    },
+    {
+      "r": 18,
+      "screened": 279510,
+      "other_bound": 195616,
+      "winner": 304612
+    },
+    {
+      "r": 19,
+      "screened": 284069,
+      "other_bound": 195616,
+      "winner": 310122
+    },
+    {
+      "r": 20,
+      "screened": 287815,
+      "other_bound": 195616,
+      "winner": 315122
+    },
+    {
+      "r": 21,
+      "screened": 291063,
+      "other_bound": 195616,
+      "winner": 320015
+    }
+  ],
+  "endpoints": [
+    {
+      "p": 1,
+      "root_bound": 320197,
+      "left_gap": 38111,
+      "right_gap": 291833,
+      "right_gain": 5872
+    },
+    {
+      "p": 2,
+      "root_bound": 320197,
+      "left_gap": 36551,
+      "right_gap": 204875,
+      "right_gain": 4832
+    },
+    {
+      "p": 3,
+      "root_bound": 320197,
+      "left_gap": 34991,
+      "right_gap": 117917,
+      "right_gain": 3792
+    },
+    {
+      "p": 4,
+      "root_bound": 320197,
+      "left_gap": 33431,
+      "right_gap": 30959,
+      "right_gain": 2752
+    },
+    {
+      "p": 5,
+      "root_bound": 195472,
+      "left_gap": 156596,
+      "right_gap": 68726,
+      "right_gain": 1712
+    },
+    {
+      "p": 6,
+      "root_bound": 174156,
+      "left_gap": 176352,
+      "right_gap": 3084,
+      "right_gain": 672
+    }
+  ],
+  "saturation_at_first_radius": 85502
+}

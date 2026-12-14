@@ -1,0 +1,63 @@
+\section{Exact counts and changes that escape detection}\label{tu:count}
+
+\lead{Time}
+Write $K=2h+5$ for the number of lanes. The sum of the connector lengths in~\eqref{tu:arcs} is
+\[
+ J=2764+\sum_{j=0}^{h-2}(3202+1248j)=624h^2+1330h+810 .
+\]
+For the sum $S$ of the absolute $F$ distances along the $K$ standard lanes, observe that the index spans are $1,2,\ldots,2h+1,1,2,1$. The signed source phases sum to $\sum_i s_i\rho_i=2-4\epsilon$ over connector sources. Indeed, for the first $2h+2$ sources the phases are equal in pairs, alternately 1 and 3, while the last two are $1+2\epsilon$ and $3-2\epsilon$. The total normalized $F$ increment across connectors is $10h+14$. Each connector contributes its source extension twice and this increment once. The two free ends contribute $1$ and $-27-2\epsilon$. Thus
+\begin{align*}
+ S={}&K(H-l)+1-27-2\epsilon+64\big((2h+1)(h+1)+4\big)\\
+    &+2(2-4\epsilon)+10h+14\\
+  ={}&148h^2+364h+592+4h\epsilon+(32h+80)n .
+\end{align*}
+A period uses 104 steps for four levels. The initial word $L$ takes 142 steps. After the lanes allow 16 steps to enter the return, $n$ laps, $273+46h$ steps of the last lap, four changed steps and $54(h-1)$ steps at the auxiliary crossings. Subtract the two steps already in the permanent tail. This gives
+\[
+ E=142+26S+J+291+46h+54(h-1)+(920+100h)n ,
+\]
+as claimed in~\eqref{tu:e}.
+
+\lead{Mass and short counts}
+There are two $A$'s, one $Z$, $h$ copies of $P$ and $3h+2$ choices $Y$ of which $t$ are $R$. Add the three sites of $L$, the local costs in Table~\ref{tu:turns} and $1+2+13=16$ sites at the return and exit. This gives~\eqref{tu:m} for mass. At $n=0$, from the last standard lane to the permanent tail, including the two standard contexts, the counts at the three indicated lengths are
+\[
+ (9+h,37+5h,151+31h)+(1,2,2)+(h-1)(2,8,29).
+\]
+To check this, count the entry, the truncated return and the first \texttt{10}, with a standard word on both sides. Adding the second \texttt{10} gives the next vector. Repeating $X$ gives the last term. The checks at $h=1,2,3$ suffice: each additional $B$ or $X$ next to a copy introduces just its cyclic contribution. Adding complete laps gives the cyclic increments of Lemma~\ref{tu:lap}, since each lap and the final partial one start with the same prefix. With $L$ and the connector table this proves~\eqref{tu:5}--\eqref{tu:10}.
+
+\lead{The radius}
+Relative to the head, twice the maximum norm of an initial site is
+\[
+ |F-H-1|+|D-23|.
+\]
+For $h\ge2$, the maximum is on the last, outermost lower $PY$ turn. Its source is $(-66h-55,13-12h,3)$ and the outgoing row is $12h+37$. In the first corner the extra sites at normalized coordinates $(f,d)$ satisfy $f+d\le4$, by the check of Table~\ref{tu:turns}. For the second corner write its own local offsets as $(f,d)$. Its normalized $F$ offset from the first source is $9+d$, and its normalized row relative to the outgoing row is $11-f$. The local maximum of $f+d$ is 10 for both $Q$ and $R$. Substitution gives a maximum doubled norm of $86h+110+16n$ at $(-66h-61,12h+39)$.
+
+For comparison all other lower spans are at most $2h-1$, and every connector has rows in $[10-12h,12h+76]$. Hence their doubled norms are at most
+\[
+ H-l+32(2h-1)+14+12h+53 < 86h+110+16n .
+\]
+All upper spans are at most $2h$, so their doubled norms are at most $64h+17+12h+53$. The three inlet sites, the entry and the two exit sites give smaller values directly. The final thirteen starting sites have $F$ offsets from their phase-zero origin in $[-6,2]$ and $D$ offsets in $[-6,0]$. For $h=1$ the six local turns at $n=0$ have maximum doubled norms $122,88,196,74,202,94$ in order for $Q$ throughout. Changing to $R$ retains the maximum 202, attained at $(-97,87)$. The lower maxima gain $16n$ and the upper sites stay fixed after normalization. This finishes the radius computation.
+
+
+\lead{All lengths}
+For $r\le44$ count bad factors in $LW$, add the counts of $WTW$ for each $T=A,Z,P,Q,R$ with its stated multiplicity, and include the last-lane contribution. For this contribution let $D_h(r)$ be the count in $W$ followed by the entry, the truncated lap, \texttt{1010}, $X^{h-1}$ and $W$. The value at $n$ is
+\[
+ D_h(r)+n\nu_r(C_h),\qquad
+ D_h(r)=D_2(r)+(h-2)(D_3(r)-D_2(r))\quad(h\ge2),
+\]
+where $\nu$ counts cyclic defect starts. Use $D_1$ separately. All variable pieces have length at least 46. For the lap, $\nu_r(C_h)=\nu_r(C_1)+(h-1)(\nu_r(B)+\nu_r(G))$. These identities follow by counting only at the changed adjacencies.
+
+For $r\ge45$, take one length for each main lane. Use 26 times its $F$ distance, extended on the left by the previous turn's Out entry and on the right by the next turn's In entry. The first lane has no left extension, and the last has right extension 15. For each $YY_j$ or $PY_j$ add one more length $104j+151$. With this multiset $\run$,
+\begin{equation}\label{tu:long}
+ N_r=E-\sum_{s\in\run}(s+1-r)_+,\qquad x_+=\max\{x,0\}.
+\end{equation}
+Indeed Table~\ref{tu:turns} accounts for all runs of good 45-windows at turns. At the inlet the first such run starts exactly after $L$. At the final transition the last main run extends by 15 and only the infinite run follows. This last check needs $h=1,2,3$ and $n=0,1,2$, since every length-45 factor in larger words lies inside a fixed part or at an adjacency already tested. Here the fixed prefix $0\,I$ is taken together, and the final \texttt{1010} is grouped with the preceding truncated part. Phase uniqueness gives the extension to arbitrary lengths. Formula~\eqref{tu:long} then counts exactly the good starts below $E$.
+
+Evaluation does not require a loop depending on $h$. Number the main lanes from 1 in order. For indices 2 through $2h+1$ the lengths increase by $26\cdot256$ every four indices by the span and phase rules. The remaining five lengths are separate. The horizontal lengths apart from three constants are two progressions of difference 624. Summing their positive parts uses a bounded number of integer operations.
+
+\lead{Local indistinguishability}
+A change $Q\to R$ can affect only 20-windows starting at offsets 40 through 69 in that word. Each of those windows is absent from $\FF_{20}$ on \emph{both} readings, by comparison of the two 175-bit words with $WW$. Any longer window touching a changed bit contains such a 20-window. This proves the pointwise claim in Theorem~\ref{tu:main}. For $r=5,\ldots,19$ the change of counts is
+\[
+ (1,3,5,7,6,6,7,8,7,6,5,4,3,2,1).
+\]
+There is also a common context of at least three full $W$'s before and after each $Y$. The first changed offset is 59, the last 69. A window of length at most $372$ touching such a position therefore stays within the identical contexts on its sides and that occurrence of $Y$. The sets of affected starts for distinct occurrences are disjoint. At fixed weight the histograms of all such windows are equal, and all other windows are fixed. The choices occupy different positions of a word of fixed length and give different readings. With Lemma~\ref{tu:seed} this completes the proof of Theorem~\ref{tu:main}.
+

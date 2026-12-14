@@ -1,0 +1,51 @@
+\section{随目标增大的缺陷剖面}
+
+在推论~\ref{tu:prices} 中，$h$ 取固定值。若让 $h$ 随 $b$ 增大，还能控制初始半径。记 $g_r=\nu_r(B)+\nu_r(G)$，其中 $B,G$ 见引理~\ref{tu:lap}。$r\le4$ 时 $g_r=0$，$r=5,\ldots,14$ 时依次为
+\[
+ 1,10,27,39,52,65,76,84,92,97 .
+\]
+到十五位两个词的每个循环起点都坏，故 $r\ge15$ 时 $g_r=100$。
+
+\begin{thm}\label{tu:profile}
+固定 $\alpha>0$，对充分大的整数 $b$ 取 $h=\lfloor\alpha\sqrt b\rfloor$，按推论~\ref{tu:prices} 的方法选择 $n,t$。则 $N_5=b$，且
+\[
+ \limsup_{b\to\infty}\frac{M}{\sqrt b}\le34\alpha,\qquad
+ \frac{\mathcal R}{\sqrt b}\to43\alpha+8/\alpha,\qquad
+ \frac E b\to932+4472\alpha^2 .
+\]
+置 $x=r/\sqrt b$，对全部正整数 $r$ 一致有
+\begin{equation}\label{tu:integral}
+\begin{split}
+ \frac{N_r}b=g_r+2\alpha\int_0^1\big(&\min\{x,260\alpha+416/\alpha+3328\alpha u\}\\
+ &+\min\{x,624\alpha u\}\big)\,du+O_\alpha(b^{-1/2}).
+\end{split}
+\end{equation}
+\end{thm}
+\begin{proof}
+$t=O(h)$，$n=\sqrt b/\alpha+O_\alpha(1)$，$hn=b+O_\alpha(\sqrt b)$。几何量的极限由定理~\ref{tu:main} 得出。$r\le44$ 时，短窗公式除 $g_rhn$ 外合计为 $O(h+n)$，积分为 $O_\alpha(b^{-1/2})$。
+
+$r\ge45$ 时用式~\eqref{tu:long}。将式~\eqref{tu:order} 中跨度增加部分的主带依次配对，按两端的编号跨度计算。除有限个大小为 $O(h+n)$ 的端项外，$\mathcal I$ 在每个 $0\le j<h$ 处可按两个主带长度和两个横向长度分组，其大小分别为
+\[
+ 26(10h+16n+128j)+O(1),\qquad 624j+O(1).
+\]
+首尾多出或缺少的项对正部和的影响一致为 $O(h+n)$。两个近似式各计两次，总和为 $4472h^2+832hn+O(h)$。故 $E-\sum_{s\in\mathcal I}s=100hn+O(h+n)$。由
+\[
+ s-(s+1-r)_+=\min(s,r-1)
+\]
+将后一项的 $r-1$ 换成 $r$，每项误差至多一。除以 $b$，取 $u=j/h$ 求和。取最小值对长度的利普希茨常数为一，两个被积项关于 $u$ 的利普希茨常数均与 $x$ 无关，故取整与黎曼和的误差一致成立。
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{turnlimit.pdf}
+\caption{$\alpha=1$ 的长窗部分。有限目标取 $r=\max(45,\lfloor x\sqrt b\rfloor)$，极限线使用 $g_r=100$，最终高度为 $5404$。靠近零时的一致式仍须保留各短窗的 $g_r$。}\label{tu:limitplot}
+\end{figure}
+
+由此 $N_6/N_5$ 和 $N_{10}/N_5$ 分别趋于十和六十五。本构造中初始半径的极限系数在 $\alpha=\sqrt{8/43}$ 时取最小值 $2\sqrt{344}$。这一最小值只针对所列参数选择。
+
+\section{逐位材料与复核}
+
+以下读词跨行连接，对应 \code{link/fittings.txt}。$L$ 为入口，$X$ 是离开时横穿辅助带的词，另五个为局部转弯。
+\input{turns-words}
+
+\clearpage
+\code{link/turncheck.py} 核对局部转弯、入口、出口、延伸长度与算术。编译同目录的 \code{replay.cpp} 并将路径交给 \code{--replay}，可另从笛卡尔黑格集合直接重放。存档有一百二十五张棋盘，共计 $218884733$ 步。每张均核对至四十五位的计数及全部有限长匹配的多重集。\code{link/fast.py} 的输入依次为 $h,n,t$ 以及所需的一个或多个窗长。无穷参数的有效性由上面的分离和重复论证保证。

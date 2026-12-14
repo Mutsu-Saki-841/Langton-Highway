@@ -1,0 +1,24 @@
+\section{Reproduction and limits}\label{sec:audit}
+Paths here start in the \code{advance} directory of the accompanying package. The proofs use the integer and finite-word checks below. The interval and partition arguments, including arbitrarily large entry times, do not extrapolate from samples.
+
+\lead{Phase lists}
+Run \code{python -B ports.py} in \code{profiles}. In \code{links.txt} each line gives \code{W} or \code{V}, the zero-based phase, the greatest admissible $k\le8$, and the discrepant word $u$. For exclusion try a new bit only if the newest window is allowed and its cell is new or has the opposite last read. Positive witnesses are replayed in forward time. The independent C++17 verifier \code{cross.cpp} uses Cartesian positions, also checks every rejected phase at the first excluded length, and replays every entry/exit pair for each $k$. Monotonicity gives exclusion for every larger $k$. The five pair counts sum to 1219.
+
+\lead{Generating a seed}
+For example \code{python -B realize.py 8 12501 12512 12555 --entry 80000} gives 118 required cells. Optional \code{--save cells.txt} exports signed Cartesian coordinates. Besides an initial interval of length 33728, the prescribed intervals start at $33721,50524,67332$. The first two overlap in seven letters. The generator checks a standard period before and after translation on every future read site, using the finite support of the discrepancy and rays with the period displacement as step. The supplementary \code{samples.py} checks every allowed residue in at least one complete path.
+
+\lead{Other checks}
+Run \code{entry/entry.py} with ordinary Python assertions enabled for the terminal paths and return certificates. The program \code{profiles/terminal.py} rebuilds the graph in different coordinates and computes all sets of histograms. The files \code{tiles.py} and \code{price.py} check the triples, mass changes, 93-letter guard and bounded departure trees. The latter also supplies \code{top(e,d,k)}, the exact coefficient in~\eqref{eq:top}. Transcripts are in \code{checks.txt} and \code{price.txt}.
+
+\lead{Scope}
+The data concern observations. A profile does not specify where bad windows occur, or select a unique realization of an observation. Our entropy estimates count profiles for fixed entry, varying the seed without a common support bound. The constants do not assert convergence of arbitrary finite seeds. At width nine, the estimates in this paper for a positive budget leave a gap. The companion manuscript \code{nine-profiles.pdf} closes it, giving order $n^{b+11/2}$ for every fixed $b\ge1$ at entry $n$. The supplementary \code{middle.py} checks the axial construction, and \code{dimension.py} computes the histogram span. The component tests are in \code{language/ten.py} and \code{local/memory.py}.
+
+\lead{Preparation}
+OpenAI Codex was used extensively in the mathematics, code, verification and writing of this research draft. The independent programs are checks within this project. The results of this manuscript have not been formalized in full or externally peer reviewed.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{mass} H. Ke. \emph{Local Factor Rigidity and Mass--Defect Bounds for Langton's Ant}. Version 0.1.2, 2026. \href{https://doi.org/10.5281/zenodo.23844669}{Zenodo 23844669}. See also \href{\keurl/factor_language/paper/main.tex}{the mathematical source at revision b3429c2}.
+\bibitem{ke} H. Ke. \emph{Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant}. Version 0.2.1, 2026. \href{https://doi.org/10.5281/zenodo.23844674}{Zenodo 23844674}. \href{\keurl/defect_synthesis/paper/main.tex}{Source at revision b3429c2}.
+\bibitem{hr} G. H. Hardy and S. Ramanujan. Asymptotic formul\ae\ in combinatory analysis. \emph{Proc. London Math. Soc.} (2) 17 (1918), 75--115. \href{https://doi.org/10.1112/plms/s2-17.1.75}{DOI 10.1112/plms/s2-17.1.75}.
+\bibitem{woods} K. Woods. Presburger arithmetic, rational generating functions, and quasi-polynomials. \emph{J. Symbolic Logic} 80 (2015), 433--449. \href{https://doi.org/10.1017/jsl.2015.4}{DOI 10.1017/jsl.2015.4}, \href{https://arxiv.org/abs/1211.0020}{arXiv:1211.0020}.
+\end{thebibliography}

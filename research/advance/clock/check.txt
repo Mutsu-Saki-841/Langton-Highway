@@ -1,0 +1,20 @@
+Leading states, edges, tight edges and passes 154 228 156 13
+Paired states and edges 212 306
+Finite corrections, inequalities, passes, range 3180 4896 18 -25455 0
+Corner triangle exits and search nodes [(1, 4), (3, 24), (7, 144), (17, 916), (27, 6286), (45, 52654)]
+1 direct 1
+2 direct 6
+3 middle half-width 0 upper 94
+4 middle half-width 1 upper 156
+5 middle half-width 1 upper 284
+6 middle half-width 1 upper 532
+7 middle half-width 1 upper 969
+8 middle half-width 2 upper 1745
+9 middle half-width 2 upper 3142
+10 middle half-width 3 upper 5622
+11 middle half-width 4 upper 10061
+12 middle half-width 5 upper 17987
+13 middle half-width 6 upper 32123
+14 middle half-width 7 upper 57320
+Uniform tail bound checked for n>=15
+PASS

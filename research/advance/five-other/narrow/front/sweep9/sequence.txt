@@ -1,0 +1,65 @@
+P box 1 8 1 9
+Q box 1 8 7 13
+R box 1 5 2 8
+L box -2 0 7 10
+W box -6 4 3 13
+Contact (-2, 8) shared 0 inherited 0
+Contact (-2, 8) shared 0 inherited 0
+Contact (-2, 8) shared 10 inherited 6
+Contact (6, 8) shared 3 inherited 2
+Contact (6, 8) shared 2 inherited 1
+Finite local checks passed
+Independent Cartesian replays 125
+Increasing widths 1 30 11 132 0 6 16
+Increasing widths 2 47 16 382 3 15 41
+Increasing widths 5 98 36 1828 30 66 182
+Increasing widths 20 353 141 24718 570 861 2372
+Same spectrum 1 2 84 31 1248 15 46 127
+Same spectrum 2 8 138 51 3292 54 118 326
+Same spectrum 3 48 192 71 6264 117 222 613
+Same spectrum 4 390 246 91 10164 204 358 988
+Same spectrum 5 3656 300 111 14992 315 526 1451
+Same spectrum 10 719541996 570 211 53052 1230 1846 5086
+Quadratic growth 1 171 9306
+Quadratic growth 2 330 37058
+Quadratic growth 5 807 230978
+r a b c
+1 0 0 0
+2 0 0 0
+3 0 0 0
+4 0 0 0
+5 4 1 1
+6 11 3 2
+7 20 5 3
+8 30 11 2
+9 38 12 2
+10 44 13 2
+11 49 14 2
+12 54 14 2
+13 58 14 2
+14 62 14 2
+15 65 15 1
+16 67 16 0
+17 69 17 -1
+18 71 18 -2
+19 73 18 -2
+20 75 18 -2
+21 78 18 -2
+22 81 18 -2
+23 84 18 -2
+24 87 18 -2
+25 90 18 -2
+26 93 18 -2
+27 96 18 -2
+28 99 18 -2
+29 102 18 -2
+30 104 18 -2
+31 106 18 -2
+32 108 18 -2
+33 110 18 -2
+34 112 18 -2
+35 113 18 -2
+36 114 18 -2
+37 115 18 -2
+38 116 18 -2
+PASS

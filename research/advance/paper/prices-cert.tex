@@ -1,0 +1,38 @@
+\section{Three finite tests for an infinite reading}\label{p:cert}
+A proposed trajectory can be tested site by site. The position and heading follow from the successive turns, independently of the colors on as yet unread cells. At each site the ordered reads must alternate, beginning with its initial color. These conditions also suffice by induction on time. Any infinite reading determines a unique least seed, consisting of the sites first read as black. Deleting unvisited initial black sites always preserves the reading.
+
+\subsection{Permanent entry}
+The 104 cyclic factors of $W$ of length 20 are different, by a direct scan. Suppose a candidate tail starts at $e$ with phase $p$. Simulate through $e+104$ and compare the displacement $d$ and heading with those of one period. Let $B,C$ be the sets of black sites just before and after that period and $F$ its set of read sites. Use the periodic continuation test
+\begin{equation}\label{p:tail}
+  \bigl(B\diff(C-d)\bigr)\cap\bigcup_{i\ge0}(F+id)=\varnothing .
+\end{equation}
+The headings must agree and both coordinates of $d$ have absolute value two. Equation~\eqref{p:tail} says that on the proposed future the two boards agree after alignment. The next copy then makes precisely the translated reads and flips. As the set on the right contains its own translate by $d$, induction proves the whole continuation. See also the remote perturbation criterion of Blaumueller~\cite{blaum}.
+
+This is a finite test. Group sites $z$ by $\det(z,d)$ and $z_x\bmod2$. Within each group, sites on the forward rays are precisely those at or above the minimum $z\cdot d$ attained on $F$ in that group, with an empty group contributing no constraint. To verify $e=E$, also test $e=0$ or $w_{e-1}\ne W_{p-1}$, with cyclic indexing. Uniqueness of the phase makes this sufficient.
+
+\subsection{The full profile}
+Join successive legal starts of length 20 while their phases advance by one. Each finite run of $s_i$ such starts represents a maximal interval of $L_i=s_i+19$ matching letters. There may be overlaps in letters. Each legal start of length $r\ge20$ before $E$ belongs to exactly one of the finite intervals and must fit in it. The sole infinite run starts at $E$. Thus
+\begin{equation}\label{p:profile}
+ N_r=E-\sum_i [L_i+1-r]_+,\qquad r\ge20,\qquad [x]_+=\max(0,x).
+\end{equation}
+In particular $N_r$ is nondecreasing, eventually $E$, and concave on the integer interval $r\ge20$. Monotonicity also holds below 20, by extending a forbidden prefix. For $r<20$ any of the first $E$ starts can be checked literally with the indicated lookahead.
+
+\subsection{Repeating several crossings of a diagonal strip}
+The next observation handles passages in opposite directions and periods of different lengths. It is a version of the folding argument for ordinary gaps and for a returning wave~\cite{few,wave}. Let $h$ be an integer linear form, $v$ a translation with $h(v)=a>0$, and $c>0$. Split the plane at $h=c$ and $h=c+a$. Call the parts $h<c$ and $h\ge c+a$ low and high. No seed site is in the intervening band.
+
+Divide the reading into pieces. A static piece lies entirely on its assigned side. Each crossing is a segment of a periodic motion of period $P$ that returns to the same heading and translates by $v$ or $-v$ per period. A positive crossing goes from low to high. A negative crossing goes from high to low. The first and last periods used to test the ends may start in different phases. Require the immediately preceding extrapolated period at the beginning of the crossing to lie on the starting side, and the immediately following extrapolated period at the end to lie on the destination side. These are finitely many inequalities on the read positions. It suffices, in particular, that the first and last periods inside the crossing lie on their respective sides. An infinite periodic crossing requires only the first test. At a join the assigned sides agree and the path starts on the low side.
+
+\begin{lem}[Simultaneous insertion]\label{p:fold}
+Translate the high seed sites by $qv$ with $q\ge0$. Keep the low parts fixed, translate the high parts by $qv$ and lengthen every finite crossing by $qP$ letters in its own phase. Continue the last periodic part indefinitely. This gives the actual path and readings from the new seed.
+\end{lem}
+\begin{proof}
+The displacements and headings at the joins agree by construction. Fold a new site $z$ to $y=z-jv$ where
+\[
+ j=\min\{q,\max\{0,\lfloor(h(z)-c)/a\rfloor\}\}.
+\]
+The initial colors agree, including when $y$ lies in the empty band. In a positive crossing each old visit to $y$ at local time $t$ corresponds to a visit to $z$ at $t+jP$. The reverse map subtracts $jP$. A recovered time below zero would require $j>0$ and $h(y)\ge c$, contrary to the extrapolated initial period and all earlier periods. A recovered time at or beyond the old end would require $j<q$ and $h(y)<c+a$, contrary to the terminal test. For a negative crossing use $t+(q-j)P$ and exchange high and low. There is no right endpoint to check for an infinite crossing. Static pieces give the direct correspondence on their own side.
+
+This matches the whole ordered list at each new site with the list at its folded site. In particular it preserves the alternation when different crossings share sites. This last point permits a trajectory to return through the pattern it left on the way out.
+\end{proof}
+
+For a finite standard crossing taken to be a whole maximal match, its length in~\eqref{p:profile} increases by $qP$. The letters at the old ends do not change. If a different inserted period $V$ has no legal cyclic $s$-window, cut between copies with at least $s-1$ letters on each side. All new internal matches are shorter than $s$. At every $r\le s$ the change is $q$ times the number of illegal cyclic $r$-starts in $V$. For $r\ge s$ the whole inserted length contributes, since a match meeting the cut cannot extend across an internal $s$-block. Equivalently, at $r\ge s$ every finite maximal match of length at least $r$ outside the growing standard pieces keeps its length. The stated buffers at the joint ensure that no such match is split or merged. In each application the final entry bit, its disagreeing predecessor and the infinite phase persist. Hence the increase in $E$ is the sum of the lengths inserted in the finite pieces.

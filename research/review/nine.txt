@@ -1,0 +1,175 @@
+Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Clean source build of MainNine and imports, 72 project modules, workers=1
+Standard.lean: temporary dictionary_size proof uses kernel decide
+Building Ant
+Building Standard
+Building ReplayWindows
+Building GuardData
+Building Guard
+Building Collision
+Building Forcing
+'Langton.Guard.localGuard' depends on axioms: [propext, Quot.sound]
+'Langton.Guard.fromHere' depends on axioms: [propext, Quot.sound]
+'Langton.Guard.uniformLocal' depends on axioms: [propext, Quot.sound]
+Building Tracks
+Building Axis
+'Langton.Guard.allThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Guard.oneMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Boundary
+'Langton.Guard.sharpForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MainGuard
+'Langton.Guard.sharpForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Guard.minimalWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Guard.coarseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Branches13
+Building Conflict13
+'Langton.Thirteen.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Finite13
+'Langton.Thirteen.finiteThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Period13
+'Langton.Thirteen.forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryBasic
+Building EntryFrame
+Building EntryTerminal
+Building EntryHigh
+Building EntryRoots
+Building EntryCheck
+'Langton.Entry.treeZ' depends on axioms: [propext]
+'Langton.Entry.treeA' depends on axioms: [propext]
+'Langton.Entry.treeD' depends on axioms: [propext]
+Building EntryBack
+Building EntryBound
+'Langton.Entry.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.conditionalUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryUnique
+'Langton.Entry.uniqueTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryPlay
+Building EntryStrip
+'Langton.Entry.stripRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntrySeed
+'Langton.Entry.seedPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryExact
+'Langton.Entry.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Sharp13
+'Langton.Thirteen.fourteenCells' does not depend on any axioms
+'Langton.Thirteen.afterOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.passesTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.failsThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.minimalFiniteWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Main13
+'Langton.Thirteen.axial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.zeroThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.sharpWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.minimalCountWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryWindows
+'Langton.Entry.quietMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.quietTailMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.quietTailLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.lastMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.lastLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryAudit
+'Langton.Entry.mask9Check' depends on axioms: [propext]
+'Langton.Entry.treeSizes' depends on axioms: [propext]
+Building MainEntry
+'Langton.Entry.seedData' depends on axioms: [propext, Quot.sound]
+'Langton.Entry.seedFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.feasibleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.atMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.exactMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.uniqueMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.peakWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineEntryFive
+'Langton.Nine.fiveEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineEntryWitness
+'Langton.Nine.shortSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.singleNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineEntryExamples
+'Langton.Nine.fiveSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.fiveSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineEntryFamily
+'Langton.Nine.sixteenMass' depends on axioms: [propext, Quot.sound]
+Building NineEntryRoad
+'Langton.Nine.sixteenWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineEntryDelay
+'Langton.Nine.familySites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.familyEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.unboundedEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineAlphabet
+Building NineLangCore
+Building NineLangParse
+'Langton.Nine.allReturns' does not depend on any axioms
+Building NineLangReturn
+'Langton.Nine.hasReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineLangGraph
+'Langton.Nine.seedNodes' depends on axioms: [propext]
+'Langton.Nine.validNodes' depends on axioms: [propext]
+Building NineLangMarker
+'Langton.Nine.avoidAxial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineAxis
+'Langton.Nine.forcedDrift' depends on axioms: [propext, Quot.sound]
+'Langton.Nine.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineLangChain
+'Langton.Nine.chainStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineLangRules
+'Langton.Nine.checkE' depends on axioms: [propext]
+'Langton.Nine.checkFour' depends on axioms: [propext]
+Building NineLangCycle
+'Langton.Nine.Often.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineLangPrune
+'Langton.Nine.afterThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.viaDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineEntryBridge
+'Langton.Nine.lastIsEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.Bridge.quietRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.Bridge.lastRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.Bridge.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineEntryCount
+'Langton.Nine.familyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.exactlyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.noUniformEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.Bridge.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineEntryStandard
+'Langton.Nine.longStandard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.everyMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.Bridge.allMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineScoreBase
+Building NineScoreSym
+Building NinePotentialSum
+Building NinePotentialFrame
+Building NinePotentialBoard
+Building NinePotential
+'Langton.Nine.Global.decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NineScoreFactors
+Building NineScoreCache
+Building NineScoreBits
+Building NineAnchorFast
+Building NineScoreCut
+Building NineScoreQuick
+Building NineScoreChunk
+Building NineScoreDataA
+Building NineScoreDataB
+Building NineScoreDataC
+Building NineScoreDataD
+Building NineScore
+'Langton.Nine.localCertificate' depends on axioms: [propext, Quot.sound]
+Building MainNine
+'Langton.Nine.allLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.uniformEntryIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.attraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.zeroNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.quietIffNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.sameLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.sharpZeroRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.sharpLastRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.admissibleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.exactMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Nine.uniqueMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel compilation verified. Audited 95 distinct declarations, including 49 required Nine reports.
+Replaying MainNine and its entire import closure in a fresh environment
+replaying MainNine with --fresh
+PASS. MainNine checked with only standard Lean axioms.

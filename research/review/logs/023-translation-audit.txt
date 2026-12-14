@@ -1,0 +1,6 @@
+First length 1. 21 necessary, 17 tie-only. Last beta for cost three 585/22. Free endpoint from 388/15.
+First length 5. 25 necessary, 17 tie-only. Last beta for cost three 198/7. Free endpoint from 297/8.
+Compact tables match all low-budget prefixes. Retained high-cost gap 156.
+All seven asymptotic intercepts and the real crossing test agree.
+At the least slope for each length 7..104 the two gaps are at least 15 and 20.
+PASS. At (116, 6) the unique seed is 0xCEEB (-5, 0), lengths 41 through 46.

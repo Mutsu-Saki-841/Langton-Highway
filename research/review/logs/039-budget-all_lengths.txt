@@ -1,0 +1,4 @@
+PASS. Common champions through arbitrary window length.
+at_most 12 successful low budgets [14, 15, 18, 19, 36, 70, 71, 72, 87, 97, 140, 193]
+exact 15 successful low budgets [14, 18, 36, 52, 64, 67, 70, 73, 76, 87, 93, 97, 140, 188, 193]
+High-cost margins: [3828, 10630, 14270, 24560, 34789, 3467, 14399]

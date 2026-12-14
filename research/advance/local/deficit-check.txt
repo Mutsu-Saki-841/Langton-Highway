@@ -1,0 +1,28 @@
+witness: length=90 N9=0 D=322 initial=28 final=26
+witness: length=232 N9=1 D=436 initial=60 final=70
+obstructions: count=114 total bits=12882 lengths=13..265
+physical histories=154 k-words=262 legal=79
+automaton: states=9186 edges=14382
+potential: min=-158 max=322; all initial and edge inequalities checked
+PASS: D <= 114*N9 + 322; sharp at fixed intercept
+witness: length=90 N10=0 D=322 initial=28 final=26
+witness: length=232 N10=2 D=436 initial=60 final=70
+obstructions: count=157 total bits=17029 lengths=13..265
+physical histories=262 k-words=448 legal=84
+automaton: states=11820 edges=18159
+potential: min=-194 max=322; all initial and edge inequalities checked
+PASS: D <= 57*N10 + 322; sharp at fixed intercept
+witness: length=90 N11=0 D=322 initial=28 final=26
+witness: length=232 N11=3 D=436 initial=60 final=70
+obstructions: count=157 total bits=17029 lengths=13..265
+physical histories=448 k-words=764 legal=89
+automaton: states=11958 edges=18401
+potential: min=-213 max=322; all initial and edge inequalities checked
+PASS: D <= 38*N11 + 322; sharp at fixed intercept
+witness: length=90 N12=0 D=322 initial=28 final=26
+witness: length=91 N12=1 D=351 initial=28 final=25
+obstructions: count=157 total bits=17029 lengths=13..265
+physical histories=764 k-words=1300 legal=95
+automaton: states=12223 edges=18858
+potential: min=-195 max=322; all initial and edge inequalities checked
+PASS: D <= 29*N12 + 322; sharp at fixed intercept

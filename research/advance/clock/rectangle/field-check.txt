@@ -1,0 +1,5 @@
+Port paths 9 nonzero sum [((1, 0), 4)]
+Snakes 90 periodic coefficient sum 0 targets per period 2
+Completed paths through the central region 9386
+Rational checks of the limiting symbols 165
+PASS

@@ -1,0 +1,8 @@
+Nonzero rotation classes by parity [2033, 607]
+Parity maxima (2044, 995)
+Initial charge per black cell [13632, 13632]
+Per-step bounds by cell parity and before colour [17340, 19818, 17340, 19818]
+W end charge 506140 uncharged-cluster step 24312
+Budget numerator before adding literals 22016936
+N_l <= 217m + (351000 + l - 1)(N_9 + 1)
+PASS

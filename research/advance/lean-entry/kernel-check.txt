@@ -1,0 +1,86 @@
+Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Fresh source-only build, workers=1
+Standard.lean: temporary dictionary_size proof uses kernel decide
+Building Ant
+Building Standard
+Building ReplayWindows
+Building GuardData
+Building Guard
+Building Collision
+Building Forcing
+'Langton.Guard.localGuard' depends on axioms: [propext, Quot.sound]
+'Langton.Guard.fromHere' depends on axioms: [propext, Quot.sound]
+'Langton.Guard.uniformLocal' depends on axioms: [propext, Quot.sound]
+Building Tracks
+Building Axis
+'Langton.Guard.allThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Guard.oneMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Boundary
+'Langton.Guard.sharpForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MainGuard
+'Langton.Guard.sharpForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Guard.minimalWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Guard.coarseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Branches13
+Building Conflict13
+'Langton.Thirteen.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Finite13
+'Langton.Thirteen.finiteThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Period13
+'Langton.Thirteen.forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Sharp13
+'Langton.Thirteen.fourteenCells' does not depend on any axioms
+'Langton.Thirteen.afterOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.passesTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.failsThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.minimalFiniteWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Main13
+'Langton.Thirteen.axial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.zeroThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.sharpWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Thirteen.minimalCountWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryBasic
+Building EntryFrame
+Building EntryTerminal
+Building EntryHigh
+Building EntryRoots
+Building EntryCheck
+'Langton.Entry.treeZ' depends on axioms: [propext]
+'Langton.Entry.treeA' depends on axioms: [propext]
+'Langton.Entry.treeD' depends on axioms: [propext]
+Building EntryAudit
+'Langton.Entry.mask9Check' depends on axioms: [propext]
+'Langton.Entry.treeSizes' depends on axioms: [propext]
+Building EntryBack
+Building EntryBound
+'Langton.Entry.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.conditionalUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryUnique
+'Langton.Entry.uniqueTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryPlay
+Building EntryStrip
+'Langton.Entry.stripRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntrySeed
+'Langton.Entry.seedPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryExact
+'Langton.Entry.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EntryWindows
+'Langton.Entry.quietMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.quietTailMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.quietTailLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.lastMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.lastLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MainEntry
+'Langton.Entry.seedData' depends on axioms: [propext, Quot.sound]
+'Langton.Entry.seedFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.feasibleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.atMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.exactMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.uniqueMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Entry.peakWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying MainEntry including all imports in a fresh environment
+replaying MainEntry with --fresh
+PASS. 25 Entry results audited. Tree, size and mask checks use propext alone.

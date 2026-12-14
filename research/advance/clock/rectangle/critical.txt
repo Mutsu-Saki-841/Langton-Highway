@@ -1,0 +1,8 @@
+Forbidden run patterns 15
+States with next axis, edges 1256 1692
+Distinct Laurent labels 209
+State-label pairs, max labels per state 1469 6
+Strict comparisons used, identity edges 462 1472
+Rank range, length of time block 0 13 27
+Canonical JSON SHA-256 ca2e1b26b88e85287f32a76f998947dc374ab4e662d8690fade10d6ecebcf4be
+PASS

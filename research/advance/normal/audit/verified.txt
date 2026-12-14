@@ -1,0 +1,14 @@
+Axial extrema, transverse width: -9, 13, 10
+Extreme starts [15, 29, 71, 89] forced impossible prefixes ['10001', '10001', '00000', '00000']
+One-sided 125-step left and right phase counts: 22 22
+T | geometric minimum, phase, remainder, residual height | terminal minimum, phases
+23 (361, 101, 49, 11) (369, 101, 54)
+24 (370, 101, 58, 12) (372, 101, 57)
+25 (371, 101, 59, 13) (447, 101, 28)
+26 (452, 20, 36, 10)
+Terminal words, first bad-14 offsets, maximum span: 52 (8, 79) 7
+Extra early start, singleton: 10010000111101000010111 [2, 4, 5, 6, 7, 8, 9, 10, 11] span 3
+Group width 0 candidates 2 maximum span 3
+Group width 1 candidates 4 maximum span 5
+Group width 2 candidates 2 maximum span 4
+Local arithmetic passed. Universal cut and time arguments are in README.md.

@@ -1,0 +1,25 @@
+\section{What the computations certify}\label{sec:audit}
+All files below are relative to the \code{advance} directory of the accompanying bundle. The mathematical proof uses finite enumerations with explicit stopping predicates. None of the reported counts is based on a time limit. The two-site enumeration, the curve comparisons and the prescribed-time searches in this manuscript have not been formalized in Lean.
+
+\lead{Partition and comparisons}
+The C++17 generator \code{pair/pair.cpp} uses Cartesian coordinates and a $2^{20}$-entry suffix table. The verifier \code{pair/check.cpp} uses $x+y,x-y$, constructs a suffix automaton from the reference word, and closes each child after at least four certified periods. Its input contains the chronological subdivisions. It reconstructs the actual sites and each crossing test, ignoring the generator's chosen maxima. It recomputes all 144757 aggregated entry rows. The two runs perform respectively $60\,465\,921\,657$ and $60\,603\,438\,933$ simulated steps, including repeated trial work. A separate implementation in \code{pair-audit/pair_cover.py} verifies the full parent and child partition before subdivision. The proofs concern every value of the unbounded parameters, by Lemma~\ref{l:cut}.
+
+\lead{Targets and witnesses}
+The Python script \code{pair/make.py} rebuilds the five extremal profiles, the blank and the three-cell wave from the motion rule. It uses an infinite-tail test based on ordering contact lists along displacement rays. The script \code{pair/verify.py} compares the retained profiles at all breakpoints. The separate program \code{wave/verify.py} uses complex rotations and longest matches against all phases. These checks complement the all-parameter proofs. For a target query run \code{python -B pair/extrema.py 10 146155}. The returned witness is $S_{68}$, with $147182$ ten-letter defects in a prefix of length $662533$. Only the mass is minimized.
+
+\lead{Exact entry}
+The program \code{spectrum/spectrum.cpp} checks the successive trials using precomputed first contacts. A separate \code{spectrum/confirm.cpp} checks $e=0,\ldots,954$ together, with a fixed seven-letter lookahead, literal continuations and diagonal coordinates. It uses the proposed minima only as caps, fails on any cheaper solution, and requires the positive counts at the caps to agree. Its tree has $1\,019\,246\,549$ nodes, with $297\,095\,160$ attempted tails. Use \code{python -B spectrum/query.py 954 955} to recover the examples or \code{spectrum/verify.py} for coefficient checks. Full build commands, input formats and representative witnesses are in \code{pair/PAIR.md} and \code{spectrum/SPECTRUM.md}.
+
+\lead{Limits}
+A fixed-window maximum over a family and the first entry of each member need not grow together. Here bounded maxima through mass two coexist with arbitrary delays. The three-cell construction proves unbounded totals as the seed varies. It gives no individual infinite defect count and no convergence theorem for arbitrary three-site inputs.
+
+\lead{Preparation}
+This research draft was prepared with extensive use of OpenAI Codex for mathematical derivation, implementation, independent computational checks and writing. Separate programs reduce shared implementation risks. They do not constitute external peer review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ke} H. Ke. \emph{Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant}. Version 0.2.1, 2026. \href{https://doi.org/10.5281/zenodo.23844674}{Zenodo 23844674}. See also \href{\keurl/defect_synthesis/paper/main.tex}{the source at revision b3429c2}, finite targets and limitations.
+\bibitem{one} H. Ke. \emph{Every One-Black-Cell Langton Ant Reaches the Period-104 Highway}. Version 0.2.2, 2026. \href{https://doi.org/10.5281/zenodo.23844645}{Zenodo 23844645}.
+\bibitem{two} imfinn. \href{\imurl/paper/TWO_BLACK_CELLS_REVISED.md}{Every Langton's ant start with at most two black cells reaches a translating period-104 highway}. Revision 5, 5 October 2026. GitHub, \code{langton-two-black}, commit \code{55d4e6d}.
+\bibitem{wave} imfinn. \href{\imurl/positive_speed/WAVE.md}{A long detour from three black cells}. GitHub, \code{langton-two-black}, commit \code{55d4e6d}, with \href{\imurl/positive_speed/Langton/WaveCut.lean}{the wave cut formalization}. Repository sources consulted 13 December 2026.
+\end{thebibliography}
+

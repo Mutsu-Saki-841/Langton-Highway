@@ -1,0 +1,9 @@
+left 166 (0, 2328, 18, '0')
+left 170 (0, 2332, 18, '0')
+right 171 (76, 2604, 0, '1')
+right 193 (82, 2626, -4, '1')
+witness length 809 N15 160 D 2921
+15 obstructions 2381 trie 282239 starts 686
+intersection 280976 states 454756 edges
+15 slope 693/43 bound 14723/43 states 280976 edges 454756
+PASS

@@ -1,0 +1,74 @@
+71 Lean source digests matched, including ExAudit.
+kernel 125 dependency summaries, 0 distinct native references.
+81 Lean source digests matched, including ExAudit.
+joint-kernel 141 dependency summaries, 0 distinct native references.
+7 Lean source digests matched, including ExAudit.
+intervals 57 dependency summaries, 0 distinct native references.
+RadiusNear 226 batches, 49661.33 process-seconds
+RadiusRays 57 batches, 4014.89 process-seconds
+RadiusFast 226 batches, 52779.28 process-seconds
+RadiusLimits 57 batches, 5957.04 process-seconds
+706 Lean source digests matched, including ExAudit.
+radius 355 dependency summaries, 602 distinct native references.
+RadiusNear 226 batches, 49661.33 process-seconds
+RadiusRays 57 batches, 4014.89 process-seconds
+RadiusFast 226 batches, 52779.28 process-seconds
+RadiusLimits 57 batches, 5957.04 process-seconds
+RadiusCeiling 226 batches, 20671.95 process-seconds
+RadiusMultiplicity 57 batches, 6808.98 process-seconds
+RadiusFive 57 batches, 4371.90 process-seconds
+RadiusClock 226 batches, 17837.02 process-seconds
+1325 Lean source digests matched, including ExAudit.
+joint 673 dependency summaries, 1184 distinct native references.
+RadiusNear 226 batches, 49661.33 process-seconds
+RadiusRays 57 batches, 4014.89 process-seconds
+RadiusFast 226 batches, 52779.28 process-seconds
+RadiusLimits 57 batches, 5957.04 process-seconds
+RadiusPlateau 57 batches, 4276.10 process-seconds
+815 Lean source digests matched, including ExAudit.
+plateau 673 dependency summaries, 667 distinct native references.
+RadiusNear 226 batches, 49661.33 process-seconds
+RadiusRays 57 batches, 4014.89 process-seconds
+RadiusFast 226 batches, 52779.28 process-seconds
+RadiusLimits 57 batches, 5957.04 process-seconds
+RadiusPlateau 57 batches, 4276.10 process-seconds
+RadiusCards 226 batches, 48929.46 process-seconds
+RadiusPort 57 batches, 4090.91 process-seconds
+1119 Lean source digests matched, including ExAudit.
+corners 772 dependency summaries, 957 distinct native references.
+RadiusNear 226 batches, 49661.33 process-seconds
+RadiusRays 57 batches, 4014.89 process-seconds
+RadiusFast 226 batches, 52779.28 process-seconds
+RadiusLimits 57 batches, 5957.04 process-seconds
+RadiusPlateau 57 batches, 4276.10 process-seconds
+RadiusCards 226 batches, 48929.46 process-seconds
+RadiusPort 57 batches, 4090.91 process-seconds
+1127 Lean source digests matched, including ExAudit.
+counts 814 dependency summaries, 960 distinct native references.
+RadiusNear 226 batches, 49661.33 process-seconds
+RadiusRays 57 batches, 4014.89 process-seconds
+RadiusFast 226 batches, 52779.28 process-seconds
+RadiusLimits 57 batches, 5957.04 process-seconds
+RadiusExtraDirect 39 batches, 9999.66 process-seconds
+RadiusExtraFront 10 batches, 1142.08 process-seconds
+765 Lean source digests matched, including ExAudit.
+union 391 dependency summaries, 655 distinct native references.
+RadiusNear 226 batches, 49661.33 process-seconds
+RadiusRays 57 batches, 4014.89 process-seconds
+RadiusFast 226 batches, 52779.28 process-seconds
+RadiusLimits 57 batches, 5957.04 process-seconds
+RadiusCeiling 226 batches, 20671.95 process-seconds
+RadiusMultiplicity 57 batches, 6808.98 process-seconds
+RadiusFive 57 batches, 4371.90 process-seconds
+RadiusClock 226 batches, 17837.02 process-seconds
+RadiusExtraDirect 39 batches, 9999.66 process-seconds
+RadiusExtraFront 10 batches, 1142.08 process-seconds
+RadiusPlateau 57 batches, 4276.10 process-seconds
+RadiusCards 226 batches, 48929.46 process-seconds
+RadiusPort 57 batches, 4090.91 process-seconds
+1772 Lean source digests matched, including ExAudit.
+full 981 dependency summaries, 1589 distinct native references.
+Axiom report agrees. Fresh replay confirmed.
+Unified 1771 sources agree with the six independent closures.
+Unified 981 dependency summaries agree with the six independent closures.
+PASS. Source and dependency receipts checked. This did not run Lean.

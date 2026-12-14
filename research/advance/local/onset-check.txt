@@ -1,0 +1,10 @@
+104 phases; 2353 exact streams for E=0..360 including all infinite rays
+closure: 13 copies shield 48 reverse steps; levels 312/336/360 = 5/5/5
+spines at 312/336/360, phase 0: 37/39/41; phase 16: 40/42/44
+minimal masses 0..17: (11, 14, 14, 14, 14, 13, 14, 15, 14, 13, 12, 11, 12, 13, 12, 13, 13, 13)
+minimal masses 18..41: (12, 12, 11, 12, 13, 12, 13, 13, 14, 14, 14, 13, 14, 15, 14, 13, 12, 11, 12, 13, 12, 13, 13, 14)
+shift by +2 over 24 steps: minimum from 18; full multiset from 47
+m=11 E=35 seed=[(-1, 0), (1, 1), (2, -1), (2, 3), (2, 4), (2, 5), (3, 1), (3, 4), (4, -1), (4, 2), (4, 3)]
+m=12 E=38 seed=[(-5, 3), (-4, 3), (-4, 4), (-3, 3), (-3, 5), (-2, 5), (-1, 2), (-1, 4), (1, 0), (1, 1), (1, 3), (1, 5)]
+Emax: no solution m<11; odd m: 12m-97; even m: 12m-106
+PASS

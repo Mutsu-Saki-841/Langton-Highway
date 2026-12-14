@@ -1,0 +1,67 @@
+5 4
+9 8
+13 24
+17 96
+21 456
+25 2792
+29 17264
+33 106616
+37 671524
+41 4286656
+total 5085440 nodes 82710667
+obstructions 5085440 max length 41 safe states 21049207
+length 2 total 4
+length 3 total 8
+length 4 total 16
+length 5 total 28
+length 6 total 50
+length 7 total 88
+length 8 total 154
+length 9 total 262
+length 10 total 448
+length 11 total 764
+step 10 peak 382 bound times 10^6 2000000
+length 12 total 1300
+length 13 total 2186
+length 14 total 3680
+length 15 total 6192
+length 16 total 10412
+length 17 total 17410
+length 18 total 29128
+length 19 total 48726
+length 20 total 81498
+length 21 total 135848
+step 20 peak 67924 bound times 10^6 2000000
+length 22 total 226538
+length 23 total 377804
+length 24 total 630112
+length 25 total 1048116
+length 26 total 1743968
+length 27 total 2902162
+length 28 total 4830046
+length 29 total 8021640
+length 30 total 13325634
+length 31 total 22139460
+step 30 peak 11069730 bound times 10^6 2000000
+length 32 total 36787216
+length 33 total 61022190
+length 34 total 101244706
+length 35 total 167999520
+length 36 total 278801206
+length 37 total 462030660
+length 38 total 765819108
+length 39 total 1269486986
+length 40 total 2104643014
+length 41 total 3485102614
+step 40 peak 1742551307 bound times 10^6 2000000
+step 50 peak 271167586131 bound times 10^6 1684849
+step 60 peak 2638490957521 bound times 10^6 1660754
+step 70 peak 3208678855855 bound times 10^6 1656824
+step 80 peak 1951098321749 bound times 10^6 1656636
+step 90 peak 2372818694275 bound times 10^6 1657016
+step 100 peak 2885692452498 bound times 10^6 1656657
+step 110 peak 1754710651188 bound times 10^6 1656841
+step 120 peak 2133983058674 bound times 10^6 1656951
+step 130 peak 2595233394210 bound times 10^6 1656643
+best numerator 1656636 denominator 1000000
+PASS

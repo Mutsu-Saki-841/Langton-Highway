@@ -1,0 +1,5 @@
+Alternating first arrivals 1 1 1 2 4 7 13 16 27 36 60 78 120 151 227 287 424 521 742 911 1277 1549 2128 2560 3463
+Denominator multiplicities [(1, 12), (2, 11), (3, 5), (4, 6), (5, 4), (6, 5), (8, 3), (10, 3)]
+Reduced numerator degree 97 value at one 6307
+Alternating/signed leading ratio 6307/49152
+PASS

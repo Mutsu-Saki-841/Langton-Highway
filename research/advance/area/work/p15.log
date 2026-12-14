@@ -1,0 +1,26 @@
+0 99 80431 1.78 1.8 failed [105, 110, 115] +filters 2 ratio (171, 7, 'F', False)
+1 101 80605 1.27 1.3 failed [110] +filters 2 ratio (171, 7, 'F', False)
+2 103 80837 1.34 1.36 failed [] +filters 0 ratio (171, 7, 'F', False)
+40 14 1 C False
+48 14 1 C False
+57 15 1 F False
+64 47 3 F False
+74 47 3 F False
+90 47 3 F False
+98 47 3 F False
+105 47 3 F False
+110 157 10 F False
+115 81 5 F False
+120 167 10 F False
+125 86 5 F False
+130 177 10 F False
+140 132 7 F False
+150 142 7 F False
+158 150 7 F False
+164 156 7 F False
+169 23 1 F False
+172 164 7 F False
+175 167 7 F False
+177 169 7 F False
+178 170 7 F False
+179 171 7 F False

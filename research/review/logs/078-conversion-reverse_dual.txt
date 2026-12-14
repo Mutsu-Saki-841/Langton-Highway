@@ -1,0 +1,14 @@
+initial periodic vertices 69931 edges 102357
+N174     max future gain  232     positive labels  59953
+N175     max future gain 2328     positive labels  60027
+N176     max future gain 2336     positive labels  60096
+N177     max future gain 2344     positive labels  60164
+N178     max future gain 2352     positive labels  60231
+N179     max future gain 2360     positive labels  60297
+ I20     max future gain    4     positive labels   9476
+ I22     max future gain    4     positive labels  10323
+ I39     max future gain    6     positive labels  20990
+ I59     max future gain    9     positive labels  31972
+ I74     max future gain   20     positive labels  43456
+ I79     max future gain   11     positive labels  37598
+PASS all terminal phases and edge inequalities

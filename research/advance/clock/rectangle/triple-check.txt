@@ -1,0 +1,12 @@
+Axial baseline zero, two isolated axial gains
+Two-arm geometries 42 retained axial occurrences 5880
+Common-denominator cross-checks 256
+db (9, 8) positive monomials 126 225
+dc (8, 9) positive monomials 139 260
+cap (9, 8) positive monomials 144 225
+v (3, 3) positive monomials 28 36
+bh (8, 6) positive monomials 84 133
+top1 (9, 9) positive monomials 160 270
+top2 (9, 9) positive monomials 159 270
+last (11, 12) positive monomials 282 455
+PASS

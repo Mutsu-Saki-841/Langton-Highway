@@ -1,0 +1,62 @@
+\input{article}
+\newcommand{\ShortTitle}{Physical words and memory}
+\newcommand{\Lk}{\mathcal L_k}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\Gf}{\mathcal G}
+\hypersetup{pdftitle={How much of a Langton ant's past must a reader remember?}}
+\begin{document}
+\topmatter{How much of a Langton ant's past\\must a reader remember?}{%
+We ask whether a finite binary record, all of whose $k$-letter windows occur on the standard highway, can actually be read on some initial board. Three regimes meet at consecutive thresholds. At $k\le9$ the language is not context-free, has exponential growth, and exact one-pass recognition needs linear space. At $10\le k\le12$ a deterministic machine with one counter suffices and logarithmic space is necessary. The number of words is then eventually a cubic quasipolynomial of least period 2184. At $k\ge13$ the language is regular. For $k=13$ a physical check on 177 consecutive letters is sharp and the count increases by exactly 165 when 28 letters are added, starting at length 177. The proofs use a pair of return constructions, a geometric analysis of a folded strip, and integer enumeration with a proved stopping bound.}
+
+\section{Two tests on a proposed record}
+
+Can the ant have made the same choice on two consecutive visits to one site? A single wrong answer invalidates the record. Locating such a pair may require almost the entire past. We quantify this obstruction under a separate local restriction on the record.
+
+Start at the origin of $\ZZ^2$ facing north. The ant reads the color of its site, turns right on white ($0$) and left on black ($1$), flips that color and advances one unit. East and north are the positive coordinate directions. A proposed binary word determines the entire path, even when its readings are inconsistent. Call the word \emph{physical} if adjacent readings in the time list at each site alternate. This is equivalent to realizability on a finite initial black set. Give each visited site its first reading as initial color and leave the rest white.
+
+Let $W$ be the standard highway period, written here in two successive lines.
+\[
+\begin{array}{@{}l@{}}
+\texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+\texttt{1010000100001111010000101100111100110000110010110110}
+\end{array}
+\]
+Write $\FF_k$ for its cyclic factors of length $k$. A word is \emph{$k$-legal} if each of its $k$-blocks belongs to $\FF_k$. The test is empty below length $k$. Let $\Lk$ be the language of physical $k$-legal words and $a_k(n)$ its count at length $n$. We count words once, independently of how many boards realize them. Throughout the paper a finite word is allowed to stop at any time. We impose no condition after it stops.
+
+\begin{thm}\label{t:languages}
+For fixed $k$, the following table gives the exact changes in the type of recognition required. Space is measured in bits in a left-to-right pass on inputs of length at most $n$, with the input length not supplied in advance. The lower bounds still hold under a promise of $k$-legality.
+\[
+\begin{array}{@{}clcc@{}}
+\toprule
+ k&\text{language}&\text{deterministic space}&a_k(n)\\\midrule
+ 1\text{--}9&\text{not context-free}&\Theta(n)&2^{\Theta(n)}\\
+ 10\text{--}12&\text{deterministic one-counter, nonregular}&
+ \Theta(\log n)&\Theta(n^3)\\
+ 13&\text{regular}&O(1)&\Theta(n)\\
+ 14\text{--}20&\text{regular}&O(1)&107\text{ eventually}\\
+ k\ge21&\text{regular}&O(1)&104\text{ for }n\ge k\\
+\bottomrule
+\end{array}
+\]
+The linear lower bound also holds for randomized one-pass recognition with any fixed worst-case error strictly below $1/2$.
+\end{thm}
+
+\begin{thm}\label{t:series}
+For $k=10,11,12$ the eventual formulas for $a_k(n)$ are cubic quasipolynomials of least period $2184$. Their first valid indices are respectively $235,235,232$. For all three,
+\[
+ a_k(n)=\frac{4c_{n\bmod4}}{6\cdot24\cdot104\cdot28\cdot56}\,n^3+O(n^2),
+ \qquad (c_0,c_1,c_2,c_3)=(1756,1755,1754,1755).
+\]
+At $k=13$ one has $a_{13}(n+28)=a_{13}(n)+165$ precisely from $n=177$ onward. For $14\le k\le20$ stabilization at 107 begins at $n=126$. The supplementary program gives exact integer values beyond these leading terms.
+\end{thm}
+
+\lead{Prior work}
+Ke introduced the local factor test used here to study attraction to the standard highway and the net change in black population~\cite{ke,kesource}. We use his length-150 overlap graph, the folded description of its axial component and the axial and corner words below. The classification and enumerative question here concern finite records with freely chosen initial colors. Ke's finite-memory prediction problem~\cite{memory} instead starts from a specified initial configuration and skips to its next remote read. Conclusions about an entire future from a fixed board need additional arguments. In particular the exponentially many finite words at $k=9$ allow their initial supports to grow with their lengths. All comparisons refer to the cited versions.
+
+\input{language-nine}
+\input{language-ten}
+\input{language-gaps}
+\input{language-count}
+\input{language-high}
+\input{language-audit}
+\end{document}

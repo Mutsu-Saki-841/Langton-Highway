@@ -1,0 +1,30 @@
+\section{Verification guide}\label{d:audit}
+All paths are relative to \code{advance/} in the supplement. The geometry of the exceptional splice can be checked in a few short routines. The minimum-mass conclusions also use the larger finite data described below.
+
+\lead{Overlap certificates}
+In \code{prices/tiny/} run \code{python -B diagonal.py --local}. This enumerates the phase pairs, checks the backward extensions, verifies each finite ending by the tail test and verifies the six-block construction. The options \code{--example 59} and \code{--target 48} produce explicit seeds for the two kinds of sharpness.
+
+\lead{Small targets}
+Run the two prefix programs as described in \code{prices/tiny/TINY.md}, passing both executables to \code{tiny_check.py}. The node comparisons and all 715 leaves are included. Checking the stored continuations alone does not establish completeness of the leaf lists. The six short rows have separate exclusions, with instructions in \code{prices/README.md}.
+
+\lead{All target thresholds}
+In \code{prescribe/pairs/}, \code{python -B last.py --n 106301} returns an entry cost and a threshold. Replacing the option by \code{--offset 155} returns both floors. The underlying tables are \code{last.txt.gz} and \code{offsets.txt}. Only 31,490 rows are needed in the first table, since the formula for entry price two starts before the last stationary one-site exception. The second records every change of either floor, with witnesses. Run \code{last_check.py} to reassemble both tables from the interval projections.
+
+A second computation, \code{last_cross.cpp}, works directly from one of the two unsorted physical chart streams. It does not use the sorted unions of intervals. At width 610 it independently checks that every moving two-site root and every two-site root with a later saturation has cost at least 955. For the single-site rays it adds whole periods up to a point where every growing term is capped for all needed widths. For smaller entry times the search can stop at width $n+20$. It makes 417,569,219 direct long-window evaluations. Together with \code{last_cross.py} it agrees on all 31,279 stored targets from 211 upward. The two computations share the underlying classification and short-width data. See \code{prescribe/pairs/LAST.md} for commands and for the role of the input tables.
+
+\lead{Limits}
+The suffix assumption was used explicitly for the individual readings. For minimum costs the upper witnesses all have finite entry. The lower bounds extend without this restriction by finite short-width exclusion~\cite{prices} and the eventual attraction test~\cite{ke,local}. This does not establish convergence of arbitrary finite seeds. The arithmetic and computational checks in this paper have not been fully formalized.
+
+\lead{Preparation}
+OpenAI Codex contributed extensively to the derivations, programs, cross-checks, writing and figures. This research manuscript is supplied for independent verification. Separate implementations do not constitute peer review.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{ke} H. Ke. \href{https://doi.org/10.5281/zenodo.23844669}{Local Factor Rigidity and Mass--Defect Bounds for Langton's Ant}. Version 0.1.2, 2026.
+\bibitem{ke2} H. Ke. \href{https://doi.org/10.5281/zenodo.23844674}{Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant}. Version 0.2.1, 2026. See also \href{\keurl/defect_synthesis/paper/main.tex}{the source at revision b3429c2}.
+\bibitem{two} imfinn. \href{\imurl/paper/TWO_BLACK_CELLS_REVISED.md}{Every Langton's ant start with at most two black cells reaches a translating period-104 highway}. Revision 5, 5 October 2026.
+\bibitem{few} Companion manuscript. \emph{How many black cells are needed? Defect maxima and highway entry for Langton's ant}. This collection, \code{few.pdf}. The partition and the entry spectrum are in \code{pair/} and \code{spectrum/}.
+\bibitem{prices} Companion manuscript. \emph{One defect can cost thirteen cells. Exact defect totals for Langton's ant}. This collection, \code{prices.pdf}.
+\bibitem{all} Companion manuscript on exact totals at arbitrary widths. This collection, \code{prescribe.pdf}. Only its finite positive grid is used here.
+\bibitem{local} Companion manuscript on local rigidity for finite seeds. This collection, \code{local.pdf}.
+\bibitem{tests} Companion data on test lists. This collection, \code{prescribe/tests-cross/ONE.md} and the separate one-site projection therein.
+\end{thebibliography}

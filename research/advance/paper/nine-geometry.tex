@@ -1,0 +1,373 @@
+\section{A geometric bound uniform in the budget}\label{sec:geometry}
+
+We will replace each regular run by a polygonal path. Its vertices
+are attached to poses at block boundaries. A block means one of
+$A,B,C,D$ in a token run, or a full period in a $T$ or $W$ run.
+Count $K=\#A+2\#D$ over the token runs, before trimming any ends.
+A straight part can have many tokens $B,C$ in arbitrary order.
+The control we need concerns the changes of direction caused by
+$A,D$.
+
+\begin{thm}[Turning bound]\label{thm:geometry}
+For a physical word of $n$ bits with at most $b$ bad starts,
+\begin{equation}\label{eq:K}
+                         K\ll\sqrt{n+1}+b.
+\end{equation}
+For a two-sided physical word with at most $b$ bad starts in all,
+$K\ll 1+b$. All constants are absolute.
+\end{thm}
+
+The proof has two ingredients. A finite placement test detects where
+the polygonal paths can intersect. An additive estimate in the time
+variable then limits the total number of repeated spatial locations.
+Controlling repetitions, including their multiplicities beyond the
+first, is enough for the turning bound.
+
+\subsection{Anchors and relative placements}\label{sec:anchors}
+A pose consists of a position $(x,y)$ and a heading
+$h\in\ZZ/4\ZZ$. Its action on a local point is to rotate
+that point clockwise through $h$ right angles and then translate.
+Heading zero is north. For each kind of run fix a local point.
+The \emph{anchor} at a block boundary is the image of this point
+under the actual pose there. The edge of the block joins its two
+anchors. Direct replay gives the following table in the entering
+frame. We use closed segments including both endpoints.
+\[
+\begin{array}{@{}cccr@{}}
+\text{Block}&\text{Local point}&\text{Anchor displacement}&
+ \Delta h\\ \midrule
+ A&(1/2,-5/2)&(0,2)&-1\\
+ B&(1/2,-5/2)&(1,3)&0\\
+ C&(1/2,-5/2)&(0,4)&0\\
+ D&(1/2,-5/2)&(-4,0)&2\\
+ T&(-1/2,-1/2)&(0,-2)&0\\
+ W&(-2,0)&(-2,2)&0
+\end{array}
+\]
+\fig{nine-anchors}{Two physical token strings and their anchor paths.
+The grey lines are unit steps, and the larger coloured nodes are
+anchors. A reversal $D$ contributes two left quarter turns after
+including its neighbours. The six tokens $BBBCAB$ give a net
+left quarter turn.}{fig:anchors}
+
+Specify two blocks in chronological order by their types and the
+initial pose $(x,y,h)$ of the second in the initial frame of the first.
+We call this tuple a placement. Necessarily $x+y+h$ is even, since
+each step changes both parities. The finite tests retain placements
+with $\max(|x|,|y|)\le11$, allowing all more distant ones. In a
+block's own initial frame both anchor endpoints have maximum norm
+at most 4, so no intersecting placement is lost. The domain has
+38088 near placements, 796 of them intersecting. To test intersection,
+double all coordinates and check overlap of the two projection
+intervals on each coordinate axis and on the two segment normals.
+
+A patch consists of five successive blocks, expressed in the
+initial frame of the middle block. For $T,W$ use five copies.
+For token patches we deliberately enlarge~\eqref{eq:triples} by
+$DBA,DCA$ and require physicality with $M$ prepended. This gives
+$31,127,94,18$ patches centred at $A,B,C,D$ respectively.
+For each patch $p$ compute the first requested colour $I_p(z)$ and
+the final colour $O_p(z)$ at every site it visits, using the patch
+alone. Thus the latter colour is the complement of the last request.
+
+Consider an earlier patch $p$ and a later patch $t$, disjoint in
+time. A common site $z$ with $O_p(z)\ne I_t(z)$ must be switched
+between them. If the intervening visits at $z$ all lie in whole
+blocks, take the first such block $m$ making an odd number of visits
+there. It begins at that site with colour $O_p(z)$ and ends with
+$I_t(z)$. To list candidates, take any site of a block with the
+required initial colour and an odd visit count, rotate through each
+of four headings and translate onto $z$. Impose pose parity.
+Each discrepancy may have a different witness. The test uses only
+necessity and requires no simultaneous compatibility of the witnesses.
+
+\subsection{Within one run}\label{sec:within}
+Call a token internal if it has two tokens available on each side
+in the run. We compute an allowed set $U$ for two internal tokens
+at index difference at least two. Let $U^+$ also allow any pair
+at the immediate successor pose of the first block. The enlargement
+is used only in auxiliary tests.
+
+Start $U$ with placements of the first and last tokens of all marked
+physical strings of three through six tokens in the enlarged dictionary.
+The respective word counts are $33,96,270,686$. Add a near placement
+if some patches $p,t$ with these centres satisfy both requirements.
+\begin{enumerate}
+ \item Test the last three blocks of $p$ against the first three
+ of $t$ in $U^+$, omitting the pair of centres.
+ \item For each discrepancy require a switching token $m$ as above,
+ with the three pairs from the last three blocks of $p$ to $m$
+ and the three from $m$ to the first three blocks of $t$ in $U^+$.
+\end{enumerate}
+Use synchronous passes to closure. Induction on the index difference
+proves that every actual internal pair with difference at least two
+is in $U$. The initial list covers differences two through five.
+For difference at least six the patches are disjoint, every tested
+pair has smaller difference and its two blocks are internal.
+
+Among the 16928 near token placements, the successive numbers
+excluded, starting at initialization, are
+\[
+ 16459,\ 14700,\ 12351,\ 9456,\ 6931,\ 5108,\ 4237,\ 4061,\ 4044,\ 4040 .
+\]
+The final $U$ contains no intersection. Consecutive internal edges
+do not reverse, by the displacement and triple tables. Removing
+two tokens at each end therefore leaves a simple path. An empty
+remainder is permitted. Periodic paths are straight.
+For a same-run test between a patch and an intervening block use
+$U^+$ in token runs. In a periodic run require the same period,
+the same heading and a positive integral displacement multiple in
+chronological order, for each constituent pair.
+
+\subsection{Two different runs}\label{sec:switch}
+We give a finite rule first and prove its applicability separately.
+Let $\Omega$ be the near domain. Obtain a candidate set $R$ by starting
+with $\Omega$ and making four decreasing passes. At each pass keep a
+placement if some two patches at its centres admit, for every
+discrepancy, a candidate switch satisfying one of the first two rows
+of Table~\ref{tab:switch}. In those rows use the previous pass in
+place of $G_{j-1}$. All five blocks of a patch are tested against
+the candidate, and the same-run requirement includes membership in
+the appropriate run type.
+
+\begin{table}[htbp]\centering\small
+\caption{Required placements of an intervening switching block $m$.
+Either of the last two rows suffices for an intermediate run.}
+\label{tab:switch}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Run of $m$&Earlier patch to $m$&$m$ to later patch\\\midrule
+Earlier run&Same run&$G_{j-1}$\\
+Later run&$G_{j-1}$&Same run\\
+Intermediate run, first choice&$R$&$G_{j-1}$\\
+Intermediate run, second choice&$G_{j-1}$&$R$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Now let $G_0=\Omega$, keep all of $R$ in every pass and use all
+four rows to test the remaining survivors from the previous pass.
+For comparison one can replace the last two rows by the single
+requirement $R$ on both sides. The counts below are
+survivors and, in parentheses, intersecting survivors.
+\[
+\begin{array}{@{}rrrr@{}}
+\text{Pass}&\text{Candidate computation}&
+ \text{Both sides in }R& G_j\\\midrule
+0&38088\ (796)&38088\ (796)&38088\ (796)\\
+1&28529\ (30)&28529\ (30)&29419\ (31)\\
+2&25373\ (3)&25373\ (3)&25550\ (3)\\
+3&24810\ (0)&24810\ (0)&24813\ (0)\\
+4&24781\ (0)&24781\ (0)&24784\ (0)\\
+5& & &24781\ (0)
+\end{array}
+\]
+In particular $G_5=R$ and $R$ has no intersections. Allowing
+$R$ on only one side of an intermediate switch will be important
+for an absolute constant.
+
+Here is a way to verify exclusions directly. For fixed centre
+types and placement, represent pairs of patches as a rectangular
+array of bits. At one site and one earlier post-colour, the pairs
+with a discrepancy form a Cartesian product. Each permitted
+switch and row of the table covers a product of context sets,
+one on either side. Subtract these products from the discrepancy
+rectangle. The remaining pairs fail at this site. Exclude a
+placement only when every patch pair has failed some test. For
+the internal table also use the first requirement of
+Section~\ref{sec:within} and check inclusion of the initial list.
+This verifies the requisite implications even when the tables
+are submitted as untrusted data.
+
+\subsection{Charging a repeated location to changes of run}
+Number the regular runs in time order. In each gap $i$ between
+runs $i,i+1$ place a multiset $\mathcal M_i$ of marks. Include
+the actual initial and final sites of both runs, whenever finite,
+and all sites read at exceptional times in the gap. These are
+sites of the ant, independently of the anchor choices. A shared
+endpoint may occur more than once. We have
+$\sum_i|\mathcal M_i|=O(1+b)$.
+
+For fixed $b$ the both-sides version of the test has a simple
+interpretation. Its pass $j$ contains every actual placement in
+runs $u<v$ whose origins both lie farther than
+$128(4(v-u-1)+j)$ from all marks. Induct first on $v-u$, then on
+$j$. In a near placement each patch and switching block lies
+within 64 of the two origins by the read radii above. Thus
+exceptional visits at a discrepancy are excluded, and all
+within-run tests have the needed neighbours. Use the preceding
+pass between the same two runs, and pass four, hence membership
+in $R$, for both sides of an intermediate switch. This proves
+the assertion, starting with the universal pass zero. Every
+intersection of the retained paths between different runs is
+therefore in a bounded region around the marks, with the bound
+depending on $b$. Each path is simple on the half lattice,
+so only $O_b(1)$ edge pairs intersect.
+
+For a bound linear in $b$ we instead use $G_j$. For $u<v$ and
+a spatial point $P$ put
+\begin{equation}\label{eq:weight}
+ A_{u,v}(P)=\sum_{i=u}^{v-1}\ \sum_{z\in\mathcal M_i}
+                         2^{-\|P-z\|_\infty/640}.
+\end{equation}
+This quantity is additive on adjacent time intervals at fixed $P$.
+Moving $P$ by at most 128 in maximum norm loses at most a factor
+$2^{1/5}$.
+
+\begin{lem}\label{lem:marks}
+For a pair of actual blocks in runs $u<v$ let $P$ be the true
+initial site of the earlier block. For $1\le j\le5$,
+\[
+      \text{placement outside }G_j
+                     \quad\Longrightarrow\quad A_{u,v}(P)\ge2^{-j/5}.
+\]
+\end{lem}
+\begin{proof}
+Induct first on $v-u$ and then on $j$. The assertion is vacuous
+for $G_0$. A mark within 128 already suffices. Otherwise a rejected
+placement is near and both patches exist. Indeed the later origin
+is within 11, each block displacement and read radius is at most
+8, and a patch adds at most two block offsets on either side.
+A switch affecting a shared site has origin at most another 8
+from that site. Thus every first origin used in a test is within
+128 of $P$, with room for the two extra neighbours needed in
+the internal tests. A missing end would give a nearby mark.
+No exceptional read can intervene at a disputed site, since that
+site would be marked.
+
+If the placement was already excluded at the preceding pass, use
+induction. Otherwise a discrepancy of the actual patches has no
+permitted witness. Take the actual first intervening block with
+odd visit count there. If any tested pair between different runs
+fails $G_{j-1}$, induction at the smaller gap or earlier pass gives
+weight at least $2^{-(j-1)/5}$ on a subinterval. Moving to $P$
+proves the claim.
+
+Suppose all those tests pass. A switch in either extreme run
+would pass one of the first two rows, since the within-run tests
+hold. The switch is in an intermediate run $h$. Both remaining
+rows failed. Hence some pair on each side fails $R=G_5$.
+Their gap intervals are exactly $[u,h)$ and $[h,v)$. By the
+smaller-gap induction each supplies weight at least $1/2$ at
+its own first origin. Moving both to $P$ and adding gives at least
+$2^{-1/5}\ge2^{-j/5}$.
+\end{proof}
+
+\subsection{Subdivision and loop erasure}\label{sec:mesh}
+Trim two tokens at each end of every token path for simplicity,
+retaining periodic paths. Join the resulting paths by taking true
+unit steps through discarded and exceptional letters, and at each
+change passing between true endpoints and their own anchors by
+straight segments. Omit zero edges. The added edges have bounded
+length and number $O(1+b)$.
+
+All endpoints are on the half lattice and the possible edge
+vectors form a fixed finite set. There is a fixed integer $D_0$
+such that the mesh $\mathcal Z=D_0^{-1}\ZZ^2$ contains all endpoints
+and every intersection of nonparallel segments. For instance take
+twice a common multiple of the nonzero absolute determinants of
+doubled edge vectors. Subdivide each segment at all its mesh points.
+This resolves overlaps into coincident elementary edges and costs
+at most a constant number of subdivisions per block.
+
+For each $z\in\mathcal Z$, list the runs whose retained paths meet
+$z$. Each path is simple. For consecutive runs $u,v$ in this list,
+take blocks containing $z$ on their closed edges. The placement
+fails $R$. Its first true origin is within 4 of $z$. Thus
+\[
+                        A_{u,v}(z)\ge 2^{-4/640}/2.
+\]
+The associated intervals of gaps are disjoint. Summing over $z$,
+the total number of appearances beyond the first is bounded by
+a constant times
+\[
+             \sum_i\sum_{a\in\mathcal M_i}\ \sum_{z\in\mathcal Z}
+                         2^{-\|z-a\|_\infty/640}=O(1+b).
+\]
+The inner sum converges uniformly since a unit shell on this mesh
+has linearly many points. All added edges together contribute
+only $O(1+b)$ more vertices. Thus if $m_z$ counts visits of the
+subdivided polygonal path to $z$,
+\begin{equation}\label{eq:excess}
+                       \sum_z (m_z-1)_+\ll1+b .
+\end{equation}
+This is a bound on repeat visits. Charging every pair at a
+multiply visited point would instead incur a quadratic cost there.
+
+On a finite portion repeatedly erase a shortest nonempty subpath
+with the same endpoints, identifying the two occurrences. Each
+erasure reduces the left side of~\eqref{eq:excess} by at least one.
+The loop erased is a simple polygon or a two-edge return. Indeed
+there are no repeated interior vertices, transverse crossings
+must be at mesh vertices, and immediate backtracking repeats the
+same elementary edge. The signed turning of a closed simple polygon
+is $\pm2\pi$ by the exterior-angle formula. A two-edge return also
+has bounded turning, allowing either sign at a reversal. Replacing
+the loop by a point changes only a bounded number of additional
+angles. The residual path is simple or a point, has the same
+endpoints, and its elementary edges are a subsequence in the original
+order. Its signed turning differs from the original by $O(1+b)$.
+
+\subsection{Turning and endpoint bearings}\label{sec:bearing}
+Measure angles counterclockwise and use consecutive tangent changes
+in $(-\pi,\pi)$, allowing either choice at a reversal. For $A,B,C,D$
+the edge directions relative to the incoming heading are
+\[
+               0,\quad-\arctan(1/3),\quad0,\quad\pi/2.
+\]
+Lift the changes of heading as $\pi/2,0,0,\pi$ respectively.
+For all adjacent internal tokens the resulting change of tangent
+lies strictly between $-\pi$ and $\pi$, using~\eqref{eq:triples}.
+The differences of the relative angles telescope within each run.
+Including end trimming, joins and loop erasures, the residual
+signed turning is
+\begin{equation}\label{eq:turning}
+                         \kappa=\frac{\pi}{2}K+O(1+b).
+\end{equation}
+
+Here are the elementary bearing facts we use. On a simple polygonal
+arc, signed turning is the sum of the changes of bearing about
+its two endpoints, both taken in the forward direction along
+the arc. Take one time unit per edge on $[0,m]$ and consider
+\[
+             P(t)-P(s),\qquad 0\le s\le t-\epsilon,\quad t\le m,
+                \qquad 0<\epsilon<1.
+\]
+This map avoids zero, so its argument has zero total change on
+the triangular boundary. Along $t=s+\epsilon$ in increasing time
+the short secant interpolates between consecutive velocities
+and contributes exactly the signed turning. The other sides give
+the two endpoint bearings with opposite orientation. The omitted
+small initial and final pieces are straight. A related comparison
+uses $P(t)-Q(s)$ on a rectangle, where $P,Q$ now denote two
+polygonal arcs. For transverse interior crossings and no endpoint
+contacts the total boundary winding is bounded by the number
+of crossings. Subdivide into edge pairs. On each cell the map is
+affine, so the winding is zero or a signed unit at an intersection.
+Interior boundaries cancel. Thus the two changes along $P$ about
+the endpoints of $Q$ differ by at most the absolute net changes
+along $Q$ about the endpoints of $P$, added together, plus $2\pi$
+per crossing.
+
+For the finite case in Theorem~\ref{thm:geometry}, bound each endpoint
+bearing on the simple residual arc. In a shell of unit width at
+radius $j$ there are $O(1+j)$ starts of elementary edges by mesh
+spacing. An edge there contributes $O(1/(1+j))$ since all edge
+lengths are bounded. Summing through $\sqrt{n+1}$, then charging
+the remaining $O(n+1)$ edges at most $O(1/\sqrt{n+1})$ each, gives
+\eqref{eq:K} by~\eqref{eq:turning}. The case of a residual point
+is immediate from the erasures.
+
+For two-sided words, the two ends escape every compact set because
+they are eventually simple paths with discrete vertices. The
+repeat bound~\eqref{eq:excess} applies unchanged. Extend any
+prescribed finite portion to its first encounters in both directions
+with a common large circle. Choose the circle beyond all repeated
+vertices, added edges and overlaps and avoid cutting at a vertex.
+The arc is in the closed disk and the simple residual arc has
+the same two endpoints on the circle. Each endpoint sees the
+whole disk in a half-plane, so each net bearing is at most $\pi$
+in absolute value. Formula~\eqref{eq:turning} on this enlarged
+portion, with bounded cut errors, proves the second assertion
+of Theorem~\ref{thm:geometry}. Here nonnegativity of the token
+turn counts allows us to pass back to the prescribed portion.

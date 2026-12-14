@@ -1,0 +1,4 @@
+Simple port paths 4 difference [((2, 2), -4), ((3, 2), -4)]
+Snakes 40 periodic coefficient sum 0 targets per period 2
+Completed paths through the central region 2888
+PASS

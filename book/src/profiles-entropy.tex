@@ -1,0 +1,211 @@
+\section{分拆数给出的精确主项}
+
+\begin{proof}[定理~\ref{cprof:short} 的证明]
+设普通整数分拆数为 $p(n)$，约定 $p(0)=1$。使用 Hardy 与 Ramanujan 的公式\cite{hr}
+\begin{equation}\label{cprof:hr}
+ p(n)\sim \frac{\exp(C\sqrt n)}{4\sqrt3\,n},\qquad C=\pi\sqrt{2/3}.
+\end{equation}
+简记 $d=d_k$。
+
+\textbf{上界。}
+先记录前十九项计数、长度小于 $12000$ 的匹配在式~\eqref{cprof:lengths} 中的重数，
+以及引理~\ref{cprof:admit} 允许的例外长度。每个长度至多 $e+19$，每个重数至多 $e$，
+例外至多 $2B+1$ 个。这一部分至多有 $(e+2)^{O(B+1)}$ 种记录。
+
+对余下的每个长匹配，将 $v_i$ 写作 $104j+a$，其中 $0\le a<104$ 且 $j>0$。
+由 $\ell_i$ 减去十九只是平移剩余类集合，故 $a$ 至多有 $d$ 种。
+每一类中的 $j$ 构成某个 $n_a$ 的分拆，且 $\sum_a n_a\le e/104$。
+各个 $n_a$ 的选择至多有 $(e+1)^d$ 种。对固定的这一组和，
+由式~\eqref{cprof:hr} 和柯西不等式，
+\[
+ \sum_a\log p(n_a)
+ \le C\sum_a\sqrt{n_a}+O(\log(e+2))
+ \le C\sqrt{de/104}+O(\log(e+2)).
+\]
+将其他记录数一并计入，对数的总误差为 $O((B+1)\log(e+2))$。
+
+\textbf{下界。}
+取 $e$ 充分大。对每个 $\rho\in D_k$，选唯一的 $a_\rho\in[12000,12103]$
+使其模 $104$ 为 $\rho$。在这 $d$ 类中各自独立取同一个整数
+\[
+ n=\left\lfloor\frac{e}{104d}-C_1\sqrt e\log e\right\rfloor
+\]
+的一个分拆，要求每个分拆的部分数不超过 $L=\lceil10\sqrt n\log n\rceil$。
+常数 $C_1$ 稍后取足够大。分拆图共轭会交换部分数和最大部分。
+将超过 $L$ 的一个最大部分删去，按其取值求和，故不合要求的分拆数至多为
+$n\,p(n-L)$。由式~\eqref{cprof:hr}，这只是 $p(n)$ 的 $o(1)$ 倍。
+
+将类 $\rho$ 中每一部分 $j$ 变为指定长度 $104j+a_\rho$，再将全部长度排好序。
+总段数 $s\le dL$，指定长度之和至多 $104dn+12103s$。
+故可一次取定 $C_1$，使式~\eqref{cprof:slack} 对所有充分大的 $e$ 成立。
+由引理~\ref{cprof:assemble}，这样得到的谱满足 $N_k=0$，
+且初始黑格数为 $O(\sqrt e\log e)$。
+
+由式~\eqref{cprof:lengths} 可从谱恢复长匹配长度的多重集。可能多出一个
+从零开始的长匹配，故至多有 $e+21$ 种选择来删去它或保留全部长度。
+此后各长度的剩余类恢复了所属的分拆，故
+\[
+ \log P_k(e)\ge d\log\bigl(p(n)/2\bigr)-O(\log e)
+ = C\sqrt{de/104}-O(\log e).
+\]
+将 $C$ 代入即得式~\eqref{cprof:scale}。同一构造适用于一切非负预算。
+\end{proof}
+
+\begin{cor}\label{cprof:common}
+对 $k\le8$，即使要求初态有共同的黑格数、半径、入轨位姿和共同的
+$N_1,\ldots,N_j$，其中 $j$ 为任意固定整数，在这些共同取值中能得到的
+最大谱数仍满足式~\eqref{cprof:scale}。共同取值可随 $e$ 而变。
+\end{cor}
+
+\begin{proof}
+在下界构造中只涂黑首访要求黑色的格子。入轨后至多再走有界步数就不会出现
+首访黑格，故所需黑格均距原点至多 $e+O(1)$。所有附加数据的组合数仅为 $e$
+的多项式量级。每个谱保留一个实现，取其中数据相同的最大一组，
+对数至多损失 $O(\log e)$。
+\end{proof}
+
+\section{零预算时从九位开始的变化}\label{cprof:terminal}
+
+\begin{thm}[终端子图上的谱]\label{cprof:zero}
+对每个 $e$，$k=9,10,11,12$ 四种零预算给出相同的谱集合。
+该集合至多含八个谱，基数从 $e=47$ 起以二十四为最小周期。
+当 $k\ge13$ 时，$P_k(e)=\mathbf 1_{\{e=0\}}$。
+\end{thm}
+
+\begin{proof}
+谱集合相同和十三位以后的结论来自定理~\ref{ni:suffix}。
+现在只需按谱合并终端子图上的路径。回顾该图的生成方法，
+从 $W$ 的全部 $104$ 个长 $149$ 的循环因子出发，对已有顶点 $v$，
+若 $bv$ 的前九位合法且整个 $150$ 位词满足交替性，就加入
+$u=(bv)[:149]$ 及边 $u\to v$，其中 $b=0,1$。迭代到闭合。
+所得 $925$ 个顶点和 $932$ 条边中，含圈分量只有 $W$ 和
+\[
+ T=\texttt{000011011000011000011011}
+\]
+对应的两个单圈，标准圈在该子图中没有出边通向外部。
+每条有限时间进入标准圈的无限路径均有有限初态实现。
+这里用到引理~\ref{ni:return} 的无远期回访结论，单靠相邻顶点的重叠不能保证交替性。
+
+对非标准顶点 $u$，其开头最长标准匹配长度 $l(u)$ 在十二与七十三之间。
+它完全由顶点决定。设 $H_e(u)$ 为从 $u$ 出发在时间 $e$ 首次进入标准圈的
+所有路径对应的直方图集合，只保留坐标十二至七十三，共六十二个坐标。
+当 $e=0$ 时，各标准顶点取单元集 $\{0\}$，其余取空集。
+当 $e>0$ 时，标准顶点取空集，其余顶点按
+\begin{equation}\label{cprof:recurrence}
+ H_e(u)=\bigcup_{u\to v}
+ \bigl(\mathbf e_{l(u)}+H_{e-1}(v)\bigr)
+\end{equation}
+递推，其中 $\mathbf e_j$ 为第 $j$ 个长度对应的单位向量。
+集合并在每一步都合并重复直方图。所求谱数为 $H_e=\bigcup_u H_e(u)$ 的基数。
+
+将 $T$ 圈上一周贡献记为 $C_T$。长度十二至十九各出现两次，
+二十至二十七各出现一次，其余坐标为零。有限递推到时间 $162$ 可核对
+\[
+ H_{162}(u)=C_T+H_{138}(u)\qquad\text{对所有顶点 }u.
+\]
+式~\eqref{cprof:recurrence} 与共同平移可交换，故此式对两指标同时增加
+任意非负整数都成立。再核对从零到 $137$ 的各行与其后二十四行，
+得到 $H_{e+24}=C_T+H_e$ 从 $e=48$ 开始成立，在 $e=47$ 处失败。
+若只看基数，周期已从 $e=47$ 开始，在 $e=46$ 处仍失败。
+按 $e\bmod24$ 从零开始排列，周期内的基数为
+\[
+ \begin{array}{c|rrrrrrrrrrrr}
+ \text{余数}&0&1&2&3&4&5&6&7&8&9&10&11\\ \midrule
+ |H_e|&5&4&6&6&6&6&6&6&6&5&6&6\\[2pt]
+ \text{余数}&12&13&14&15&16&17&18&19&20&21&22&23\\ \midrule
+ |H_e|&6&6&6&6&6&8&8&8&8&8&8&7
+ \end{array}
+\]
+其中数值四只出现一次，故最小周期为二十四。前段的最大值也不超过八。
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{basincount}
+\caption{九位到十二位零预算下的前九十七个谱数。入轨时间为零时，
+全部 $104$ 个相位都给出同一个零谱。}\label{cprof:basin}
+\end{figure}
+
+\section{指数多个读数词可以具有同一谱}\label{cprof:tiles}
+
+取短词 $P=W[:14]=\texttt{10110000110110}$。给定非负整数
+$j_1,\ldots,j_s$，$s\ge1$，考虑
+\begin{equation}\label{cprof:tileword}
+ W^{j_1}P\,W^{j_2}P\cdots W^{j_s}P\,W^\infty .
+\end{equation}
+这里无下标的 $P$ 只表示短词。定义权重
+$g_1=104j_1+7$，$g_i=104j_i+14$（$i\ge2$）。
+
+\begin{prop}[两种词块的拼接]\label{cprof:tile}
+式~\eqref{cprof:tileword} 的每条读数词均可由有限初态实现，且
+\begin{equation}\label{cprof:tilevalues}
+ E=\sum_i g_i,\qquad N_r=\sum_i\min\{(r-8)_+,g_i\}.
+\end{equation}
+令 $a$ 为正的 $j_i$ 的个数，$b=s-a$，$c$ 为满足 $i\ge2$ 且
+$j_{i-1}>0=j_i$ 的下标数。实现这条词的最小黑格数为 $13+11a+5b+2c$。
+该族中两条词同谱，当且仅当 $j_1$ 相同且其余各项的多重集相同。
+\end{prop}
+
+\begin{proof}
+朝东开始，读 $W$ 或 $P$ 一块后仍朝东，高度 $F=x+y$ 都增加四，
+横向坐标 $x-y$ 分别增加零或二。读格的相对高度都在 $[0,10]$ 内，
+故编号相差至少三的两块不相交。核对全部八种连续三块的交替性即足够，
+其中也包括 $PPP$。
+
+记第 $i$ 份 $P$ 结束的时刻为 $t_i$。对于 $1\le r\le21$，
+同样在这八种三块词上逐个比较完整的 $r$ 位窗口，所得坏起点集合恰为
+\begin{equation}\label{cprof:starts}
+ \bigcup_{i=1}^s\{a\in\ZZ_{\ge0}:t_i-r<a<t_i-7\}.
+\end{equation}
+每个这样的窗口至多涉及连续三块，参与判别的 $t_i$ 也一定在窗口内部。
+当 $r\ge21$ 时，二十位的相位唯一性说明一个词标准当且仅当
+全部二十一位因子标准。把二十一位的坏起点区间向左扩展 $r-21$ 个位置，
+仍得到式~\eqref{cprof:starts}。
+
+最后一个坏二十一位起点为 $t_s-8$，故 $E=t_s-7$。
+上述各区间的右侧开端点依次为 $t_i-7$，从零算起相邻差恰为 $g_i$。
+从左向右加入这些区间，每次新增的整数点数为 $\min\{(r-8)_+,g_i\}$。
+由此得到式~\eqref{cprof:tilevalues}。对 $r$ 作差分可恢复权重多重集，
+其中只有 $g_1$ 模 $104$ 为七，故也得到同谱的充要条件。
+
+最后考察把 $uW^\infty$ 改为 $uPW^\infty$ 时增加的首访黑格数。
+由两块的相互作用范围，$u$ 至多只需保留最后两块。
+对两种尾部各回放四份整周期，七种历史的差值为
+\[
+ \begin{array}{c|rrrrrrr}
+ \text{历史}&\varnothing &P&W&PP&PW&WP&WW\\ \midrule
+ \text{增量}&5&5&11&5&11&7&11
+ \end{array}
+\]
+从 $W^\infty$ 所需的十三格出发，逐次加入 $P$ 即得所述最小黑格数。
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{spectrumtwins}
+\caption{两组指数 $(1,2,0,3)$ 和 $(1,3,0,2)$ 对应的路径和首访黑格。
+二者均用五十三格，在时刻 $673$ 入轨，整个谱相同。图中路径使用对角坐标。}
+\label{cprof:twins}
+\end{figure}
+
+\begin{cor}\label{cprof:expfiber}
+令 $\alpha>1$ 满足 $\alpha^{-14}+\alpha^{-104}=1$。
+对每个充分大的整数 $e$，至少有 $\exp(e\log\alpha-o(e))$ 条不同的八位合法读数词，
+在时刻 $e$ 入轨，且有共同的谱、最小黑格数、首访黑格集半径和入轨位姿。
+\end{cor}
+
+\begin{proof}
+以 $W^4$ 起头，接任意总长为偶数 $n$ 的 $W,P$ 拼接，再接 $P W^\infty$。
+入轨时间为 $416+n+7$。根据所需奇偶性可删去开头零位或一位，
+再把新的初始位姿归一化，入轨时间相应减小。取后缀仍有有限初态可实现。
+这两种块的前十四位相同，但短块后的下一位为一，长块的第十五位为零，
+故可依次解码，删去固定首位也不会使不同的拼接变成同一条词。
+
+取 $n=2m$，内部拼接的数目为 $(1-z^7-z^{52})^{-1}$ 中 $z^m$ 的系数。
+正实极点 $\alpha^{-2}$ 是单极点。由三角不等式和 $\gcd(7,52)=1$，
+其余极点的模严格更大，故系数为 $\Theta(\alpha^n)$。
+由定理~\ref{cprof:short}，可能的谱数只有 $\exp(O(\sqrt e))$。
+其余数据的可能数与推论~\ref{cprof:common} 中一样至多是多项式量级，
+故最大一组满足结论。
+\end{proof}
+
+此处的 $\log\alpha$ 是由两种词块给出的下界，尚不能据此确定全部同谱读数词的最大增长率。
+

@@ -1,0 +1,9 @@
+Small span 12 product {'products': 18618, 'lower': 3310, 'local_steps': 2584787, 'epochs': 145}
+Small span 12 direct {'boards': 1135249, 'steps': 35730655, 'hits': 2932}
+Agreement at 12 145 profiles, 12 upper projections
+Small span 13 product {'products': 23191, 'lower': 3355, 'local_steps': 4228979, 'epochs': 158}
+Small span 13 direct {'boards': 1480075, 'steps': 51417814, 'hits': 1200}
+Agreement at 13 158 profiles, 9 upper projections
+White span 16, forbidden factor 01010 {'products': 33071481, 'lower': 5261732, 'local_steps': 47962013028, 'epochs': 42}
+All 12 upper projections enter W permanently
+PASS

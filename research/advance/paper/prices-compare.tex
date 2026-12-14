@@ -1,0 +1,89 @@
+\section{Comparing every longer window at the same price}\label{p:compare}
+Write $S\succ T$ when $N_5(S)=N_5(T)$ and
+$N_r(S)>N_r(T)$ for \emph{each} integer $r\ge6$.
+Strict inequality at all these lengths places a restriction on entry as well. When both entries are finite, it forces $E(S)>E(T)$, by letting the length tend to infinity.
+
+\subsection{Four translated patches}
+For all $b\ge225$,
+\[
+  C_b\succ A_b\succ X_b,\qquad C_b\succ B_b\succ X_b .
+\]
+The minimum advantages of $A_b,B_b,C_b$ over $X_b$, taken over \emph{all} lengths $r\ge6$, are $30,32,44$ respectively. Against $A_b$, patch $B_b$ loses at length eight. Table~\ref{p:advantages} gives the finite comparisons, with an ordered pair denoting the first patch minus the second.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&$A,X$&$B,X$&$C,X$&$C,B$&$C,A$&$B,A$\\
+\midrule
+Minimum over $6\le r\le104$&30&32&44&12&14&$-12$\\
+Difference at 104&252&522&693&171&441&270\\
+Difference after both saturate&448&1444&1512&68&1064&996\\
+\bottomrule
+\end{tabular}
+\caption{All entries are independent of the price. Both final lines are needed since the saturation lengths of two patches may occur in either order.}\label{p:advantages}
+\end{table}
+Indeed the short slopes cancel. For $r\ge104$ each profile has slope one until its single saturation point, then zero. Their difference stays between its two endpoint values. This proves the comparisons from~\eqref{p:abcd} and the finite count at the bases.
+
+\subsection{The least mass that improves on the benchmark}
+\begin{thm}\label{p:improve}
+At price $b\ge225$, the least initial mass of a start $S\succ X_b$ is
+\[
+ \begin{cases}2,&225\le b\le239,\\3,&b\ge240.\end{cases}
+\]
+All these improvements are attained with finite entry.
+\end{thm}
+\begin{proof}
+The previous subsection supplies three sites. For at most two, use all charts of Proposition~\ref{p:partition}. Consider one such chart $D$ at the required price. Let
+$Y_D(r)$ be its largest attainable $N_r$. At long windows each growing maximal match may be taken as long as necessary. More precisely, if $J$ indexes the growing matches of initial lengths $L_i$, then
+\[
+ Y_D(r)=E_0-\sum_{i\in J}(L_i+1-r)
+               -\sum_{i\notin J}[L_i+1-r]_+\qquad (r\ge20).
+\]
+This follows by cancelling the growth of the long matches against the identical increase in $E$. For any finite list of $r$, the same member of the chart attains all these maxima. Increase each parameter until even the shortest growing interval is long enough for the largest listed window. At $r<20$ use the unchanged short counts.
+
+Let $s=104b-23164$ be the saturation length of $X_b$. On $[104,s]$ the map $Y_D$ is concave and the benchmark is affine. From $s$ onwards $N_r(S)$ is nondecreasing and the benchmark is constant. Therefore
+\[
+ \max_{S\in D}\min_{r\ge6}\{N_r(S)-N_r(X_b)\}
+ =\min_{r\in\{6,\ldots,104,s\}}\{Y_D(r)-N_r(X_b)\}.
+\]
+For the lower bound take a single member attaining all listed maxima. The full profile of that member is itself concave for $r\ge20$ by~\eqref{p:profile}. This justifies using a single placement even for the intermediate lengths. The upper bound follows by restriction to the list.
+
+Maximize the right side over the charts at price $b$. From 225 through 239 the successive results are
+\[
+ 95,\ 113,\ 83,\ 75,\ 83,\ 122,\ 81,\ 77,\ 73,\ 28,\ 49,\ 6,\ 44,\ 8,\ 37.
+\]
+No one-site chart improves on $X_b$ throughout this range. The largest one-site margin there is $-62$ at 225. The blank has price 199. For $b\ge240$ the largest margin for either mass is $-209$, at $b=245$, with length 25 as a minimizing length. Beyond 7501 there are no charts. The input rows and this maximization are in \code{prices/margin.txt.gz}, \code{recount.py} and \code{single.py}.
+\end{proof}
+
+\fig{turnprice}{The weakest improvement of a single choice of at most two cells, optimized at each price. The step at 240 concerns strict improvement at all lengths, including lengths beyond the plotted examples.}{p:switch}
+
+Replacing $X_b$ by $A_b$ requires only changing the saturation point to $104b-22968$ and the benchmark values. A start of mass at most two then gives a strict improvement exactly at $225,\ldots,233$ and $235$. Price 237 permits a non-strict comparison whose best margin is zero. For $b\ge240$ the best margin is $-541$, again attained at price 245 and tested at length 25.
+
+\subsection{A uniform comparison with whole price classes}
+Call a price \emph{moving} in a family if entries are unbounded at that price. We count starts after deleting their unread sites when only the mass matters. In the one-site and two-site charts a price is moving precisely when it occurs on a positive-dimensional chart. All sites in the chart are visited.
+
+\begin{prop}\label{p:fibre}
+For $b\ge225$ let $\mathcal P_b$ be all starts of price $b$ with at most two initial black sites. Then a start of finite entry strictly improves on every member of $\mathcal P_b$ if and only if $b$ is not moving. In that case $A_b$ does so, and three sites are necessary.
+\end{prop}
+\begin{proof}
+A moving price prevents any finite entry from exceeding all the entries of the family. In the other direction the count of moving prices over all $b$ is 2633, including 213 prices on two-dimensional charts. The first nonmoving price from 225 onward is 1774 and the last moving price is 6733. For $b\ge1774$ the short profile of $A_b$ exceeds the maximum over the charts by at least 4261 at every length from 6 to 19. At length 20 it exceeds \emph{all stationary entries} at that price by at least 83755. These are direct minima over the nonempty bins of \code{prices/envelope.txt.gz}. Since $N_r$ increases weakly with $r$ and is bounded above by entry, this proves strict improvement for all larger lengths on every nonmoving price. At an empty bin the comparison is vacuous. No member of a nonempty family can strictly improve on itself, and a seed of at most two sites at that price would be in the family.
+\end{proof}
+
+A version retaining the original geometric restrictions helps explain why the two optimization problems have different answers. Let $\mathcal B$ be the translates of all seeds fitting in a $4\times4$ square, or in a rectangle of area at most 12, or connected by side adjacency with at most seven sites. In particular,~\cite{translate} proves that at every nonmoving price $b>198$ in this family the unique profile maximizer common to all $r\ge6$ is $X_b$. The first such price is 2309. With the unrestricted pairs adjoined there are exactly 3331 moving prices from 199 onward, the first nonmoving price is 2464 and the last moving one is 8011. This follows by taking the union of the two moving-price lists. Consequently Proposition~\ref{p:fibre} holds with $\mathcal P_b$ enlarged by $\mathcal B$ at the same price. On a nonmoving bin the triple beats $X_b$ and all pairs. On a moving bin the obstruction by entry still applies. In particular three sites suffice for a strict improvement on that entire enlarged family at every price $b\ge8012$.
+
+\section{Extra sites that really get read}
+\begin{cor}
+For $r=5$ or 6, the exact masses possible at price $N_r=n$ with every initial black site read are all integers $m\ge\ex_r(n)$. The construction preserves both short prices at once.
+\end{cor}
+\begin{proof}
+Start with a minimum witness from Theorem~\ref{p:main}. On its permanent tail take the first phase-zero position at time $A$. Use coordinates centered there with the forward direction north. Compare a standard slot $W$ and the 136-letter word
+\[
+ J=\texttt{b0d861a178487a10f42cf343d087a164b6}
+\]
+in hexadecimal. Both return the heading to north, advance by $d=(-2,2)$ and stay in $0\le -x+y\le10$ relative to the slot origin.
+
+Choose $a$ such that $4(a-2)$ exceeds $A$ and the heights $-x+y$ of all old initial sites. Put $k=m-\ex_r(n)$ new initial black sites at $j_i d+(-7,0)$, where $j_i=a+2(i-1)$ for $1\le i\le k$. The case $k=0$ requires no addition. At the listed slots replace $W$ by $J$. A marker has height $4j_i+7$. All earlier slots end their footprints below it. None of the old sites or reads before $A$ reaches the level of slot $a-2$.
+
+Only the previous two slots can affect the current one since $4(j-3)+10<4j$. For each triple of slots, start with the prescribed markers and toggle the sites in the first two paths, following their specified turns. Compare the resulting actual reads in the third path with its proposed word. Directly stepping through the two finite words gives success on $WWW,WWJ,WJW,JWW,JWJ,JJW$, and failure on $WJJ,JJJ$. Thus the chosen spacing works inductively. Each marker is first read at offset 89. The old essential sites have by then all been read, since the unaltered tail from slot $a-2$ onwards is above every old site. No new length-five or length-six failure occurs in $WJW$, by direct count. Windows meeting different replacements cannot overlap at these lengths. This proves the result.
+\end{proof}
+
+In this particular substitution the spacing of two slots is sharp. The test above also shows why deleting unvisited cells and asking for exactly $m$ visited black sites are separate operations. For $7\le r\le10$ each such marker adds $4,8,11,14$ departures, respectively. The full price formula and tests are included in \code{prices/triples/SLOTS.md}.

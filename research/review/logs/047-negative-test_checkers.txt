@@ -1,0 +1,6 @@
+PASS. Primary replay is byte-identical across worker counts.
+PASS. Normal certificate accepted.
+PASS. Rejected sidecar root mismatch
+PASS. Rejected finalist mismatch
+PASS. Rejected missing co-winner
+PASS. Rejected spurious co-winner

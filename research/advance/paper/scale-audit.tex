@@ -1,0 +1,26 @@
+\section{Verification record}\label{s:audit}
+All files for the count projections are in \code{prescribe/pairs/}. The full commands and data formats are given in \code{SCALE.md}. The following queries use the Python standard library.
+\begin{quote}\small\ttfamily
+python -B scale.py 312150\\
+python -B switches.py 1877088
+\end{quote}
+The count query returns each quantity in its proved range. The column query reports the two width tests separately and returns bounds for $T$, equal whenever the target is known to require at most three sites at every width.
+
+\lead{Physical input}
+The starting point is the pair partition of~\cite{few}, including both its proof of coverage and the realization of each chart. Two physical exporters give identical sorted records of prices, sites and growth tags~\cite{targets}. The count procedures do not repeat the physical classification.
+
+\lead{Horizontal comparisons}
+The program \code{scale.cpp} reads an unsorted physical export and carries out the progression and event construction. The program \code{scale_direct.cpp} reads the compact indexes, using bit sets for actual attainable totals. At fixed width residue, the clipped parts of a single-axis chart translate with the width. Keeping their bit sets permits reuse. The free parts are merged only when the ranges on the same residue continue to overlap at all tested widths. Two-axis sums are computed separately, using $u+v$ levels in the coupled cases. This reproduces the values at all 314,631 widths from 9849 through 324479. At eight selected widths, including the last tie and its successor, a slower variant scans both parameters up to saturation, without using the decomposition into joint cases. The logs \code{scale-direct.txt} and \code{scale-literal.txt} contain the two comparisons.
+
+\lead{Vertical comparisons}
+The program \code{scale_columns.cpp} projects the progressions onto the width axis. The second program, \code{scale_columns_direct.cpp}, represents the 6240 consecutive targets by 104 words of 60 bits and calculates each width using the direct chart unions. It checks both the base interval and the next one, 12,480 targets in all. The Python scripts \code{scale_check.py} and \code{switch_check.py} check the two tables and compare them with the interior calculation in \code{scale_masks.py}.
+
+\lead{Scope}
+These calculations share the underlying pair classification. They check the projections and boundary terms. The complete computation has not been formalized. OpenAI Codex contributed extensively to the derivations, code, figures and writing. This is a research manuscript for independent review.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{two} imfinn. \href{\imurl/paper/TWO_BLACK_CELLS_REVISED.md}{Every Langton's ant start with at most two black cells reaches a translating period-104 highway}. Revision 5, 5 October 2026.
+\bibitem{few} Companion manuscript. \emph{How many black cells are needed? Defect maxima and highway entry for Langton's ant}. This collection, \code{few.pdf}.
+\bibitem{targets} Companion manuscript. \emph{Four black cells suffice. Exact defect totals at every width for Langton's ant}. This collection, \code{prescribe.pdf}.
+\bibitem{diag} Companion manuscript on the width of permanent equality between exact defect and entry costs. This collection, \code{diagonal.pdf}.
+\end{thebibliography}

@@ -1,0 +1,17 @@
+ceiling
+kind,rows,identical,cheaper,nearer,both,curves,static,mobile,positive,asymmetric,onset
+short,1243111,34287,1056278,913573,797411,0,0,0,0,0,0
+long,687434,42056,556153,100284,91685,687434,29524085,163160,11039,2081,1374868
+PASS retained 76343
+
+extra
+kind,rows,identical,cheaper,nearer,both,curves,static,mobile,positive,asymmetric,onset
+short,1243111,264736,0,886907,0,0,0,0,0,0,0
+long,687434,220265,0,308048,0,687434,28155630,163160,4968,2446,1374868
+PASS retained 485001
+
+square
+kind,rows,identical,cheaper,nearer,both,curves,static,mobile,positive,asymmetric,onset
+short,3544172,354423,0,2912680,0,0,0,0,0,0,0
+long,2452433,321746,0,1431249,0,2452433,106583966,160252,0,0,4904866
+PASS retained 676169

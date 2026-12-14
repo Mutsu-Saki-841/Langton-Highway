@@ -1,0 +1,80 @@
+\input{article}
+\newcommand{\ShortTitle}{Sparse starts and reconstruction}
+\newcommand{\deck}{\mathcal D}
+\newcommand{\Ma}{\mathcal A}
+\newcommand{\Mh}{\mathcal H}
+\hypersetup{pdftitle={How much history can a sparse Langton ant hide?}}
+\begin{document}
+\topmatter{How much history can a sparse\\Langton ant hide?}{%
+Consider initial colorings of the square grid with exactly $m$ necessary black sites, entering the standard highway for the first time at step $e$. We require every six-letter observation to be standard. How many different histories can have the same terminal phase, convex hull of initial sites, defect counts at every length and multiplicities of all words up to length $k$? For every fixed integer $d\ge1$, if $m=e^{d/(d+1)+o(1)}$ and $k\le e^{1/2+o(1)}$, the logarithm of the largest class is asymptotic to $\min\{m\log(e/m),(e/k)\log e\}$. Both integers $e,m$ can be prescribed exactly. We give explicit finite starts and an elementary packing argument. At $e=10^6$ and $m=1000$, over $2.11\cdot10^{231}$ different seeds agree even through $k=2048$.}
+\noindent{\small\textbf{Keywords.} Langton's ant, word reconstruction, $k$-abelian equivalence, sparse sets, lattice paths.}
+
+\section{What is being reconstructed?}
+
+Fix the ant at the origin facing north. It reads the current color, turns right on white ($0$) and left on black ($1$), flips that color and advances one step. A seed is a finite subset of $\ZZ^2$ occupied by black cells. A reading means the infinite binary word $w$ of colors just before the turns.
+
+A word determines every position and heading. The only test for the existence of a coloring on the visited sites is alternation of the colors read at each site. Whenever a finite seed exists, its unique least representative consists of the sites first read black. All seeds counted below are these least representatives. In particular two different seeds give different words.
+
+Our standard word is printed here in two lines to be joined.
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+Use half-open intervals and zero-based indices. Let $\FF_j$ consist of the factors of length $j$ in $W^\infty$. A defect at length $j$ is a start $i\ge0$ with $w[i:i+j]\notin\FF_j$. Write $N_j$ for their number. Let $E$ be the least start of an infinite suffix following $W$ in some phase, or infinity when absent. The 104 cyclic words of length 20 are distinct, so the phase at finite entry is unique.
+
+For $E=e<\infty$ let $u=w[0:e]$. Its deck $\deck_k(u)$ gives the multiplicities of all binary factors of lengths $1$ to $k$, counting overlaps. At $k=0$ no frequencies are given. Fix $e$, the mass $m$ of the least seed and a nonnegative $k$. In each class we require agreement of
+\begin{equation}\label{sp:obs}
+ \text{phase at }e,\quad
+ \text{convex hull of the seed},\quad
+ (N_j)_{j\ge1},\quad \deck_k(u).
+\end{equation}
+In particular, the maximum distance in every norm is common. Write $\Ma(e,m,k)$ for the largest class subject to the extra condition $N_6=0$. This condition entails $N_j=0$ for $1\le j\le6$. We take $\log$ to base $\mathrm e$. An empty admissible family has size zero.
+
+\begin{thm}[Exact parameters]\label{sp:main}
+Let $e\to\infty$ and take integer parameters. For any fixed integer $d\ge1$, suppose
+\[
+ m=e^{d/(d+1)+o(1)},\qquad 0\le k\le e^{1/2+o(1)}.
+\]
+Then
+\begin{equation}\label{sp:first}
+ \log\Ma(e,m,k)\sim\min\{m\log(e/m),(e/k)\log e\},
+\end{equation}
+where the second term is infinite if $k=0$. The same formula holds when $m=o(e)$, $\liminf\log m/\log e\ge1/2$ and $\limsup km/e\le 2$.
+In both statements we can require a radius at most
+\[
+ \omega(e)\max\{\sqrt e,e/m,k\}
+\]
+for any $\omega(e)\to\infty$. If $m/\sqrt e\to\infty$ and $k=o(\sqrt e)$, a fixed constant in place of $\omega$ suffices.
+\end{thm}
+
+This gives a change in the leading term when $km/e$ passes $d+1$ at these mass scales. For example, at $m\sim\sqrt e$, revealing complete frequencies up to $k\sim2\sqrt e$ still leaves the full logarithmic order, including the leading coefficient. The equality holds as well for the larger class obtained by dropping $N_6=0$ or the convex hull observation, since the upper bounds do not use either one.
+
+\fig{sparsecurve}{The ratio of the logarithm of the largest class to $m\log(e/m)$ at $m=e^{d/(d+1)+o(1)}$ and fixed horizontal coordinate $km/e$. The indicators of the three breakpoints lie at $2,3,4$.}{sp:curve}
+
+\begin{thm}[General lower bound]\label{sp:more}
+If $m\to\infty$, $m=o(e)$, $k=o(e)$, then for every fixed integer $d\ge1$, with $b=\min\{m,(d+1)e/k\}$,
+\[
+ \log\Ma(e,m,k)\ \ge\
+ (1-o(1))\, b\log\min\{e/b,b^{1/d}\}.
+\]
+In particular $k=0$ gives a lower bound $(1-o(1))m\log m$ when $m\le\sqrt e$.
+\end{thm}
+
+\lead{Earlier work and scope}
+Gajardo studied the symbolic dynamics of the ant~\cite{ga}. We use the standard highway language and defect counts in the setting of Ke's work on local factors and finite targets~\cite{ke,targets}. The local modification used below is a single-site disturbance of a standard run, an issue also studied in~\cite{one}. Equality of decks is $k$-abelian equivalence; see~\cite{kab,card}. A companion manuscript studies reconstruction without prescribed initial mass~\cite{recon}. Here we obtain the leading constant at exact sublinear mass and force six-letter legality. We give all the words and proofs required for the present results. No convergence conjecture for general initial sets is used.
+
+\lead{Information bounds}
+Before step $e$, record the steps at which a new site is first read black. At a previously visited site the color is forced. Elsewhere the recorded set determines the color. In a common terminal phase, the entire reading is recovered. Thus for $m=o(e)$ the logarithm is at most
+\[
+ \log\sum_{j=0}^m\binom ej\le m\log(e/m)+O(m).
+\]
+Moreover, the deck gives the suffix of length $k-1$ for $1\le k\le e$. From each $(k-1)$-word count subtract its two right-extension counts. What remains is the indicator of the suffix. The empty suffix at $k=1$ is automatic. The prefix is recovered the same way. Consequently the counts of all length-$j$ words starting before entry, including those crossing it, agree through $j=k$. If the word is split into nonoverlapping blocks of length $k$, each block has at most $e$ possibilities from the deck and the final remainder is known. This gives the second bound $\lfloor e/k\rfloor\log e$. For $k>e$ the word is given.
+
+\input{sparse-geometry}
+\input{sparse-order}
+\input{sparse-packing}
+\input{sparse-audit}
+\end{document}
+

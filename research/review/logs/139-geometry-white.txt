@@ -1,0 +1,3 @@
+White span 16, forbidden factor 01010 {'products': 33071481, 'lower': 5261732, 'local_steps': 47962013028, 'epochs': 42}
+All 12 upper projections enter W permanently
+PASS

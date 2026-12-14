@@ -1,0 +1,76 @@
+\section{Unfolding a physical reading}\label{sec:unfold}
+
+Write $F=x+y$ and $D=x-y$. Both change by one in absolute value at every step. Call a word of length $m>0$ a \emph{bridge} if it is physical, starts with heading north as usual and satisfies
+\[
+ 0\le F_i<F_m\qquad(0\le i<m).
+\]
+The final position is not read in the bridge. Let $B_m$ count these words and $B_0=1$. The last step points north or east. If it points east we can follow by another bridge reflected in $x=y$. This reflection complements every bit, swaps north with east and preserves $F$. The two sets of read sites are disjoint. The first $m$ bits and the final heading of the first part can be recovered, so this gives
+\begin{equation}\label{eq:product}
+ B_mB_s\le B_{m+s}.
+\end{equation}
+In particular $B_m$ is nondecreasing. The orientation of the next block depends just on the parity of $m$.
+
+\begin{lem}\label{l:ends}
+Consider a physical word of $t\ge2$ readings whose first site has minimum $F$ and last read site has maximum $F$, with difference $d>0$. It can be encoded by a bridge of length $t$ ending at level $d+1$ and at most three bits. The $F$-levels of the read sites relative to the first are preserved.
+\end{lem}
+
+\begin{proof}
+Call north and east positive, the other headings negative. On any visit to the same site the incoming axis is fixed. The parity of time is fixed by the site, and the axis alternates every step.
+
+At the last read, arrival is positive. If the same site has been read earlier, the previous arrival there was also positive and on the same axis. The previous exit was negative. The color has changed, so the final exit must be positive. If the site is new, choose its color for a positive exit. No other turn has been modified.
+
+At the first site the exit was positive. We want a positive incoming heading as well. If the original incoming heading was negative, the first site is never revisited. Indeed any return would arrive from above the minimum, with that same negative heading, and would have to exit below the minimum by alternation. The last site is different. We may therefore reverse the initial incoming heading and change the first bit, retaining the original exit and all subsequent positions.
+
+We now have a positive initial heading. If necessary reflect in $x=y$ and complement the word to make the initial heading north. Keeping the original first and last bits and the reflection flag undoes all changes to the binary word. The step after the last read reaches a new maximum.
+\end{proof}
+
+\lead{The encoding}
+Take all $n$ read sites, excluding the site just after the word. Split at a minimum of $F$, retaining that site on both sides. Read the first portion in reverse order, complementing its bits. This is physical. In reversing a step through a site the left and right turns are interchanged, and alternation at repeated sites persists. Both parts now start at a minimum.
+
+In either part, a singleton is stored directly. Otherwise cut at the last site of maximum level, then at the last minimum in the remaining suffix, then at its last maximum, and so on. Include a cut site in both neighboring pieces. Each has positive span $d_i$. Turn decreasing pieces through $180^\circ$, without changing their bits. The spans on one side satisfy
+\[
+ d_1\ge d_2>d_3>\cdots .
+\]
+Indeed no extremum chosen as a last occurrence can be hit again. The first minimum may be repeated. The sum of all spans on the two sides is at most $n-1$, by charging to steps. In particular there are $O(\sqrt n)$ pieces.
+
+Apply Lemma~\ref{l:ends} to each piece and concatenate all the bridges by~\eqref{eq:product}. The length is at most $n+O(\sqrt n)$ because only the cut sites have been duplicated. To split this bridge one needs just the two span lists. The next endpoint is the first rise to $d_i+1$ above the current boundary. Undo any reflection used in concatenation and use the three stored bits. Remove duplicated sites and undo the reverse complement. This recovers the original reading. Figure~\ref{f:unfold} shows a worked example.
+
+\fig{unfold}{Heights of a physical word and of its encoding. The cut at a minimum is read in both directions. The shorter vertical strokes on the second line mark the added steps to fresh levels. The code also records a bounded number of bits at each cut.}{f:unfold}
+
+The number of possible pairs of span lists is $\exp(O(\sqrt n))$. For example, each list is weakly decreasing and gives a partition. For $z=\exp(-1/\sqrt n)$ the logarithm of the unrestricted partition product is
+\[
+ \sum_{j\ge1}\frac{1}{j(e^{j/\sqrt n}-1)}
+ \le\sqrt n\sum_{j\ge1}j^{-2}.
+\]
+Restricting both sums of parts to at most $n$ costs a factor at most $z^{-2n}$. The extra bits obey the same exponential estimate. Thus, with an absolute constant $c$ large enough,
+\begin{equation}\label{eq:hw}
+ B_n\le A_n\le \exp(c\sqrt n)\,B_{n+\lceil c\sqrt n\rceil}.
+\end{equation}
+Here shorter codes use monotonicity of $B_m$, or can be extended by single-step bridges since the span lists determine their end.
+
+By subadditivity and superadditivity respectively, $n^{-1}\log A_n$ tends to its infimum and $n^{-1}\log B_n$ to its supremum. Equation~\eqref{eq:hw} identifies the limits, so that
+\[
+ \mu^n\le A_n\le\mu^n\exp(O(\sqrt n)),\qquad
+ \mu^n\exp(-O(\sqrt n))\le B_n\le\mu^n .
+\]
+For the lower bound on $B_n$ use~\eqref{eq:hw} at $n-\lceil 2c\sqrt n\rceil$. All finite counts are computable by the alternating-visit test, and the two converging bounds give an effective stopping criterion to any prescribed precision.
+
+\subsection{Fixing the exact entry}
+
+We use a small table several times. Coordinates refer to the start of the indicated phase. Headings are north, east, south and west. The first two intervals bound a single period of reads. The final two are the bounding box of all initial black sites needed for an infinite tail alone.
+\begin{equation}\label{eq:phase}
+\begin{array}{cc|cc|rr|cc}
+ a&\text{head}& F&D&\Delta F&\Delta D&x&y\\\midrule
+21&\mathrm N &[0,9]&[-6,4]&4&0&[-1,3]&[-1,5]\\
+102&\mathrm E &[0,12]&[-7,3]&4&0&[0,3]&[0,7]\\
+21&\mathrm E &[-4,6]&[0,9]&0&4&[-1,5]&[-3,1]\\
+102&\mathrm S &[-3,7]&[0,12]&0&4&[0,7]&[-3,0]
+\end{array}
+\end{equation}
+Each row uses 14 first black sites. For a direct check, sum the unit moves through the cyclic word, repeating eight times. Each period restores the heading. The drift is four in one coordinate and zero in the other. The projection width along the drift is at most 12, so at a given read site only the preceding three periods can affect the read bit. Alternation in eight periods and absence of new first black reads after the initial four prove the assertion for all time. Rotating the last two rows gives the first two.
+
+To any bridge of length $n-1$, including the empty bridge, append one step increasing $F$. This new read is at a fresh site. If $n$ is even we end facing north with last bit 1, and can append $W_{21}^\infty$. If $n$ is odd we end facing east with last bit 0 and can append $W_{102}^\infty$. In both cases the tail is entirely beyond the previous levels. Its preceding cyclic bit is different from the appended bit, so its starting time is exact by the 20-bit phase test. We have proved
+\[
+ B_{n-1}\le C_n\le104 A_n\qquad(n\ge1).
+\]
+This proves the unrestricted asymptotic claims of Theorem~\ref{t:free}.

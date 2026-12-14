@@ -1,0 +1,174 @@
+id	group	command	exit	extra_check	seconds	output_lf_sha256	log
+1	quick	output/seven.py 0	0	1	0.06	acad5882f4be20c13bd5d495e6c437ed808173ec92353ce9845aa643e879cceb	logs/001-quick-seven.txt
+2	quick	output/seven.py 1	0	1	0.06	0044b47dde86978a73a8e67810e3b7b560d8756250217cb70f8604347b8408c4	logs/002-quick-seven.txt
+3	quick	advance/link/twins.py 0,1 2 5 6 10 45	0	1	0.11	7222bc205a27b234ad732a1ea151045c77c727b43cc340626cb66b7f09efe660	logs/003-quick-twins.txt
+4	quick	advance/link/twins.py 1,0 2 5 6 10 45	0	1	0.09	535d62543dad3be7b08145e47a6a29604337536e1849ca4a3f33bd4773b95366	logs/004-quick-twins.txt
+5	quick	advance/thesis-cn/words.py	0	1	0.05	f7ead73c2943d5acdf3157c2e80d3c6997f6b2417b10b9de1330718576dcea75	logs/005-quick-words.txt
+6	quick	advance/lean-nine/check_examples.py --n 17	0	1	0.06	3dd19c31a0f80459a3eebade6b7367c3f7792f0b599614f05e03b90367f9abd6	logs/006-quick-check_examples.txt
+7	quick	advance/reconstruction/check.py	0	1	0.05	9d1d0c0d6d48789ba99182eb3447039c242c03f849ece100af5b3805497cf450	logs/007-quick-check.txt
+8	quick	advance/prescribe/total.py 56 212 --uniform --replay	0	1	0.33	5b9fa7d06cda3c17a17d25584b4e7975968c111f4a27a9299d57b087530c1f97	logs/008-quick-total.txt
+9	quick	advance/prescribe/total.py 463 381969 --uniform	0	1	0.27	7341fd403fca7f9708684a43acdddddf216e3a32e20be4fe1b33b58ebacc46d0	logs/009-quick-total.txt
+10	quick	advance/prescribe/pairs/scale.py 312150	0	1	0.11	e148745f31f1e6684402ffd242daff1b2977799a84956072d66166a2ff974df0	logs/010-quick-scale.txt
+11	quick	advance/prescribe/pairs/switches.py 1872569	0	1	0.19	f89d26fbee5ce91d609bd0b3fb62d8e9b3d005599a88bf7c12a8e17ba4de4674	logs/011-quick-switches.txt
+12	quick	advance/lean13/inspect13.py	0	1	0.06	a3d2faa5667ad9f574c1ef5e5456e027a534b80a3fbf33ca846abff07b52dc49	logs/012-quick-inspect13.txt
+13	translation	review/census.py	0	0	0.08	1a9de2dac5f26bf7ddaa50a9d3da9eadfe70a02244560d0150bdc431d8911bbe	logs/013-translation-census.txt
+14	translation	tools/bundle.py --verify	0	0	0.25	e9358d6026090414c7c6ba216baa7113d9d93922f0537b484d25959bd2175f41	logs/014-translation-bundle.txt
+15	translation	tools/reproduce.py	0	0	6.22	9ebc80be3e59d76cd9c47d02a588cd00f358ee3cd5ebe996e66753b93ad9e279	logs/015-translation-reproduce.txt
+16	translation	tools/placement.py 4238 -1664 -1635 --length 6 104 85501 85502	0	1	0.62	114750b08745ded44b0c31aa909cc11d7c73d6755c6e06ebabf4ea68c0f87191	logs/016-translation-placement.txt
+17	translation	tools/sharp.py --at 1663 6 --replay	0	1	7.16	9d9618cb5755ae6b71b88e28135cfbfab48b2d4d6ae7b2c851d2da2e24e26c50	logs/017-translation-sharp.txt
+18	translation	tools/sharp.py --at 1664 6 --replay	0	1	7.17	7d66a9d8710fe937f8acd6812e1a8027a6790b8d82d28ac362e930ffcc235d6e	logs/018-translation-sharp.txt
+19	translation	tools/longlaw.py	0	0	31.75	48630403ae775e753f00ee8ae0b971a6cac7294c01cb7ddc28722045d3f36c47	logs/019-translation-longlaw.txt
+20	translation	tools/test_placement.py	0	0	26.55	d7c59b4b515cd9708dd325659871c0bb5df22dc672318a1fd59aba140203ea8e	logs/020-translation-test_placement.txt
+21	translation	advance/coverage/audit.py --packed-only	0	0	0.2	9c6c41297448743c262d67819c51a9db5490f862e934d5b479591c2d16fcff7b	logs/021-translation-audit.txt
+22	translation	advance/coverage/slice200.py --replay	0	0	6.14	ff1e0024c814253f077c58971bbd41df0400c4d81a0c6b6394404d3ade9ff747	logs/022-translation-slice200.txt
+23	translation	advance/lowcost/audit.py --global-tables	0	0	0.98	cbd33041697463d21ba3299e51e3d2e3844fb24b2cbc23f355150cbeb573197d	logs/023-translation-audit.txt
+24	translation	advance/strips/check_strips.py	0	0	29.86	d6e1c675aba8ef03a1dd4ae0e8971fa6608bbe703230cd1c3d30f568121ae7df	logs/024-translation-check_strips.txt
+25	translation	advance/strips/check_standard.py	0	0	2.3	f45f7aabd6f49523a5c014edacb05b488220c75f61fc40712a9a8fd729bd271a	logs/025-translation-check_standard.txt
+26	translation	advance/strips/check_six.py --census ../../data	0	0	14.09	99e487db45d4ab56ff4bc75df0ad4b89fefad3237566c7b54489a67eeda85227	logs/026-translation-check_six.txt
+27	translation	advance/strips/check_winding.py --census ../../data	0	0	13.99	385f29e2f19d674be13a2013d84c79b0eb2aaf474d00bc73e32d4d9c8ee57bb8	logs/027-translation-check_winding.txt
+28	translation	advance/strips/check_corners.py	0	0	2.81	9659726f0c49de002fbd0531ebb4a24ade9864ac3cfc640cf7c26588536f71aa	logs/028-translation-check_corners.txt
+29	translation	advance/strips/check_switches.py	0	0	2.26	52c511aa588be6b2a033052c10fe4c334c283ce6a6ac00537bbce9182ce1e3b0	logs/029-translation-check_switches.txt
+30	translation	advance/strips/eight/check_wakes.py	0	0	0.16	3ce6fe025f6eafe06c14e301f6cba61e8d83a4ba993cb78dcd96aea51f100fbd	logs/030-translation-check_wakes.txt
+31	translation	advance/strips/check_joint.py --tables --at 630000 1000000 10926771	0	0	14.98	5cfc7c48015bf20622230794edcf24de42fff7cd551d9f1c9b032e26f149079d	logs/031-translation-check_joint.txt
+32	budget	advance/budget/hashes.py --surface	0	0	0.45	dc5c04279de205ec4dc3035a61c969ef7ddda5b74b536ec09fbacab821acbfeb	logs/032-budget-hashes.txt
+33	budget	advance/budget/frontier.py --at 300	0	0	1.16	7cdb1f18ef85b16ffb4b9669866bd929e069ccea34e4dbaacf063bd162005964	logs/033-budget-frontier.txt
+34	budget	advance/budget/verify.py	0	0	0.39	960a26007d5bcc0db2c1b7cb856693410e3950c72b6014a0845919d6a76ed198	logs/034-budget-verify.txt
+35	budget	advance/budget/exact.py	0	0	1.88	bec6534767ea3d30be6c2dbf5fd239b5d03dd944b59b3ca575e226262d428331	logs/035-budget-exact.txt
+36	budget	advance/budget/inverse.py --replay	0	0	11.42	c180a5b8d2f1a4d7db8ef65b70928e568bd1c613cfd1dad849d58802f7419c6a	logs/036-budget-inverse.txt
+37	budget	advance/budget/high.py	0	0	0.89	b3bc58e9d9eb4d958a4788b49696a341adde6e9bf372c0223584f005bd3bf205	logs/037-budget-high.txt
+38	budget	advance/budget/finite.py	0	0	0.77	7fb2afbbf520eb8fc74cc386ca441a57b2b561798dd9f03a4393c81dd597e3fa	logs/038-budget-finite.txt
+39	budget	advance/budget/all_lengths.py	0	0	0.92	3af1c5591d432fc66b1a5a085415467dc64a500149d9399eb9a6b2e7bf120f97	logs/039-budget-all_lengths.txt
+40	budget	advance/budget/test_decode.py	0	0	1.91	b39c6eebbc2bae8f6ebd45cee8041fcfde03cba2d6b2f5bdfc508f6eca6852c4	logs/040-budget-test_decode.txt
+41	budget	advance/budget/test_basis.py	0	0	1.56	c731437eec8923a70a6ee0c109d3d34581d7d1e8df1a2b095c1ed2fc2f927483	logs/041-budget-test_basis.txt
+42	budget	advance/budget/stability.py	0	0	1.41	5ac3184077b856de496510f4bcfe2717039ac6c2a55298b88a2dff1c7a544fee	logs/042-budget-stability.txt
+43	budget	advance/budget/verify_spectra.py	0	0	4.41	9205c8a09756e92f1b1c5be5329c6b0e24f892c077a9be42bb69c3618ad77e30	logs/043-budget-verify_spectra.txt
+44	budget	advance/budget/lanes.py	0	0	1.58	037d00bf0b79c992c77cc1a07064fa17ddf0f7879ba99ad0813d04959580440f	logs/044-budget-lanes.txt
+45	budget	advance/budget/cutoff.py	0	0	0.47	f2a6b1f696def6e43c1a2e295f77d08ea2a39ed1731defed405a96e213ee97ba	logs/045-budget-cutoff.txt
+46	budget	advance/budget/verify_common.py	0	0	7.09	f28c19bd5df8aa991f221c21e9c580393f8c6ff6d87334b5b7d5009aa5dcb815	logs/046-budget-verify_common.txt
+47	negative	advance/budget/test_checkers.py --base @bench	0	1	25.41	79b8617a10cbd644d78815d6ca9939520a4cab0a368e4dbc29341cd92091f4e6	logs/047-negative-test_checkers.txt
+48	local	advance/compact-nine/verify.py	0	0	0.41	d0783fd3c86241bf5903701ed55e08d95d25d56c1182db63ac2b7c88901f23ed	logs/048-local-verify.txt
+49	local	advance/compact-nine/make_lean.py	0	0	0.33	708e372881cd4e67cf7dbb9b9106e3c23f4b1614ac42cdf6288ac084e3478e8e	logs/049-local-make_lean.txt
+50	local	advance/lean-entry/three_trees.py --check-lean	0	0	0.06	f4b74db69a87ee1b7766b86d683fe648f9987dea47071fbf62d2660f62f05ad4	logs/050-local-three_trees.txt
+51	local	advance/lean-nine/make_language.py	0	0	0.09	cc095dee68f259ef13bd8fbcbc68816b0996ccfc6364d9777778ff148af3362d	logs/051-local-make_language.txt
+52	local	advance/entry/entry.py	0	0	0.78	6848af6cdee8f4cc6933f074e7ef6e06f4307eec1ba3fd4d257eebd886ee3d27	logs/052-local-entry.txt
+53	local	advance/local/nine_linear.py	0	0	27.64	feebc02c4b0e6aa89f469ad3f2dc215db5194309bcea19146f0ee2ab7924ddcc	logs/053-local-nine_linear.txt
+54	local	advance/local/nine_bounds.py	0	0	0.58	077d205c957c8eb82edce57c2a77a10ab0b8dc729e964f3a73fd8163a3a315db	logs/054-local-nine_bounds.txt
+55	local	advance/local/onset_check.py	0	0	0.09	27b2e5c3599b334e841a4616ba40e21556899f68a64f3e79ee2e92a68bf90fde	logs/055-local-onset_check.txt
+56	local	advance/local/deficit.py	0	0	1.09	80b8da99eaf436fb22787e31dcca9dd87da8ed382a08fa0db1d5a43d868add62	logs/056-local-deficit.txt
+57	local	advance/local/mass.py	0	0	7.44	9faf58114f7b54afb5e4ba639d3eec008078ccb931a8b5c3ecde3bc7281aeec8	logs/057-local-mass.txt
+58	local	advance/local/memory.py	0	0	5.05	285bd867dc5c7238a88f48886dbd777107b2ac87dee67af45d1d23f6506414ac	logs/058-local-memory.txt
+59	local	advance/local/locality.py	0	0	1.19	b04cfecdeb0e8ccacc8f1693b60909a630466f5410edcd2d9530c576d4e8eaae	logs/059-local-locality.txt
+60	local	advance/local/bounded.py	0	0	0.59	3f56ec84e1d4dcea349f8039d6fe12817c74fa265f9a9339eff42565620fec0f	logs/060-local-bounded.txt
+61	local	advance/compact-eight/check.py	0	0	0.22	5339022d1b6b0d4ba475de79fe05bae70209ee9810217e84265a8f19cc167a00	logs/061-local-check.txt
+62	local	advance/eight-general/check.py	0	0	57.11	b0999a290f2a86899cd8a28dd891550638169d0c197ffe72dbf518595ea38e7e	logs/062-local-check.txt
+63	local	advance/eight-general/front.py	0	0	0.09	744337907d49aafc18ccdf8820d6a9d2c270874551d7adb7a5e1fc6d39b45845	logs/063-local-front.txt
+64	local	advance/normal/check.py	0	0	18.7	30da11e4f7b4b6dd9054c4228686e62e66a731aa665d6c48522028c5130dee24	logs/064-local-check.txt
+65	local	advance/normal/clip_check.py	0	0	19.72	3f85b58f750f1f53ab88848776126d64dadbd8453b45fb4d1433e92973fb2218	logs/065-local-clip_check.txt
+66	local	advance/language/recheck.py	0	0	50.44	cb762118cb4fc456173d0ea39d62d5a29506a40e71c7aa456d8914dc385f8f5c	logs/066-local-recheck.txt
+67	local	advance/balance/verify.py	0	0	2.3	719b3b373627e58fb5cce0c6a7105fd2565cc8dc86e74b1899a1d969d34831bd	logs/067-local-verify.txt
+68	local	advance/profiles/nine/check.py	0	0	7.06	a4ab31c7a9426ffd64689c924e0155230076237ab40701235e20a33cca577b77	logs/068-local-check.txt
+69	local	advance/profiles/nine/reverse.py --compare	0	0	11.31	7a45b8c4fd1b55bc8f0e4fa4307268796e350ed1b1b283a98fa73469c18382bc	logs/069-local-reverse.txt
+70	local	advance/profiles/nine/weighted.py	0	0	35.39	09b0e10e056d55571738f6d816ac440827916aa4d0a3610d1b55693ebfe563b1	logs/070-local-weighted.txt
+71	conversion	advance/area/ratio/verify.py	0	0	98.97	5b128c4a07b6c8d174c596077f11a37f4861d08b3286d6ec8669fe0a54280acb	logs/071-conversion-verify.txt
+72	conversion	advance/area/ratio/short.py	0	0	0.06	3da6815727145005f32d1375ad8ed9c4363c4c046ca20bfbaae4833636b0f5af	logs/072-conversion-short.txt
+73	conversion	advance/area/ratio/folds.py	0	0	0.2	47d0d9f4f8ec5be6d702a48d24fb03caafb10777e54fa1860dcc38d234b06fe2	logs/073-conversion-folds.txt
+74	conversion	advance/area/ratio/three.py	0	0	2.0	a356d9a8f544af21d3f04e8a1930184f8459478da422dda9c29299c629112cc0	logs/074-conversion-three.txt
+75	conversion	advance/area/ratio/audit/fold.py	0	0	6.08	f2fe7b095a3c5160cc722ccc8b5db3f4170a434e8e45b38c78f8665c262a983a	logs/075-conversion-fold.txt
+76	conversion	advance/area/ratio/audit/graph.py	0	0	4.72	fc4ab174873d1e23613b71e69d82c979ccdcbe5d11f0c1fcca8893083036647d	logs/076-conversion-graph.txt
+77	conversion	advance/sharp/audit/words.py	0	0	0.2	4191ac3964c103cd40ba974ad5b74e568ce5ba3b4718717d00eaec63a8e685f6	logs/077-conversion-words.txt
+78	conversion	advance/sharp/audit/reverse_dual.py	0	0	19.31	76856dc26b4c7d8e7a2da8ef29684b478925b8bbd4ef7346fa97f67615f6a2a0	logs/078-conversion-reverse_dual.txt
+79	conversion	advance/sharp/audit/reverse_dual.py --empty	0	0	8.38	376e3dfc7607355af9c36f806c738e0cb4ed66a873402635eb6e70719d872bb1	logs/079-conversion-reverse_dual.txt
+80	conversion	advance/sharp/audit/finite.py	0	0	1.28	d7211229fe99cade972de0d28246e4bec05aa100e0cc8843769f2ede8020165d	logs/080-conversion-finite.txt
+81	conversion	advance/sharp/audit/mass.py	0	0	1.89	fabc493ed74f3728750d8252d96eace6848ee69e773d8bd09668fc2e7005aeae	logs/081-conversion-mass.txt
+82	conversion	advance/sharp/baseline/returns.py	0	0	9.67	84dbc14efb21e52049c253a6c97b33a7e5186f8e53e1fd90c9750bac9a35f11e	logs/082-conversion-returns.txt
+83	conversion	advance/sharp/audit3/direct.py	0	0	2.03	5c2a5b74f745a2f6b1b43567d21c3675fd0b4bd419dc685ce1de059df1d242a2	logs/083-conversion-direct.txt
+84	conversion	advance/sharp/fourth/fees.py	0	0	0.03	03cb1bef06301af9619b103c5e4f2f7054bc1f72a05c3a8ce79eeb159315ebb9	logs/084-conversion-fees.txt
+85	conversion	advance/sharp/fourth/fees177.py	0	0	0.03	5af1ca6bbed34efd543858bb32acaa1ab4e50443cf61680e4d1b01a00fc119f3	logs/085-conversion-fees177.txt
+86	conversion	advance/sharp/fourth/fees175176.py	0	0	1.16	b0bfc8897aec42f5e764e32170acd04ee2a799dcddc1b79005f86899113c29b0	logs/086-conversion-fees175176.txt
+87	conversion	advance/sharp/fourth/straight.py	0	0	2.16	5577b61827f47d97c30af9dd0f56a6d1f9f53fa4d6e3ed2ad14154bc7e9f3290	logs/087-conversion-straight.txt
+88	conversion	advance/sharp/fourth/boundary.py	0	0	4.81	69a764104f58fe1c950b8b20a30cd0b0638df9c80ef1e057fa181bd46560dbed	logs/088-conversion-boundary.txt
+89	conversion	advance/sharp/fourth/critical.py	0	0	10.47	f251c87de6a3f7ae7468c42def2fd128ea5af60a7efba09c93c9c27c5dbbc73e	logs/089-conversion-critical.txt
+90	conversion	advance/sharp/fourth/neighbor.py	0	0	113.0	dddc4322c6911bce98a0622f991f4a5f3504b129f9ccefb489a1daf4b2338168	logs/090-conversion-neighbor.txt
+91	conversion	advance/sharp/fourth/shortguard.py	0	0	120.95	9779375be865534b9979d711f4d02e6c0cd2f40412891c28304cb9fe79dab8d0	logs/091-conversion-shortguard.txt
+92	profiles	advance/profiles/ports.py	0	0	0.22	7e8bcde844d720775e808434faebf31cf6095c42d6a14b3f9f9c757801616ec3	logs/092-profiles-ports.txt
+93	profiles	advance/profiles/price.py	0	0	0.39	0d237cb44e9fd15dfbb840e8089cfd2f058d68d35ae87364c8850a183444ab62	logs/093-profiles-price.txt
+94	profiles	advance/profiles/terminal.py 47 48 1000000000000	0	0	0.3	ee16045e23be5bdb46ba7be29e35595660cb2be3a553f541687745bf1bdcb8a5	logs/094-profiles-terminal.txt
+95	profiles	advance/profiles/tiles.py	0	0	0.12	6016af181fade8dd62162ed3dc28c6d1fdc179f6b72431dc329897c5b751c54a	logs/095-profiles-tiles.txt
+96	profiles	advance/profiles/samples.py	0	0	9.66	468532c1b69d49ae645e097454e7d9c7d1852606247401117a2eebcdc085fcdf	logs/096-profiles-samples.txt
+97	profiles	advance/profiles/middle.py	0	0	0.74	b1e99453110c3cd0a0f7c891238e8e2660836cc9809247a47b6ea8c828ab8d1d	logs/097-profiles-middle.txt
+98	profiles	advance/profiles/dimension.py	0	0	6.47	ac981169a0157d9bed6f4912dd2f7317c94cde544b5a2aeda25a61640ef036d6	logs/098-profiles-dimension.txt
+99	targets	advance/prescribe/smoke.py	0	0	48.77	7823ad8df573a87e40f1b47003212dac2565d0bb0d56e1aede0a6dc8ea4a80d8	logs/099-targets-smoke.txt
+100	targets	advance/prescribe/total.py 297 381637 --uniform --replay	0	1	1.23	d73ba996e23a082fdf39d470f50ed6bbb2284915dc6b822261aa95a977a6053b	logs/100-targets-total.txt
+101	targets	advance/prescribe/total.py 463 381969 --uniform --replay	0	1	1.59	289a064c305033d215df66fd41bf6778e2d05523cb2d9c7836c4467bfd13d785	logs/101-targets-total.txt
+102	targets	advance/prescribe/pairs/verify.py	0	0	21.55	46da260f2df32f913e9e2d1470250dfc571f867be087dfc10b165c83ae26170e	logs/102-targets-verify.txt
+103	targets	advance/prescribe/pairs/scale_check.py	0	0	0.84	212c6bc707f153fa4663a57d9c8ac1382b1950674dfc68290a55906b34edd2ec	logs/103-targets-scale_check.txt
+104	targets	advance/prescribe/pairs/switch_check.py	0	0	1.8	f9d3fc5737dc2e6a1ad7b6bc7f22fe158ce8a061765bc8e6f016dc6702b171d3	logs/104-targets-switch_check.txt
+105	targets	advance/prescribe/pairs/last_check.py	0	0	5.72	f70ee5603366fabf8e72c4e12eefe4e6b9622c5d15905953f6a0bc92705de694	logs/105-targets-last_check.txt
+106	targets	advance/prescribe/triple/supplements.py	0	0	1.22	4b1295f7387f7c4e732bca9ec040eca8fca0ce6ffa856366568f9dbd8c119890	logs/106-targets-supplements.txt
+107	targets	advance/prices/zero.py	0	0	1.09	5f9da4db42082f63437cfd372ed4d1f916a83179bc67a84279f46d9a8b6340cd	logs/107-targets-zero.txt
+108	targets	advance/prices/single.py	0	0	12.33	def1d04ecfd4fad261235cf65d7bba010d4567b023e483ca04a8f86640952b7d	logs/108-targets-single.txt
+109	targets	advance/prices/three.py	0	0	1.91	62f324db5ab1b60992170e2a93e9852359170696425f238009e972b3369ea36e	logs/109-targets-three.txt
+110	targets	advance/prices/audit.py	0	0	0.66	df0cf740484fcf5ad2f87d7afbf7b5008451d8381f47ac84cc9cd6045beca61d	logs/110-targets-audit.txt
+111	targets	advance/pair-theory/verify_law.py	0	0	22.55	9d7992d7b9d4cd4e53cec078634c253ae4cfe828d2a4ec1dfc99fc1baf2167bd	logs/111-targets-verify_law.txt
+112	targets	advance/pair-theory/verify_population.py	0	0	11.16	03296c50a15008c616bdc6b8926872920a2aa6b54a8ea866adb7f22d961a2d37	logs/112-targets-verify_population.txt
+113	targets	advance/prices/tiny/diagonal.py --local	0	0	0.36	fa4ce068fba07c031742b95de07771d856796498f77e5a3fb4aa1003ba23aa50	logs/113-targets-diagonal.txt
+114	targets	advance/prices/tiny/diagonal.py --prefix	0	0	4.09	7e59384849a8f2a2cc6724650d7103424b72a3d994ebaacefc11690d04f986dd	logs/114-targets-diagonal.txt
+115	targets	advance/prices/tiny/tiny_check.py --outer	0	0	11.28	5d27544bf99c15b4fb923594d61221e45cb6d6aeac72916e2a42a6d72e779e3a	logs/115-targets-tiny_check.txt
+116	targets	advance/prices/triples/restore.py	0	0	6.99	b6bf2ac72660020d592f64b5ba974c17f1de34e9e45173f4eb18e99c992daba2	logs/116-targets-restore.txt
+117	targets	advance/prices/triples/cascade.py	0	0	2.27	add44ede7a58cb0668cad6ac1de10c97f6f2b5b78ba28c6f256cf245189666a1	logs/117-targets-cascade.txt
+118	targets	advance/prices/triples/waves.py --replay	0	0	41.44	c93a3ec6aa930f887fdf4dc5fb61f6d7e457b9b9d0c0e2d98a311fef4a6aac0f	logs/118-targets-waves.txt
+119	targets	advance/prices/triples/neighbor.py	0	0	11.26	f60597da7cfc76aa57f4e404a488edc12d1a6636243546b0ee24dfa954fe5c38	logs/119-targets-neighbor.txt
+120	targets	advance/prices/triples/passages.py	0	0	7.84	0614d98b4d998720636c7eaadd7a32a346171c62b5be7dad4e49658d9e02d403	logs/120-targets-passages.txt
+121	targets	advance/prices/triples/forest.py	0	0	10.47	582d8690acc9cf2e717e77b6b8a69ed6e19daff2daa3bc4184294d405b41bf3f	logs/121-targets-forest.txt
+122	targets	advance/prices/triples/inventory.py	0	0	0.03	18965928acc068ec101ac557aba63943a088d3e47abc2fbd96a362ad1b8f85dd	logs/122-targets-inventory.txt
+123	targets	advance/prices/triples/schedules.py	0	0	0.06	e95f9748e5310abc4bc267c791f53ca74904aa568155603d5be1cbb1cc96d65f	logs/123-targets-schedules.txt
+124	targets	advance/prices/triples/quotients.py	0	0	1.34	bb50163ff4cfc250ef90ec50953a89e628ed26c4e9ee34f0087cf975fe0ca909	logs/124-targets-quotients.txt
+125	targets	advance/prices/triples/budgets.py	0	0	5.55	37ced410bfa31f2a620e63bdfe83b9f78a291bfb03c5e581b280ce3ad70a56f7	logs/125-targets-budgets.txt
+126	targets	advance/prices/triples/decode.py	0	0	5.3	ca040c570f552c5e1762783075011001190e9ae9ae355a06d77c3e05c410d862	logs/126-targets-decode.txt
+127	targets	advance/prescribe/tests-cross/check.py	0	0	27.47	a59a9442833b686d3689030fbcca2df78e0ae81794fd6ddc750e5ffea9c97cc8	logs/127-targets-check.txt
+128	geometry	advance/rank/audit/seams.py	0	0	0.06	c2208a403570a8fc634e70a5fd94bf4f64953f3efa9148392501a5df382fab75	logs/128-geometry-seams.txt
+129	geometry	advance/rank/audit/exclude.py	0	0	28.51	1d53b28b43308fbb6961b1fab243dfdbaad4b3e24763533330a3da5f978310a5	logs/129-geometry-exclude.txt
+130	geometry	advance/rank/verify.py --full	0	1	61.94	28d042e81f15ef8578d4d415c0d9eb06e4d687bb39c78cc9a401006053979b53	logs/130-geometry-verify.txt
+131	geometry	advance/reconstruction/bridges.py	0	0	1.31	5b2a3a58cabba915fa1c1941a7fbee0626d791b2b1b69ead4df8852d175bc659	logs/131-geometry-bridges.txt
+132	geometry	advance/reconstruction/pack.py	0	0	1.05	088004462b970197bd496bec9b53b22368a73462ddf72c085552cc684fac7f4b	logs/132-geometry-pack.txt
+133	geometry	advance/reconstruction/decks.py	0	0	6.86	6db36d9c27c45ad0a8b77d66ba74e06e8f325926cc589ece5a7382dfcc7217b8	logs/133-geometry-decks.txt
+134	geometry	advance/reconstruction/sparsecheck.py	0	0	8.64	79088c6e733335882320848bc955a0280ab8c7296ed19b5cf4ddca57c065fb82	logs/134-geometry-sparsecheck.txt
+135	geometry	advance/area/check.py	0	0	0.47	28182391cc0062b103075591036510476f5495a6c493ba670ec3d85462baa546	logs/135-geometry-check.txt
+136	geometry	advance/area/growth.py	0	0	2.67	ca759c443d200d66c1ef442fe24ad311ace5c8f2de02190ec074f18bd1b19284	logs/136-geometry-growth.txt
+137	geometry	advance/five-other/ports.py	0	0	0.88	56ea78dcc07dd8f67fd915d20b74fed4c98387c679eb3e61b9029354e56def3a	logs/137-geometry-ports.txt
+138	geometry	advance/five-other/narrow/verify.py	0	0	0.19	45881b26df20ec78515c3b00db3d359fd8d592c685c6a4cff8a2cf829db834b0	logs/138-geometry-verify.txt
+139	geometry	advance/five-other/narrow/white.py	0	0	0.06	b3a958eacc17a05423440476af216aa0d1a1d9891ad10aa66efcf4aba49ae0dc	logs/139-geometry-white.txt
+140	geometry	advance/five-other/narrow/mixed.py	0	0	0.27	0ba6a170294d43e0672c45f6e6726f28c6e5d364dea80cbb74b595e96e66f4aa	logs/140-geometry-mixed.txt
+141	geometry	advance/five-other/narrow/whole.py	0	0	0.38	e66ab43851bc1ce63bc115b6bea21d3b6fbe535c4f43e6d4b405cec9c887b85e	logs/141-geometry-whole.txt
+142	geometry	advance/five-other/narrow/cycles/crossing.py	0	0	0.03	4a1f5d61cba34cf12a50c457c6cd912b6400645e5a2fffdf5f6d5bd025caf1a6	logs/142-geometry-crossing.txt
+143	geometry	advance/five-other/narrow/cycles/between.py	0	0	0.47	4f5f6d588af4368de983a2a6988933d4742a0bc8c5424570fcc02adaca62f476	logs/143-geometry-between.txt
+144	geometry	advance/five-other/narrow/cycles/family.py	0	0	1.19	8c359484bb5e397130fb2923a6e0e6c4d57967534a3287e1cb04fdcd1e150210	logs/144-geometry-family.txt
+145	geometry	advance/five-other/narrow/cycles/catalog.py	0	0	22.34	4cff798646b189fe8e2e38fce557e112e22d1567479f39ba44b2ce1ae6a8fe71	logs/145-geometry-catalog.txt
+146	geometry	advance/five-other/narrow/cycles/seven.py	0	0	1.51	437a8eef36f0a120cbf32ac4163f9327eb408428eb5a1e9c7b349eb4a6324350	logs/146-geometry-seven.txt
+147	geometry	advance/five-other/narrow/cycles/ten.py	0	0	0.58	ed3e6d02de480311dd7050323ff1fd6c85dc498988d87f4f81d3f904daae66df	logs/147-geometry-ten.txt
+148	geometry	advance/link/law.py	0	0	0.17	505950b136be840c12831cb5de55b9e6dd923ca2429e3f4eebc668c31cfc8a31	logs/148-geometry-law.txt
+149	geometry	advance/clock/verify.py	0	0	0.25	9cf22d2b69565b2fd46ed86d8030b36c5005800b00c5015d9531fa66643618ba	logs/149-geometry-verify.txt
+150	geometry	advance/clock/audit/replay.py	0	0	0.22	9dbb0708b7637842f84cdfa81c8155b621f0daea00a1d9837861dbbf8d777331	logs/150-geometry-replay.txt
+151	geometry	advance/clock/rectangle/critical_audit.py	0	0	0.2	8edb955d99cff596b18d7aa1912d3eada5b210c9fcb489d5dbc9c34fa8d9c18f	logs/151-geometry-critical_audit.txt
+152	geometry	advance/clock/rectangle/row_check.py	0	0	0.22	a2105a66feccf80106318e06c453710e434560eed08de210b22a33e7ba41978e	logs/152-geometry-row_check.txt
+153	geometry	advance/clock/rectangle/row_cross_check.py	0	0	0.44	0d7fba1f2be23985b08a8cd7f85a59202bd59b52c03160538c4f0447a2cbdd19	logs/153-geometry-row_cross_check.txt
+154	geometry	advance/clock/rectangle/field_check.py	0	0	2.22	e984989e326aa09a159122ace5b4f506c30e69384d95870f5ec955d3b1eb9292	logs/154-geometry-field_check.txt
+155	formal_inputs	advance/lean-exclusion/spotcheck.py	0	0	1.31	9166fa5206bd65223ba2d7eeda0c8925d92482e1fab0f46576652d4cfff90945	logs/155-formal_inputs-spotcheck.txt
+156	formal_inputs	advance/lean-exclusion/snapshots.py	0	0	0.08	83248e393bc5efd41ba95ba3f64822e5ec8c5ef5641da9fdcdc124afcf679558	logs/156-formal_inputs-snapshots.txt
+157	formal_inputs	advance/lean-exclusion/cost_spotcheck.py	0	0	7.23	bef85a3450720905f02f6b7909e6c804346af6ea5ef8a0fe78af87ad6817942d	logs/157-formal_inputs-cost_spotcheck.txt
+158	formal_inputs	advance/lean-radius/spotcheck.py --long --offers	0	0	35.39	0305b2bb1f2e4fce08d879f97365fc81ec51841c0d7f29cc412e5968879899ce	logs/158-formal_inputs-spotcheck.txt
+159	formal_inputs	advance/lean-nine/check.py --list	0	1	0.08	a83f7d087a79625c73064230975852a3727f93711e3eb548f26cde8d3e888407	logs/159-formal_inputs-check.txt
+160	records	advance/lean-exclusion/verify_record.py	0	0	0.64	4922334742ef0a8af9cebb4bcd87bf6fc5ad7446ac62195fefd4767b7b9b903e	logs/160-records-verify_record.txt
+161	records	advance/lean-exclusion/cost_verify.py	0	0	0.55	5078eae6e46ce45bea13bde3ad749aef194053ce3ea5818be66ff47bc0b8c35b	logs/161-records-cost_verify.txt
+162	records	advance/lean-exclusion/observer_verify.py	0	0	0.19	764f61824e86721cfc904e0e74d092157fd2bcd3b7385c18fd424d67503d977a	logs/162-records-observer_verify.txt
+163	records	advance/lean-radius/verify.py	0	0	7.56	aeb99aa4079dded8ee79451d81d41502515174c3dccfac6f9ac8fb42ab950b61	logs/163-records-verify.txt
+164	boards	advance/link/turncheck.py --replay @replay	0	0	10.0	782646c15f05048fe3d3ba5dadf21bf4758c5424bf9b4fdfa5d1b342eb5a1274	logs/164-boards-turncheck.txt
+165	boards	advance/link/mixed.py --replay @replay	0	0	49.44	0eebe77299775416324a4236615449cd3fd9dacdfb01e2627803d8d6766a5c35	logs/165-boards-mixed.txt
+166	boards	advance/link/attach.py --replay @replay	0	0	22.69	aba1b3cc6d0de6e95533be5bb0f2c02b9892c3eb907356437978fea8421e7161	logs/166-boards-attach.txt
+167	boards	advance/link/price.py --replay @replay	0	0	4.48	a9d2d56c94b198a39b90bf96b6dcf5c72f1572843c4b3eea97932812f4d6e196	logs/167-boards-price.txt
+168	boards	advance/link/compact_counts.py --replay @replay	0	0	15.84	20f4a047d89ea2f63dc887d4c48f8a9cf873644f99d16da13aadc1dcb4facfe3	logs/168-boards-compact_counts.txt
+169	boards	advance/link/residues.py --replay @replay	0	0	13.3	9f8d987dfa7024f3ba3e3aa408b612ceab6e3dc160a2edc714b82e62b2ea7b0e	logs/169-boards-residues.txt
+170	boards	advance/link/slots.py --replay @replay	0	0	2.44	b30fabc43232a90de7aa3618d1ba67ac777dd3f62a335b2fce0bc78c9dc16e4d	logs/170-boards-slots.txt
+171	boards	advance/link/verify.py --direct --replay @replay	0	0	59.17	c06e714a746543a7da81f328f129559fc6f5014d3902e138ed2b3754a465d904	logs/171-boards-verify.txt
+172	html	advance/explorer/verify.py	0	0	31.95	916760fe8660dff4c4f20fb3d019aad05ba3e3b4172a497e565322384cef6841	logs/172-html-verify.txt
+173	html	advance/rank/lab/verify.py	0	0	22.97	8304e0645e9cb4c03839b406ac9234523d507b284cc37f180b33bc2b060a1d73	logs/173-html-verify.txt

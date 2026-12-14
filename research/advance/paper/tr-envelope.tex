@@ -1,0 +1,106 @@
+\newpage
+\sect{Sharp inequalities between counts}\label{affine}
+The budget surface yields a direct inequality on individual configurations.
+It separates two limits which have different extremizers.
+
+\begin{thm}[Optimal coefficients]\label{bound}
+Put $\nu_r=d_r(V)$ for $r\ge1$. This is the least real slope for which
+$N_r\le\nu_r N_5+\Gamma_r$ holds with finite intercept at fixed $r$.
+The least such intercept is zero through length five. For lengths 6 through
+17 its successive values are
+\[
+  33,\ 74,\ 173,\ 221,\ 258,\ 289,\ 325,\ 356,\ 381,\ 406,\ 433,\ 452.
+\]
+Put $C=(\hx{CEEB},-5,0)$ and $c_r=N_r(C)-3\nu_r$. For $r\ge18$ it is
+\[
+ \Gamma_r=\max\{c_r,3r-21103,4r-36649,5r-106005,6r-294390\}.
+\]
+Here $c_r=982$ from length 100. Simultaneously, on all square placements,
+\[
+ \boxed{\quad N_r\le \nu_r N_5+6r+559\le116N_5+6r+559.\quad}                \tag{10}
+\]
+Equality in the first bound occurs precisely at $C$ for $41\le r\le46$.
+Both inequalities are then equalities. Each coefficient of the last bound
+is least possible with the other two fixed.
+\end{thm}
+\begin{proof}
+The ray $X_B$ forces the slope at fixed $r\ge6$, by (7) for large $B$.
+For $r\le5$ use $N_5(X_B)=B$ and the complete four-letter language.
+For $6\le r\le104$ subtract $\nu_r f$ on the retained records. This suffices
+since reducing cost only increases the difference and every recorded value
+is attained. For the increasing rays, (7) gives $C_r<0$
+throughout this range. The finite check in \texttt{global/support.py} gives the
+values through 17 and $c_r$ for the remaining lengths through 104.
+
+In (9) omit the subtracted terms. The largest $a-116f$ in groups $p=0,\ldots,6$
+is respectively
+\[
+ 982,\ -12580,\ -14672,\ -21103,\ -36649,\ -106005,\ -294390 .
+\]
+The lines of slope one and two, and the positive-family bound $r-14489$,
+lie below the envelope of slopes zero and three. Check at their intersection
+$r=(982+21103)/3$. The constant is attained by $C$ for $r\ge100$.
+The four remaining lines are attained from 105 by ordinary roots of respective
+costs $333,522,1419,3823$ after sufficiently many insertions.
+
+The largest $\Gamma_r-6r$ through 104 is 559 precisely for $41\le r\le46$.
+From 100 onwards it is at most 382. For these six equality lengths the
+retained competitors of cost at least four lose by at least 156 after
+subtracting $116f$. A discarded tie at higher cost loses strictly.
+The separate low-cost check below gives uniqueness. Finally $X_B$ at
+$r=25$ forces 116, the plateaux of $Y_n$ force 6 as $r$ grows, and
+$C$ forces 559.
+\end{proof}
+
+\newpage
+\sect{Two placements test every affine inequality}\label{allslopes}
+A finite test extends (10) to arbitrary real coefficients. The complete
+list uses only the configurations $Z=(\hx{1955},-7,-7)$ and
+$C=(\hx{CEEB},-5,0)$, of costs zero and three.
+
+\begin{thm}\label{planes}
+For real $\alpha,\beta,\gamma$, the inequality $N_r\le\alpha N_5+\beta r+\gamma$
+holds at every positive length on every square placement exactly when
+$\alpha\ge116$, $\beta\ge6$, and $w-\alpha f-\beta r\le\gamma$ at each of the
+following 21 triples $(f,r,w)$. No test can be omitted.
+\end{thm}
+\tab{lrrrrrrrrrrr}{
+$Z$, $f=0$ &1&16&17&18&21&22&23&24&25&28&29\\
+$w=N_r(Z)$&0&388&413&437&503&524&541&556&569&602&609\\\midrule
+$C$, $f=3$ &23&24&25&26&28&29&31&32&34&41&\\
+$w=N_r(C)$ &933&956&978&999&1035&1047&1069&1079&1097&1153&}
+
+\begin{proof}
+The two limiting rays in Theorem~\ref{bound} force the slope conditions
+even if the intercept may vary freely. At $r\ge100$ every point with
+$f\ge3$ loses to the observed point $(3,41,1153)$ by the 382 bound, first
+at $(\alpha,\beta)=(116,6)$ and then throughout the slope quadrant.
+The smaller costs saturate by 100. At $6\le r\le99$ the retained curves
+with $f\ge4$ lose to a cost of at most three at $\alpha=116$ and hence at
+every greater slope. The discarded curves are covered at no larger cost.
+At $r\le5$ the cost-zero first test suffices.
+
+It remains to compare $M_r(f)-\alpha f-\beta r$ for $0\le f\le3$ and
+$1\le r\le100$. Using a budget here is valid because $\alpha\ge0$ and
+the set includes the actual cost of any placement attaining that maximum.
+To test whether $(f,r,w)$ can beat every listed point, intersect
+\[
+ (g-f)\alpha+(s-r)\beta>v-w
+\]
+over the listed $(g,s,v)$ with $\alpha>116$ and $\beta>6$.
+A strict win on the boundary would persist inside. Pair each lower bound
+on $\alpha$ with each upper bound to obtain just an interval test for
+$\beta$. Exact rational comparison gives an empty interval for each
+unlisted triple. For each listed triple the interval against the others is
+nonempty. This proves both directions and irredundancy.
+\end{proof}
+
+\sub{A small independent search}
+The fourth occurrence of \key\ on blank input ends at time 322, numbered
+from zero. A placement of cost at most three must meet the head by then.
+Taking the first 323 read sites minus possible cell offsets gives just
+195 anchors. The independent search in \texttt{lowcost/} stops a simulation
+on the fourth occurrence and checks a permanent suffix on every survivor.
+The four fibre sizes are $409,3196,20084,41465$. Their largest onsets are
+$678,717,911,1330$. The check gives the asserted unique equality case in
+(10). The first test at $r=1$ is shared by all 409 cost-zero placements.

@@ -1,0 +1,24 @@
+\section{Reproducibility and scope}\label{tu:audit}
+
+The folder \code{advance/link} contains the literal words, an initial-site generator and an integer implementation of the complete count. The return construction uses the compact mask certificate in \code{advance/five-other/narrow/cycles}. The full scripts and recorded outputs are included in the companion files.
+
+\begin{itemize}
+\item \code{turncheck.py} checks the five local turns, the entry and exit, the two choices of corner, the match extensions and the arithmetic. The masks and return word are checked in \code{compact.py} and the adjacent scripts in the cycles folder.
+\item \code{fast.py 12 148 9 5 6 10 45} evaluates the second row of Table~\ref{tu:test}, with one additional width. The algorithm sums the truncated progressions instead of expanding the orbit.
+\item Compile \code{replay.cpp} with a C++17 compiler and supply the executable path to \code{turncheck.py --replay}. The recorded run in \code{turncheck.txt} includes 125 placements and 218,884,733 steps of independent Cartesian replay as counted by the driver. The checks compare all widths through 45 and the multiset of finite long matches. Instances serve to check the implementation. The geometric separation and finite local tests above justify arbitrary indices.
+\end{itemize}
+
+This is a research manuscript prepared with substantial assistance from OpenAI Codex in the derivations, software, tests and writing. No external peer review or comprehensive priority claim is implied.
+
+\appendix
+\section{Literal words}\label{tu:words}
+Read each row across line breaks. The source is \code{link/fittings.txt}. The inlet is $L$, the final auxiliary crossing is $X$ and the other five words are the local turns.
+\input{turns-words}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{sq} \emph{A five-bit test for unbounded defects in translated patches of Langton's ant}. Companion research manuscript, \code{translation.tex}, 14 December 2026.
+\bibitem{ke} H. Ke. \emph{Every One-Black-Cell Langton Ant Reaches the Period-104 Highway}. Version 0.2.2, 2026. \href{https://doi.org/10.5281/zenodo.23844645}{Zenodo 23844645}.
+\bibitem{local} H. Ke. \emph{Local Factor Rigidity and Mass--Defect Bounds for Langton's Ant}. Version 0.1.2, 2026. \href{https://doi.org/10.5281/zenodo.23844669}{Zenodo 23844669}.
+\bibitem{targets} H. Ke. \emph{Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant}. Version 0.2.1, 2026. \href{https://doi.org/10.5281/zenodo.23844674}{Zenodo 23844674}.
+\bibitem{wave} imfinn. \href{\imurl/positive_speed/WAVE.md}{A long detour from three black cells}. GitHub, \code{langton-two-black}, commit \code{55d4e6d}, consulted 13 December 2026.
+\end{thebibliography}

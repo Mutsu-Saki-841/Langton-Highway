@@ -1,0 +1,92 @@
+\section{An expanding spiral with independent changes}\label{sp:geometry}
+
+\lead{Two finite words}
+Concatenate the lines of each word.
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+$J$&\texttt{101100001101100001100001101000010111100001001000011110100}\\
+&\texttt{001000011110100001011001111001101000011110100001000011110}\\
+&\texttt{1000010110010010110110}\\[2pt]
+$C$&\texttt{101100001101101011000011010000101100111100110000110010110}\\
+&\texttt{011110011000011001011011010110000110100001011110000100100}\\
+&\texttt{001111010000100001111010000101100111100110000110010110110}
+\end{tabular}
+\end{center}
+Use $(u,v)=(y-x,-x-y)$ at a north-facing start. At the next turn rotate the coordinate frame with the ant. The positive $v$ direction is a left rotation of the positive $u$ direction. Table~\ref{sp:local} gives the local facts. A \emph{slot} holds either $W$ or $J$, with the same displacement and final heading. A mark means the choice of $J$.
+
+\begin{table}[htbp]\centering\small
+\caption{Local data in a frame starting north. Boxes include read sites. The first row gives the initial cost of starting on $W$. The other rows give extra cost between two long $W$ runs.}\label{sp:local}
+\begin{tabular}{@{}cccccrr@{}}
+\toprule
+Word&Length&Displacement&End heading&Box&Cost&$(N_6,N_7,N_9)$\\
+\midrule
+$W$&104&$(4,0)$&N&$[0,10]\times[-3,7]$&13&$(0,0,0)$\\
+$J$&136&$(4,0)$&N&$[0,10]\times[-3,11]$&1&$(0,4,11)$\\
+$C$&171&$(11,5)$&W&$[0,17]\times[-5,11]$&31&$(0,0,2)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $a$ arms indexed from 0, take lengths $n_i\ge20$ in slots with
+\begin{equation}\label{sp:sep}
+ n_{i+1}\ge n_i+32.
+\end{equation}
+Write the slots of an arm in order followed by $C$. Leave at least eight ordinary slots on both ends of each arm and between successive marks. Finish with $W^\infty$ in the resulting heading. Write $N=\sum_i n_i$ and let $t$ count marks.
+
+\begin{lem}\label{sp:real}
+The word is realized by a finite seed, and
+\begin{align}
+ m&=13+31a+t,\label{sp:mass}\\
+ e&=104N+171a+32t-88,\qquad\text{entry phase }16.\label{sp:time}
+\end{align}
+The initial radius is $O(n_{a-1})$. With no marks on the last six arms, the convex hull is independent of all the marks. At fixed arm lengths, different choices of mark positions give different least seeds.
+\end{lem}
+
+\begin{proof}
+\emph{Local check.} The finite checks in this proof use the bits above. Here is a procedure giving every entry of Table~\ref{sp:local}. Start with empty lists at the sites, append the bit to the list at the current position, rotate $(p,q)$ to $(q,-p)$ on 0 and to $(-q,p)$ on 1, then add the new direction to the position. Retain the list of positions just before reading. For the word alone take the ranges of $u,v$, the terminal position and direction. In the test $W^8 B W^8$, with $B=W,J,C$, each list is alternating. Count lists beginning with 1. There are respectively $13,14,44$. For $J$ the only extra first-black site is $(7,7)$ relative to its beginning. For $C$ the 31 extra sites have $u\in[4,17]$, $v\in[-4,7]$ and include $(11,3)$. Counts of bad factors in $WBW$ give the last column. The first-black sites of $W^8$ are already present in the first four copies.
+
+The $u$ range shows that straight copies three or more slots apart have disjoint reads. The test thus covers arbitrary straight lengths, including an infinite continuation. In the incoming frame at $C$, following ordinary slots have $u\in[4,14]$ and $v$ increasing by four per slot from a starting level of 5. They can interact only with the last few incoming slots and $C$. Even a subsequent $J$ has $u\ge0$. The four ordinary slots on either side suffice for the turn interaction. The eight-slot separations keep the neighborhoods of different marks and turns independent.
+
+\emph{Nonlocal check.} Put $l_i=4n_i+11$. Each arm has displacement $(l_i,5)$ in its frame, lies in
+\[
+ [0,l_i+6]\times[-5,11]
+\]
+and rotates the frame to the left. For any fixed arm $i$ let $x_r,y_r$ be the origin of the arm $r$ places later, expressed in the current frame. With $\Delta=128$ the following inequalities suffice:
+\[
+\begin{array}{@{}crr@{}}
+ r&x_r&y_r\\ \midrule
+ 4j&\le-2j\Delta&\le-2j\Delta\\
+ 4j+1&\ge l_i+2j\Delta&\le 5-2j\Delta\\
+ 4j+2&\ge l_i+2j\Delta-5&\ge l_{i+1}+5+2j\Delta\\
+ 4j+3&\le-2(j+1)\Delta-5&\ge l_{i+1}+2j\Delta .
+\end{array}
+\]
+For the first row sum groups of four displacements to obtain the differences $l_s-l_{s+2}$ and $l_{s+1}-l_{s+3}$. The next rows follow by grouping the same differences after one or two initial terms. For $r\ge2$ the enclosing boxes are disjoint. The same separation holds for the final infinite straight arm, by using its narrow coordinate alone.
+
+We may therefore put all the required initial ones together without further conditions. The new mark sites are distinct and absent from the unmarked seed. Equation~\eqref{sp:mass} follows. Every turn has a suffix of length 88 agreeing with $W[16:]$, immediately preceded by a bit different from $W[15]$. Phase uniqueness gives~\eqref{sp:time} at the last turn. This also explains why an earlier suffix cannot give a different entry phase.
+
+\emph{Geometry of the support.} All partial sums of alternating lengths in one coordinate have absolute value at most the largest length, up to a constant from the increments of 5. This bounds the radius. For a changed arm $i$ with six later arms, take a fixed black site at each of the four turns whose endpoints are the origins at distances $4,5,6,7$. For the last origin a terminal endpoint is enough. These sites are within four units per coordinate of the respective origins, by $(11,3)$ above. The table places them strictly beyond the four corners of arm $i$'s box, one site in each exterior quadrant. Their convex hull contains the box, as is seen by maximizing a linear functional with each possible pair of signs. This proves the assertion about the convex hull.
+\end{proof}
+
+\lead{Matching lengths}
+For every $r\le44$, let $\nu_r(B)$ be the count of bad $r$-windows wholly in $WBW$. The separation gives
+\[
+ N_r=a\nu_r(C)+t\nu_r(J).
+\]
+For $r\ge45$, each ordinary run consisting of $b$ copies of $W$ has a matching length
+\begin{equation}\label{sp:length}
+ s=104b+\alpha+\beta,\quad
+ \alpha=\begin{cases}0&\text{start},\\88&\text{after }C,\\11&\text{after }J,\end{cases}\qquad
+ \beta=\begin{cases}14&\text{before }C,\\89&\text{before }J.\end{cases}
+\end{equation}
+These are the finite matches. To check completeness, list the starts of all standard length-45 factors of $W^8 B W^8$. With $B=C,J$ the runs of such starts, written as half-open intervals, are
+\[
+ [0,832+\beta-44),\qquad
+ [832+|B|-\alpha,\,1664+|B|-44).
+\]
+Here the two extensions are those next to $B$. Consecutive good starts have consistent phases by uniqueness at length 20. Thus
+\begin{equation}\label{sp:formula}
+ N_r=e-\sum_s(s+1-r)_+ \qquad (r\ge45),
+\end{equation}
+where the positive part is $\max(0,\cdot)$. Only the runs before the final entry contribute. The marked spiral therefore turns agreement of the full profile into an elementary condition on gap lengths.
+

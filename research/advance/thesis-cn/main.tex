@@ -1,0 +1,116 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,oneside,openany,fontset=windows]{ctexbook}
+\usepackage[top=29mm,bottom=27mm,left=30mm,right=25mm,headheight=17pt,headsep=8mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,caption,hyperref}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.94]
+\newcommand{\CNtitle}{有限图形平移下兰顿蚂蚁的缺陷分类与极值}
+\newcommand{\ENtitle}{Classification and Extrema of Defects under Translations of Finite Patches in Langton's Ant}
+\input{metadata}
+\newcommand{\chapterlink}[1]{\hyperref[#1]{第~\ref*{#1}~章}}
+\newcommand{\quicklink}[2]{\hyperref[#1]{\textcolor{teal!80!black}{#2}}\hfill\hyperref[#1]{\textcolor{teal!80!black}{第~\pageref*{#1}~页}}}
+\hypersetup{unicode=true,hidelinks,bookmarksnumbered=true,pdftitle={\CNtitle},pdfsubject={离散动力系统与计算机辅助证明}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\ctexset{chapter={format=\centering\heiti\zihao{3},beforeskip=2pt,afterskip=21pt,fixskip=true},
+ section={format=\raggedright\heiti\zihao{4},beforeskip=15pt,afterskip=8pt},
+ subsection={format=\raggedright\heiti\zihao{-4},beforeskip=12pt,afterskip=4pt},
+ contentsname={目\quad 录},bibname={参考文献}}
+\linespread{1.42}\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.1}\renewcommand{\floatpagefraction}{.75}
+\renewcommand{\arraystretch}{1.04}
+\captionsetup{font=small,labelsep=quad,skip=6pt}
+\captionsetup[table]{position=above}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\newtheoremstyle{cn}{8pt}{6pt}{\normalfont}{}{\heiti}{}{1em}{}
+\theoremstyle{cn}
+\newtheorem{thm}{定理}[chapter]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{definition}[thm]{定义}
+\renewcommand{\proofname}{\normalfont\heiti 证明}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\key}{\texttt{01010}}
+\newcommand{\hx}[1]{\texttt{0x#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fronttitle}[1]{\chapter*{#1}\markboth{#1}{#1}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\running}{\fancyhf{}\fancyhead[L]{\zihao{-5}有限图形平移下兰顿蚂蚁的缺陷分类与极值}
+\fancyhead[R]{\zihao{-5}\nouppercase{\leftmark}}\fancyfoot[C]{\zihao{5}\thepage}
+\renewcommand{\headrulewidth}{.45pt}}
+\fancypagestyle{plain}{\running}
+\pagestyle{fancy}\running
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\begin{document}
+\frontmatter
+\pagenumbering{gobble}
+\input{cover}
+\clearpage\pagenumbering{Roman}
+\input{abstract}
+\input{reading}
+\clearpage
+{\linespread{1.242}\selectfont\tableofcontents}
+\input{notation}
+\mainmatter
+\part{固定图形的平移与极值}\label{v:translation}
+\input{intro}
+\input{model}
+\input{proof}
+\input{families}
+\input{extrema}
+\input{budget}
+\input{joint}
+\input{random}
+\part{局部合法性与缺陷谱}\label{v:local}
+\input{local}
+\input{sharp}
+\input{ratio}
+\input{balance}
+\input{language}
+\input{delay}
+\input{normal}
+\input{profiles}
+\input{nine-profiles}
+\input{nine-words}
+\input{nine-resources}
+\part{实现指定目标的最少黑格数}\label{v:target}
+\input{few}
+\input{prices}
+\input{cascade}
+\input{diagonal}
+\input{prescribe}
+\input{tests}
+\input{scale}
+\part{轨迹重构与空间运动}\label{v:geometry}
+\input{rank}
+\input{reconstruct}
+\input{sparse}
+\input{area}
+\input{front}
+\input{front-count}
+\input{turns}
+\input{link}
+\input{wakes}
+\input{escape}
+\part{证明审计与结论}\label{v:audit}
+\input{verification}
+\input{audit-new}
+\input{conclusion}
+\input{references}
+\appendix
+\input{appendices}
+\input{reproduce}
+\backmatter
+\input{credits}
+\end{document}

@@ -1,0 +1,36 @@
+\section{Computational record and scope}\label{a:audit}
+The input tables give finite proof obligations. The inverse code uses only the Python standard library. Rebuilding the tables also needs a C++17 compiler. Run the commands in \code{prescribe/README.md} in the supplied directory tree. The physical checks use $O(E)$ memory for one replay. A query with much larger $n$ can use the compressed witness without expanding the trajectory.
+
+\lead{A quick check}
+From \code{prescribe/} the following two calls illustrate the different guarantees.
+\begin{quote}\small\ttfamily
+python -B total.py 297 381637 --uniform --replay\\
+python -B total.py 297 381637 --certificate
+\end{quote}
+The first asks for the minimum and verifies a three-site seed. The second requests the geometric bounds alone. Each answer reports the actual entry, phase and coordinates. The field \code{minimum_proved} distinguishes a known minimum from an upper witness. The options \code{--uniform} and \code{--replay} concern different parts of the answer. Replaying a single seed can never certify minimality.
+
+\lead{Lower bounds}
+The lists of physical charts and the entry spectrum are checked in \code{pair/} and \code{spectrum/}. Their projections to the present problem are described in \code{prescribe/pairs/README.md}. For short widths and small totals follow \code{prices/README.md} and \code{prices/tiny/TINY.md}. The program \code{prescribe/tests.py} and the comparison in \code{prescribe/tests-cross/} address the universal budget of two. An additional direct check in \code{prescribe/pairs/last_check.py} verifies an early constant interval for every one of the 3,354 totals.
+
+\lead{Positive witnesses}
+In \code{prescribe/}, the programs \code{finite.py}, \code{grid.cpp} and \code{ribbons.py} verify the covering grid and the four-site construction. The directory \code{cross/} gives a second verification. For the larger reduction in Section~\ref{a:main} use \code{wave-cross/}, \code{cascade-cross/} and \code{triple/}. In particular, \code{triple/positive.cpp} checks each finite seed and the claimed rows, \code{triple/fronts.py} builds the short projections and \code{triple/three_case.py} verifies the reduction to 297 progressions. This requires only their selected geometric records, irrespective of the methods that found them.
+
+\lead{Final refinements}
+The single-return replay is \code{triple/compact.py}. See the instructions in the \code{alt/}, \code{late/} and \code{west/} subdirectories of \code{cascade-cross/} for the other passage checks. Run \code{triple/supplements.py} to compute~\eqref{a:density} by rational arithmetic and check the first unresolved pair. The program \code{smoke.py} tests the public interface. For the separate two-board result, run \code{two_seeds.py --verify}.
+
+\newpage
+\lead{Scope}
+A solution minimizing the number of black cells need not minimize entry time or radius. The geometric estimates apply to the designated construction. Our residual set is an upper estimate of where three cells might fail. It is possible that every member still admits a three-site solution. With finite seeds, a finite number of failures at width nine or higher forces eventual standard periodicity~\cite{local}. The short-width exclusions in~\cite{price} also allow arbitrary continuations. Consequently the minima here would be the same if we omitted the finite-entry condition.
+
+\lead{Preparation}
+OpenAI Codex contributed extensively to the mathematical development, code, checks, figures and text. This is a research manuscript for independent verification. The complete computation has not been formalized in a proof assistant.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{ke} H. Ke. \href{https://doi.org/10.5281/zenodo.23844674}{Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant}. Version 0.2.1, 2026. See also \href{\keurl/defect_synthesis/paper/main.tex}{the source at revision b3429c2}.
+\bibitem{two} imfinn. \href{\imurl/paper/TWO_BLACK_CELLS_REVISED.md}{Every Langton's ant start with at most two black cells reaches a translating period-104 highway}. Revision 5, 5 October 2026.
+\bibitem{wave} imfinn. \href{\imurl/positive_speed/WAVE.md}{A long detour from three black cells}. See also \href{\imurl/positive_speed/Langton/WaveCut.lean}{the wave cut formalization}, revision 55d4e6d.
+\bibitem{few} Companion manuscript. \emph{How many black cells are needed? Defect maxima and highway entry for Langton's ant}. This collection, \code{few.pdf}.
+\bibitem{price} Companion manuscript. \emph{One defect can cost thirteen cells. Exact defect totals for Langton's ant}. This collection, \code{prices.pdf}.
+\bibitem{diag} Companion manuscript on the width at which exact defect cost agrees with entry cost. This collection, \code{diagonal.pdf}.
+\bibitem{local} Companion manuscript on local rigidity for finite seeds. This collection, \code{local.pdf}.
+\end{thebibliography}

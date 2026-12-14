@@ -1,0 +1,9 @@
+No local return 421 maximum finite first return 120
+Simple path positions by generator count [(0, 30390), (1, 54604), (2, 7696)]
+Vertex costs [(-1, 243), (0, 245), (1, 437)]
+Optimal masses for 0..17 (11, 14, 14, 14, 14, 13, 14, 15, 14, 13, 12, 11, 12, 13, 12, 13, 13, 13)
+Optimal masses for 18..41 (repeat with +2) (12, 12, 11, 12, 13, 12, 13, 13, 14, 14, 14, 13, 14, 15, 14, 13, 12, 11, 12, 13, 12, 13, 13, 14)
+Stream count numerator over 1-z^2 [(11, 5), (12, 16), (13, 23), (14, 28), (15, 14), (16, 2), (17, 3), (18, 10), (19, 6), (20, 4), (21, 1), (22, 6), (23, 6), (24, 7), (25, 11), (26, 6), (27, 4), (28, 3), (29, 1)]
+Streams up to mass m, m=11..31 [5, 21, 49, 93, 135, 181, 226, 282, 333, 393, 445, 511, 569, 642, 711, 790, 863, 945, 1019, 1101, 1175]
+925-state recurrence repeats from e=138; total polynomial from 47; minimum from 18
+PASS. Unique latest 9-legal seed at every mass m>=11.

@@ -1,0 +1,56 @@
+\section{Linear window lengths and the sharp threshold}\label{sec:stairs}
+
+\subsection{The staircase of polynomial orders}
+
+Let $k=n/c+O(1)$ and $j=\lceil c\rceil-2$. The two ends of length $k-1$ of the pre-entry word are fixed. The intervening part, if any, can be covered by $j$ pieces of length at most $k$ and $O(1)$ extra bits, since $(j+2)k\ge n-O(1)$. Fix the cut positions just from $n,k$. Each of the $j$ pieces has at most $n$ choices, by its known multiplicity vector. The remaining bounded number of bits costs a constant factor. This proves $O(n^j)$.
+
+For $j=0$ the lower estimate is immediate. Otherwise take $m=j+1<c$ in the tag construction above, and use $m-1$ distinct fixed tags of constant length, beginning and ending with $V$. There is a positive linear number of spare pairs because $m<c$. The choices of gap lengths alone are of order $n^{m-1}$. This proves the second part of Theorem~\ref{t:all}. In particular, when $c$ is an integer the exponent is $c-2$.
+
+\subsection{Two distinct readings at half the length}
+
+The universal uniqueness assertion when $n\le2k-1$ can be seen directly~\cite{kab}. The prefix and suffix of length $k-1$ are known, as explained after Theorem~\ref{t:all}. At most one other letter is needed, and its value follows from the total number of ones. We now prove sharpness with the geometric and dynamical data fixed.
+
+For $n\ge8$ put $k=\lfloor n/2\rfloor$. Let $A_a$ be the alternating word of length $a$ ending in zero, and $B_b$ the alternating word of length $b$ starting in zero. Here the letter $B$ denotes a word, not the earlier bridge count. Consider the two prefixes
+\begin{equation}\label{eq:two}
+ u=A_a B_b,\qquad a\in\{k-1,k+1\},\qquad b=n-a .
+\end{equation}
+They differ in the position of their unique pair \texttt{00}. Both arms have length at least $k-1$. Every factor of length $j\le k$ that straddles the double zero has exactly the same local context in both prefixes. For the factors lying in a single arm, lengthening one arm by two and shortening the other by two transfers one internal word of each alternating phase. The calculation still holds when a short arm has length $j-1$. Hence $\mathcal D_k$ is identical.
+
+\fig{stairs}{Two normalized seeds and their readings for $n=48$, with the corner at $a=23$ or $25$. The two 24-abelian data sets agree, as do all $N_j$, the terminal phase, mass and radius. The highlighted bits show the only difference in the pre-entry word.}{f:stairs}
+
+Write $\alpha=a\bmod2$, $\beta=b\bmod2$. Start facing north if $\alpha=1$ and east otherwise. Rotate the final construction to the north-facing convention. At the end of the first arm the heading is east and $(F,D)=(a,\alpha)$. At the end of the second we have
+\[
+ (F,D)=(a-\beta,b+\alpha),
+\]
+with heading east if $\beta=0$, south otherwise. The first arm increases $F$ at each step, with $D$ between $-1$ and 1. The second increases $D$ at each step, with $F$ between $a-1$ and $a$. The first site of the second arm is fresh because it is at level $a$. Its next site is also fresh. For $\alpha=0$, the preceding arm had $D\le0$, and for $\alpha=1$ the next site has $D=2$. Thus both arms use entirely new sites.
+
+Append phase 21 for $\beta=0$ and 102 for $\beta=1$. The last two rows of~\eqref{eq:phase} keep the tail away from the arms. The last bit of $u$ disagrees with the preceding phase bit. Hence $E=n$ and
+\[
+ M=\lfloor a/2\rfloor+\lfloor b/2\rfloor+14,\qquad
+ R=(n+\alpha+3\beta)/2+5 .
+\]
+Indeed the terminal $x$ is $(n+\alpha-\beta)/2$. The first two arms never move west, and in either case the maximal $x$ of the tail seed, attained five or seven units farther east, bounds the absolute values of all other coordinates by~\eqref{eq:phase}.
+
+For $n\ge14$ we know $\mathcal D_7$ and the suffix of length six. Thus counts through seven including the tail boundary agree. In fact the profile for all $n\ge8$ is
+\begin{equation}\label{eq:stairs}
+\begin{array}{c|rrrr}
+ n\bmod4&0&1&2&3\\\midrule
+ \lfloor n/2\rfloor-N_5&1&2&3&1\\
+ n-N_6&2&3&3&2
+\end{array}
+\qquad
+ N_j=\begin{cases}0&j\le4,\\ n&j\ge7.\end{cases}
+\end{equation}
+To verify it compare both words at $8\le n\le19$ directly with the dictionary. For $n\ge16$ both arms have length at least seven. Increasing $n$ by four adds two alternating bits to each arm. Boundary and corner contexts are unchanged, and the additions to the counts at five, six and seven are $2,4,4$. Indeed just one of the two alternating five-words is forbidden, and neither alternating six-word occurs. Every longer defect count is squeezed between $N_7$ and $E$.
+
+\subsection{Short exceptions}
+
+For $n\le7$ enumerate each phase and every $n$-bit prefix ending in the opposite bit from the preceding phase letter, or the empty prefix for $n=0$. Test alternation on the prefix and eight periods. The earlier sites are at distance at most seven from entry in both diagonal coordinates. After eight copies the drift coordinate of all future sites is outside this range, and the period test already proves indefinite compatibility. For each legal prefix compute $M,R$ by first reads. Compare $N_j$ through $j=n+20$. The last equals $n$, since any match of that length from before entry would determine the phase on the tail and contradict the minimality of $n$.
+\[
+\begin{array}{c|rrrrrrr}
+ n&1&2&3&4&5&6&7\\\midrule
+ \text{readings with phase}&22&37&60&102&164&269&441\\
+ \text{least }k&0&0&0&0&2&3&4
+\end{array}
+\]
+For example at $n=7$, the prefixes \texttt{0100101} and \texttt{0101001} work with phase 30, mass 18 and radius 8. For $n=0$ the given phase suffices. This completes the proof of Theorem~\ref{t:all}.

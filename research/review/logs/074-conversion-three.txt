@@ -1,0 +1,6 @@
+176 impossible literals
+67 two-arm rules 7131 states, largest 993
+7 three-arm rules 19188 states [2766, 3223, 3318, 2220, 3821, 1945, 1895]
+68137 vertices 124889 edges
+5*N12 <= 16*N10 least integer label -86
+5*N12 <= 9*N11 least integer label -51

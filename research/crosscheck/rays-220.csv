@@ -1,0 +1,5 @@
+shape,qx,qy,min_h,hit,onset,defects,cut,crossings,delay,extra_defects,entry_side,tail_side
+1176,-144,-117,258,16452,34095,12705,22,60,220,47,inner,inner
+9602,-141,-124,259,16486,25959,8437,22,60,220,47,inner,inner
+1176,-42,-15,54,11148,22875,10308,22,60,220,47,inner,inner
+9602,-31,-14,39,10766,13859,5852,22,60,220,47,inner,inner

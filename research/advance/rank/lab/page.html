@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>兰顿蚂蚁 · 缺陷与延迟实验室</title>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body>
+<svg class="symbols" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></symbol>
+  <symbol id="playicon" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></symbol>
+  <symbol id="stopicon" viewBox="0 0 20 20"><path d="M7 4v12m6-12v12" stroke-width="3"/></symbol>
+  <symbol id="left" viewBox="0 0 20 20"><path d="M13 4l-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></symbol>
+  <symbol id="infoicon" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M9 9h1v5m-1 0h2m-1-8h.1"/></symbol>
+  <symbol id="sheet" viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 10h6m-6 4h6"/></symbol>
+</svg>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 38 38" aria-hidden="true">
+        <path d="M1 13h11v11H1zm12 12h11v11H13zM13 1h11v11H13zm12 12h11v11H25z" fill="currentColor"/>
+        <path d="M13 24l5.5-11L24 24l-5.5-2z" fill="#e86c32"/>
+      </svg>
+      <span>兰顿蚂蚁</span><span class="brand-secondary">离散动力学实验室</span>
+    </div>
+    <div class="header-right"><span class="offline">离线版 · AI 研究稿</span><button id="help" class="textbutton"><svg class="icon"><use href="#infoicon"/></svg>规则与定义</button></div>
+  </header>
+  <noscript>请在启用 JavaScript 的现代浏览器中打开本地 HTML 文件。</noscript>
+  <p id="fatal" role="alert" hidden></p>
+  <main>
+    <section class="intro">
+      <h1>能把入轨时间推到多远？</h1>
+      <p>黑格可放在整数平面的任意位置。给定黑格数和违规次数的上限，看看何时能让蚂蚁任意晚才进入标准周期。</p>
+      <nav class="examples" id="examples" aria-label="示例参数">
+        <span>试一试</span>
+        <button data-case="15,8,0">15 格 · 八位</button>
+        <button data-case="16,8,0">16 格 · 八位</button>
+        <button data-case="16,9,0">16 格 · 九位</button>
+        <button data-case="22,9,1">只许违规一次</button>
+        <button data-case="10,9,1">预算不够</button>
+      </nav>
+    </section>
+
+    <section class="panel controls" aria-label="实验参数">
+      <div class="field">
+        <div class="input-line">
+          <label for="m">黑格上限 <i>m</i></label>
+          <input id="m" class="integer" type="text" value="16" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="ranged"><span>0</span><input id="mr" type="range" min="0" max="22" value="16" aria-label="调节黑格上限"><span>22+</span></div>
+      </div>
+      <div class="field">
+        <div class="input-line">
+          <label for="k">窗口长度 <i>k</i></label>
+          <input id="k" class="integer" type="text" value="8" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="ranged"><span>1</span><input id="kr" type="range" min="1" max="40" value="8" aria-label="调节窗口长度"><span>40+</span></div>
+      </div>
+      <div class="field budget-field">
+        <div class="input-line">
+          <label for="B">缺陷预算 <i>B</i></label>
+          <input id="B" class="integer" type="text" value="0" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="budget-keys">
+          <button id="zero">清零</button><button id="setB">取最小值 <i>b</i></button><button id="setD">取临界值 <i>d</i></button>
+        </div>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel answer" aria-label="当前查询">
+      <article class="summary" id="summary" aria-live="polite" aria-atomic="true">
+        <div>
+          <div id="given" class="eyebrow"></div>
+          <h2 id="status"></h2>
+          <p id="reason"></p>
+        </div>
+        <dl class="limits">
+          <div><dt><span class="dot"></span>最少缺陷 <i>b</i></dt><dd id="low"></dd></div>
+          <div><dt><span class="diamond"></span>延迟临界 <i>d</i></dt><dd id="high"></dd></div>
+        </dl>
+      </article>
+      <article class="chartbox">
+        <div class="chart-top">
+          <h2>多放一个黑格，会有什么变化？</h2>
+          <div class="legend">
+            <span><i class="dot"></i>最少缺陷</span>
+            <span><i class="diamond"></i>延迟临界</span>
+            <span><i class="dash"></i>当前预算</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="chart" role="img" aria-label="两个阈值随黑格上限变化。点击图中某一列可改变上限" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="tooltip" hidden></div>
+        </div>
+        <div class="chart-foot">
+          <p id="thresholdNote"></p>
+          <button id="readChart" class="textbutton">看数值表<svg class="icon"><use href="#right"/></svg></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel replay" id="demo">
+      <div class="replay-head">
+        <div><span class="eyebrow">按原始规则逐步翻色</span><h2>用一组初态验证</h2></div>
+        <div class="toggle" role="group" aria-label="选择构造">
+          <button id="baseMode" aria-pressed="false">最少缺陷</button>
+          <button id="latestMode" aria-pressed="false" hidden>最晚入轨</button>
+          <button id="delayMode" aria-pressed="true">推迟入轨</button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="leftboard">
+          <div class="boardtop">
+            <div class="boardkey">
+              <span><i class="square"></i>黑格</span>
+              <span id="extraLabel"><i class="square add"></i>新增黑格</span>
+              <span id="antLabel"><i class="arrow"></i>蚂蚁</span>
+            </div>
+            <div class="tiny-toggle" id="zoom" role="group" aria-label="棋盘视图">
+              <button id="fit" aria-pressed="false">全图</button><button id="follow" aria-pressed="true">跟随</button>
+            </div>
+          </div>
+          <div class="board-area">
+            <canvas id="board" aria-label="以东为 x 正方向、北为 y 正方向的整数棋盘"></canvas>
+            <span id="hover" hidden></span>
+          </div>
+          <div id="live">
+            <div class="readout">
+              <span id="place"></span><code id="bits"></code><span class="observation"><span id="flag"></span><button id="fault" type="button" hidden>定位缺陷</button></span>
+            </div>
+            <div class="transport">
+              <span>第 <strong id="step">0</strong> 步</span>
+              <input type="range" min="0" max="100" value="0" id="time" aria-label="调节模拟时间">
+              <span id="length"></span>
+            </div>
+            <div class="jumps">
+              <div class="buttons">
+                <button id="prev" class="iconbutton" aria-label="后退一步"><svg class="icon"><use href="#left"/></svg></button>
+                <button id="play" class="iconbutton" aria-label="播放"><svg class="icon"><use href="#playicon"/></svg></button>
+                <button id="next" class="iconbutton" aria-label="前进一步"><svg class="icon"><use href="#right"/></svg></button>
+              </div>
+              <div class="jumppoints">
+                <button id="initial">初态</button>
+                <button id="atSplit">首次偏离</button>
+                <button id="atEntry">入轨点</button>
+              </div>
+            </div>
+          </div>
+          <p id="static" hidden></p>
+        </div>
+        <aside class="notes">
+          <div class="info-line"><span id="exampleName"></span><span id="complies"></span></div>
+          <div class="read-nums">
+            <div><span>入轨时刻 <i>E</i></span><strong id="entry"></strong></div>
+            <div><span>缺陷数 <i>N<sub>k</sub></i></span><strong id="actual"></strong></div>
+          </div>
+          <p id="exampleWhy"></p>
+          <div id="cycles">
+            <div class="cycle-label">
+              <label for="nval">再加 <input id="nval" class="integer" type="text" value="0" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="额外周期数 n"> 个周期</label>
+              <button id="advanceCycle">＋1 周期</button>
+            </div>
+            <input id="nr" type="range" min="0" max="64" value="0" aria-label="额外增加的标准周期数">
+            <p id="nError" role="alert" hidden>周期数需要非负整数。下方保留上次有效构造。</p>
+            <p id="affine"></p>
+          </div>
+          <dl class="facts">
+            <div><dt>初始黑格</dt><dd id="sites"></dd></div>
+            <div id="splitRow"><dt>首次偏离原轨道</dt><dd id="split"></dd></div>
+            <div><dt>入轨时相位</dt><dd id="phase"></dd></div>
+          </dl>
+          <p id="overlap"></p>
+          <div class="footline"><span id="verified"></span>
+            <button class="outline" id="record"><svg class="icon"><use href="#sheet"/></svg>坐标与读数</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <details class="panel explainer" id="explain">
+      <summary>延迟临界值怎么算？<svg class="icon"><use href="#chev"/></svg></summary>
+      <div class="explainer-body">
+        <div>
+          <p>给远处的新增黑格留出 <i>t</i> 个名额。先用余下的名额构造一条最终进入标准周期的轨道，再让它在远处偏离一次，随后重新入轨。</p>
+          <p>每行给出一档预留名额的最省方案。把原有缺陷数和新增缺陷数相加，取最小值，就得到阈值 <i>d</i>。实际用量可以少于预留数。</p>
+          <div class="equation">d<sub>k</sub>(m) = min<sub>t</sub> { b<sub>k</sub>(m − t) + c<sub>t</sub>(k) }</div>
+          <p id="decomp"></p>
+        </div>
+        <div id="fees"></div>
+      </div>
+    </details>
+    <footer><span>兰顿蚂蚁 · 研究复算附件</span><span>仅在本地计算 · 无网络请求</span></footer>
+  </main>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="dialog-head"><h2 id="modalTitle"></h2><button id="close" class="iconbutton" aria-label="关闭">×</button></div>
+  <div class="dialog-body">
+    <div id="guide" hidden>
+      <h3>格子与读数</h3>
+      <p>蚂蚁在原点朝北出发。遇白格读 0、右转，遇黑格读 1、左转，再将脚下格子翻色并前进一格。时间从 0 开始，画面显示转向前的状态。橙色表示首次触碰前的新增黑格。</p>
+      <h3>什么时候算入轨？</h3>
+      <p>用 <i>W</i> 表示下方 104 位标准词。自某一时刻起，如果读数永久等于 <i>W</i> 循环重复的某个相位，就称为入轨。最早的这个时刻记作 <i>E</i>。相位从 0 编号。</p>
+      <code id="stdWord"></code>
+      <h3>怎样计数？</h3>
+      <p>从每一步往后取 <i>k</i> 位。如果这段读数在循环的 <i>W</i> 中找不到，就记一次缺陷。重叠窗口按不同起点分别计数，整条轨道的总数记作 <i>N<sub>k</sub></i>。</p>
+      <p>允许初态最多有 <i>m</i> 个黑格，位置不受方框限制。<i>b</i> 是能达到的最小缺陷数，<i>d</i> 是能让入轨时间任意晚的最低缺陷预算。<i>B</i> 是本次给出的预算。</p>
+      <h3>图与核验范围</h3>
+      <p>图中纵轴按 log(1 + 缺陷数) 压缩。横轴到 22 后两个阈值不再改变。输入框可直接填滑块以外的非负整数，窗口至少为 1。附加周期也可输入大整数，超过 40,000 步的延迟样例显示分区域初态和精确记录。超长整数会在局部缩写，完整数字可在“坐标与读数”中查看。</p>
+      <p id="coverage"></p>
+      <p>页面根据复核表查询极值，并按模型回放具体构造。入轨时间可以任意大，指存在一系列各自最终入轨的初态。这个结论没有给出一条永不入轨的轨道。</p>
+    </div>
+    <div id="chartTable" hidden></div>
+    <div id="exportData" hidden>
+      <textarea id="raw" readonly rows="15" spellcheck="false" aria-label="可复制的完整实验记录"></textarea>
+      <div class="actions"><span id="copyStatus" role="status"></span><button id="copy">复制记录</button><button class="solid" id="save">下载 TXT</button></div>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="rank-data">@@DATA@@</script>
+<script id="rank-engine">
+@@CORE@@
+</script>
+<script>
+@@VIEW@@
+</script>
+</body>
+</html>

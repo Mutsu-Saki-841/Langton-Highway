@@ -1,0 +1,1083 @@
+\input{article}
+\newcommand{\ShortTitle}{Three-cell cascades}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\inc}{\mathcal A}
+\newcommand{\tog}{\mathcal T}
+\newcommand{\lin}{\operatorname{lcm}}
+\newcommand{\dd}{\mathbin{\triangle}}
+\newcommand{\rep}[1]{\langle #1\rangle}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\asym}{\mathcal L}
+\hypersetup{pdftitle={Which periodic passages must come first? Three-cell cascades in Langton's ant}}
+\begin{document}
+\topmatter{Which periodic passages must come first?\\[2pt]
+{\fontsize{17.2}{20}\selectfont Three-cell cascades in Langton's ant}}{%
+An ant starting with three black cells can cross the same diagonal strip seven times. Three standard crossings precede runs of primitive periods 1780, 1204, 3032 and 5664. All seven grow arbitrarily long together before permanent standard entry. In a catalogue of twenty nonstandard words, shortest preparatory histories have unique orders and relative placements, even allowing field changes of spatial period coprime to three. One sequence of seeds has five limiting rates of growth of every fixed defect count of order at least five. Moving one cell by one unit makes those counts eventually constant. We then restrict the strip interior to 23 complete passage rules. Every admissible history decomposes into trees of at most seven vertices. Forgetting positions gives an exact test by six inventories, or twelve with alternating directions. Twenty-two normalized short-window increments recover all nonstandard multiplicities. With the standard count fixed and only lengths 25 or above observed, the first ambiguity occurs at 4709 standard passages. These classification results concern the specified rules and leave the end connections open.}
+\noindent{\small\textbf{Keywords.} Langton's ant, periodic passages, finite support, formal languages, computer-assisted proof.}
+
+\section{Three black cells and one small change}
+
+Start the ant at the origin of the square lattice facing north. East and north are positive. A finite set of sites is black and every other site is white. At time $t=0,1,\ldots$ record the color of the current cell, turn right on white ($0$) or left on black ($1$), flip that cell and move forward. A seed is the initial black set. For $k=0,1,\ldots$ define two seeds by
+\begin{align}
+ A_k&=(-411-2k,-384-2k),& B_k&=(-410-2k,-386-2k),\nonumber\\
+ S_k&=\{A_k,B_k,(-20,-13)\},&
+ T_k&=\{A_k,B_k,(-21,-13)\}.\label{ca:seed}
+\end{align}
+The two distant marks are identical. The mark close to the origin moves one unit west. Despite its proximity, the first reading that can distinguish the two starts comes after a round trip to the distant pair. Figure~\ref{ca:route} shows what happens next in one example.
+
+\fig{cascade-route}{Height against time for $S_{17}$ and the short branch for $T_{17}$. The readings first differ at time $59\,534$. The gray pieces connect periodic crossings. The blue branch enters its permanent highway at $69\,427$. The red crossings on the other branch pass through the same shaded band with four different periods.}{ca:route}
+
+Write $w=w(S)$ for the infinite reading of a seed. Concatenate the two lines in
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+This is our phase convention for the standard highway. Denote its length-$r$ cyclic factors by $\FF_r$. Define
+\[
+ E(S)=\min\{t\ge0:w[t,\infty)\text{ is a phase of } W^\infty\},\qquad
+ N_r(S)=\#\{t\ge0:w[t,t+r)\notin\FF_r\}.
+\]
+An absent entry time is infinite. We count overlapping starts. Every interval of readings is half open. The $104$ cyclic factors of length $20$ are distinct. All sixteen words of length four occur. Thus $r=5$ is the first length at which a defect is possible.
+
+\begin{thm}[A unit displacement]\label{ca:sensitivity}
+Both seeds in~\eqref{ca:seed} have finite entry, visit all three marks and have radius $411+2k$ in the maximum norm. Their longest common reading prefix has length $55998+208k$. For every $k\ge0$ and simultaneously for all $r\ge5$,
+\begin{equation}\label{ca:gap}
+ N_r(S_k)-N_r(T_k)\ \ge\ N_5(S_k)-630\ \ge\
+ 1376+96\lfloor k/18\rfloor .
+\end{equation}
+The first inequality is strict for $r>5$. The second is an equality when $k\equiv3\bmod18$. We have $E(T_k)=65891+208k$, and each fixed $N_r(T_k)$ is eventually constant. On $S_k$, the functions $E$ and every fixed $N_r$ with $r\ge5$ are eventually affine on the residue classes modulo 18. For each function this is the least eventual quasiperiod, and division by $k$ gives exactly five accumulation values.
+\end{thm}
+
+Three cells are necessary for unbounded differences of this kind, by the two-site bound $N_5\le7501$ in the companion classification~\cite{few}. All existence arguments here are independent of that lower bound.
+
+\lead{Which earlier crossings are necessary?}
+A nonstandard word may require many black cells at the time its repeated run begins. Earlier passes of the ant can prepare them. Sites missed by the earlier path, or visited an even number of times, may still be white. A count of available black cells alone does not capture this constraint. We keep the positions and colors of complete periodic passages on the interior of a strip. In this model the last period in Figure~\ref{ca:route} needs all three of the preceding nonstandard periods in precisely the indicated order. Theorem~\ref{ca:order} gives the full statement, including the extra field changes allowed at no cost. Theorem~\ref{ca:finite} translates the obstruction back to finite strips.
+
+\lead{From a shortest history to all histories}
+Sections~\ref{ca:forest}--\ref{ca:decode} analyze a second model with 23 specified passage rules acting on white, without other changes. It allows arbitrarily many passages. The resulting constraints can be read from short tables and tested with six counters when directions are free. We determine the exact effect of requiring the directions to alternate and the information retained by defect increments alone. In this part the cost is the number of standard passages. Theorems~\ref{ca:sensitivity} and~\ref{ca:order} make the separate assertions about actual three-cell starts.
+
+\lead{Related constructions}
+Ke~\cite{ke} uses successive visits to each site to enforce physical execution of words with variable powers. His six-cell family has a 116-turn return word, with permanent entry increasing by 220 per translation. The construction of imfinn~\cite{im} gives arbitrarily many copies of a primitive 2752-turn word from three black cells, followed by the standard highway. Both are useful tests for the passage model below. A companion study~\cite{price} uses a 1780-turn word to prescribe exact counts. Jillhewar~\cite{jill} studies when a prescribed periodic reading can persist from finite support. We use the same basic facts about successive visits and a translating period. Our questions concern the exact finite cost of many repetitions and which earlier passages can prepare a prescribed one. We make no priority claim for any individual period length.
+
+\section{Periodic passages on a common diagonal}\label{ca:model}
+
+Let $u$ be a primitive binary word of length $p$. Following its turns from a chosen pose determines a path of read sites $z_0,\ldots,z_{p-1}$ independently of whether a board will give the required colors. Suppose that the heading returns and that after a rotation through a multiple of a quarter turn we have $z_0=0$ and $z_p=D=(m,m)$ with $m>0$. Extend by $z_{j+p}=z_j+D$ and $u_{j+p}=u_j$ for $j\in\ZZ$. We call $p$ the temporal period and $m$ the axial period of the passage. All words used below satisfy these hypotheses. We distinguish periods of the complete path from possibly smaller periods of its output field.
+
+\subsection{A partial input and a complete toggle field}
+
+In coordinates $(\ell,x)=(x-y,x)$ a shift by $D$ preserves $\ell$ and adds $m$ to $x$. Given $z_j=(x,y)$, $0\le j<p$, write $x=qm+b$ with $0\le b<m$. Put the time
+\begin{equation}\label{ca:time}
+ j-qp
+\end{equation}
+on the list for $(\ell,b)$. Its read color is $u_j$. Sorting the list gives all visits to the representative point with first coordinate $b$ on that diagonal. The visits to its translate by $aD$ are exactly $ap$ steps later. The lists are finite, and there are just finitely many nonempty ones.
+
+\begin{lem}[Complete passage]\label{ca:toggle}
+Suppose each list alternates in color. On the nonempty lists let $\inc$ be the first color and $\tog$ the parity of the list length. Extend $\tog$ by zero to empty lists. Lift both fields periodically in $x$, leaving $\inc$ undefined off the visited set. A complete passage can act on a field $B$ exactly when $B=\inc$ wherever $\inc$ is defined. The new field is $B\oplus\tog$, where $\oplus$ denotes addition over $\mathbb F_2$.
+\end{lem}
+\begin{proof}
+At any site the first color is fixed by the incoming field. Each visit flips it once. This supplies every subsequent required reading precisely by alternation. The final color differs from the first precisely for an odd number of visits.
+\end{proof}
+
+The lemma describes a local input and output rule. It requires no starting time for a physical walk at minus infinity. A finite walk implements this rule on a strip if it supplies the full lists there. Section~\ref{ca:physical} proves exactly this property for our examples. The standard word has first color white on every list and leaves twelve black classes per period. For the other words many lists must already start black.
+
+\subsection{Relative positions and the counting problem}
+
+Let $\Cat$ consist of the twenty primitive words recovered in Section~\ref{ca:physical}, labeled by their distinct lengths in Figure~\ref{ca:tree}. For a fixed label use the lexicographically least cyclic rotation with $0<1$ and the above positive drift. We allow translations and quarter turns that keep all passage drifts on a common diagonal, including reversals of the drift direction. All reading orders remain forward in time.
+
+Place the last passage, called the target, in its canonical frame. The fields of an earlier source $u$ are evaluated at source coordinates
+\begin{equation}\label{ca:place}
+ (\ell,x)\longmapsto (s\ell+a,sx+c\bmod m_u),
+ \qquad s\in\{1,-1\},\quad a\in\ZZ,\quad 0\le c<m_u.
+\end{equation}
+Indeed a rotation preserving the common axis has sign $s$ on both coordinates, and an integer translation gives arbitrary independent offsets before reduction. The sign, transverse shift and axial phase in~\eqref{ca:place} specify a relative placement. The global position, the choice of an equivalent period translate and the origin of time along a complete passage are immaterial.
+
+A \emph{history} starts on white and applies a finite sequence of these rules. Its depth counts the passages in $\Cat$, including the target. Before any counted passage allow an arbitrary change by XOR with a field invariant under $(h,h)$ for some positive $h$ coprime to three. Such changes are free, and $h$ can vary from one change to another. This deliberately enlarges the class of preparations. For example, the standard highway and the comparison words of lengths 116 and 2752 have $m=2,2,20$, respectively. Whenever a parallel passage of one of these words is physically permitted, its toggle is free in our model.
+
+\begin{thm}[Shortest histories]\label{ca:order}
+For every target in $\Cat$ the minimum depth is the number of vertices on its path from 1780 in Figure~\ref{ca:tree}. The shortest ordered list and every relative placement of the counted passages are unique. The minimum is unchanged if the only free operations allowed are actual standard passages. Each minimum is witnessed on a strip in an ant trajectory from three initially black cells, with every counted run simultaneously as long as desired. No counted word can be the eventual reading period of any finite seed.
+\end{thm}
+
+\fig{cascade-tree}{The twenty targets arranged by minimum depth. A path includes both endpoints. For example, both 1516 and 5664 need the same three preceding words in the same order. The positions also matter, as quantified in Table~\ref{ca:positions}.}{ca:tree}
+
+The uniqueness concerns the counted passages. Different standard crossings and different local alterations outside the strip can give the same minimum. An additional crossing is free only through the stated period condition on its effect.
+
+\section{Extracting the passages from finite seeds}\label{ca:physical}
+
+The entire catalogue can be reconstructed from Tables~\ref{ca:seeds} and~\ref{ca:more} by ordinary ant steps. The tables give no turn words, locations of passages in time or guesses for their periods. We detail the finite tests and the extension argument separately.
+
+\subsection{Entry and periodic intervals}
+
+For each row put $f$ equal to $(-1,-1)$ rotated clockwise through $j$ quarter turns, and take
+\[
+ H(z)=f\cdot z,\quad D=(w/2)f,\quad H(D)=w.
+\]
+Here $w$ denotes the width of a strip, locally replacing the notation for a reading sequence. We use $b_t$ for the bit at time $t$ in this section. The low side is $H<c$, the high side is $H\ge c+w$, and the representative strip is $c\le H<c+w$. The first two marked cells are high and the third is low. The origin is low.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rrr@{\qquad\qquad}rrr@{\qquad\qquad}rrr@{}}
+\toprule
+$i$&$E$&$c$&$i$&$E$&$c$&$i$&$E$&$c$\\ \midrule
+0&213622&160&6&177686&147&12&196097&147\\
+1&171814&166&7&190225&166&13&208477&211\\
+2&185717&179&8&218270&188&14&179466&179\\
+3&154203&300&9&157855&300&15&161507&300\\
+4&177430&149&10&195841&149&16&224756&220\\
+5&173490&153&11&191901&153&17&270908&266\\
+\bottomrule
+\end{tabular}
+\caption{The first eighteen rows use $S_i$ from~\eqref{ca:seed}, orientation $j=0$ and width $w=72$. The cut $c$ is one convenient choice in each trace.}\label{ca:seeds}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}r r r r r r r r@{}}
+\toprule
+Row&First mark&Second mark&Third mark&$E$&$j$&$c$&$w$\\\midrule
+18&$(427,413)$&$(415,438)$&$(3,15)$&197791&2&162&24\\
+19&$(-510,-487)$&$(-491,-500)$&$(-11,28)$&246415&0&232&144\\
+20&$(510,-525)$&$(501,-526)$&$(18,8)$&274530&3&322&144\\
+21&$(-455,-431)$&$(-499,-418)$&$(-46,-26)$&323738&0&335&144\\
+22&$(-502,518)$&$(-500,502)$&$(1,15)$&251409&1&263&144\\
+23&$(-419,-401)$&$(-427,-408)$&$(-24,5)$&268756&0&303&144\\
+24&$(-413,-394)$&$(-358,-406)$&$(-9,-7)$&227084&0&195&72\\
+25&$(-412,-389)$&$(-392,-407)$&$(22,5)$&189458&0&185&72\\
+26&$(-409,428)$&$(-400,448)$&$(11,12)$&233009&1&119&72\\
+27&$(-411,-384)$&$(-385,-381)$&$(21,-12)$&200000&0&225&48\\
+28&$(-408,-389)$&$(-412,-396)$&$(-33,-18)$&254607&0&198&72\\
+29&$(-419,-392)$&$(-397,-401)$&$(19,-23)$&271346&0&165&48\\
+30&$(-687,-668)$&$(-639,-660)$&$(25,4)$&452314&0&400&240\\
+\bottomrule
+\end{tabular}
+\caption{The other thirteen initial conditions. All three marks are read. The last row gives the 21456-step return passage.}\label{ca:more}
+\end{table}
+
+\lead{Check entry}
+Simulate up to and including time $E+103$, recording the positions $P_t$, incoming headings $d_t$ and readings $b_t$. Check that $b[E,E+104)$ agrees with a phase of $W$ and that $b_{E-1}$ disagrees with the preceding letter of that phase. The heading returns, and $F=P_{E+104}-P_E$ has both coordinates of magnitude two. Let $B,C$ be the black sets at $E,E+104$, before the next read. Check
+\begin{equation}\label{ca:rays}
+ \left(B\dd(C-F)\right)\cap
+ \bigcup_{E\le t<E+104}\{P_t+nF:n\ge0\}=\varnothing .
+\end{equation}
+The difference is finite. Membership in a ray requires an integral nonnegative multiple of $F$, so~\eqref{ca:rays} is a finite test. After alignment, the new board agrees with $B$ on all future read sites. The union of rays is carried into itself by adding $F$. Repeating the same flips and realigning therefore preserves agreement. This proves the whole tail. The preceding disagreement excludes every earlier entry, since a permanent 104-periodic suffix would give the same bit at $E-1$ and $E+103$.
+
+\lead{Recover each crossing}
+Begin with time zero and signed displacement $G=D$. Find the first remaining $t<E$ such that $P_t$ is in the representative strip. If there is none, stop. Otherwise find all $1\le P\le\min(t,E-1-t)$ satisfying
+\begin{align*}
+ P_{t+P}-P_t&=P_t-P_{t-P}=G,\\
+ d_{t-P}&=d_t=d_{t+P},\\
+ b[t-P,t+1)&=b[t,t+P+1).
+\end{align*}
+There is a unique candidate in every instance. Take the least positive cyclic period $p$ of $b[t,t+P)$. Extend the consecutive run of indices $i$ containing $t$ satisfying
+\begin{equation}\label{ca:link}
+ b_i=b_{i+p},\qquad d_i=d_{i+p},\qquad
+ P_{i+p}-P_i=(p/P)G,\qquad 0\le i<i+p<E.
+\end{equation}
+If this run is $[a,z)$, the crossing is $[a,z+p)$. Continue from time $z+p$ with $G$ replaced by $-G$. We use $P$ without a subscript for the duration giving displacement $G$, possibly several primitive periods.
+
+\lead{Geometric checks}
+Each interval $[a,b)$ found this way has $b-a\ge2P$, $P\ge265$ and $p\mid P$. Check~\eqref{ca:link} and the displacements after $P$ letters throughout the interval. The first full $P$ letters read sites on the starting side, and the final $P$ letters read sites on the finishing side. For $G=D$ these sides are low and high in that order. They exchange roles when $G=-D$. Each intervening segment stays on its proper side. Include the prefix before the first interval and the suffix after the last one through time $E+26w-1$. For the suffix, use the permanent tail to supply the extra periods. Every standard crossing agrees with a phase of $W$ on its entire interval and is a maximal such finite match. This last test includes the single neighboring letter at each end.
+
+\begin{prop}[Finite verification]\label{ca:finitecheck}
+The 31 rows pass all the preceding checks. Their entry times sum to $6\,839\,722$ and there are 170 crossings. There are twenty different primitive words besides the standard one, all of the indicated lengths, with exactly one cyclic word at each length. Their ordered lists after deleting the standard crossings have eighteen distinct values. Every target of Figure~\ref{ca:tree} ends a prefix of such a list.
+\end{prop}
+\begin{proof}
+The finite algorithm above defines a direct enumeration, implemented in \code{restore.py} and \code{waves.py}. For each interval the least cyclic period can be obtained by searching for the first new occurrence of the length-$P$ block in its own double, beginning the search at offset one. Sort the resulting primitive blocks by their least rotations and compare for equality at each length. On rows $0$ to $17$ three standard crossings come first, followed by the period lists in Table~\ref{ca:rates}. On row 17 the endpoints and translation lengths are
+\[
+\begin{array}{@{}r r r r@{\quad}r r r r@{}}
+a&b&P&p&a&b&P&p\\ \midrule
+9977&32157&1872&104&157884&169972&1204&1204\\
+39033&59535&1872&104&175931&204072&3032&3032\\
+77830&98082&1872&104&218866&263225&5664&5664\\
+102653&157511&5340&1780&&&&
+\end{array}
+\]
+Rows 18 to 30 give the following lists, with $U$ for 1780 and $W^j$ denoting $j$ distinct standard crossings.
+\[
+\begin{array}{@{}rl@{\qquad}rl@{}}
+18&W^3,U,532&25&W^3,U,2524\\
+19&W^2,U,2324,W,5212&26&W^3,U,3276\\
+20&W^2,U,2324,W,5428&27&W^3,U,3596\\
+21&W^3,U,2324,W,5432&28&W^5,U,4144\\
+22&W^2,U,2324,W,5492&29&W^3,U,5060,1624\\
+23&W^3,U,2324,13692&30&W^4,U,21456\\
+24&W^3,U,2508&&
+\end{array}
+\]
+In particular, the histories ending in 2324 and 5060 occur as prefixes. The calculation does not need any prior list of candidate words.
+\end{proof}
+
+\subsection{Why each crossing can grow}
+
+\begin{lem}[Simultaneous extension]\label{ca:extend}
+Translate the two high marks of a row by $qD$ for any integer $q\ge0$ and keep the low mark fixed. All designated crossings grow by $qP$ letters each, in their respective phases. The connecting words stay fixed and the entry phase is unchanged. The new entry time is
+\[
+ E(q)=E(0)+q\sum P,
+\]
+where the sum runs over the designated finite crossings.
+\end{lem}
+
+\begin{proof}
+Keep the low paths fixed and translate the high paths by $qD$. Insert $q$ repeats in each periodic crossing, and continue the infinite suffix from the resulting endpoint. The headings and positions agree at every join. Agreement of the colors needs a separate argument because many crossings use the same sites.
+
+For a site $y$ on the proposed board put
+\[
+ j=\min\left(q,\max\left(0,\left\lfloor\frac{H(y)-c}{w}\right\rfloor\right)\right),
+ \qquad \pi(y)=y-jD .
+\]
+Each site off the original representative strip has just its designated copy, so the initial color at $y$ equals the original one at $\pi(y)$. We prove equality of their entire chronological lists of proposed readings.
+
+Use indices relative to the start of a crossing. Extend its periodic path to all integer indices. For an ascent subtract $jP$ from each new visit index at $y$ to obtain the corresponding index at $\pi(y)$. For a descent subtract $(q-j)P$. Inverse addition plainly keeps the original indices within the lengthened interval. To check subtraction, note the implications
+\[
+ j>0\ \Longrightarrow\ H(\pi(y))\ge c,\qquad
+ j<q\ \Longrightarrow\ H(\pi(y))<c+w .
+\]
+For an ascent the periodic extension earlier than the first index lies low and the extension from the original end onward lies high. This follows by shifting its first and last full repeats outwards. A negative index after subtraction would require $j>0$ and an index past the end would require $j<q$, each impossible by the displayed inequalities. On a descent exchange the two ends and use $q-j$. All maps preserve order within each crossing and between consecutive crossings.
+
+For the infinite standard tail, a group of $w/4$ periods has length $26w$, since each period has 104 letters. All the tabulated widths are divisible by four. If the tail points back toward the strip this group displaces by $D$ or $-D$, so the same index argument applies with just the starting boundary. If the height drift is zero or points away, the first group ensures the remainder stays on the same side. Together with the connecting pieces this proves equality of the lists. Induction on read time, using the color flip at every visit, verifies the proposed trajectory. The conflicting letter immediately before the permanent tail is unchanged. This proves earliest entry as claimed.
+\end{proof}
+
+\lead{From a finite crossing to a complete passage}
+In the original strip the extrapolated earlier and later pieces of each periodic crossing contribute no additional visits. The initial strip is white and the connecting pieces avoid it. Thus the complete lists in Lemma~\ref{ca:toggle} describe every site of the strip through the chosen crossings. Since $D$ is a common period translation of all the lists, the strip contains a representative of every class modulo $D$. The corresponding sequence of passage rules is therefore admissible on the full white field. This gives the upper histories claimed in Theorem~\ref{ca:order}, including the relative positions computed in Section~\ref{ca:lower}. A later return of the infinite standard tail is harmless for any prefix of the history.
+
+\fig{cascade-fields}{Five successive fields on a period of the strip for $S_{17}$, expressed in the frame of the final 5664-step passage. Rows are labeled by $\ell=x-y$ and columns by $x\bmod36$. The first panel combines the three standard crossings. The number of black cells and the least axial period are shown below each panel.}{ca:fields}
+
+\section{How much black must be present at the start of a run?}\label{ca:startup}
+
+The complete lists have a second use. Suppose a segment consisting of $n$ copies of a primitive word is required at time zero, with its initial phase specified. Its minimum initial mass is the number of sites first read black. Necessity is immediate. Conversely, marking exactly those sites realizes the segment by alternation. A rotation can supply the prescribed north-facing initial heading without changing the count.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$p$&$m$&$d$&$\chi$&$\psi$&$\beta$&$\gamma_1$&$\gamma_2$\\ \midrule
+104&2&1&0&12&11&22&22\\
+116&2&2&7&19&5&14&14\\
+2752&20&2&254&414&2&87&87\\ \midrule
+532&12&12&67&91&0&29&29\\
+1204&36&12&246&266&0&42&42\\
+1516&36&36&263&315&0&55&55\\
+1624&24&24&225&257&0&50&50\\
+1780&12&2&130&210&18&102&102\\
+2324&36&12&306&386&4&115&115\\
+2508&36&12&336&432&4&115&115\\
+2524&36&12&337&433&4&115&115\\
+3032&36&36&442&538&0&81&81\\
+3276&36&12&379&495&0&120&120\\
+3596&24&12&353&505&74&247&251\\
+4144&36&12&432&560&0&145&145\\
+5060&24&12&409&673&92&284&299\\
+5212&72&36&712&888&0&112&112\\
+5428&72&36&742&934&0&112&112\\
+5432&72&36&757&929&0&112&112\\
+5492&72&36&759&947&0&112&112\\
+5664&36&36&686&802&82&236&238\\
+13692&72&36&1310&1794&39&441&441\\
+21456&120&12&1903&2651&4&360&360\\
+\bottomrule
+\end{tabular}
+\caption{The first three words are comparisons. The last twenty form $\Cat$. The drift is $(m,m)$, the input admits spatial period $h$ exactly when $d\mid h$, and $\chi,\psi$ count black input and output classes on the visited set modulo the drift. The remaining columns give the exact range of phase-dependent minima in Theorem~\ref{ca:expense}.}\label{ca:cost}
+\end{table}
+
+\begin{thm}[Minimum mass by phase]\label{ca:expense}
+For each word in Table~\ref{ca:cost}, take the least mass producing the prefix of $n$ whole copies at any fixed phase. As the phase varies, the set of these minima is precisely the integer interval
+\[
+ \bigl[n\chi+\beta,\ n\chi+\gamma_{\min(n,2)}\bigr],\qquad n\ge1 .
+\]
+The lower endpoint also bounds the mass at the beginning of any such run within a longer trajectory.
+\end{thm}
+
+\begin{proof}
+For every residue $j$ with $u_j=1$ define $\Delta_j$ to be the time since the preceding visit to that site on the doubly infinite path. If there is no such visit put $\Delta_j=\infty$. These gaps are obtained directly from successive entries of the sorted lists~\eqref{ca:time}. Translating a site by $D$ shifts all its visits by $p$ and preserves the gaps. The number of infinite gaps is exactly the number $\chi$ of lists beginning with a black read.
+
+Let the phase be $i$. For a given $j$ the occurrences have offsets $r+ap$ from the start, where $r=(j-i)\bmod p$ is in $\{0,\ldots,p-1\}$ and $0\le a<n$. They are first visits within the segment exactly when $r+ap<\Delta_j$. Each infinite gap contributes $n$. For a finite gap $\Delta_j=qp+s$, $0\le s<p$, the contribution is
+\begin{equation}\label{ca:mass}
+ \min(n,q)+\ind_{\{n>q\}}\ind_{\{r<s\}}.
+\end{equation}
+For each of the 23 words, direct comparison of the lists verifies alternation and the bound $\Delta_j\le2p$ on every finite gap to a black read. Hence the sum of~\eqref{ca:mass} stabilizes at $n=2$. For $n=1,2$ take the minimum and maximum of that sum over $0\le i<p$. The minima coincide and give $\beta$. The two maxima give $\gamma_1,\gamma_2$. The input and output counts are the sums of the first colors and the complements of the last colors. Their difference $\psi-\chi$ also equals the number of zeros minus the number of ones in one temporal period.
+
+The three comparison words can be obtained by direct replay. Use $W$ as printed. In Ke's family~\cite{ke} take the six sites
+\[
+ (-91,-59),\ (-91,-56),\ (-88,-59),\ (-86,-65),\ (-85,-59),\ (-84,-64)
+\]
+and the 116 letters beginning at 14723. In the three-cell family of imfinn~\cite{im} take
+\[
+ (-399,-372),\quad (-600,-579),\quad (-200,-217)
+\]
+and the 2752 letters beginning at 167037. Both blocks repeat immediately. The twenty other words are determined by Proposition~\ref{ca:finitecheck}.
+
+Finally slide the segment by one step. The dropped and appended letters have the same color $b$ and occur at different sites separated by $nD$. If $b=0$, a later visit to the dropped site now contributes one unit if present, and the appended letter costs nothing. If $b=1$, the dropped site loses a unit and the appended letter may add one back. Thus successive minima differ by at most one. Every integer between the extrema occurs.
+\end{proof}
+
+For example, ten copies of the 21456-step word require at least $19034$ black cells at the beginning of the run, and some starting phases require $19390$. Its occurrence on a three-cell trajectory uses black cells produced earlier. For each word in $\Cat$ the positive coefficient $\chi$ rules out an infinite repetition after any finite time, since the board then has finite mass. This proves the last assertion of Theorem~\ref{ca:order}. No assumption on eventual highway behavior is needed.
+
+\section{The forced order and relative positions}\label{ca:lower}
+
+The reachable fields in Figure~\ref{ca:fields} first have axial period two, then twelve, then thirty-six. The final fields have the same least period as their immediate predecessors. Thus divisibility obstructions explain only part of the order. To distinguish the last two steps we use the actual colors on the visited sites.
+
+\subsection{Removing changes of freely allowed period}
+
+For a partial field $R$ periodic in $x$ with period $N$, its domain is also taken to be $N$-periodic. Given an integer $b>0$, define the \emph{comparison vector} $L_b R$ over $\mathbb F_2$ as follows. On every line $\ell$ group the observed residues $0\le x<N$ by their value modulo $\gcd(N,b)$. Within each group take the XOR of each consecutive pair of observed values, in increasing order of $x$. For a fixed domain this is linear in the colors. For other fields entering the same calculation always restrict them to this domain first.
+
+\begin{lem}[Partial fields]\label{ca:gcd}
+The values of $R$ can be extended to a field of axial period $b$ if and only if $L_bR=0$.
+\end{lem}
+\begin{proof}
+For two observed residues $x,y$ on one line with $x\equiv y\bmod\gcd(N,b)$, there exists $a$ such that $x+aN\equiv y\bmod b$. A period-$b$ extension forces the two given values to agree. Conversely, if the comparisons vanish, assign the common bit to the entire class modulo $\gcd(N,b)$ and fill any missing classes arbitrarily.
+\end{proof}
+
+Apply the lemma first to the input field $\inc_v$ of a single target $v$ at period $N=m_v$. For each divisor $e$ of $m_v$, test whether $L_e\inc_v=0$. In every row of Table~\ref{ca:cost} the accepted divisors are exactly those divisible by the displayed $d$. This finite test gives the asserted criterion $d\mid h$ for an arbitrary input period $h$. It is an existence statement about an input with that period, and does not imply agreement with any particular such input.
+
+For a proposed history up to a target $v$, express the previously counted toggles in the target frame by~\eqref{ca:place} and define
+\[
+ R_v=\inc_v\ \oplus\!\bigoplus_{\text{earlier }u}\tog_u
+\]
+on the visited set of $v$. Take common axial period 360, the least common multiple of the catalogue drifts. All free changes together have some period $h$ coprime to three. Since $\gcd(360,h)\mid40$, any admissible history must satisfy
+\begin{equation}\label{ca:mainfilter}
+ L_{40}R_v=0
+\end{equation}
+at every stage. Conversely, if every stage passes, Lemma~\ref{ca:gcd} gives a period-40 field for each stage. Immediately before that stage change the previous cumulative free field into the required one by XOR with their difference. The earlier counted toggles are fixed once their own inputs are met. Therefore~\eqref{ca:mainfilter} is exact in the enlarged model.
+
+A useful relaxation absorbs earlier toggles whose axial periods divide 120. The resulting background, including the freely available period 40, has period 120. Thus $L_{120}$ must vanish on what remains. In particular, to meet an input with $d=36$, at least one earlier counted passage must have drift divisible by nine.
+
+\subsection{A finite search over place and phase}
+
+For a given target $v$ and possible source $u$ compute the comparison vector of its placed toggle on the target domain. Both signs in~\eqref{ca:place} are used, and $c$ runs through the $m_u$ possibilities. Let the source toggle have support in transverse lines $[i,j]$ and the target domain in $[l,r]$. Test every integer
+\begin{equation}\label{ca:range}
+ i-\max(sl,sr)\ \le a\le\ j-\min(sl,sr).
+\end{equation}
+All other positions have zero effect. Include the zero vector as a further possibility. This reduces unrestricted lattice placements to a finite enumeration. Two equal vectors coming from different placements must both be retained when testing uniqueness.
+
+With one explicit source, match its vector to $L_b\inc_v$. With two explicit sources, store every placement of the first, indexed by its comparison vector. For each placement of the second, look up
+\[
+ L_b\inc_v\ \oplus\ L_b\tog_{\rm second}.
+\]
+Linearity shows that this returns all matching pairs. A common period smaller than 360 may be used when all explicit terms have that period. Lemma~\ref{ca:gcd} then gives precisely the same extension test, with the appropriate gcd.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}r l@{}}
+\toprule
+Target & Earlier passages in order, each as $(p,s,a,c)$\\\midrule
+1780 & none\\
+532 & $(1780,-,-49,8)$\\
+1204 & $(1780,-,-35,1)$\\
+2324, 2508, 2524 & $(1780,-,-25,9)$\\
+3276 & $(1780,-,-14,2)$\\
+3596 & $(1780,-,-35,11)$\\
+4144 & $(1780,-,-46,0)$\\
+5060 & $(1780,-,-6,6)$\\
+21456 & $(1780,-,-47,4)$\\\midrule
+1624 & $(1780,+,8,3),\ (5060,-,-14,3)$\\
+3032 & $(1780,+,-35,1),\ (1204,-,0,12)$\\
+5212, 5428, 5432, 5492 & $(1780,-,-35,8),\ (2324,+,10,25)$\\
+13692 & $(1780,+,-3,1),\ (2324,-,-22,8)$\\\midrule
+1516 & $(1780,-,-26,6),\ (1204,+,-9,31),\ (3032,-,9,17)$\\
+5664 & $(1780,-,-23,2),\ (1204,+,-12,35),\ (3032,-,12,13)$\\
+\bottomrule
+\end{tabular}
+\caption{All counted placements in shortest histories, in the coordinates of the final target. Each list is followed by the target itself. Signs give $s=\pm1$ in~\eqref{ca:place}. Positions are unrestricted except for identifying translates by a source period.}\label{ca:positions}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{ca:order}, completed]
+The earlier upper constructions give all the claimed histories on white. To extract a placement from the recorded path, let $z_u,z_v$ be positions at the least cyclic rotations in the corresponding crossings. Let $R_u,R_v$ be the quarter-turn rotations carrying the canonical drifts to their actual directions. A point with target Cartesian coordinates $y$ has source coordinates
+\[
+ R_u^{-1}(z_v-z_u)+R_u^{-1}R_v y.
+\]
+The second matrix factor is a sign times the identity. Reading off the transverse and axial offsets gives Table~\ref{ca:positions}. We give the finite exclusion by depth below. Each vector test uses the enumeration~\eqref{ca:range}.
+
+\lead{Depth one}
+The only target with $d\mid40$ is $U=1780$. Thus the first counted passage must be $U$.
+
+\lead{Depth two}
+After $U$ every available field has, for purposes of the gcd test, a period dividing 120. This leaves the ten targets with $d=12$ and target 1624 with $d=24$, besides $U$. Test $U$ as the single source modulo 40. Each of the ten targets gives exactly one placement, as in the table. The test for 1624 has no solution.
+
+\lead{Depth three}
+For target 1624, test two sources modulo 40. The first is $U$ and the second is any of the previous eleven possibilities, including a repeat of $U$. Only the displayed pair with 5060 survives.
+
+All eight remaining targets have $d=36$. The possible second passages with drift divisible by nine are exactly
+\[
+ J=\{1204,2324,2508,2524,3276,4144\}.
+\]
+Absorb $U$ into modulus 120 and test a single source from $J$. The only solutions are a unique 1204 placement for target 3032 and a unique 2324 placement for each target in $\{5212,5428,5432,5492,13692\}$. The placement of $U$ follows by composing with the forced depth-two relation. For 1516 and 5664 there is no solution.
+
+\lead{Depth four}
+For those last two targets the possible sources before the fourth step with drift divisible by nine belong to
+\[
+ K=J\cup\{3032,5212,5428,5432,5492,13692\}.
+\]
+There must be at least one such source. If there is only one, all others can be absorbed into modulus 120. The one-source test from $K$ fails in both cases. For two such sources, the second step belongs to $J$ and the third to $K$. Test every pair modulo 120. For each target the unique matching pair uses 1204 and 3032 with the two indicated placements. Only 1204 belongs to $J$, so the order is forced. This also determines $U$. On each forced edge the earlier axial period divides the later one, so composing placements is independent of the representatives of their phases. For example, in the frame of 1516 the source 1204 uses $(\ell-9,x+31)$. Applying the $U$ placement from the 1204 row yields $(-\ell-26,-x+6)$ modulo 12 in the second coordinate.
+
+These calculations give the lower bounds and uniqueness with all free changes permitted. Actual standard passages suffice for the upper bounds, so restricting the free operations to them leaves every minimum unchanged.
+\end{proof}
+
+\subsection{A finite-strip exclusion}
+
+The model puts no bound on the number of ordinary crossings. To apply it to a finite trajectory, count as exceptional every site where a designated interval fails to supply its complete list or the other changes disagree with the proposed free field. This includes any additional initial marks not already described by that field. The initial support can thus meet the strip at a few sites. The bound below also permits isolated extra visits.
+
+\begin{thm}[Discrepancies on a diagonal]\label{ca:finite}
+Consider a proposed history shorter than the minimum in Figure~\ref{ca:tree}, or of minimum length but with a different counted order or placement from Table~\ref{ca:positions}. For any specified free changes there exist a stage and a line $\ell$ with the following property. Let $h$ be a period coprime to three of the cumulative free field at that stage and put $Q=\lin(360,h)$. In any axial interval of length $B$ on that line where the proposed history is required to hold, the number of exceptional sites is at least
+\[
+ \left\lfloor B/Q\right\rfloor\,Q/360.
+\]
+In particular, if all other passages are the three comparison types, one can take $Q=360$.
+\end{thm}
+\begin{proof}
+At some stage~\eqref{ca:mainfilter} fails. On one line there are two observed residues $x_1,x_2\bmod360$ equal modulo 40 but requiring different free bits. Put $g=\gcd(360,h)$. The residues agree modulo $g$. For each residue modulo $h$ congruent to $x_1\bmod g$, every interval of $Q$ positions contains one point of each of the two specified residues modulo 360 in this same free residue class. This is the Chinese remainder theorem. The two points have equal free bits, so at least one must be exceptional. The $h/g=Q/360$ pairs are disjoint. Apply the argument to successive complete intervals of length $Q$. For $m=2,2,20$ all toggles have period dividing 40.
+\end{proof}
+
+Thus a bounded number of initial marks and $o(B)$ exceptional connecting visits cannot produce a forbidden history on expanding strips with bounded free periods. The relevant line and stage can vary with the proposed positions. The statement requires the long intervals on the lines being tested. A crossing unrelated to the specified periods can change a positive fraction of those sites and is outside this exclusion.
+
+\section{Counting defects across the joins}\label{ca:profile}
+
+Return to the finite trajectories of Section~\ref{ca:physical}. For a primitive nonstandard word $u$ of length $p$ let $b_r(u)$ count bad cyclic starts among $0,\ldots,p-1$, using $\FF_r$ from the standard highway as the comparison set. Let $C$ be the least length at which every nonstandard word of a given row has all its cyclic starts bad. For the 31 rows, literal factor comparisons give $45\le C\le265$. In particular every crossing duration $P$ is at least $C$. Define
+\[
+ g_r=\sum_{\text{nonstandard crossings }u}\frac{P}{p}b_r(u).
+\]
+This counts increments during periodic runs. To see when it gives the whole answer one must also consider windows meeting their endpoints.
+
+A \emph{standard match} is an interval that agrees with consecutive letters of a cyclic phase of $W$. A match is maximal if it cannot be extended on either side in its phase. Let $L_j$ be the lengths of the designated finite standard crossings on a row, and $P_j$ their repeat durations. Let $\asym$ list the lengths of every other finite maximal standard match of length at least 20, with multiplicity. Write $\pos{x}=\max(0,x)$.
+
+\begin{prop}[All window lengths]\label{ca:all}
+In the family of Lemma~\ref{ca:extend} one has
+\begin{align}
+ N_r(q)&=N_r(0)+qg_r &&(1\le r<C),\label{ca:small}\\
+ N_r(q)&=E(q)-\sum_j\pos{L_j+qP_j-r+1}
+              -\sum_{\ell\in\asym}\pos{\ell-r+1} &&(r\ge C).\label{ca:large}
+\end{align}
+For every fixed length the eventual increment is $g_r$.
+\end{prop}
+\begin{proof}
+Insert a full $P$-repeat at an internal boundary with at least one full repeat on each side. This realizes precisely the same extended word as in Lemma~\ref{ca:extend}. For $r<C$, old windows retain their words across the insertion. New starts contribute exactly the cyclic count for a full repeat. Standard repeats give zero.
+
+Each good start before entry for $r\ge20$ is in exactly one maximal finite standard match, by uniqueness of the 104 length-20 phases. In particular the permanently standard suffix cannot contain such a start before $E$. The base lengths can be recorded by scanning the length-20 factors through $E$ and grouping maximal consecutive runs of phases advancing by one modulo 104. Each run of $a$ starts gives length $a+19$. This convention retains distinct matches even when they overlap by fewer than twenty letters.
+
+No good length-$C$ start can cross an interior insertion in a nonstandard passage. Its neighborhood there is periodic with no such cyclic start. In a standard passage the insertion extends the full match without changing its endpoints relative to the adjoining words. Every length-$C$ match across its interior has the same phase because the boundary is at least $C$ letters from either end. No other match of length at least $C$ changes. Subtracting the good starts from $E(q)$ gives~\eqref{ca:large}. Once all designated standard crossings have length at least $r-1$, their increments cancel their contributions to the growth of entry time. The remaining increment is $\sum_{\text{nonstandard}}P=g_r$ when $r\ge C$.
+\end{proof}
+
+\lead{Two returns at very different scales}
+The 1780-step word contributes 32, 163 and 918 bad cyclic starts at lengths 5, 6 and 10. For every $r\ge45$ it contributes 1780. The 2324-step word contributes 63, 240 and 1220 at those first three lengths. It still has 38 good cyclic starts at 46, and none from 66 onward. Thus two different lengths can distinguish the way standard and nonstandard periods are combined.
+
+For an explicit family where all marks move, take
+\[
+ \{(-326,-303),(-317,-307),(-293,-334)\}+q(-36,-36).
+\]
+At $q=0$ the entry is $199813$, phase 99, and the final drift is $(2,-2)$. In the convention of Section~\ref{ca:physical}, set $j=0$, $c=300$, $w=72$ and take all three marks high. The same checks give the rows
+\[
+\begin{array}{@{}rrrr@{\qquad}rrrr@{}}
+ a&b&P&p&a&b&P&p\\\midrule
+9977&26039&1872&104&82345&97903&1872&104\\
+35510&50650&1872&104&115145&154147&5340&1780\\
+59345&75513&1872&104&158111&172798&2324&2324
+\end{array}
+\]
+The folding proof moves all high sites and is unchanged. With four standard crossings, these two nonstandard periods give
+\[
+ \begin{aligned}
+ E&=199813+15152q,& N_5&=3340+159q,\\
+ N_{46}&=135849+7626q,&N_{66}&=136592+7664q .
+ \end{aligned}
+\]
+Row 30 of Table~\ref{ca:more} uses four standard crossings of duration $6240$ before the 1780-step word and a longer return. Its last two durations are $17800$ and $21456$. Here $C=100$ and
+\[
+ \begin{aligned}
+ E&=452314+64216q,& N_5&=7894+959q,\\
+ N_{46}&=317395+39010q,& N_{66}&=318865+39202q .
+ \end{aligned}
+\]
+This second example shifts the two high sites by $q(-120,-120)$ and keeps the low site fixed. The word of length 21456 has just one good cyclic start at length 99.
+
+\section{Five rates and the effect of one cell}\label{ca:end}
+
+\subsection{The arithmetic of the two distant marks}
+
+Write $k=18q+i$ with $0\le i<18$. Row $i$ of Table~\ref{ca:seeds} has initial condition $S_i$. Its extension vector $D=(-36,-36)$ gives exactly $S_k$. Each row has three standard passages of duration 1872, followed by the 1780-step passage with duration $5340$ and then zero to three further passages, each with duration its own primitive period. All these nonstandard words have longest standard cyclic match at most 44, with equality for 1780. Thus $C=45$.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}c l r r r r r@{}}
+\toprule
+Type&$i=k\bmod18$&$E$&$N_5$&$N_6$&$N_{10}$&$N_{r\ge45}$\\\midrule
+A&3, 9, 15&10956&96&489&2754&5340\\
+B&1, 2, 4, 5, 6, 7, 10, 11, 12, 14&12160&140&633&3444&6544\\
+C&13, 16&15192&240&991&5133&9576\\
+D&0, 8&16708&289&1180&5998&11092\\
+E&17&20856&413&1684&8356&15240\\\bottomrule
+\end{tabular}
+\caption{Eventual increments for $k\mapsto k+18$ at fixed window length. Types A, B and C use respectively one, two and three terms of $(1780,1204,3032)$ after the three standard crossings. Types D and E extend C by 1516 and 5664 respectively. The final column applies after a threshold depending on $r$.}\label{ca:rates}
+\end{table}
+
+For a fixed $r$ let $g_{i,r}$ denote the eventual increment from Proposition~\ref{ca:all} in row $i$, and $e_i$ the sum of all its repeat durations. Table~\ref{ca:rates} follows by cyclic comparison. The rates are strictly increasing from A through E at each length $r\ge5$. For A through D each new word has positive cyclic count already at length five. For D and E direct comparison gives $b_r(5664)>b_r(1516)$ for $5\le r\le45$, and all cyclic starts are then bad at larger lengths. The five limiting rates after division by $k$ equal the increments divided by 18. The five classes have natural densities $3/18,10/18,2/18,2/18,1/18$.
+
+An eventual quasiperiod of an integer sequence means a positive integer $a$ such that the sequence is eventually given by a polynomial on each class modulo $a$. Here all functions grow at most linearly, so those polynomials would have degree at most one and the quotient by $k$ would have a limit on each class modulo $a$. The progression containing 17 encounters both 17 and $17+a$ modulo 18 infinitely often. The maximal limiting rate occurs only in residue 17. Hence $18\mid a$. This proves minimality for every fixed $r\ge5$ and for entry time. The changes between adjacent seeds in this same sequence need not stay small. For instance,
+\begin{align*}
+ E(S_{18q+17})-E(S_{18q+16})&=46152+5664q,\\
+ E(S_{18q+18})-E(S_{18q+17})&=-40578-4148q.
+\end{align*}
+
+\begin{cor}[Varying the observation length]\label{ca:scale}
+If $r_k\to\infty$ and $r_k/k\to\lambda\in[0,\infty]$, then on the class $k\equiv i\bmod18$,
+\[
+ \lim\frac{N_{r_k}(S_k)}{k}=\frac{e_i}{18}-3\pos{104-\lambda}.
+\]
+The correction is zero at $+\infty$. Equivalently, with $R_k=411+2k$ and $r_k/R_k\to\lambda'$ the limit after division by $R_k$ is $e_i/36-3\pos{52-\lambda'}$.
+\end{cor}
+\begin{proof}
+There are finitely many base lengths in~\eqref{ca:large}. The fixed matches eventually disappear, while all three growing lengths equal $104k+O(1)$. Divide the remaining formula by $k$ or by $R_k$.
+\end{proof}
+
+\fig{cascade-rates}{Limits of $N_r(S_k)/k$ in the five types of Table~\ref{ca:rates}. The left panel fixes $r$ through 45. The right panel assumes $r\to\infty$ and varies the limit of $r/k$. The slope change at 104 comes from the three growing standard pieces.}{ca:limit}
+
+\subsection{Moving the near mark west}
+
+\begin{proof}[Proof of Theorem~\ref{ca:sensitivity}, completed]
+At $T_0$ take $H=-x-y$, $c=300$, $w=4$ and $D=(-2,-2)$. The direct trace has entry $65891$, phase zero and drift $(2,2)$. Check~\eqref{ca:rays} and the preceding mismatch. Two maximal standard intervals with $P=104$ are
+\[
+ [9977,30389),\qquad [37265,55998).
+\]
+The prefix through the first 104 ascent letters has height range $[-35,21]$. The last 104 ascent letters through the first 104 descent letters lie in $[747,817]$. The final 104 descent letters through the first permanent period lie in $[-51,41]$. Lemma~\ref{ca:extend} needs only the two end repeats and their side conditions, satisfied here with $P=104$. Hence $E(T_k)=65891+208k$.
+
+The near marks in~\eqref{ca:seed} are low. The first reads of $A_0,B_0$ in the $T_0$ orbit occur at times 30389 and 30396. At time 55998 the ant reads $(-21,-13)$ facing north. Neither near candidate appeared earlier. The folding map therefore gives first high visits at $30389+104k$ and $30396+104k$ and the same first low candidate at time $55998+208k$. The two seeds agree up to this read. Then $T_k$ reads black, while $S_k$ reads white and steps east onto its own near mark. This proves the exact common prefix and confirms that every mark is visited in both starts.
+
+With only standard insertions, the short-window counts are constant and the maximal-match argument applies from length 20. It follows for all $r\ge1$ that
+\begin{equation}\label{ca:T}
+ N_r(T_k)=N_r(T_0)+
+ \sum_{L\in\{20412,18733\}}\min\{104k,\pos{r-1-L}\}.
+\end{equation}
+At lengths five through ten the constants are $630,2561,4995,8102,10741,12781$. Every fixed length stabilizes.
+
+To obtain a single bound for all lengths, put $d_i=N_5(S_i)-630$. The 18 finite rows give
+\[
+ \min_i d_i=1376,\qquad \min_i g_{i,5}=96,
+\]
+both attained at $i=3$. Thus $N_5(S_k)-630=d_i+qg_{i,5}$ proves the second part of~\eqref{ca:gap}. For $6\le r\le44$, the same finite comparisons give
+\[
+ \min_{i,r}\{N_r(S_i)-N_r(T_0)-d_i\}=5130,
+ \qquad g_{i,r}>g_{i,5}.
+\]
+Use~\eqref{ca:small} and~\eqref{ca:T}. For $r\ge45$ the bad starts are nested as the length increases, so the difference is at least $N_{45}(S_k)-E(T_k)$. Subtracting $d_i+qg_{i,5}$ from this last bound gives an affine expression in $q$ whose intercept and slope satisfy
+\[
+ N_{45}(S_i)-65891-208i-d_i\ge27458,\qquad
+ g_{i,45}-3744-g_{i,5}\ge1500 .
+\]
+The length-45 increment applies from $q=0$ because all standard crossings already exceed length 45. This proves strictness for every $r>5$, including lengths growing arbitrarily fast with $k$. The earlier calculation of the five rates completes the proof.
+\end{proof}
+
+\section{A complete model with 23 passage rules}\label{ca:forest}
+
+Which longer histories are possible? Return to the complete passages of Lemma~\ref{ca:toggle}, and now admit only the following alphabet of operations,
+\[
+ \Sigma=\{104,116,2752\}\cup\Cat .
+\]
+Write $W$ for the letter 104 and $U$ for 1780. Count \emph{every} occurrence, including every $W$. No extra field changes are allowed in this section or the following ones. In particular, a 116 or 2752 passage must meet its own input conditions. This gives a different question from that of Theorem~\ref{ca:order}.
+
+Start with the white field. A \emph{placed} word specifies a placement~\eqref{ca:place} in a common reference frame for each letter. It is admissible if the successive rules apply. We also use three languages of unplaced words.
+\begin{itemize}
+\item In $L$ both directions and positions are free. An unsigned word belongs if there is at least one admissible placement of the entire word.
+\item In $L_{\rm s}$ a sign $+$ or $-$ on each letter specifies its drift along the common diagonal. Only positions are free.
+\item In $L_{\rm a}$ the letters are unsigned, and the signs must alternate, starting with $+$. Reversing all signs gives an equivalent convention.
+\end{itemize}
+The same definitions apply to one-sided infinite words, where one joint choice of placements must work for every prefix.
+
+These models concern the interiors of parallel strips. A walk crossing from side to side with all connections outside the strip must alternate directions. The alternating model keeps that restriction. It leaves the connecting walks unspecified. An unplaced word can use an arbitrarily wide range of transverse coordinates. The number of $W$ passages has no prescribed relation here to the number of black cells at time zero of a finite trajectory.
+
+\subsection{The black set left by a component}
+
+For every $v\in\Sigma$ we define a finite rooted tree $T_v$. A child is an earlier passage whose component supplies black sites to its parent. The children and their placements in the parent's frame are as follows.
+\begin{enumerate}
+\item For $v\in\Cat\setminus\{U\}$ take the \emph{last} predecessor in Table~\ref{ca:positions} at the displayed placement. For all other $v$ omit this child.
+\item Add the $W$ children in Table~\ref{ca:supply}. Each triple is $(s,a,c)$ in~\eqref{ca:place}. The letter $W$ itself has no children.
+\end{enumerate}
+The child relation has no cycles. Every tree has at most seven vertices. Its nonstandard vertices, if any, form a single chain. A vertex in a tree represents one use of a passage, regardless of how many times its primitive word is repeated along the strip.
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}r l r l r@{}}
+\toprule
+Target $v$ & Additional $W$ inputs & Candidates & Witnesses $(\ell,x)$ & Orders\\
+\midrule
+116 & $(-,5,1)$ &1 &$(-1,0)$&1\\
+2752 & $(-,-19,0),(-,-3,0),(+,-11,1)$ &3 &$(-25,0),(-9,0),(7,4)$&6\\
+1780 & $(-,-20,0),(+,10,0)$ &2 &$(-26,0),(-14,1)$&2\\
+\midrule
+532 & $(+,9,0)$ &2631 &$(-13,0),(-19,0)$&8\\
+1204 & $(+,-3,0)$ &1080 &$(-1,0),(-36,10)$&8\\
+2324 & &1346 &$(-14,6)$&2\\
+2508 & $(+,-19,1)$ &1349 &$(15,1),(-14,6)$&8\\
+2524 & $(+,-19,0)$ &1349 &$(15,0),(-14,6)$&8\\
+3276 & $(+,-28,1)$ &1348 &$(24,1),(-3,11)$&8\\
+3596 & $(+,-17,0)$ &934 &$(13,1),(-34,0)$&8\\
+4144 & $(+,6,1)$ &785 &$(-10,0),(-36,25)$&8\\
+5060 & $(+,-48,0)$ &931 &$(44,1),(-5,7)$&8\\
+21456 & $(-,-3,0)$ &683 &$(-9,0),(-49,69)$&8\\
+\midrule
+1624 & &1164 &$(-40,9)$&8\\
+3032 & &23 &$(-15,9)$&8\\
+5212 & &29 &$(-43,37)$&2\\
+5428 & $(-,-53,0)$ &11 &$(-59,28),(-43,37)$&10\\
+5432 & $(-,-51,1)$ &14 &$(-57,29),(-45,39)$&10\\
+5492 & $(-,-53,1)$ &14 &$(-59,27),(-45,39)$&10\\
+13692 & $(-,-49,1)$ &11 &$(-55,0),(-37,7)$&10\\
+1516 & &306 &$(-29,22)$&8\\
+5664 & &90 &$(-33,33)$&8\\
+\bottomrule
+\end{tabular}
+\caption{The complete rules. Each witness is a required black site supplied by just one candidate. The witnesses are ordered first by the displayed $W$ inputs and then by the nonstandard child, if present. The last column counts all orders on distinct vertices with children before parents.}\label{ca:supply}
+\end{table}
+
+Write $D_v$ for the visited set of a complete passage, $A_v$ for the sites in $D_v$ required black, and $F_v$ for its toggle set. Let $B_v$ be the complete black set left by the tree. For a child with label $u$ and placement $t=(s,a,c)$ write $t^*B_u$ for the set of points mapped into $B_u$ by~\eqref{ca:place}. Define recursively
+\begin{equation}\label{ca:black}
+ J_v=\bigcup_{(u,t)\text{ child of }v}t^* B_u,
+ \qquad B_v=J_v\dd F_v .
+\end{equation}
+In particular $B_W=F_W$. We keep \emph{all} black sites of a component, including any outside $D_v$. For each edge $u$ to $v$ we have $m_u\mid m_v$, so $B_v$ is $m_v$-periodic in $x$. Every $B_v$ is nonempty with finite transverse support.
+
+\begin{lem}[Forced suppliers]\label{ca:forced}
+The union in~\eqref{ca:black} is disjoint, and $J_v\cap D_v=A_v$. Call a placement of $B_u$ a candidate for $v$ if it meets $A_v$ and avoids $D_v\setminus A_v$. Allow \emph{all} 23 possible $u$ for each $v$, including $u=v$. Each witness in Table~\ref{ca:supply} belongs to exactly one candidate, the indicated child at its prescribed placement. Every order of $T_v$ respecting children before parents executes from white at the prescribed relative placements and ends with $B_v$.
+\end{lem}
+
+\begin{proof}
+We give the finite tests in detail. Represent a set by a row of 360 bits on each of its finitely many occupied transverse lines, since all axial periods divide 360. Build $D_v,A_v,F_v$ by~\eqref{ca:time}. Evaluate~\eqref{ca:black} from the leaves up, checking pairwise disjointness before the union and checking its intersection with $D_v$. Each check compares complete periodic sets.
+
+For the witness test fix $v$ and a displayed point $(i,j)\in A_v$. For each label $u$, each sign $s$ and each $(h,b)\in B_u$ with $0\le b<m_u$, the unique possible placement covering the point with that residue has
+\[
+ a=h-si,\qquad c=b-sj\bmod m_u.
+\]
+Delete it if any of its black bits is in $D_v\setminus A_v$. The surviving list for each of the 38 witnesses is a singleton, as in the table. Equivalently enumerate all placements using~\eqref{ca:range} with the full support of $B_u$ in place of the toggle support. Out of $5\,423\,176$ trials, including the target $W$, exactly $14\,104$ are candidates. On each row, take the union of candidate bits inside $A_v$ and remove every bit hit at least twice. Each of the prescribed placements retains at least 60 such bits on the cylinder. One per placement suffices. Placements are counted separately even if they produce equal bit patterns.
+
+For the last test compose placements from the root outwards. If the parent's absolute coordinates are given by $(S,A,C)$ and the child's relative coordinates by $(s,a,c)$, the child's absolute map is
+\[
+ (sS,\ sA+a,\ sC+c\bmod m_u).
+\]
+The period divisibility makes composition well defined. At each step of an order choose any unused vertex whose children have been used. Compare the field on its domain with its input and apply its toggle. All 158 complete orders over all 23 trees, including the singleton $W$, pass every test. The final field in each case is~\eqref{ca:black}. The greatest absolute transverse coordinate visited in any canonical tree is 78.
+\end{proof}
+
+\begin{thm}[Decomposition of every placed history]\label{ca:decompose}
+After every finite admissible word with its placements fixed, the black field is the disjoint union of the placed $B_v$ of a forest of trees $T_v$. Adding a letter consumes exactly the components specified in Tables~\ref{ca:positions} and~\ref{ca:supply}, with the required placements, and creates one new component. The resulting genealogy is unique given the placed history.
+\end{thm}
+\begin{proof}
+Induct from the empty field. In the frame of the next letter $v$, every old component meeting $D_v$ must be a candidate. Each witness must already be black and forces one component by Lemma~\ref{ca:forced}. Two components at the same forced placement are impossible by disjointness and nonemptiness. Those components account for the whole required black set. Any other component must miss $D_v$, since it cannot hit a required white site or overlap a supplied black site. These other components remain disjoint from~\eqref{ca:black}. For $W$, the domain has no required black sites, so all old components miss it. This proves the induction and fixes the parent of every consumed component.
+\end{proof}
+
+The theorem makes no reconstruction claim from a final black field alone. It applies at any finite depth, with no shortest-history assumption. A forbidden placed list has a first failed color test. The failure repeats on some line with period 360, hence forces at least $\lfloor B/360\rfloor$ exceptional sites on any length-$B$ axial interval of that line, with the interpretation of Theorem~\ref{ca:finite}. A short or truncated strip need not contain a representative of a discrepant residue.
+
+\subsection{Recognition by counting components}\label{ca:prefix}
+
+Only six labels can occur as children. Fix their order as
+\[
+ {\cal R}=(W,U,1204,2324,3032,5060).
+\]
+Call these labels active. A terminal label still leaves a black pattern. Theorem~\ref{ca:decompose} implies that it can never supply a later letter.
+
+\begin{thm}[Prefix test]\label{ca:prefixrule}
+Start six inventories at zero. For a letter $v$ subtract one unit for each of its children, including multiplicities. If any required unit is missing, reject. Then add one unit of type $v$ if $v$ is active. A word belongs to $L$ exactly when every prefix passes this test.
+
+For $L_{\rm s}$ use twelve inventories, one for each pair of an active label and a sign. A parent of sign $\sigma$ requires a child of sign $s\sigma$ on an edge with relative sign $s$. An active parent adds one unit of its own sign. For $L_{\rm a}$ use this signed test with alternating input signs. All three criteria are exact also for infinite words.
+\end{thm}
+\begin{proof}
+The necessity follows from Theorem~\ref{ca:decompose}. For sufficiency match each subtraction to any unconsumed earlier vertex of the requested type. This makes a forest. Each component is one of the prescribed trees and its given temporal order respects all dependencies. The same holds after infinitely many operations. Every vertex can acquire at most one parent, and an ascending path is bounded in length because the finite label relation is acyclic. Thus all components are finite, including those in the infinite construction.
+
+Choose a root placement for each tree and compose downwards. In the signed test the additions and subtractions ensure all assigned directions agree with these placements. In the unsigned test choose either sign at every root. By Lemma~\ref{ca:forced} each tree executes in the required order. Place the trees in pairwise disjoint transverse intervals, including all visited sites in those intervals. There is room even for countably many trees. Interleaving their orders preserves every reading.
+\end{proof}
+
+One can additionally require the ant's axis parity, vertical on even $x+y$ and horizontal on odd $x+y$. If $e_p$ is 0 for a vertical initial heading and 1 for a horizontal one in the canonical positive frame, each edge has $a\equiv e_u-e_v\bmod 2$. This is a direct check on the rotations and tables. A half turn preserves the axis. Choose the transverse shift of each root to have parity $e_v$, using the freedom of separation in the proof. Every vertex then meets the parity condition. This does not construct the trajectories between the passages.
+
+\begin{prop}[A bound on advance knowledge]\label{ca:look}
+No placement procedure with any fixed finite lookahead can place all words in even the alternating model, if a chosen position cannot later be changed. This holds for infinite words as well.
+\end{prop}
+\begin{proof}
+For $m\ge1$ take a common prefix $W^{6m}$ and either of the continuations
+\[
+             U^{3m},\qquad \rep{2752}^{\,2m}W^m.
+\]
+Here a power of a label means repeated letters. Both words have the same length and pass the alternating test. Each $U$ consumes one standard passage of each sign. The passages of type 2752 occur equally often in both directions and each consumes two opposite and one equal sign. The final $W^m$ comes too late to supply any of them. An infinite string of $W$ letters may be appended to either word.
+
+The standard footprint in its canonical frame contains both axial residues on every line from $-4$ to 6 and leaves black on each line. The $6m$ intervals of eleven lines are therefore disjoint. For $U$ the two required intervals have lower endpoints $-26,-14$ in its frame. For 2752 the three lower endpoints are $-25,-9,7$. Reversal preserves these separations. In the first continuation every interval needs a partner at distance 12. In the second, all intervals form triples of consecutive spacings 16 and 16.
+
+With fewer than $2m$ letters of lookahead, more than $4m$ of the initial placements are fixed before the continuation can be known. In the second continuation at least one triple consists entirely of these fixed intervals. Its middle interval cannot acquire a partner at distance 12 in the first continuation. Such a partner would start only four lines from an already fixed neighbor. This contradicts disjointness.
+\end{proof}
+
+\fig{cascade-intervals}{The two requirements on a standard prefix. The bars show all eleven transverse lines of a standard footprint. In a fixed triple, both possible partners for its middle member would overlap existing footprints. Axial phases cannot avoid the overlap.}{ca:intervals}
+
+\subsection{Exactly which multiplicities can occur?}\label{ca:abelian}
+
+For a finite word let $c_v$ count occurrences of $v$ with either sign. Write $t_v$ for the vector of these counts on $T_v$. Define $d_{uv}$ as the number of immediate $u$ children of $v$. In an order listing prerequisites first, $D=(d_{uv})$ is strictly upper triangular. The matrix with columns $t_v$ is $(I-D)^{-1}$. Thus every integer vector $c$ has a unique integral expansion
+\begin{equation}\label{ca:roots}
+ c=\sum_v y_v t_v,\qquad y=(I-D)c.
+\end{equation}
+
+\begin{thm}[Two missing vectors]\label{ca:two}
+A multiplicity vector occurs in $L$ exactly when $y\ge0$. The vectors occurring in $L_{\rm a}$ are the same with just two exceptions,
+\[
+                            t_{5212},\qquad t_{21456}.
+\]
+The additive monoid of multiplicity vectors for $L_{\rm a}$ has 70 indecomposable nonzero elements.
+\end{thm}
+\begin{proof}
+In~\eqref{ca:roots} the $y_v$ count roots. For $L$ the converse follows by placing independent trees. For alternating passages consider first the two exceptional trees alone. In $T_{5212}$ the final two labels, 2324 and 5212, must have equal signs. In $T_{21456}$ a positive root requires negative $U$ and negative $W$ as children, and $U$ requires one $W$ of each sign. The resulting two positive and three negative signs cannot alternate in five positions ending with the positive root. Negating all signs gives the same obstruction.
+
+Call the two exceptional roots special. The following small checks suffice for the converse. In each case an alternating order exists for the specified collection of trees.
+\[
+\begin{array}{lr}
+\toprule
+\text{Root multiset} &\text{Number tested}\\ \midrule
+\text{One ordinary root} &21\\
+\text{Two roots, at least one special} &2\cdot21+3=45\\
+\text{Three special roots} &4\\ \bottomrule
+\end{array}
+\]
+For a reproducible test, expand each multiset by~\eqref{ca:roots}. Starting with zero signed inventory, try each label with remaining positive count, in numerical order, with the next sign. If the signed test succeeds, reduce the remaining count by one, apply the update, and recurse with opposite sign. If no letter remains, record the successful order. All 70 tests succeed. For instance, the pair with roots 5212 and $W$ admits
+\[
+                +W,\ -W,\ +U,\ -2324,\ +W,\ -5212 ,
+\]
+as in row 19 of the physical examples. The additional $W$ does not supply 5212.
+
+Pair off special roots. If one would remain, group it with an ordinary root when available, or take a triple of special roots if there are at least three. The sole uncovered case is then a single special root. Concatenate the successful orders, negating all signs of a block when needed. The signed prefix test still succeeds. Each of the 70 generators is indecomposable since a nontrivial split of its root multiset would require a forbidden singleton in at least one part. Uniqueness in~\eqref{ca:roots} proves minimality.
+\end{proof}
+
+For example, counting \emph{different multiplicity vectors} by the number of letters gives the ordinary generating function
+\[
+ \frac{1}{(1-z)(1-z^2)(1-z^3)(1-z^4)^2(1-z^5)^{10}(1-z^6)^6(1-z^7)^2}
+       -2z^5
+\]
+in the alternating model. The product follows by listing the tree sizes. Multiplicity alone does not test any specified temporal order.
+
+\section{What information about a prefix must be kept?}\label{ca:right}
+
+For a language $K$ among $L,L_{\rm s},L_{\rm a}$ and a finite word $u$ on its alphabet define the right language of $u$ by
+\[
+                 R_K(u)=\{v: uv\in K\}.
+\]
+These are the residuals $u^{-1}K$ in the Myhill--Nerode equivalence~\cite{sipser}, often called left quotients by a prefix. We will also compare the sets of \emph{infinite} continuations that admit a joint placement with $u$. The placements of $u$ are allowed to depend on the proposed continuation. For previously fixed positions this question would change, by Proposition~\ref{ca:look}.
+
+\begin{thm}[Distinct right languages]\label{ca:myhill}
+All invalid prefixes give one empty right language. For valid prefixes the complete distinguishing data are
+\begin{enumerate}
+\item the six inventories for $L$,
+\item the twelve signed inventories for $L_{\rm s}$,
+\item the twelve signed inventories for $L_{\rm a}$, after normalizing the next direction to $+$ by simultaneous sign reversal if needed.
+\end{enumerate}
+Every nonnegative integer vector of the indicated dimension occurs. In each model equality of right languages is equivalent to equality of the sets of admissible infinite continuations.
+\end{thm}
+
+\begin{proof}
+Equal inventories give the same tests on any future letters. For $L_{\rm a}$ a simultaneous sign reversal exchanges the roles of the two directions everywhere, so the normalization is valid.
+
+The following table gives one probe for each unsigned coordinate. It has exactly one child, the displayed source, and never produces that same type.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Source & $W$ & $U$ & 1204 & 2324 & 3032 & 5060\\
+Probe & 116 & 2324 & 3032 & 5212 & 1516 & 1624\\
+Relative sign & $-$ & $-$ & $-$ & $+$ & $-$ & $-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $j$ copies of a probe succeed exactly when at least $j$ units of its source are present. For $L_{\rm s}$ choose each copy's sign by multiplying the desired source sign by the indicated relative sign. This also separates every pair of distinct signed inventories. Arbitrary inventories in these two models are realized by taking independent trees at the required roots and signs.
+
+For $L_{\rm a}$ work from the normalized state. For a nonstandard source, follow a positive probe by $-W$, or precede a negative probe by $+W$. Repeating the two-letter block tests the same threshold as before. To test $W$ in a given direction use the two blocks
+\begin{align*}
+ P_+ &= (+W,-W,+W,-W,+U,-532),\\
+ P_- &= (+W,-W,+W,-U,+532,-W).
+\end{align*}
+Each is valid from zero, contributes a single standard unit with the indicated sign, and leaves the other coordinates unchanged. To test $j$ units of sign $\sigma$ first use $P_{-\sigma}^j$, then $j$ pairs $(+116,-116)$. These pairs consume one standard unit of each sign per pair. No probe can be helped by stock in another coordinate.
+
+For reachability, both signs of a standard unit have just been realized by even blocks. To produce any other active label of a prescribed sign, first produce all its required children by even blocks, recursively. For positive output prepare one additional positive standard unit and finish with the positive label followed by $-116$. For negative output prepare an additional negative standard unit and finish with $+116$ followed by the negative label. These constructions work from zero and add one specified unit from every state. Concatenating them realizes all vectors.
+
+Finally every successful finite word extends indefinitely by standard letters, alternating as necessary. A distinguishing finite test thus gives a distinguishing infinite continuation. Conversely Theorem~\ref{ca:prefixrule} realizes any infinite word whose finite prefixes all succeed. This is exactly what is needed to pass from finite to infinite right languages.
+\end{proof}
+
+\begin{cor}[Counter complexity]\label{ca:counter}
+For deterministic machines with finite control and integer counters updated by a uniformly bounded amount per input letter, the minimum numbers of counters are $6,12,12$, respectively. The bound counts the total change per letter and allows inspection of the counters. It assumes a fixed initial configuration.
+\end{cor}
+\begin{proof}
+The prefix tests are upper bounds with finite control keeping the alternating parity when needed. With $d$ counters the number of configurations after words of length at most $n$ is $O((n+1)^d)$. Different right languages require different configurations. For each model, a unit in any coordinate is obtainable at bounded cost independently of the other stock. Thus the number of right languages is at least of order $n^6,n^{12},n^{12}$, respectively.
+\end{proof}
+
+The bounded update hypothesis matters. This argument gives no dimension lower bound for arbitrary unbounded encodings of a state in one integer.
+
+\begin{prop}
+$L$ is not context-free.
+\end{prop}
+\begin{proof}
+Use closure under intersection with a regular language and the context-free pumping lemma~\cite{sipser}. Intersect with the regular language $W^*U^*V^*$, writing $V$ here for the label 2324. The result consists of $W^aU^bV^c$ with $a\ge2b$ and $b\ge c$. For a context-free pumping length $n$ take $W^{2n}U^nV^n$. Pumping both up and down requires the letter counts of the pumped pieces to satisfy $\Delta a=2\Delta b=2\Delta c$. They are not all zero and hence must meet all three blocks, impossible in a factor of length at most $n$.
+\end{proof}
+
+\subsection{Exact numbers of right languages}\label{ca:counts}
+
+Let $H_K(z)$ count the nonempty right languages by their \emph{shortest} prefix length. Thus the generating function of the number represented by prefixes of length at most $n$, including invalid prefixes, is
+\begin{equation}\label{ca:sum}
+                    \frac{H_K(z)+z}{1-z}.
+\end{equation}
+The empty right language first occurs after one letter. The six active tree sizes in the order of ${\cal R}$ are
+\[
+                 \lambda=(1,3,5,4,6,5).
+\]
+Any surviving unit has its entire tree among the prefix letters. The trees for different surviving units are disjoint. For $L$ and $L_{\rm s}$ those trees alone can be used. Therefore
+\begin{equation}\label{ca:unrestricted}
+ H_L(z)=\prod_{j=1}^6(1-z^{\lambda_j})^{-1},
+ \qquad H_{L_{\rm s}}(z)=H_L(z)^2.
+\end{equation}
+
+Alternation introduces a cost for excess of one direction. For a normalized inventory $x=(x_{v,+},x_{v,-})_{v\in{\cal R}}$ put
+\[
+ M(x)=\sum_{v\in{\cal R}} |T_v|(x_{v,+}+x_{v,-}),\qquad
+ d(x)=\sum_{v:\, |T_v|\ {\rm odd}}(x_{v,+}-x_{v,-}),
+\]
+where the second sum is over active labels. Write $\delta(x)=1$ when the inventory is nonempty and supported entirely on $(2324,+)$ and $(3032,+)$, and zero otherwise.
+
+\begin{thm}[Shortest alternating prefix]\label{ca:shortest}
+The minimum length attaining a normalized inventory $x$ is
+\begin{equation}\label{ca:shortestformula}
+             M(x)+5\max\{d(x),-d(x)-1\}+2\delta(x).
+\end{equation}
+\end{thm}
+\begin{proof}
+Normalize every sign in the prefix to make the \emph{next} sign positive. The sign sum of the prefix, with $+$ valued $1$, is then 0 for even and $-1$ for odd length. The sign sum of a tree with positive root satisfies
+\[
+       h(v)=1+\sum_{(u,s,a,c)\text{ child of }v}s\,h(u).
+\]
+The tables give $h(v)=|T_v|\bmod 2$ on active types. For terminal types $|h(v)|\le1$, and $h(v)\ne0$ costs at least five letters. Thus the surviving trees contribute $d(x)$, and discarded trees must pay at least the second term of~\eqref{ca:shortestformula}. If $\delta(x)=1$, the surviving trees alone would have to end at a positive root, whereas the final normalized sign is negative. The smallest terminal tree has size two. This proves the lower bound.
+
+For attainment use the following alternating words for positive active roots, negating all signs for negative roots.
+\[
+\begin{array}{c@{\quad}l}
+ W & +W\\
+ U & +W,-W,+U\\
+ 1204,\ 5060 & +W,-W,+W,-U,+v\quad (v=1204,\ 5060)\\
+ 2324 & -W,+W,-U,+2324\\
+ 3032 & -W,+W,-W,+U,-1204,+3032
+\end{array}
+\]
+The third row works for terminal $v=532$ as well. Add exactly the necessary number of 532 trees of the correcting sign to bring the sign sum to 0 or $-1$, whichever costs less. The odd trees now concatenate in alternating root signs, starting positive for sum 0 and negative for sum $-1$. If there is any odd tree, both starting signs for even blocks occur at boundaries, including before the first and after the last. Insert each even tree at a boundary of its required sign.
+
+If there are only even trees and some root is negative, concatenate the negative-root trees, which start positive. Insert all positive-root trees just after the first letter of the first negative-root tree. This is an interleaving of independent trees. In the remaining nonempty case, corresponding to $\delta(x)=1$, put all positive-root trees between $+W$ and $-116$. In each construction the last sign of a nonempty normalized word is negative. Reverse all signs if necessary to start with $+$, which recovers the desired inventory upon normalization.
+\end{proof}
+
+\begin{cor}[Growth and least periods]\label{ca:period}
+For prefixes of length at most $n$, the numbers of right languages for $L,L_{\rm s},L_{\rm a}$ are eventually quasipolynomial of degrees $6,12,12$, with least quasiperiods $60,60,120$. Their leading terms, in that order, are
+\[
+       \frac{n^6}{6!\,1800},\qquad
+       \frac{n^{12}}{12!\,1800^2},\qquad
+       \frac{6307}{49152}\,\frac{n^{12}}{12!\,1800^2}.
+\]
+\end{cor}
+\begin{proof}
+The first two assertions follow from~\eqref{ca:sum} and~\eqref{ca:unrestricted}. At 1 the leading pole coefficient uses $\prod_j\lambda_j=1800$. Poles at primitive fourth, fifth and sixth roots force the period 60. In general a rational function with poles only at roots of unity has eventually quasipolynomial coefficients, by partial fractions. The least period is the least common multiple of the orders of roots at actual poles, since a quasipolynomial of period $b$ has poles only at $b$th roots of unity.
+
+For the third assertion put $w=(1,3,5,5)$, the four odd tree sizes, and let $C$ be the $4$ by $4$ matrix
+\[
+ C_{ij}=\ind_{\{j\ge i\}}z^{w_j}.
+\]
+Let $e$ be the first coordinate column and $\mathbf j$ the all-ones column of length four. Then $a_t=e^{\mathsf T}C^t\mathbf j$ counts multisets of $t$ odd trees in one direction by their total length. Indeed their indices run in nondecreasing order. For equal counts of the two signs the contribution is $\sum_{t\ge0}a_t^2$. With unequal counts $t,t+k$, $k\ge1$, the two choices of the more frequent sign give the factor $z^{5k}+z^{5(k-1)}$. Summing these series and using~\eqref{ca:shortestformula} gives
+\begin{align}
+ u&=(I+C)(I-z^5 C)^{-1}\mathbf j,\nonumber\\
+ H_{L_{\rm a}}(z)
+ &=\frac{(e\otimes e)^{\mathsf T}(I-C\otimes C)^{-1}(\mathbf j\otimes u)}
+ {(1-z^4)^2(1-z^6)^2}\nonumber\\
+ &\qquad +(z^2-1)\left(\frac1{(1-z^4)(1-z^6)}-1\right).\label{ca:gf}
+\end{align}
+The last term moves the inventories with $\delta(x)=1$ forward by two letters.
+
+For clarity, the small polynomial reduction of~\eqref{ca:gf} is specified here. Use the common denominator $\prod_{b\in{\cal B}}(1-z^b)$ with multiset
+\[
+ {\cal B}=(w_i+w_j)_{1\le i,j\le4}\ \sqcup\
+              (5+w_i)_{1\le i\le4}\ \sqcup\ (4,4,6,6).
+\]
+Its degree is 166, by triangularity. The numerator has degree at most 168. Indeed $C^{-1}$ is $O(z^{-1})$ at infinity, so both matrix factors after summation stay bounded there, and the correction grows at most quadratically. Compute through degree 168 by triangular back substitution. Multiplication by each $1-z^b$ subtracts a shifted copy. Cancel factors by integer division, using the cyclotomic factors normalized to constant term one. The reduced numerator has degree 97 and value 6307 at one. The denominator multiplicities are
+\[
+\begin{array}{c|rrrrrrrr}
+\text{order}&1&2&3&4&5&6&8&10\\\hline
+\text{multiplicity}&12&11&5&6&4&5&3&3 .
+\end{array}
+\]
+These calculations are implemented in \code{quotients.py}. Removing the power of $1-z$ from this denominator leaves value $159252480000$ at one. Equation~\eqref{ca:sum} adds a simple pole factor at one and preserves all other poles. Thus the coefficient of $n^{12}/12!$ is $6307/159252480000$, giving the asserted factor and period.
+\end{proof}
+
+\section{A fixed budget of standard passages}\label{ca:budget}
+
+Let $n$ count $W$ letters. All other letters, including 116 and 2752, are nonstandard here. For each $v$ let $q_v$ count the $W$ leaves of $T_v$, including $q_W=1$. Exactly two trees cost one leaf, three cost two and eighteen cost three. These costs concern complete passages in the 23-letter model.
+
+\begin{prop}
+The maximum number of nonstandard letters is $\lfloor3n/2\rfloor$. For alternating passages this is unchanged except at $n=2$, when the maximum is two.
+\end{prop}
+\begin{proof}
+Each tree has at most $3q_v/2$ nonstandard vertices, by the tables. The 5212 tree has three for two standard leaves, the 116 tree one for one. Combining copies attains the bound. By Theorem~\ref{ca:two} this also works with alternation except for one 5212 tree alone. That is the only way to reach three at $n=2$, and a 2324 tree reaches two.
+\end{proof}
+
+\subsection{Defect increments at common spatial scale}
+
+To compare letters with different displacements, use a common axial increment of 360, that is, a shift by $(360,360)$ in the positive direction. Define
+\begin{equation}\label{ca:weight}
+ a_r(p)=\frac{360}{m_p}\,b_r(p),\qquad
+ a_0(p)=\frac{360}{m_p}\,p ,
+\end{equation}
+where $b_r(p)$ counts the bad cyclic starts as in Section~\ref{ca:profile} and $r\ge5$. Index 0 stands for time. In particular $a_r(W)=0$ for $r\ge5$ and $a_0(W)=18720$. For a vector of letter counts $c$ write
+\[
+                     G_r(c)=\sum_{p\in\Sigma}c_p a_r(p).
+\]
+For a family from Lemma~\ref{ca:extend} take $c$ from its designated finite crossings. With $d=w/2$, each translation adds $d/m_p$ copies of a period of length $p$, that is, $P=dp/m_p$ letters for this crossing. Thus $G_0$ is $360/d$ times the entry increment. For fixed $r\ge5$, $G_r$ is $360/d$ times the eventual increment of $N_r$, by Proposition~\ref{ca:all}. This normalization concerns increments. Base totals include the connecting paths and boundary windows.
+
+Let the score of a tree be $\sum_{p\in T_v,\ p\ne W} a_r(p)$, counting vertices with multiplicity. Even in the time calculation omit the fixed $18720n$ until the final step.
+
+\begin{thm}[The change at length 33]\label{ca:optimum}
+For $r\ge5$ or $r=0$, denote the maximum tree scores at costs one, two and three by $A,B,C$. Their maximizing roots are respectively
+\[
+ 116,\qquad 5212,\qquad
+ \begin{cases}
+ 5664 & 5\le r\le180,\\
+ 5664\text{ and }1624 & r=181,\\
+ 1624 & r\ge182\text{ or }r=0 .
+ \end{cases}
+\]
+For fixed $n$, the maximum total score in $L$ is zero at $n=0$ and $A$ at $n=1$. For $n\ge2$ it is
+\begin{align*}
+ bB+\frac{n-2b}{3}C,\quad b&=(-n\bmod 3), &&5\le r\le32,\\
+ \frac{n-3c}{2}B+cC,\quad c&=(n\bmod 2), &&r\ge33\text{ or }r=0.
+\end{align*}
+The residues are least nonnegative. For $L_{\rm a}$ replace the answer at $n=2$ by the score of the 2324 tree. All other values are unchanged. At $r=0$ add $18720n$ to obtain the maximum total time increment.
+\end{thm}
+
+\begin{proof}
+For each cyclic start of each nonstandard word, compute the longest agreement with any of the 104 standard phases. The maximum over all words and starts is 264, attained by 5060. Count agreements strictly shorter than $r$ to get $b_r$. Thus the comparisons through length 265 exhaust all lengths. The following rows give intermediate values. Write $D$ for the score of the 2324 tree.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$ & $A$ & $B$ & $C$ & $D$ & $3B-2C$\\ \midrule
+5 &180&2450&4130&1590&$-910$\\
+32 &20880&100180&150330&74550&$-120$\\
+33 &20880&100460&150660&74800&60\\
+181 &20880&102700&152400&76640&3300\\
+182 &20880&102700&152415&76640&3270\\
+$265$ or $0$ &20880&102700&153660&76640&780\\
+\bottomrule
+\end{tabular}
+\end{center}
+Grouping the 23 tree scores by $q_v$ gives exactly the maximizing roots stated in the theorem. For the five differences
+\[
+ D-2A,\quad B-2A,\quad C-A-B,\quad 2B-A-C,\quad |3B-2C|
+\]
+the separate minima are $1230,2090,1500,590,60$. The difference $3B-2C$ is negative exactly for $5\le r\le32$. These finite comparisons use only~\eqref{ca:weight} and the child lists.
+
+In an optimum with $n\ge2$, a cost-one tree together with any other tree can be improved, by exchanging $2A$ for $B$, $A+B$ for $C$, or $A+C$ for $2B$. Among costs two and three, exchange $3B$ for $2C$ when the latter is larger, or make the reverse exchange otherwise. This leaves fewer than three cost-two trees in the first regime and fewer than two cost-three trees in the second. The remaining counts are forced by $n$. All improvements were strict, and the only tie within one cost is the stated one at 181. Theorem~\ref{ca:two} gives the alternating conclusion, since among the alternatives at $n=2$ the tree rooted at 2324 beats both two cost-one trees and the shorter tree rooted at $U$.
+\end{proof}
+
+\fig{cascade-switch}{Two comparisons at a common displacement. At left the three-leaf optimum loses its advantage per standard passage at length 33. At right two three-leaf trees tie at length 181. Each plotted value comes from counts of cyclic starts.}{ca:switch}
+
+These are exact optima of the passage model. The examples of Section~\ref{ca:physical} show that some of the optimizing components occur in actual traces. In particular the single three-leaf optima at $n=3$ occur in rows 17 and 29. The abstract maximization does not supply end connections for arbitrary collections of components.
+
+\section{Recovering passage counts from short windows}\label{ca:decode}
+
+The increments distinguish all 22 nonstandard letters. They retain no information on their chronological order beyond what the model forces from the counts.
+
+\begin{thm}[Twenty-two observations]\label{ca:reconstruct}
+The numbers $G_5,\ldots,G_{26}$ uniquely determine every nonstandard multiplicity and hence all $G_r$ for $r\ge5$. The same is true for the 22 lengths from 24 through 47 excluding 34 and 45. With $G_0$ as well, one recovers the number of $W$ letters. If this last count is given in advance, then $G_5,\ldots,G_{25}$ and $G_0$ also suffice.
+
+The first reconstruction needs only the linear formula for the observed increments. In the 23-letter model, even under alternation and with the $W$ count supplied, fewer than 22 fixed rational linear measurements cannot distinguish all nonstandard multiplicities uniformly over unbounded counts.
+\end{thm}
+\begin{proof}
+Form the matrix of $a_r(p)$ on columns $p\ne W$ in increasing numerical order. For the three sets of rows in the statement, taking $0$ last in the third, the respective determinants modulo $1\,000\,000\,007$ are
+\[
+                     847765498,\qquad 210626002,\qquad 575240084.
+\]
+For reproduction compute the cyclic counts as in Theorem~\ref{ca:optimum}, then use ordinary elimination over the rationals or modular elimination. Each nonzero residue certifies a nonsingular integer matrix. In the third case subtract $18720n$ from $G_0$ before solving. In the first two cases the difference between $G_0$ and the recovered nonstandard time contribution gives $18720n$.
+
+For necessity, project onto the 22 nonstandard counts. The nonstandard tree columns are again integral and unit triangular. Any fixed list of fewer than 22 rational linear measurements has a nonzero integer kernel vector in these tree coordinates. Translate its two endpoints by the same sufficiently large positive integral vector. These two root multisets are admissible under either ordering convention by Theorem~\ref{ca:two}. Add independent $W$ roots to make their standard counts equal. The two vectors are distinct and have identical observations, including any contributions from $W$.
+\end{proof}
+
+To test a putative list of 22 observations, solve for the nonstandard counts and reject any nonintegral or negative answer. Subtract the numbers used as children as in~\eqref{ca:roots}. A negative root count prevents any realization. The least standard count is then the total number of direct $W$ demands, summed over the occurrences of all nonstandard letters. Under alternation add one if the resulting nonstandard roots are exactly a single 5212 or a single 21456. Any further $W$ units can appear as separate roots. The test decides existence of \emph{some} order in the specified model.
+
+\subsection{The precise ambiguity above length 24}
+
+\begin{thm}[A sharp loss of information]\label{ca:kernel}
+On nonstandard multiplicities the integer kernel of all the rows $r\ge25$ is generated by
+\begin{equation}\label{ca:generator}
+ h=-11 e_{116}+522(e_{2508}-e_{2524})+1044(e_{5492}-e_{5432}),
+\end{equation}
+where $e_p$ denotes a unit vector. The row of length 24 has value 1980 on $h$. At fixed standard count $n$, among admissible multiplicity vectors giving the same observations at every $r\ge25$, the maximum possible number of distinct vectors is
+\[
+                      1+\left\lfloor\frac n{4709}\right\rfloor .
+\]
+The result holds for both $L$ and $L_{\rm a}$, even if total time $G_0$ is given.
+\end{thm}
+\begin{proof}
+Deleting row 24 from the second square matrix in Theorem~\ref{ca:reconstruct} leaves 21 independent rows. Direct substitution in~\eqref{ca:weight} for $24\le r\le265$ gives 1980 at length 24 and zero thereafter. All longer rows equal the row at 265. Since the entries of $h$ have gcd one, the integral kernel is exactly $\ZZ h$. Its time increment is zero since the nonstandard part of the time row agrees with the saturated row.
+
+The nonstandard part of $h$ in tree coordinates is unchanged. Indeed 2508 and 2524 use the same nonstandard child, as do 5492 and 5432, and 116 uses none. Thus the positive and negative parts $h^+,h^-$, interpreted as root multiplicities, require
+\[
+             3(522+1044)=4698,\qquad 4698+11=4709
+\]
+standard leaves respectively. Two nonnegative root vectors differing by $j h$ with $j>0$ require at least $j h^-$ at one endpoint. That endpoint needs at least $4709j$ standard letters. This bounds the diameter in integral multiples of $h$.
+
+For attainment take $k=\lfloor n/4709\rfloor$. The $k+1$ nonstandard root vectors
+\[
+               (k-j)h^-+j h^+,\qquad 0\le j\le k ,
+\]
+all fit, by adding enough single $W$ roots to reach $n$. None is an exceptional singleton. All their observations agree at every length at least 25, whereas their values at length 24 differ successively by 1980.
+\end{proof}
+
+\begin{cor}[Number of distinct increment profiles]\label{ca:profiles}
+Count profiles by the exact number $n$ of standard passages. For $L$, the ordinary generating functions for the distinct vectors of all increments starting at lengths 5 and 25 are, respectively,
+\[
+    Q(z)=\frac1{(1-z)^2(1-z^2)^3(1-z^3)^{18}},
+        \qquad (1-z^{4709}) Q(z).
+\]
+For $L_{\rm a}$ subtract $z^2+z^3$ from each function.
+\end{cor}
+\begin{proof}
+The first product counts all root multisets by standard leaves. Theorem~\ref{ca:reconstruct} distinguishes them at fixed $n$. For the second count choose the representative with least number of standard leaves used by nonstandard roots. Whenever $h^-$ is contained in those roots, replace it by $h^+$ and add eleven singleton $W$ roots. This decreases the relevant cost strictly. By Theorem~\ref{ca:kernel} two different reduced vectors cannot have the same observations, since the one of larger cost would contain $h^-$. The excluded vectors are exactly those containing $h^-$, with generating function $z^{4709}Q(z)$. Finally the two forbidden singletons for alternating signs have costs two and three and are isolated in their respective fibers.
+\end{proof}
+
+For these last two counts the degrees of eventual quasipolynomial growth are therefore 22 and 21. The sharp statements concern the 23 specified labels. The linear inversion itself also applies to all 31 families of actual walks with the normalization above. It recovers the multiplicities of the designated finite passages from the corresponding rates, with no claim to recover the seed or other transient path segments.
+
+\section{Reproduction and scope}
+
+All the initial conditions for this paper are printed above. The supplement separates the finite checks from the mathematical extensions. Work in \code{advance/prices/triples} with Python 3.10 or later. The Python verifiers use only the standard library.
+
+\begin{center}\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+Command&Check\\\midrule
+\code{python -B restore.py}&Recover all 170 intervals from the two seed tables\\
+\code{python -B waves.py --replay}&Verify the 31 bases and one extension of each\\
+\code{python -B cascade.py}&Check the separate all-moving example\\
+\code{python -B passages.py}&Verify both tables of passage data and the exclusions\\
+\code{python -B neighbor.py}&Check the one-cell displacement and uniform margins\\
+\code{python -B forest.py}&Verify all forced suppliers and every tree order\\
+\code{python -B inventory.py}&Check the six probes and their signed versions\\
+\code{python -B schedules.py}&Construct 70 alternating orders and check both failures\\
+\code{python -B quotients.py}&Reduce~\eqref{ca:gf} and compare graph distances through 24\\
+\code{python -B budgets.py}&Verify optimal trees and switch lengths\\
+\code{python -B decode.py}&Check both inversions, the kernel and all 31 examples\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The short tables regenerate the 31 rows of \code{waves.dat}. Each row gives the six Cartesian coordinates, $E,j,c,w$, the entry phase and the number of crossings, followed by one quadruple $(a,b,P,p)$ per interval. The command \code{python -B restore.py --print} emits the full file. Its SHA-256 digest on ASCII digits, signs and spaces with line feeds is
+\begin{center}\footnotesize\ttfamily
+f0cc7e2f1b8fd3ea86cd30a29be9d56332de0de5425fd471922e26e56d163ced.
+\end{center}
+The file \code{advance/prescribe/cascade-cross/longwave.py} gives a separate direct construction for row 30. This row uses the extended strip with strict clearance at both ends.
+
+\lead{A second verification}
+Compile \code{audit_passages.cpp} with a C++17 compiler and run it with \code{waves.dat} as its only argument. It checks the base readings and complete tails, recomputes the primitive words and verifies every proposed history from white on a cylinder of period 360. For the cost calculation it uses representatives $0\le x+y<2m$, in place of $0\le x<m$, and slides windows of one through three full periods using lists of actual visits. For the exclusion it compares each observed value to the first in its class and always uses common period 360. A deterministic selection of 192 comparisons filters candidate pairs. Every surviving placement is tested on all comparisons. Thus the filter cannot exclude a valid match, and collisions cannot certify a false one. The Python verifier uses the full vectors at the smaller common periods and the gap formula~\eqref{ca:mass}.
+
+Compile \code{audit_forest.cpp} in the same directory with C++17 and run it on the same input. It reuses the C++ trajectory reader and receives no proposed child lists. Begin with $B_W$, test all remaining targets, and adjoin a black set when its required sites can be covered. Repeat until all types appear. Recheck each target against the final dictionary. This approach finds the same 38 forced suppliers. Even the relaxed test asking for a partition on the target domain alone has one answer for each label. The program also checks all tree orders, computes the cyclic scores by longest matches and verifies the three determinant residues and relation~\eqref{ca:generator}.
+
+\lead{Examples of queries}
+The command \code{python -B passages.py 21456 10} returns the interval endpoints $19034,19390$. Appending an integer phase gives the minimum at that phase. The command \code{python -B neighbor.py 18 46} returns a common prefix length of $59742$ and the two totals $166738,26431$. The entry times are $230330,69635$. For a general row use \code{python -B waves.py --row 27 2 66}, which gives $N_{66}=153747$ and $E=221800$ after two translations of row 27. These queries use exact integer arithmetic beyond the finite bases.
+
+For passage words, \code{python -B inventory.py --alternate 104 104 1780 2324 5212} rejects the five-letter order. Inserting another 104 just before 5212 gives the admissible word of row 19 and prints one set of placements. The command \code{python -B budgets.py 6 32} gives a score of $300660$ from two 5664 trees, whereas length 33 gives $301380$ from three 5212 trees.
+
+\lead{Boundaries}
+The catalogue is an existence result. We give no completeness claim for nonstandard words in general, nor a convergence theorem for all three-cell starts. The uniqueness theorem concerns aligned periodic passages with the stated free changes. It does not classify the local paths joining the ends of a strip. The startup bound, by comparison, applies to every occurrence of the required word, with no assumption on its earlier history.
+
+\lead{Preparation}
+OpenAI Codex was used extensively for the mathematical derivations, programming, computational checks, figures and writing. The manuscript is a research draft for independent verification. The separate implementations in the supplement do not constitute external peer review.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{ke} H. Ke. \emph{Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant}. Version 0.2.1, 2026. \href{https://doi.org/10.5281/zenodo.23844674}{Zenodo 23844674}. See the \href{\keurl/defect_synthesis/paper/six-cell.tex}{six-cell construction at revision b3429c2}.
+\bibitem{im} imfinn. \href{\imurl/positive_speed/WAVE.md}{A long detour from three black cells}. GitHub, \code{langton-two-black}, commit \code{55d4e6d}, with \href{\imurl/positive_speed/Langton/WaveCut.lean}{the wave cut formalization}.
+\bibitem{jill} A. Jillhewar. \href{https://atharva12456.github.io/langtons-ant-highway/paper.pdf}{Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search}. Preprint, 2026. See the \href{https://github.com/Atharva12456/langtons-ant-highway}{accompanying verification materials}.
+\bibitem{sipser} M. Sipser. \href{https://www.cengage.com/c/introduction-to-the-theory-of-computation-3e-sipser/9781133187790}{\emph{Introduction to the Theory of Computation}}. Third edition, Cengage, 2013, Chapters 1--2.
+\bibitem{few} Companion manuscript. \emph{How many black cells are needed? Defect maxima and highway entry for Langton's ant}. This collection, \code{few.pdf}, with the two-site tables in \code{advance/pair}.
+\bibitem{price} Companion manuscript. \emph{One defect can cost thirteen cells. Exact defect totals for Langton's ant}. This collection, \code{prices.pdf}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,9 @@
+arbitrary 0..10 [0, 1, 2, 2, 2, 3, 4, 4, 4, 4, 4] word counts [1, 2, 4, 8, 16, 28, 50, 88, 154, 262, 448]
+before one good start [0, 1, 1, 2, 2, 2, 3, 3, 3, 3]
+preceding visit at every standard black read, max delay 116
+contexts by isolated defects [(0, 104), (1, 114), (2, 14), (3, 9)] max length 93
+compatible tails by isolated defects [(0, 540), (1, 396), (2, 34), (3, 9)]
+prefix lengths 0.. 4471
+short gap (isolated+gap, growth) [(8, 2), (9, 4), (10, 3), (12, 3), (13, 6), (14, 6), (15, 7), (16, 6), (17, 6), (18, 8), (19, 7), (20, 6), (21, 7), (22, 9)]
+long gap (isolated, matched growth) [(0, 7), (1, 8), (2, 9), (3, 9)]
+PASS

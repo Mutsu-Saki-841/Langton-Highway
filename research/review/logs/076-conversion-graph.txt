@@ -1,0 +1,6 @@
+product graph 68137 124889 16219
+residual NFA quotient 68115 124847
+denominator 10 largest distance 86
+denominator 11 largest distance 51
+seed ACD 36 [1, 3, 5, 9] direct induction at 0
+seed ACDBCCCCCDB 78 [1, 5, 9, 16] direct induction at 0

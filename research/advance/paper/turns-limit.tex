@@ -1,0 +1,40 @@
+\section{The profile when the prescribed cost grows}\label{tu:limit}
+
+The two uplifts of Corollary~\ref{tu:prices} use fixed values of $h$. Allowing $h$ to increase also controls the distance scale. For $1\le r\le4$ put $g_r=0$, and for $r=5,\ldots,14$ respectively put
+\[
+ g_r=1,10,27,39,52,65,76,84,92,97.
+\]
+For $r\ge15$ put $g_r=100$. These are the sums of the cyclic defect counts of the two blocks $B,G$ in Lemma~\ref{tu:lap}, by checking factors up to length 15. At that length every start fails.
+
+\begin{thm}\label{tu:profile}
+Fix $\alpha>0$. For each sufficiently large integer $b$, choose $h=\lfloor\alpha\sqrt b\rfloor$ and take $n,t$ as in the proof of Corollary~\ref{tu:prices}. Then $N_5=b$, and
+\[
+  \limsup\frac{M}{\sqrt b}\le34\alpha,\qquad
+  \frac{\mathcal R}{\sqrt b}\longrightarrow43\alpha+8/\alpha,\qquad
+  \frac E b\longrightarrow932+4472\alpha^2 .
+\]
+Uniformly over all positive integer widths $r$, writing $x=r/\sqrt b$, one has
+\begin{equation}\label{tu:integral}
+\begin{split}
+ \frac{N_r}b=g_r+2\alpha\int_0^1\big(&\min\{x,260\alpha+416/\alpha+3328\alpha u\}\\
+                   &+\min\{x,624\alpha u\}\big)\,du+O_\alpha(b^{-1/2}).
+\end{split}
+\end{equation}
+\end{thm}
+\begin{proof}
+We have $t=O(h)$, $n=\sqrt b/\alpha+O_\alpha(1)$ and $hn=b+O_\alpha(\sqrt b)$. The geometric statements follow from Theorem~\ref{tu:main}. When $r\le44$ the terms other than $g_rhn$ in the short count are $O(h+n)$, and the integral is $O_\alpha(b^{-1/2})$.
+
+For $r\ge45$ use~\eqref{tu:long}. Apart from a bounded number of terms of size $O(h+n)$, the list $\run$ consists of two main lengths and two horizontal lengths per $j=0,\ldots,h-1$, of sizes
+\[
+ 26(10h+16n+128j)+O(1),\qquad 624j+O(1)
+\]
+respectively. This follows by taking successive pairs of main lanes in the increasing part of~\eqref{tu:order} and using their incident spans. Missing or extra end lengths change the sum of positive parts by $O(h+n)$, independently of $r$. The sum of the displayed main and horizontal approximations, each taken twice, is $4472h^2+832hn+O(h)$. Hence $E-\sum_{s\in\run}s=100hn+O(h+n)$. Now
+\[
+ s-(s+1-r)_+=\min(s,r-1).
+\]
+Replacing $r-1$ by $r$ costs at most one per term. Divide by $b$, set $u=j/h$ and sum. Each minimum is Lipschitz in the length with constant one, and both integrands are Lipschitz in $u$ with constants independent of $x$. The Riemann sum error and the rounding errors are therefore uniform in the claimed range.
+\end{proof}
+
+\fig{turnlimit}{The long-window part of the profile for $\alpha=1$. At finite $b$ the plot uses $r=\max(45,\lfloor x\sqrt b\rfloor)$. The limiting curve uses $g_r=100$ and levels off at 5404. The separate short-window values in~\eqref{tu:integral} are needed for uniformity at the origin.}{tu:limitplot}
+
+In particular $N_6/N_5$ and $N_{10}/N_5$ approach 10 and 65, respectively. The limiting radius coefficient in this prescription is minimized at $\alpha=\sqrt{8/43}$, with value $2\sqrt{344}$. These conclusions describe the displayed family only.

@@ -1,0 +1,175 @@
+\section{A path with six independently adjustable turn counts}
+\label{sec:build}
+
+We now construct $U$ for~\eqref{eq:scheme}. Its central part $Z$
+first uses reversals from $\mathcal D$ and then bends from
+$\mathcal G$. Prescribe six nonnegative multiplicities and use
+equal words consecutively in the order of~\eqref{eq:bends}.
+Let $h$ be the total number of reversals and $4m$ the total
+number of bends. Require $h$ positive and even, and $m\ge1$.
+The path will wind in two different coordinate systems.
+The first one is adapted to the two independent straight tokens,
+the second to successive quarter turns. The initial parameter
+is $n_1$ from the optional standard run. When that run is absent
+use $n_1=16$ only for the geometry.
+
+\subsection{Reversals on an oblique grid}
+Take as origin the token anchor at the start of $U$.
+The initial heading is north. Put
+\[
+       u_0=x,\qquad v_0=(y-3x)/4,\qquad
+       g=256,\qquad a_j=g(n_1+1+j),\qquad \epsilon_j=(-1)^{j+1}.
+\]
+In the $(u_0,v_0)$ plane, north-facing $B,C$ advance by the two
+positive coordinate units, and south-facing ones by their negatives.
+Every reversal has displacement $\epsilon_j(-4,3)$ at its $j$th use.
+
+Start with $C^{a_1}$, placing the first reversal at $(0,a_1)$.
+For $2\le j\le h$ put the start of reversal $j$ at
+$(\epsilon_j a_j,\epsilon_j a_j)$. After reversal $j<h$ go to
+the next point by taking successively
+\begin{equation}\label{eq:legs}
+          B^{a_{j+1}+a_j\ind_{\{j>1\}}-4}
+                   C^{a_j+a_{j+1}+3}.
+\end{equation}
+The displacement formula gives exactly the proposed points.
+These joins depend on the number of reversals, independently of
+which type has been used.
+
+For separation replace each displaced horizontal leg by the ideal
+one beginning at the specified reversal point. The difference in
+height is 3 and the start shifts horizontally by 4. The adjacent
+vertical leg has a three-unit end adjustment. In the ideal
+rectangular spiral each horizontal leg beyond the first is at a
+new upper or lower extreme, separated by at least $g$ from
+previous heights apart from the immediately incident leg.
+The same holds for each new vertical leg in the other coordinate.
+Thus nonconsecutive sides are at least $g$ apart in maximum norm.
+All reads in a reversal are within 12 of its starting anchor,
+also in these coordinates since $|y-3x|/4\le\max(|x|,|y|)$.
+Each actual piece stays within 32 of its assigned ideal side,
+including the displacements. Before $U$, the $j$th copy of $W$
+counted backwards from $J$ lies within 32 of $(-2j,j)$ and
+$J$ within 32 of the origin. Only the first vertical side can
+meet this earlier path. The local contact there is covered by
+the first join of Section~\ref{sec:ports}.
+
+\subsection{Quarter turns on the Cartesian grid}
+Put
+\[
+                X_j=16a_h+gj,\qquad Y_j=5X_j .
+\]
+After the last reversal take $B^{a_h+X_1-4}$. This leg is
+below the preceding spiral in the oblique coordinates. In the
+Cartesian plane the endpoint is
+\[
+                         (X_1,\,3X_1-4a_h-12)
+\]
+with north heading. For $1\le j\le m$ place the \emph{ends} of
+the next four bends at
+\begin{equation}\label{eq:outer}
+        (X_j,Y_j),\quad(-X_j,Y_j),\quad(-X_j,-Y_j),\quad
+                                (X_{j+1},-Y_j).
+\end{equation}
+On each incoming side of length $q$ use $C^{(q-16)/4}$ before
+the scheduled bend. Each $q$ is divisible by 4 and each exponent
+is at least 128 by the displayed formulas. This finishes $Z$
+at $(X_{m+1},-Y_m)$ with north heading.
+
+\fig{nine-spirals}{An instance of the two expanding spirals, drawn
+from the displacement formulas. The left panel uses coordinates
+$(u_0,v_0)$ for the reversal path. The right returns to Cartesian
+coordinates with height divided by five, including the long
+connecting $B$ leg. The opening and closing points use different
+symbols.}{fig:spirals}
+
+Except for the last $B$ leg, all earlier pieces lie within
+$|x|\le a_h+32$, $|y|\le7a_h+32$. The connecting leg stays in
+$x\le X_1+32$, $-7a_h-32\le y\le3X_1+32$. The first outer side,
+heading north, can meet that leg only at the $B,C$ join.
+Every other outer side is separated from these earlier pieces.
+The same new-extreme argument separates nonconsecutive outer
+sides. At each bend the last 16 units of the ideal side are
+replaced by a word whose reads lie within 18 of its start. The
+32-unit neighbourhood of the whole side still contains the
+piece. At a right angle between ideal sides only parts within
+64 along the sides can interact, with the bounded endpoint
+adjustments already allowed. In either coordinate system the
+straight connectors at the turns contain at least 128 tokens.
+Consequently all possible contacts of incident sides are covered
+by the corner tests of Section~\ref{sec:ports}. For the oblique
+connecting leg and the first northbound side, one can use
+$(u_0,v_0)$ at that join. These checks give physicality without
+assuming that disjoint anchor edges alone imply disjoint
+footprints.
+
+\subsection{Three straight parameters and an exit}
+Use the token part
+\begin{equation}\label{eq:free}
+               U=Z\,C^{c_*} B^j C^{16}(BC)^f C^c,
+   \qquad c_*=\left\lceil\frac{2Y_m+256}{4}\right\rceil ,
+\end{equation}
+where $j,f,c\ge16$. Its final northbound side starts at least
+$g$ to the right of the previous parallel side.
+Before beginning $B^j$ it has cleared the top of the old path.
+All further $B,C$ tokens advance north. With $S$ the subsequent
+axis and highway keep moving upwards apart from bounded variations.
+The height tests of Section~\ref{sec:ports} cover every remaining
+contact.
+
+With $S'$ the axis goes west and the highway southwest. Impose
+\begin{equation}\label{eq:reserve}
+                     4c\ge 2X_{m+1}+j+f+512 .
+\end{equation}
+The final column $C^c$ has horizontal coordinate
+$X_{m+1}+j+f$ at its anchor. The westward axis leaves this column
+and the subsequent pieces keep moving west, so contacts with the
+column are local to the tested join. All previous reads lie
+to the right of $-X_{m+1}-32$ and at most a bounded distance
+above the bottom of the column. From the top of the column the
+subsequent path loses at most one unit of height per unit of
+westward progress, up to an additive error less than 64 by the
+displacements and read ranges. Thus it clears the whole earlier
+path to the west before reaching its height. This works even
+for a short axial part.
+
+An alternative useful for generating examples is
+$U=ZC^cB^jC^{16}(BC)^fC^{16}$ with $4c\ge2Y_m+256$. For $S'$
+then require $2a\ge2X_{m+1}+j+f+256$. The axis stays above the
+path and has travelled far enough west by its end. Both versions
+obey the triple tests in~\eqref{eq:triples}, including across the
+interfaces to long straight strings. Lemma~\ref{lem:account}
+therefore applies to the entire construction.
+
+\subsection{What the profile determines}\label{sec:decode}
+Fix the order of the long lengths, the initial deletion and
+the exit choice. They determine the standard exponents through
+Lemma~\ref{lem:account}. In the construction~\eqref{eq:free},
+the part $U$ starts and ends with many copies of $C$. Differences
+of histograms on $9,\ldots,59$ are exactly differences of the
+nine token counts times $Q$, plus differences in $a$ times $q_T$.
+Indeed the initial and terminal four tokens and all local exterior
+joins are fixed. The contribution of $(T')^a$ changes by full
+cyclic laps since at least 16 copies separate its ends.
+Deleting the same initial bit in the absence of the first standard
+run changes both scores by the same fixed amount. The integral
+minor of Lemma~\ref{lem:score} now recovers all nine counts in
+$U$ and the exponent $a$.
+
+The counts $DB,DCB,DCC$ recover the first three reversal
+multiplicities, and $AA$ the fourth. Subtract the fourth from
+$CA$ to get the number of $BBBCAB$ bends. The $BA$ count gives
+the number of $BBCBAB$ bends. This determines $Z$ and $c_*$.
+The last token of $Z$ is $B$. The remaining $CB$ count is
+$1+f$, and the single-token counts give $j,c$. This proves
+injectivity once the discrete end choices and the assignment of
+lengths have been fixed.
+
+In both versions, the six prescribed multiplicities contribute
+two units each for a reversal and one per bend to the token
+turn count. The histogram measurements $\turn,\sigma$ equal these
+total turns and the axial exponent $a$, respectively, up to
+$O(1+b)$, directly from the fixed joins and
+Table~\ref{tab:Q}. This last argument does not require the
+canonical graph decomposition to make the same cuts as our
+construction.

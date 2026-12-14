@@ -1,0 +1,6 @@
+roots 21 entry sum 1863291 min W length 27053
+covered k classes [(3, 87), (4, 18), (5, 123), (6, 69)] gains at k=0 45 first [(381637, 297), (382079, 518), (382639, 798)]
+remaining 7251 first (381873, 415, 98903920) density 27553213/377120646960
+replay {'r': 297, 'n': 381637, 'sites': [(-6162, -6143), (-6191, -6152), (-6165, -6131)], 'mass': 3, 'entry': 701003, 'phase': 99, 'method': 'compact', 'row': 10, 'copies': 2813}
+replay {'r': 798, 'n': 382639, 'sites': [(-4977, -4957), (-5010, -4938), (-4929, -4889)], 'mass': 3, 'entry': 639823, 'phase': 99, 'method': 'compact', 'row': 9, 'copies': 2220}
+PASS

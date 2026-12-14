@@ -1,0 +1,71 @@
++ <python> <root>\tools\witness.py
+PASS: blank orbit, connected seven-cell family, 17 short branches,
+      ten long branches and the isolated n=7 case.
+This checks witnesses, not exhaustion of the other placements.
++ <python> <root>\tools\cycles.py
+Cycle totals {'branches': 2192517, 'W': 2376726, 'V': 17, 'G': 10}
+2752: source word starts at index 2670 of our least rotation.
+116: source word starts at index 2 of our least rotation.
+Increments (r, reverse, wave) [(5, 1, 63), (6, 7, 250), (7, 16, 521), (8, 24, 817), (9, 36, 1096), (10, 47, 1324)]
+All cyclic factors are absent at lengths 25 (reverse), 45 (wave) and above.
+PASS. The long wave gives the largest asymptotic slope at every fixed length >=5.
++ <python> <root>\tools\markers.py
+2752: source word starts at index 2670 of our least rotation.
+116: source word starts at index 2 of our least rotation.
+r   physical defects   V   G   either   markers(V)   markers(G)
+5 1 1 1 1 1 1
+6 8 6 8 8 4 4
+7 29 14 29 29 4 7
+8 81 24 81 81 2 13
+9 183 35 177 177 4 9
+10 364 46 302 304 2 2
+Ten-bit words unique to the short cycle: 0001001010 0100101011
++ <python> <root>\counts\verify.py --slim --seven
+[4x4]
+blank cells=2759 anchors=3825 hit masks=313
+shapes=57856 direct=210200761 ordinary rays=1832960
+anchor layers (first includes lower layers): [(255, 207748026), (256, 451066), (257, 465377), (258, 450716), (259, 458184), (260, 394688), (261, 232704)]
+direct incidence SHA-256: ef7550cad764bb4605a841e5283ac632a47dcd5184bcff2c3901376c8b1f4792
+[1x12]
+blank cells=2787 anchors=4699 hit masks=188
+shapes=2040 direct=9221070 ordinary rays=85808
+anchor layers (first includes lower layers): [(255, 9004094), (256, 21792), (257, 21112), (258, 21792), (259, 21112), (260, 21728), (261, 20928), (262, 21312), (263, 20096), (264, 19456), (265, 16384), (266, 11264)]
+direct incidence SHA-256: 75a6b51eea7ba7a3a960fe71c619f20c8a1adda2d5f7f008faa40f259db2004f
+[12x1]
+blank cells=2787 anchors=4583 hit masks=220
+shapes=2040 direct=9008948 ordinary rays=85808
+anchor layers (first includes lower layers): [(255, 8791972), (256, 21792), (257, 21112), (258, 21792), (259, 21112), (260, 21728), (261, 20928), (262, 21312), (263, 20096), (264, 19456), (265, 16384), (266, 11264)]
+direct incidence SHA-256: 19b0fc2356d59f4ead0daaa0e9384f4f8a915a75c1395adb69c8b899572ec55d
+[2x6]
+blank cells=2759 anchors=3825 hit masks=185
+shapes=2832 direct=10412551 ordinary rays=91424
+anchor layers (first includes lower layers): [(255, 10287711), (256, 22472), (257, 23240), (258, 22472), (259, 23240), (260, 21000), (261, 12416)]
+direct incidence SHA-256: 43700c42fb46dd460157ed9bf896f54bfa9c0555164b316244a93be280631dee
+[6x2]
+blank cells=2759 anchors=3797 hit masks=205
+shapes=2832 direct=10346209 ordinary rays=91424
+anchor layers (first includes lower layers): [(255, 10221369), (256, 22472), (257, 23240), (258, 22472), (259, 23240), (260, 21000), (261, 12416)]
+direct incidence SHA-256: 67748ef98771c1c20d8cdeb41e352fcfe4ff5859e0213a21f172ad8360322857
+[3x5]
+blank cells=2759 anchors=3830 hit masks=276
+shapes=83 direct=294070 ordinary rays=2542
+anchor layers (first includes lower layers): [(255, 290819), (256, 639), (257, 632), (258, 639), (259, 632), (260, 502), (261, 207)]
+direct incidence SHA-256: 8f11cfd34335bad519e49d7bf266a5719c78a289999009879d3d8e42f1619253
+[5x3]
+blank cells=2759 anchors=3814 hit masks=285
+shapes=83 direct=293221 ordinary rays=2542
+anchor layers (first includes lower layers): [(255, 289970), (256, 639), (257, 632), (258, 639), (259, 632), (260, 502), (261, 207)]
+direct incidence SHA-256: 93955943bf11fbea1c5700fae8cdc1b9c8a275b5d85bdec60ffb0b14b0f90f7a
+all {'shapes': 67766, 'direct': 249776830, 'rays': 2192508}
+area <= 11 {'shapes': 3832, 'direct': 14954898, 'rays': 135072}
+area <= 12 {'shapes': 16128, 'direct': 61182907, 'rays': 545536}
+connected <= 7 {'shapes': 1067, 'direct': 3679159, 'rays': 31586}
+connected = 1 {'shapes': 1, 'direct': 2726, 'rays': 22}
+connected = 2 {'shapes': 2, 'direct': 5846, 'rays': 48}
+connected = 3 {'shapes': 6, 'direct': 18333, 'rays': 152}
+connected = 4 {'shapes': 19, 'direct': 60375, 'rays': 506}
+connected = 5 {'shapes': 63, 'direct': 207200, 'rays': 1754}
+connected = 6 {'shapes': 216, 'direct': 732754, 'rays': 6260}
+connected = 7 {'shapes': 760, 'direct': 2651925, 'rays': 22844}
++ <python> <root>\tools\sharp.py
+PASS. Common threshold 1664. Last losing margin at 1663 is one at length 6.

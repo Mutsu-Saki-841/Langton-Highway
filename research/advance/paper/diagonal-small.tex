@@ -1,0 +1,65 @@
+\section{A finite exclusion for small targets}\label{d:small}
+The main difficulty in computing $Q$ at small targets is that an unseen black cell need never be encountered within an imposed simulation time. We give the exclusion used for $\ex_r(n)$ at $0\le n\le210$. The widths $5,\ldots,10$ have a separate solution in~\cite{prices}. At $r\ge n+21$ the phase argument of Section~\ref{d:splice} already gives $N_r=n$ if and only if $E=n$. We keep the slightly redundant middle range $11\le r\le n+20$ so its last column, by Theorem~\ref{d:edge}, independently recovers $\lambda(n)$.
+
+\begin{prop}\label{d:tiny}
+The 24,265 entries of the middle table have the following distribution. The file \code{prices/tiny/tiny-table.txt} records all individual minima.
+\[
+\begin{array}{@{}lrrrrrrr@{}}
+\toprule
+m&1&2&3&4&5&6&7\\
+\text{pairs}&54&1608&8652&7967&3838&460&469\\
+\midrule
+m&8&9&10&11&12&13\\
+\text{pairs}&347&210&306&219&81&54\\
+\bottomrule
+\end{array}
+\]
+\end{prop}
+
+\begin{proof}
+The positive witnesses list the first-black sets, entry times and phases. Simulate to the end of the proposed first permanent period, apply \eqref{d:tail} and check its predecessor. At every earlier start compare the actual prefix beginning there to each phase, using the certified suffix for bits beyond the recorded period. The first length of disagreement with all phases determines the contribution at all larger widths. The computed minima are upper bounds until the following exclusion has been made.
+
+\lead{Search tree}
+Let $D_r(t)$ count the starts in a prefix of length $t$ at which some already observed initial part of length at most $r$ cannot occur in $W^\infty$. Each such start is a forced failure under every continuation. This test includes incomplete windows. Group proposed prices $m+1$ together and seek an improvement with at most $m$ sites. For each represented width retain the largest target $b_r$. A candidate must satisfy at least one inequality $D_r(t)\le b_r$ at every node. Since $D_r(t)$ is nondecreasing in $r$, in order of increasing $r$ we need only keep strict records of $b_r$. A removed inequality implies a retained one. The eventual comparison of a completed reading uses all original pairs.
+
+On a repeated site the bit is forced. On a new site branch into a white read and a black read, the latter only while budget remains. This explores every relevant transcript, no matter how far away a still unseen black site may lie. Cut a node when all retained bounds fail. The blank already exceeds 210 forced failures at width 11 within 499 reads. On the remaining mass caps use depth 1200 and save every leaf there.
+
+Two implementations give the same leaves and node counts. In the first, let $h$ be the length of the longest currently good suffix, capped at the largest retained width. After appending a bit let $h'$ be its new value. The number of additional forced failures at width $r$ is exactly
+\[
+ \bigl(\min(r,h+1)-h'\bigr)_+ .
+\]
+Indeed the previously viable starts give suffix lengths $1,\ldots,\min(r,h+1)$ after extension. The other implementation examines outstanding suffixes explicitly with a literal membership test up to 20, then the unique possible phase thereafter. It uses diagonal coordinates and reverses the first-visit branch order.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Cap&Nodes&Leaves&Later excess&One spare&Delayed entries\\
+\midrule
+1&50,325&8&0&0&0\\
+2&1,551,225&366&74&3&5\\
+3&5,774,055&161&26&3&2\\
+4&25,262,462&62&2&3&0\\
+5&33,638,259&36&0&4&0\\
+6&43,444,196&11&2&1&0\\
+7&78,310,381&11&0&1&0\\
+8&84,282,668&0&0&0&0\\
+9&130,532,713&9&0&0&0\\
+10&142,129,440&16&0&2&0\\
+11&2,481,063&11&0&1&0\\
+12&360,500&24&2&5&0\\
+\midrule
+All&547,817,287&715&106&23&7\\
+\bottomrule
+\end{tabular}
+\caption{First-read trees. A leaf with one spare can have several delayed entries, one for each possible phase of first contact. The last column counts these phase cases.}\label{d:tree}
+\end{table}
+
+\lead{Delayed first contact}
+All 715 leaves have used the full cap or have just one site left. Continue them first with no further black choices. Of these, 106 have exceeded all bounds by time 1472, none with a spare. The remaining 609 have verified permanent tails and no improving prices. For each leaf with a spare, $E+230\le1200$. A cell still to be read first can affect the base reading only at its own first impact. Consider $u=1200,\ldots,1303$. A black read or a site visited in the preceding 104 steps excludes this phase at every later period. All other candidates, 22 per leaf, are checked to be genuine first visits at the representative time $u$. Add a black site there.
+
+Among $23\cdot22=506$ altered readings, 499 exceed all caps within another 300 steps, and seven have certified entry with the same drift as the base and no improving price. To extend the test to $u+104j$, form $\Delta_u$ of the unaltered reading as in \eqref{d:tail}. Check that it misses every strictly positive translate by $d$ of the altered footprint from $u$ to the exclusion boundary, or through one full period of the new tail. In the latter case the common drift covers the infinite future. At the delayed impact the board discrepancy lies in the union of $\Delta_u+hd$ for $0\le h<j$. Toggling the extra site in each comparison board preserves this difference. Hence the altered path is copied throughout the required portion. Only delays with a genuine first impact need be considered.
+
+The starts before the base entry are settled by time 1200. Additional whole periods contribute no failures, and the last $r-1$ bits before impact are identical for all the tested widths. Starts straddling the impact therefore have the same price at every delay. The argument also preserves forced failures in an incomplete prefix. This closes all branches, including the possibility of an unused cell that is never read.
+\end{proof}
+
+One small example shows why a price threshold is a different question from the overlap classification. At target 2 the minimum for a 13-letter count is 11, while the least number of cells to have entry at time 2 is 13. At width 14 the two prices agree for this target and continue to agree. The universal threshold for equality of the corresponding sets of readings is 15.

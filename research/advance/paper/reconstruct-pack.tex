@@ -1,0 +1,54 @@
+\section{Packing the words into a small square}\label{sec:packing}
+
+We first prove the restricted count in Theorem~\ref{t:free}. The proof will also supply independent choices of words for the short statistics in Theorem~\ref{t:all}.
+
+\subsection{A block alphabet with controlled seed cost}
+
+Take an odd integer $m$. For all sufficiently large $m$, select a set $\mathcal B_m$ of bridges of length $m$ with common final $F=f,D=d$, common number $v\le0.977m$ of distinct read sites and common number $c$ of first black reads. We can achieve
+\begin{equation}\label{eq:alphabet}
+ \log|\mathcal B_m|=hm+O(\sqrt m).
+\end{equation}
+Indeed, the excluded words in Lemma~\ref{l:mass} are exponentially negligible compared to $B_m$. The four integers have only polynomially many combinations. Keep a largest class.
+
+Place a bridge from this set followed by an independently chosen one reflected in $x=y$. In word notation the pair reads $u\overline{v'}$ with $u,v'\in\mathcal B_m$ and bar denoting bitwise complement. An odd length bridge ends with heading east. The reflected bridge therefore starts correctly, and ends facing north. The pair has displacement $(2f,0)$ in $(F,D)$, stays within $2m$ of its initial $D$ and needs exactly $c+(v-c)=v$ initial black cells. The two footprints are disjoint. The use of common $v,c$ is what controls the mass even when choices of consecutive words differ.
+
+\fig{serpentine}{A finite packing in $(D,F)$ coordinates. The enlarged piece shows the two consecutive bridges before their net transverse displacement cancels. The illustration uses a small alphabet selected without the asymptotic bound on $v$. The stationary diagram is built from the read positions.}{f:pack}
+
+\subsection{Changing direction}
+
+Take an odd number $t$ of lanes at $D=js$, $0\le j<t$, where $s=4m+12$. Each lane consists of $q$ pairs. The first lane starts at $(0,0)$ facing north and ends at $(H,0)$ facing north, where $H=2qf$. Rotate each odd-indexed lane by $180^\circ$, so it starts at $(H,js)$ with heading south and ends at $(0,js)$ facing south. A rotation does not change the bits.
+
+At the high end go to the next lane by the word in the first row below. At the low end use the second. Ranges exclude the starting and ending sites and refer to the coordinates of the turn relative to its start. Both words have displacement $(0,s)$.
+\[
+\begin{array}{cclcr}
+ \text{in}&\text{out}&\text{word}&F\text{ on interior}&\#1\\\midrule
+ \mathrm N&\mathrm S&\texttt{0100}\,(\texttt{10})^{s/2-1}\,\texttt{01}&[1,3]&s/2+1\\
+ \mathrm S&\mathrm N&\texttt{01}\,(\texttt{10})^{s/2}\,\texttt{11}&[-2,-1]&s/2+3
+\end{array}
+\]
+These formulas follow by the first two or four turns and a two-step translation. In the high turn the middle pairs alternate $F=2,3$, increasing $D$ by two per pair. The final two steps return from $(2,s)$ through $(1,s-1)$. In the low turn the middle alternation is $-2,-1$ and the final two steps pass through $(-1,s+1)$. Thus there are no repeated sites in a turn. Each interior has $-1\le D\le s+1$. Interiors at the same end are disjoint. Both also avoid all lanes, whose reads have $0\le F\le H$. A turn's first site is the fresh endpoint of a bridge. The condition on $s$ keeps all other lanes away.
+
+Choose
+\begin{equation}\label{eq:lanes}
+ \begin{split}
+ t&=\text{largest odd integer at most }\sqrt{n/m},\\
+ q&=\left\lfloor\frac{n-5-(t-1)(s+4)}{2mt}\right\rfloor,\qquad
+ l=n-2mtq-(t-1)(s+4).
+ \end{split}
+\end{equation}
+We use $m\to\infty$, $m=o(n)$, so $t,q$ tend to infinity, and $5\le l<5+2mt$. The last lane ends facing north. Finish with $l$ strict rises of $F$ whose bits alternate from zero, then the tail of Section~\ref{sec:unfold} determined by parity. These rises miss the other turns by the lane spacing. Since $l\ge5$ the standard tail lies above all previous reads. Entry is exactly $n$.
+
+The turns in pairs have exactly half their reads black. With the final 14 tail cells the mass is
+\begin{equation}\label{eq:mass}
+ M=qtv+\tfrac12(t-1)(s+4)+\lfloor l/2\rfloor+14 .
+\end{equation}
+In particular $M\le\lfloor n/2\rfloor+14$ even without the asymptotic restriction on $v$. Under~\eqref{eq:alphabet}, since $2mqt=n-O(\sqrt{mn})$, we have $M\le 0.4885n+o(n)$, as required.
+
+The first black sites used have
+\[
+ 2R\le H+l+12+(t-1)s+2m+12=O(\sqrt{mn}),
+\]
+since $2\max(|x|,|y|)=|F|+|D|$. There are $|\mathcal B_m|^{2qt}$ different readings. This gives the restricted logarithmic estimate by taking $m$ to infinity sufficiently slowly that $\sqrt m=o(b(n))$. Conversely a seed of radius $r$ has at most $2^{(2\lfloor r\rfloor+1)^2}$ choices and each specifies just one reading. This proves Theorem~\ref{t:free}.
+
+\lead{What the square bound means}
+For every fixed $\epsilon>0$ one can instead take a sufficiently large fixed $m$ and obtain at least $\exp((h-\epsilon)n)$ readings in radius $C_\epsilon\sqrt n$ for large $n$. Our proof of the full rate permits the multiplier of $\sqrt n$ to tend to infinity arbitrarily slowly. Whether a single constant multiplier suffices for the full rate is left open.

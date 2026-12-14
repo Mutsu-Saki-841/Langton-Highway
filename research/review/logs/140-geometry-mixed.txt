@@ -1,0 +1,25 @@
+Span 12 all 449 selected 145 guarded 0
+Products {'products': 58123, 'lower': 5260, 'local_steps': 7385719, 'epochs': 145}
+Arrivals [(('V', 52, 2), 4), (('W', 0, 0), 76)]
+V reverse witnesses [((69, -5), 4)]
+Span 13 all 532 selected 158 guarded 0
+Products {'products': 30569, 'lower': 3822, 'local_steps': 7519481, 'epochs': 158}
+Arrivals [(('W', 0, 0), 35)]
+V reverse witnesses []
+Span 14 all 629 selected 187 guarded 0
+Products {'products': 11846189, 'lower': 726019, 'local_steps': 2959068796, 'epochs': 196}
+Arrivals [(('V', 48, 0), 1), (('V', 52, 2), 1), (('W', 0, 0), 50)]
+V reverse witnesses [((69, -5), 1), ((73, -7), 1)]
+Span 15 all 740 selected 206 guarded 0
+Products {'products': 10848810, 'lower': 1131998, 'local_steps': 8094807249, 'epochs': 220}
+Arrivals [(('V', 51, 1), 1), (('V', 52, 2), 2), (('V', 61, 3), 1), (('W', 0, 0), 23)]
+V reverse witnesses [((60, -4), 1), ((69, -5), 2), ((70, -6), 1)]
+Span 16 all 889 selected 247 guarded 3
+Products {'products': 87324619, 'lower': 10329784, 'local_steps': 79677804515, 'epochs': 344}
+Arrivals [(('V', 48, 0), 3), (('V', 52, 2), 4), (('W', 0, 0), 102)]
+V reverse witnesses [((69, -5), 4), ((73, -7), 3)]
+Span 17 all 1076 selected 278 guarded 278
+Products {'products': 403280321, 'lower': 39415288, 'local_steps': 357221009980, 'epochs': 1049}
+Arrivals [(('W', 0, 0), 46)]
+V reverse witnesses []
+PASS stored arrivals only

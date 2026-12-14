@@ -1,0 +1,110 @@
+\section{Shorter separating examples}\label{sec:alternatives}
+
+We record three alternatives. They isolate particular obstructions
+when the full set of promises in Theorem~\ref{thm:recognition}
+is unnecessary.
+
+\subsection{A direct test for infinitely many continuation sets}
+Let $G=BBBCAB$, $p=128j$ with $j\ge4$, and $q=(p+64)/4$.
+Use the prefix and continuation
+\[
+            u_p=M B^p C^{16}G,\qquad v_q=C^q G C^{3q+64}.
+\]
+Then $u_pv_q$ occurs in $X_H$. With the end of the first bend
+at $(0,0)$ and the initial heading north, the first $B$ arm
+runs from $(-p,-3p-80)$ to $(0,-80)$. The descending arm is
+at $x=-4q-16=-p-80$. The nonconsecutive arms have clearance
+80 and each corner is local as in~\eqref{eq:two}. Extend by
+$C$ forever at both ends, using the initial $M$ as the suffix
+of the preceding $C$.
+
+For $p'\ge p+128$ the same continuation gives a physical
+contradiction. The descending arm and the longer $B$ arm have
+the common interior anchor
+\[
+                         (-4q-16,-12q-128).
+\]
+The intervening corners are far above, so the two-read test
+of Section~\ref{sec:fold} applies. This gives pairwise different
+sets of finite continuations in both $\Lang(X_H)$ and $\Lang(X_b)$.
+A finite labelled graph has only finitely many possible sets
+of current vertices and hence of continuations.
+
+\subsection{A five-turn finite word}
+For the finite languages alone one can avoid the two simultaneous
+pairs of pumps. Consider
+\[
+           C^p G C^q G C^r G C^s G C^t G C^u
+\]
+and call the six ideal lengths $a,b',c,d,h,f$. They are four
+times the respective exponents plus 16 on each of the first
+five sides. The directions are north, west, south, east, north,
+west. For arbitrarily large $N$ take
+\[
+         p=q=N,\qquad r=s=N+64,\qquad t=N+128,\qquad u=N+132.
+\]
+Then $a=b'$, $c=d=a+256$, $h=f=a+512$. The successive corners
+and final point are
+\[
+ (0,a),\ (-a,a),\ (-a,-256),\ (256,-256),\
+               (256,a+256),\ (-a-256,a+256).
+\]
+Nonincident sides have clearance 256. The corner and straight
+tests give a physical nine-legal finite word. One may also append
+the fixed pre-entry suffix $S(T')^{16}I(WP)^{b-1}$, removing
+its last seven bits for $b>1$. The full suffix followed by
+$W^\infty$ goes west beyond the earlier rectangle after rotation
+of the joins. This gives $\Ent_{b,0}$. Such five-turn words
+need no two-sided extension.
+
+In the tagged syntax of the six powers and fixed separators,
+there is an increment growing the first power when $N$ is large.
+For this alone, mark its leaves in a parse tree. A path through
+children with maximally many marked descendants must have
+arbitrarily many ancestors branching to at least two marked
+children, since production arities are bounded. Two have the
+same variable. Repeat their intervening derivation, growing a
+marked part. Fixed tags cannot repeat and at most one other
+power grows. We get the same conclusion directly from
+Lemma~\ref{lem:pump}.
+
+For sufficiently many repetitions there are three cases.
+\begin{enumerate}
+\item If $q$ also grows, $b'>d$ by a large margin. The fifth
+side crosses the second at $(d-b',a)$, leaving $h-c=256$
+on the fifth.
+\item If $r$ also grows, $c>h$ by a large margin. The sixth
+side crosses the third at $(-b',a-c+h)$, leaving $f-d=256$
+on the sixth.
+\item Otherwise $a>c$ by a large margin and $d-b'\ge256$.
+The fourth side crosses the first at $(0,a-c)$.
+\end{enumerate}
+These are interior $C$ boundaries since all ideal lengths are
+multiples of four. The intervening two sides have respective
+distances $d,c$ in case 1, $h,d$ in case 2 and $c,b'$ in
+case 3, so the bends stay clear. Normalize the earlier true pose
+at the anchor to $(0,0)$ north. Three quarter turns put the
+later true pose at $(3,-2)$ east. In the preceding northward
+$C$, site $(1,-2)$ is local $(1,2)$ with last read zero at
+offset 25. In the preceding eastward $C$ it is local $(0,2)$
+with first read zero at offset 12. No intervening copy reaches
+it by the straight height ranges. This alone rules out a
+context-free grammar for $\Adm_b$ and for the stated pre-entry
+languages.
+
+\subsection{A shorter disjointness construction}
+For the memory bound alone take $g=128$, replace the seven powers
+and $D$ in~\eqref{eq:seven} by $C^{g-3}D B^{g-4}$, and omit the
+extra $C^g$ before the arrays. The initial stage positions are
+now $(0,g-3)$ and $(g,-3)$, with the same displacement $(g,-g)$.
+All stage arguments still apply. The optional $W^{16}J$ enters
+a $C$ run because the last bit of $x$ is one. The outgoing column
+of length $c\ge g$ already goes below the entire incoming join.
+With $k=\lfloor n/235520\rfloor$ the pre-entry length equation
+simplifies to
+\[
+    n=117760k+6632+118(b-1)-7\ind_{\{b>1\}}
+                         +1725\alpha+1560t+28c+18j-s .
+\]
+The same parity deletion and residue choice work. This shorter
+version underlies the supplementary \code{stream.py} tests.

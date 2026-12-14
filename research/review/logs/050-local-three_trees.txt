@@ -1,0 +1,12 @@
+Terminal first-black minimum: 11
+Conflicts (phase, first visit to previous cell): [(1, 19), (9, 91), (10, 11), (15, 11), (23, 79), (36, 67), (42, 63), (51, 27), (54, 11), (57, 91), (66, 43), (84, 11), (85, 11)]
+Surviving (phase, predecessor): [(0, 1), (16, 1)]
+High black counts at W, AW, W16: 3, 9, 11. Each earlier full block adds 2.
+Z depth 24 nodes 33 full 1 min slack 15
+A depth 47 nodes 133 full 3 min slack 0
+  Equality (depth, mass minus 2*n, word): [(11, 9, '00001100001'), (14, 10, '01100001100001'), (35, 11, '00001100001101100001101100001100001'), (38, 12, '01100001100001101100001101100001100001')]
+D depth 48 nodes 134 full 3 min slack 47
+All three trees pass the 12-bit extension test.
+Construction: both prefixes, axial insertion, standard base, strict onset and 12-legality.
+Matched the Lean mask and all 104 rows of 11 forced sites.
+PASS. 300 inverse nodes. No convergence premise is discharged by this check.

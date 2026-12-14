@@ -1,0 +1,11 @@
+All 28 forbidden literals have a consecutive same-color revisit.
+Two-parameter fold endpoint constants -4 2 spread 6 representative pairs 120 verified words 240
+Physical 14-legal words at 93 and 181 202 107
+Minimal context pairs ((0, 72), (20, 56), (50, 42), (51, 41), (52, 40), (53, 39), (55, 29), (73, 11), (85, 10), (87, 9), (88, 3))
+First-exception extensions ending in a short cluster {1: 1, 2: 2}
+U^n W_23^infinity. Seed and seam checked, all cyclic slopes through 174.
+Tail phase, E, mass, K, increment length and increment [(102, 1, 14, 1, 4, 1), (16, 47, 26, 2, 58, 1), (0, 70, 24, 4, 73, 1), (16, 170, 43, 11, 78, 2)]
+Q witness E=385, mass=56, K=10. Counts 174..179 [280, 281, 282, 283, 284, 285]
+All eight X,H triples and all mass increments verified [(12, 7), (0, 3), (10, 5), (0, 3), (8, 5), (0, 3), (10, 5)]
+Tested both sides of the first 104-bit gap and the tilted transition.
+PASS physical, local and lower-bound checks

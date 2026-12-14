@@ -1,0 +1,4 @@
+frontier, left closures, right stops 4649 {0: 3400, 1: 1983, 2: 128} 716
+right stops by (h,k) {(7, 0): 24, (8, 0): 64, (9, 0): 100, (9, 1): 24, (10, 0): 140, (10, 1): 64, (11, 0): 176, (11, 1): 100, (11, 2): 24}
+descending states 156678
+PASS

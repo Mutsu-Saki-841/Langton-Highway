@@ -1,0 +1,3 @@
+Complete wake, compatible extremes, zero upper records 94 {'products': 70919, 'lower': 8176, 'local_steps': 328977547, 'epochs': 94}
+0x4238 final interval (2, 62) covered lanes [(40, 50), (8, 18), (24, 34)]
+PASS

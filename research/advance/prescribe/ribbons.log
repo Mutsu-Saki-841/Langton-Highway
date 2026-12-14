@@ -1,0 +1,20 @@
+r 5 step 1 all targets from 249 using 250
+r 6 step 7 all targets from 1408 using 1450
+r 7 step 16 all targets from 2925 using 3000
+r 8 step 24 all targets from 4686 using 4700
+r 9 step 36 all targets from 6493 using 6500
+r 10 step 47 all targets from 8194 using 8300
+r 20 step 106 all targets from 21962 using 22000
+r 40 step 116 all targets from 28810 using 29000
+r 60 step 116 all targets from 26588 using 32000
+r 80 step 116 all targets from 31460 using 32000
+r 100 step 116 all targets from 31972 using 32000
+r 120 step 116 all targets from 31961 using 32000
+r 140 step 116 all targets from 27601 using 32000
+r 160 step 116 all targets from 27877 using 32000
+r 180 step 116 all targets from 27897 using 32000
+r 200 step 116 all targets from 27917 using 32000
+saturated and unsaturated residue classes 220 116
+separator 536234 <= 540800 <= 540915
+rows 530 total entry times 17307316
+PASS

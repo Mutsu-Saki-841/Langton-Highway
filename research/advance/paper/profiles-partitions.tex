@@ -1,0 +1,41 @@
+\section{From residues to the exact exponential scale}
+
+\begin{proof}[Proof of Theorem~\ref{t:entropy}]
+Let $p(n)$ denote the ordinary partition number, including $p(0)=1$. We use
+\begin{equation}\label{eq:hr}
+ p(n)\sim \frac{\exp(C\sqrt n)}{4\sqrt3\,n},
+ \qquad C=\pi\sqrt{2/3},
+\end{equation}
+the Hardy--Ramanujan formula~\cite{hr}. Write $d=d_k$.
+
+\lead{Upper bound}
+The first 19 counts, multiplicities of lengths below 12000, and $O(B+1)$ exceptions in Lemma~\ref{l:admit} together have at most $(e+2)^{O(B+1)}$ possibilities. For the long remaining intervals write each part $v_i$ in~\eqref{eq:lengths} as $104j+a$, $0\le a<104$. All $j$ are positive. There are $d$ possible values of $a$ since subtracting 19 only rotates the residue set. For each value the list of $j$'s is a partition of some $n_a$, where $\sum_a n_a\le e/104$. There are at most $(e+1)^d$ choices of these sums. By~\eqref{eq:hr} the log of the number for a chosen vector of sums is at most
+\[
+ C\sum_a\sqrt{n_a}+O(\log(e+2))
+ \ \le\ C\sqrt{de/104}+O(\log(e+2)).
+\]
+Combining the factors gives the required leading term and error $O((B+1)\log(e+2))$.
+
+\lead{Lower bound}
+For each $\rho\in D_k$ choose $a_\rho\in[12000,12103]$ congruent to $\rho$. Independently for the $d$ residues take a partition of the same integer
+\[
+ n=\left\lfloor e/(104d)-C_1\sqrt e\log e\right\rfloor
+\]
+with at most $L=\lceil 10\sqrt n\log n\rceil$ parts. Here $C_1$ is a sufficiently large fixed constant. All but a vanishing fraction of partitions meet the restriction. Indeed conjugation interchanges number of parts and largest part. Removing a part greater than $L$ gives at most $n\,p(n-L)$ exceptions, and this is $o(p(n))$ by~\eqref{eq:hr}.
+
+Turn each part $j$ in residue class $\rho$ into the desired \emph{length} $104j+a_\rho$. Sort the lengths. There are at most $dL$ of them, so increasing $C_1$ once ensures the slack in Lemma~\ref{l:assemble} for all sufficiently large $e$. We obtain a physical reading from $O(\sqrt e\log e)$ marks. Its profile determines the multiset of long lengths by~\eqref{eq:lengths}. There is at most one extra long length, at the origin. Removing it if present gives at most $e+21$ choices and uniquely recovers all $d$ partitions. Thus
+\[
+ \log P_k(e)\ge d\log(p(n)/2)-O(\log e)
+ = C\sqrt{de/104}-O(\log e).
+\]
+This construction uses zero budget and also proves the lower bounds when a positive budget is permitted.
+\end{proof}
+
+\begin{cor}\label{c:shared}
+For each $k\le8$ the same asymptotic with logarithmic error holds for the maximum number of profiles at a common prescribed mass, radius, terminal pose and common counts $N_1,\ldots,N_j$ for any fixed $j$. Here the common values may be selected separately for each $e$.
+\end{cor}
+\begin{proof}
+Restrict to the lower construction, using only its first-black seed. Every required mark is within $e+O(1)$ of the origin because the final highway needs only a bounded initial segment of first-black reads. The extra data have only polynomially many values. Keep a largest class.
+\end{proof}
+
+The construction also describes the source of the constant. Ignoring physical realizability and treating all part sizes alike would give $C\sqrt e$ in the unrestricted case. The missing residues reduce this by the factor $\sqrt{102/104}$. At $k=8$ the factor is $\sqrt{32/104}$, even though only eight letters at a time are constrained.

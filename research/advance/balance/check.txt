@@ -1,0 +1,20 @@
+attained 90 322 0 0 0 0
+attained 232 436 1 2 3 4
+attained 92 380 2 2 2 2
+corner joins, supports and 12-turn sample OK
+banned 253 histories 764 states 19738 edges 30505
+0 0 0 227/8 1293/4 scaled by 8 reachable 19738
+0 0 0 29 322 scaled by 1 reachable 19738
+0 0 3/2 109/4 645/2 scaled by 4 reachable 19738
+0 0 2 27 322 scaled by 1 reachable 19738
+0 0 227/6 0 645/2 scaled by 6 reachable 19738
+0 0 38 0 322 scaled by 1 reachable 19738
+0 3/4 0 28 645/2 scaled by 4 reachable 19738
+0 1 0 28 322 scaled by 1 reachable 19738
+0 227/4 0 0 645/2 scaled by 4 reachable 19738
+0 57 0 0 322 scaled by 1 reachable 19738
+1/2 0 0 113/4 645/2 scaled by 4 reachable 19738
+2/3 0 0 85/3 322 scaled by 3 reachable 19738
+227/2 0 0 0 645/2 scaled by 2 reachable 19738
+114 0 0 0 322 scaled by 1 reachable 19738
+PASS

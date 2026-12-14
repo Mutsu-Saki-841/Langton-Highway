@@ -1,0 +1,88 @@
+\section{给定全部缺陷数后还剩多少读数}\label{crx:info}
+
+\subsection{整条缺陷数列的记录代价}
+
+\begin{lem}\label{crx:profiles}
+固定 $E=n$ 后，$(a,M,R,(N_j)_{j\ge1})$ 至多有 $\exp(O(\sqrt n))$ 种可能。
+\end{lem}
+\begin{proof}
+考虑与标准周期某一相位连续吻合且不能向两端继续延伸的极大匹配。两个不同的匹配不能重叠二十位，因为这会使相位相同。唯一的无限匹配从 $n$ 开始。若其余长度至少为二十的有限匹配长度为 $s_1,\ldots,s_t$，它们各自包含的二十位合法起点集互不相交，且都在 $[0,n)$ 内。因此
+\begin{equation}\label{crx:profile}
+             \sum_i(s_i-19)\le n,\qquad
+             N_j=n-\sum_i(s_i-j+1)_+\quad(j\ge20).
+\end{equation}
+正整数多重集 $\{s_i-19\}$ 的可能数由整数分拆估计至多为 $\exp(O(\sqrt n))$。前十九个缺陷数的选择至多为 $(n+1)^{19}$，入轨相位有 $104$ 种。
+
+最小种子的每个黑格或在前 $n$ 步首次读取，或在紧随其后的有限多个周期内首次读取。具体地，对每个相位把标准尾段单独运行八个周期，检验后四个周期没有新格首次读黑。于是第五周期内每个读黑的位置都已有更早的一次访问。同时平移这两次访问，就给出了以后每一周期相应位置的更早访问。加上前缀只会使更多的格子成为旧格。因此粗界 $M,R\le n+832$ 足够，两者只增加多项式因子。
+\end{proof}
+
+将 $C_n$ 条读数按这些数据分组，保留最大的一组，立刻得到 $\log L(n,0)=hn+O(\sqrt n)$。若 $1\le k\le n$，把前缀依次切成长 $k$ 的不重叠段和最后不足 $k$ 位的余段。每个整段只能取 $\mathcal D_k$ 中出现次数为正的词，选择数至多为 $n$。余段由式~\eqref{crx:suffix} 确定。结合定理~\ref{crx:free}，
+\begin{equation}\label{crx:upper}
+       \log L(n,k)\le
+       \min\{hn+O(\sqrt n),\lfloor n/k\rfloor\log n\}.
+\end{equation}
+下界需要根据 $k$ 的大小分别构造。
+
+\subsection{对数尺度附近的短窗口}
+
+先取 $1\le k\le(\log n)^{5/4}$。在第~\ref{crx:pack} 节的构造中取奇数 $m\sim\sqrt{\log n}$，置 $\epsilon=(\log n)^{-1/8}$，把 $\mathcal B_m$ 缩减为
+\begin{equation}\label{crx:Q}
+ Q=\left\lfloor
+ \exp\left((1-\epsilon)\min\left\{\log|\mathcal B_m|,
+                              \frac{m\log n}{k}\right\}\right)
+ \right\rfloor
+\end{equation}
+个词。这一范围内指数趋于无穷，取整不改变对数主项。由式~\eqref{crx:alphabet} 和 $2mqt\sim n$，独立选桥产生的不同前缀数的对数为
+\[
+                  2qt\log Q\sim\min\{hn,(n/k)\log n\}.
+\]
+
+在\emph{所有}这些选择中，长度至多为 $k$ 的不同因子的总数至多为
+\begin{equation}\label{crx:patterns}
+                       O((k+m+1)^4)\, Q^{k/m+2}.
+\end{equation}
+事实上，在一条行进带内，指定起点所在桥是否反射和桥内偏移后，因子至多接触 $\lceil k/m\rceil+1$ 座桥。由于带长 $2mq\gg k$，单个窗口不能同时接触两个转弯。若接触一个转弯，先固定转弯类型、窗口长度与相对偏移。删去转弯本身，左右两段靠转弯的一端都是桥的边界，所接触的桥数之和不超过 $k/m+2$。末尾的交替上升段只需记录交界处偏移或交替相位。所有这些长度、类型和偏移的选择都被式~\eqref{crx:patterns} 的多项式因子包含。
+
+由式~\eqref{crx:Q}，式~\eqref{crx:patterns} 的上界至多为
+\[
+            \exp\big((1-\epsilon)\log n+O(m+\log\log n)\big).
+\]
+给每个可能的因子各记一个 $0$ 至 $n$ 的次数，所得统计向量数的对数只需在上式的数量上再乘 $\log(n+1)$，对任意固定 $A>0$ 均为 $o(n/(\log n)^A)$。引理~\ref{crx:profiles} 中另外各项的对数代价也可忽略。按完整数据分组后保留最大的一组，就得到本范围的下界。
+
+若 $k=O(\log n)$ 且还要求限制半径，则改选奇数 $m\to\infty$，使 $m\le\sqrt{\log n}$ 且 $\sqrt m=o(b(n))$。式~\eqref{crx:Q} 中的最小值仍趋于无穷，因子数和分组损失的估计不变。式~\eqref{crx:lanes} 和式~\eqref{crx:packedmass} 同时给出所需半径与质量。
+
+\subsection{较长窗口所用的二位词}
+
+接着考虑 $(\log n)^{5/4}<k=o(n)$。这时要同时利用不同标记的排列顺序和标记之间的距离。先给出一种容易验证的可行读数构造。置
+\[
+        U=\texttt{01},\qquad V=\texttt{10},\qquad
+        z=\lfloor n/2\rfloor,\qquad \delta=n-2z .
+\]
+在 $U,V$ 中任选 $z$ 个二位词，末尾至少连续三个为 $U$。若 $\delta=1$，另在开头加一位 $0$。构造时偶数 $n$ 从朝东开始，奇数 $n$ 从朝北开始，最后把整张棋盘旋转到朝北出发的约定。
+
+每组二位词开始时都朝东，第一步在 $U$ 时向南、在 $V$ 时向北，第二步都向东。因而所有读取位置各不相同。在末端朝东接上相位 $21$ 的标准尾段。由表~\ref{crx:phase} 第三行，尾段的 $D$ 不低于入轨点的 $D$，不会碰到最后连续三个令 $D$ 步步增加的 $U$。更早的读取位置的 $x$ 至少比入轨点小三，尾段却由相对坐标 $F\ge-4,D\ge0$ 得到相对横坐标 $x\ge-2$。故尾段也不会碰到更早的位置。末位 $1$ 与 $W[20]$ 不同，所以 $E=n$。入轨点的横坐标为 $z+\delta$，纵坐标的绝对值至多为 $z$。最右的初始黑格在表中尾段包围盒的右边界上。因此
+\begin{equation}\label{crx:pair}
+                      M=z+14,\qquad R=z+\delta+5.
+\end{equation}
+
+这些前缀内部的每个十三位窗口都不合法。直接比较 $W$ 的循环因子可见，每个标准十三位因子都含有从偶数偏移开始的相邻相等对，也含有从奇数偏移开始的相邻相等对。上述二位词内部两位不同，故相等对只能从同一种奇偶性的偏移开始，开头可选的 $0$ 也不破坏此性质。
+
+在右边界，前缀末六位恰为 \texttt{010101}。在它后面接入上述标准尾段，从这六个位置开始的七位窗口经逐一比较均不合法。若有更早开始又跨过入轨点的十三位窗口，它一定完整包含不合法的六位词 \texttt{010101}。所以 $N_{13}=n$。由单调性及 $N_j\le E$，所有 $j\ge13$ 都有 $N_j=n$。当 $k\ge13$ 时，只要 $\mathcal D_k$ 相同，借助共同的尾相位和前缀末段，更短的缺陷数也会相同。
+
+\subsection{同时改变标记的次序与距离}
+
+以二位词为单位，取
+\[
+ d=\lceil k/2\rceil,\qquad p=2+\lceil\log_2z\rceil,\qquad
+ m=\left\lfloor\frac{z}{d+p+\lfloor d/\log d\rfloor}\right\rfloor.
+\]
+选取 $m-1$ 个互不相同的标记，每个标记由 $p$ 个二位词组成，首尾都取 $V$。中间 $p-2$ 个位置的选择数已足够。把这些标记任意排列，用 $m$ 段 $U^{a_i}$ 隔开并包住两端，要求 $a_i\ge d$ 且合计长度为 $z$ 个二位词。因 $d>p$，所有长达 $d$ 的极大连续 $U$ 段恰是这些间隔，故能从前缀恢复标记的顺序和全部间隔长度。
+
+长度 $j\le k$ 的窗口至多碰到一个标记。碰到某个标记的窗口由其相对位置决定，左右都有足够长的相同 $U$ 段，因此所有排列和间隔选择给出相同的这部分窗口多重集。只在间隔内部计数时，因原间隔已有至少 $k$ 位，每增加一个 $U$，两个交替相位的 $j$ 位词各多出现一次。间隔总长度固定，这一部分的次数也相同。可选的开头 $0$ 在所有前缀中看到的后续读数一致。因此 $\mathcal D_k$ 相同，结合式~\eqref{crx:pair} 及上文的十三位检验，式~\eqref{crx:data} 的全部数据相同。
+
+置 $l=z-md-(m-1)p$。按标记的排列和剩余长度的弱分拆计数，所得不同读数的条数为
+\[
+             (m-1)!\binom{l+m-1}{m-1}
+               =\prod_{i=1}^{m-1}(l+i)\ge l^{m-1}.
+\]
+这里 $m\sim n/k\to\infty$，且 $l\ge m\lfloor d/\log d\rfloor$。由 $md\sim z$ 可知 $\log l\sim\log n$。故下界的对数至少为 $(1-o(1))(n/k)\log n$，与式~\eqref{crx:upper} 相合。定理~\ref{crx:all} 的第一项得证。

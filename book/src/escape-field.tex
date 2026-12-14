@@ -1,0 +1,172 @@
+\section{任意固定平面加性场的最优指数率}\label{ce:plane}
+
+本节证明定理 \ref{ce:fixed}。这里不再要求权只依赖于一个投影，
+修正项在每个格点有界即可。困难是 $C_p$ 可以随 $p$ 任意增大。
+假如用一条两端都远离原点的路径直接求和，端点修正可能超过路径内部贡献。
+下文的测试路径均把两端接回原点附近的固定方框。
+
+记 $\gamma$ 为可实现的有限路径，$|\gamma|$ 为读点数，
+$v_\gamma(p)=\sum_{t:P_t=p}g_t$。由第 \ref{ce:actual} 节知 $|v_\gamma(p)|\le1$。
+若首读点和末步后的落点在固定方框内，由 \eqref{ce:gain} 求和即得
+\begin{equation}\label{ce:path}
+ |\gamma|+\sum_p v_\gamma(p)F(p)\le C .
+\end{equation}
+若给定路径的 $\kappa$ 不符，倒走可翻转 $\kappa$ 而不改变 $v_\gamma$。
+新首末点距原末首点各至多一步，故只需把固定方框外扩一格来选 $C$。
+对带符号坐标置换 $P$，所有乘积都乘以同一个符号 $\omega$，
+即两坐标反射符号的乘积。交换两轴不另变号。
+
+\subsection{九条具有共同端点的短路径}\label{ce:nine}
+
+本节表中的比特记录的是\emph{乘积}，$1$ 为 $g=1$，$0$ 为 $g=-1$。
+从 $(0,0)$ 向东入射，若入射向量为 $(d_x,d_y)$，
+出射向量就是 $(gd_y,gd_x)$。由此可逐字核验表 \ref{ce:ninetab}
+的九条路径可实现，读点都在 $[0,4]\times[0,3]$ 中，
+最后均从 $(2,0)$ 向南走到 $(2,-1)$。
+
+\begin{table}[htbp]\centering\small
+\caption{在一个指定格点上分离加性场的九条路径}\label{ce:ninetab}
+\begin{tabular}{rlrlrl}\toprule
+$c_i$ & 乘积词 & $c_i$ & 乘积词 & $c_i$ & 乘积词\\\midrule
+$-1$&\code{111110100101110001111}&$-1$&\code{111111000111010010111}&$3$&\code{11101001011100011}\\
+$2$&\code{11000}&$2$&\code{1111110001111}&$1$&\code{1111101000011}\\
+$-3$&\code{11101000101101000}&$1$&\code{1111000010111}&$-4$&\code{111100011}\\
+\bottomrule\end{tabular}
+\end{table}
+
+依表中系数相加，逐格得
+\begin{equation}\label{ce:nineid}
+ \sum_i c_i=0,\qquad \sum_i|c_i|=18,\qquad
+ \sum_i c_i v_{\gamma_i}=4\delta_{(1,0)}.
+\end{equation}
+将整张表作同一平移和带符号坐标置换，设 $(1,0)$ 被移到 $p$，
+第 $i$ 条路径的 $\sum gF$ 为 $V_i$。分别以正、负系数的绝对值除以九取加权平均，
+两平均值之差为 $4\omega F(p)/9$。故
+\begin{equation}\label{ce:ninegain}
+ \max_i V_i\ge\frac1{18}\sum_i|c_i|V_i+\frac29|F(p)|.
+\end{equation}
+先利用右端的额外绝对值项证明存在正常数指数率，
+最后再用 \eqref{ce:nineid} 中精确的逐格相消确定最小指数率。
+
+\subsection{用平移相消排除次指数增长}\label{ce:snake}
+
+取 $W$ 为 $42$ 的倍数。把 $[0,W-1]^2$ 分为宽六、高七的单元，
+从底行起逐行反向穿行，共 $W/7$ 行，为偶数。
+向东的一行中，把每个单元的局部原点设在其左下角上方两格。
+从表 \ref{ce:ninetab} 任选一路，随后按相对该原点的坐标再读
+\[
+ (2,-1),\ (3,-1),\ (3,-2),\ (4,-2),\ (4,-1),\ (5,-1),\ (5,0),
+\]
+向东进入下一个单元。七个附加读点均为新点。
+向西的行在单元内作水平镜像。所有选项都保持出入位姿相同。
+图 \ref{ce:figtiles} 给出其中一种选择。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{escape-tiles}
+\caption{单元内部的可选部分与固定接续。棕色点为式 \eqref{ce:nineid}
+中留下的格点，镜像后乘积变号。行末的竖向连接在铺排区之外。}\label{ce:figtiles}
+\end{figure}
+
+第一次在 $(0,2)$ 向东入射。由右端离开一行后，在列 $W,W+1$ 之间
+交替走六个横步，分隔七个向上步，再向西进入下一行。
+左端作镜像，使用列 $-1,-2$。最后一次从左端离开时，若所在行为 $y$，
+依次读 $(-1,y),(-1,y-1),(-2,y-1),(-2,y-2)$，
+再向西到列 $-3$，在列 $-3,-4$ 之间以横步间隔向下走到第二行即停。
+这些连接彼此分离，也不触及任何单元内部。因此各单元可独立选择，
+路径首末都在与 $W$ 无关的有界方框中。
+
+在每个单元内选使 $V_i$ 最大的路径。
+式 \eqref{ce:ninegain} 的固定平均项连同七个附加读点，
+在铺排区内构成横向周期为六、纵向周期为十四的带符号系数。
+每个周期中一正一反两个单元镜像，故系数总和为零。
+对 $0\le i<6,\ 0\le j<14$ 的全部 $84$ 个平移 $(i,j)$ 分别应用
+\eqref{ce:path}。所有铺排区的共同内部和所有读点的外框分别为
+\[
+ I=[5,W-1]\times[13,W-1],\qquad O=[-4,W+6]\times[0,W+12].
+\]
+在 $I$ 内，固定平均项逐点相消，而每格均得到两次 \eqref{ce:ninegain} 的增量。
+在 $I$ 外舍弃所有非负增量，每次平移的其余系数绝对值至多为一。
+各路径总长度仅按每单元一次读色计算，已至少为 $84W^2/42=2W^2$。
+记 $M(S)=\sum_{p\in S\cap\ZZ^2}(1+|F(p)|)$，于是
+\begin{equation}\label{ce:inner}
+ 2W^2+\tfrac49\sum_I|F|\le C+84\sum_{O\setminus I}|F|,\qquad
+ M(I)\le C'+189M(O\setminus I).
+\end{equation}
+对任意固定的平移及坐标反射，仍有第二式，常数可依赖于这些变换。
+
+取 $K_0=2\cdot189\cdot88$，$W>K_0+14$，将 \eqref{ce:inner} 分别用于变换
+\[
+ (x,y)\longmapsto(\sigma(x-5-j),\tau(y-13-j)),\qquad
+ \sigma,\tau=\pm1,\quad 0\le j<K_0 .
+\]
+设 $r=W-K_0-13$，$M_r=M([-r,r]^2)$。
+在中心方框 $[-r,r]^2$ 内，每一格按其所在象限至少落入 $K_0$ 个内框。
+所有外框均在 $[-W-1,W+1]^2$ 内。
+固定一组符号，中心方框的一格只可能落在反射前低坐标一侧的两条边带中，
+宽分别为九与十三，故四种取向合计至多被计 $4(9+13)=88$ 次。
+中心方框外以 $4K_0$ 估计重数。相加得到
+\[
+ K_0 M_r\le C''+189\cdot88 M_r+4K_0\cdot189(M_{W+1}-M_r).
+\]
+所有平移均有固定界，$C''$ 与 $W$ 无关。由于 $M_r\to\infty$，最终有
+\[
+ M_{r+K_0+14}\ge\big(1+1/(16\cdot189)\big)M_r .
+\]
+可用的 $r$ 间隔为 $42$，取不小于 $K_0+14$ 的固定 $42$ 倍数为步长，
+由单调性可在一条等差数列上迭代，再补足间隔。因而
+$\liminf_{r\to\infty} r^{-1}\log M_r>0$。
+
+\subsection{在下指数率处取加权平均}\label{ce:angular}
+
+反设 \eqref{ce:mass} 左端 $L<\Lambda(u,v)$。
+由中心方框的估计 $L>0$。取足够大的偶数 $p$ 使 $2^{1/p}L<\Lambda(u,v)$，
+定义
+\[
+ \nu(x,y)=\left(|x/u|^p+|y/v|^p\right)^{1/p},\qquad
+ \ell=\liminf_{t\to\infty} t^{-1}\log M(\{\nu\le t\}).
+\]
+范数的比较给出 $0<\ell\le L$。
+由 Hölder 不等式，在非零点有
+\begin{equation}\label{ce:norm}
+ u|\nu_x|+v|\nu_y|\le2^{1/p}.
+\end{equation}
+取 $\epsilon_j=j^{-2}$。由下极限的定义，可选 $T_j\ge j^5$ 趋于无穷，使
+\[
+ M(\{\nu\le T_j\})\le e^{(\ell+\epsilon_j)T_j},\qquad
+ M(\{\nu\le T_j/2\})\ge e^{(\ell-\epsilon_j)T_j/2}.
+\]
+在格点上使用权重
+\begin{equation}\label{ce:cut}
+ \begin{aligned}
+ w_j(z)&=\mathbf1_{\{\nu(z)\le T_j-j\}}
+ \exp\!\left(-\ell\nu(z)-\frac1j\left|\nu(z)-T_j/2\right|\right),\\
+ Z_j&=\sum_z w_j(z)|F(z)|.
+ \end{aligned}
+\end{equation}
+当 $j$ 充分大时指数项随 $\nu$ 递减。在内半径 $T_j/2$ 内，
+点数仅 $O(T_j^2)$，故 $Z_j\ge\frac12e^{-\epsilon_jT_j/2}$。
+任何固定有限集的权重之和除以 $Z_j$ 均趋零。
+距截断边界 $\nu=T_j-j$ 不超过任一固定距离的带仍在 $\nu\le T_j$ 内。
+即使将指数项延至截断线略外，带内的加权 $|F|$ 总量也至多为
+\[
+ \exp\!\left(\epsilon_jT_j-T_j/(2j)+O(j)\right)=o(Z_j).
+\]
+这两个估计分别控制原点附近和最外层的误差。
+
+对单位圆上的连续函数 $\phi$，写 $\phi_z=\phi(z/|z|_2)$，
+再令 $\xi(z)=\ell\nabla\nu(z)$，二者都只依赖方向。
+在原点约定使用 $(1,0)$ 的方向值。对每个固定格向量 $d$ 及 $G=F$ 或 $|F|$，
+有平移公式
+\begin{equation}\label{ce:translate}
+ \frac1{Z_j}\sum_z w_j(z)\phi_z G(z+d)=
+ \frac1{Z_j}\sum_z w_j(z)\phi_z e^{\xi(z)\cdot d}G(z)+o(1).
+\end{equation}
+只需换元并先略去上述两处可忽略的区域。
+由齐次性和梯度在单位圆上的连续性，当 $|z|_2\to\infty$ 时一致有
+$\nu(z)-\nu(z-d)=\nabla\nu(z)\cdot d+o(1)$。
+指数中另一项的改变至多为 $\nu(d)/j$，而 $\phi_{z-d}-\phi_z$ 一致趋零。
+这些误差均按总量为一的归一化 $|F|$ 权重求和。
+整个论证不必假设方向分布已有极限。
+
+\input{escape-arms}
+

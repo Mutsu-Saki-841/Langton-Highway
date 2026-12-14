@@ -1,0 +1,27 @@
+\section{Verification, scope and further questions}\label{sec:audit}
+The results above use only local arguments, exact integer arithmetic and finite word lists. They are independent of the size of any geometric census. The accompanying bundle contains editable sources, table files, and a command guide. Paths below are relative to \code{advance/}.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}@{}}
+\toprule
+Claim & Reproduction and checks\\
+\midrule
+9-legal components and score & \code{local/nine_linear.py}, \code{local/nine_bounds.py} and \code{verifier/nine_audit.cpp}. Both implementations read the same integer score table.\\
+Exact entry & \code{entry/entry.py}. A second proof, \code{local/onset_check.py}, uses infinite first-read rays, without the 925-vertex graph.\\
+Interval inequalities & \code{local/deficit.py} checks the obstruction lists, all edges and equality cases. \code{local/mass.py} checks the expanding turns.\\
+Conversion & \code{sharp/optimal.py}, with an independent parser and dual inequalities in \code{sharp/audit/}.\\
+Finite words & \code{local/locality.py}, \code{local/memory.py} and \code{sharp/audit/finite.py}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Formal part}
+Lean 4.30.0 checks the 14-letter criterion on arbitrary colorings, including the infinite axial counterexample and the exact 93-letter depth, in \code{lean/}. The independent finite-support criterion in \code{lean13/} proves minimality of 13 by a 14-cell seed with reading $1W^\infty$. The same development shows that a bad current 14-block, together with 100 consecutive good 13-starts, forces a bad 14-block at step 28. A 23-cell witness refutes the implication for 99 tests. Iterating the forced axial continuation is incompatible with finite support. 
+
+The formal proof in \code{lean-nine/MainNine.lean} derives attraction on finite boards by a short return language and a certified integer score. It uses the reverse trees in \code{lean-entry/} to prove the exact time and uniqueness for lengths 9 to 12. It also proves the unbounded delay in the 16-cell family at eight. The 13 main declarations use only standard Lean axioms. The large graph calculation, the sharp deficit and conversion tables, and the finite-language search have separate program checks.
+
+\lead{Scope}
+The two pairs of lengths 8 and 9, and 12 and 13, delimit different questions. The one-step example at eight decides the equivalence of legal suffixes, leaving attraction at eight open. The regularity distinction for finite words gives an intrinsic reason to separate finite records from complete futures. To settle the full finite-seed conjecture by these results one would still have to show that every finite seed has a final 9-legal suffix.
+
+\lead{Provenance}
+This is a research draft. An informal reader's suggestion to quantify how short forbidden factors control longer ones motivated the comparison problem. The paper and verification software were developed with substantial assistance from OpenAI Codex, including conjecture search, proofs, program construction, testing and writing. The separate implementations provide computational cross-checks. They have not undergone independent external peer review.

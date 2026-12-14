@@ -1,0 +1,80 @@
+\chapter{稀疏初态下的读数重构}\label{csp:chapter}
+
+已知入轨相位、每种长度的缺陷总数和大量局部词频后，读数仍可能很不唯一。若连初始黑格的数量和它们的凸包都已知，而且初始黑格数远少于入轨步数，这种不唯一性还剩多少？本章给出一族向外展开的螺旋轨道。入轨时刻和初始黑格数都可以精确指定，所有六位窗口都合法。在若干稀疏尺度上，构造所保留的读数条数与信息上界具有相同的对数主项。
+
+\section{观测条件与信息上界}\label{csp:intro}
+
+仍取方格兰顿蚂蚁从原点朝北出发，读白右转，读黑左转，翻色后走一步。读数记为 $w$，标准周期词 $W$ 的长度为 $104$，相位从零开始编号。记 $\FF_j$ 为 $W^\infty$ 中全部 $j$ 位因子组成的集合，$N_j$ 为整条无限读数中不属于 $\FF_j$ 的窗口起点数。记 $E$ 为读数永久跟随标准周期某一相位的最早时刻。这里固定 $E=e<\infty$。
+
+读数确定轨迹。各格历次读色交替是能够在已访问位置上实现该读数的充要条件。只计首次读取时为黑的位置构成的最小种子 $S_*(w)$，记 $m=|S_*(w)|$。每个种子只产生一条读数，且不同的最小种子给出不同读数。记 $P=w[0,e)$ 为入轨前缀，$\mathcal D_k(P)$ 为所有长度 $1$ 至 $k$ 的二进制词在 $P$ 内部各自出现的次数，允许重叠。$k=0$ 表示不提供这项数据。
+
+在给定 $e,m,k$ 后，将下列观测完全相同的读数归为一类，
+\begin{equation}\label{csp:obs}
+    \text{入轨相位},\qquad
+    \operatorname{conv} S_*(w),\qquad (N_j)_{j\ge1},\qquad
+    \mathcal D_k(P).
+\end{equation}
+共同的凸包尤其保证了在任意指定范数下，初始黑格到原点的最大距离相同。再要求 $N_6=0$，于是 $1\le j\le6$ 时均有 $N_j=0$。记这些条件下最大一类的条数为 $\mathcal A(e,m,k)$，无可行读数时取零。以下均用自然对数，字母 $e$ 始终表示整数入轨时刻。
+
+\begin{thm}[精确指定时间和质量]\label{csp:main}
+令 $e\to\infty$，各参数取整数。固定正整数 $d$。若
+\[
+              m=e^{d/(d+1)+o(1)},\qquad 0\le k\le e^{1/2+o(1)},
+\]
+则
+\begin{equation}\label{csp:first}
+        \log\mathcal A(e,m,k)
+         \sim\min\{m\log(e/m),(e/k)\log e\}.
+\end{equation}
+当 $k=0$ 时，约定 $e/k=+\infty$。若改用条件
+\[
+     m=o(e),\qquad \liminf\frac{\log m}{\log e}\ge\frac12,
+                 \qquad \limsup\frac{km}{e}\le2,
+\]
+式~\eqref{csp:first} 同样成立。
+
+在上述两种情形中，对任意 $\omega(e)\to\infty$，还可以要求最小种子的 $\ell^\infty$ 半径不超过
+\[
+                  \omega(e)\max\{\sqrt e,e/m,k\}.
+\]
+若 $m/\sqrt e\to\infty$ 且 $k=o(\sqrt e)$，可以把 $\omega(e)$ 换成一个固定常数。
+\end{thm}
+
+在第一种质量尺度上，若 $km/e$ 趋于一个正的常数 $x$，则式~\eqref{csp:first} 与 $m\log(e/m)$ 的比值趋于 $\min\{1,(d+1)/x\}$。图~\ref{csp:curve} 标出了主项改变的位置。例如 $m\sim\sqrt e$、$k\sim2\sqrt e$ 时，即使已知这么长的全部词频，对数主项仍为 $m\log(e/m)$，连首项系数也保持不变。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{sparsecurve.pdf}
+\caption{三个质量尺度下的对数主项。横轴为 $km/e$，纵轴为 $\log\mathcal A(e,m,k)$ 与 $m\log(e/m)$ 的渐近比值。$d=1,2,3$ 时的折点依次为 $2,3,4$。}
+\label{csp:curve}
+\end{figure}
+
+\begin{thm}[一般下界]\label{csp:more}
+若 $m\to\infty$、$m=o(e)$、$k=o(e)$，则对每个固定正整数 $d$，置 $b=\min\{m,(d+1)e/k\}$，有
+\begin{equation}\label{csp:moreformula}
+ \log\mathcal A(e,m,k)\ge
+     (1-o(1))\,b\log\min\{e/b,b^{1/d}\}.
+\end{equation}
+特别地，$k=0$ 且 $m\le\sqrt e$ 时取 $d=1$，下界为 $(1-o(1))m\log m$。
+\end{thm}
+
+\subsection{两种记录方法}
+
+第一种方法只记录入轨前哪些时刻是在新格上首次读黑。已访问过的格子读色由历史强制决定。新格是否为黑，由记录中是否包含该时刻决定。逐位恢复入轨前缀后，给定的尾相位就确定了整条读数。记录的时刻不超过 $m$ 个，故当 $m=o(e)$ 时，
+\begin{equation}\label{csp:uppermass}
+       \log\mathcal A(e,m,k)
+       \le\log\sum_{j=0}^m\binom ej
+       \le m\log(e/m)+O(m).
+\end{equation}
+
+第二种方法利用 $\mathcal D_k(P)$。若 $1\le k\le e$，把一个 $k-1$ 位词的出现次数减去它的两个右延伸词的出现次数之和，所得正是它是否为后缀的指示量。左延伸同样给出首段。$k=1$ 时所需首尾段均为空。因此跨过入轨点而从入轨前开始的窗口，在长度不超过 $k$ 时也都确定了。把 $P$ 切成不重叠的 $k$ 位块和一个余段。每个整块在给定统计中有正的出现次数，至多有 $e$ 种选择，余段由后缀确定。因此
+\begin{equation}\label{csp:upperdeck}
+                  \log\mathcal A(e,m,k)\le\lfloor e/k\rfloor\log e .
+\end{equation}
+若 $k>e$，整个前缀已经给定。式~\eqref{csp:uppermass} 与式~\eqref{csp:upperdeck} 都没有使用六位合法性和凸包条件。所以定理~\ref{csp:main} 一旦在这些限制下达到相应下界，去掉其中一项或两项仍然有相同主项。
+
+本章沿用兰顿蚂蚁符号动力系统和局部标准因子的观点\cite{gajardo,mass,count}。直段上每次只增加一枚黑格的局部改动与单黑格扰动问题相关\cite{one}。词频相同即 $k$ 阶阿贝尔等价\cite{cf:kab,cf:card}。下文直接给出所需的读数、几何检验和计数论证，不依赖一般初态的入轨猜想。
+
+\input{sparse-geometry}
+\input{sparse-order}
+\input{sparse-packing}
+\input{sparse-audit}

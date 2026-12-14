@@ -1,0 +1,122 @@
+\chapter{有限区域的逃逸时间}\label{ce:chapter}
+
+\section{在区域内能连续读多少次}\label{ce:first}
+
+给定正整数 $N,H$，令 $S(N,H)$ 为蚂蚁从
+$[0,N-1]\times[0,H-1]$ 中出发，首次走出这个矩形所需更新次数的最大值。
+起点可为矩形内任一格，初始朝向可为四个方向中的任意一个，整个平面的初始着色任意。
+从边界跨出去的那一步也计入。换言之，$S(N,H)$ 控制任意一条轨道在该矩形内
+\emph{连续}读色的次数。以后若重回矩形，重新起算。这一定义既不要求初态的黑格有限，
+也不要求读数中出现标准词。
+
+\begin{thm}[矩形与一般有限区域]\label{ce:main}
+设 $\alpha=(3+\sqrt{17})/4=1.7807764064\ldots$。有
+\begin{align}
+ S(n,n)&\le18\alpha^n,\qquad
+ \limsup_{n\to\infty}\frac{S(n,n)}{\alpha^n}
+ \le\frac{6\alpha}{(\alpha-1)^2}<17.53,\label{ce:18}\\
+ S(N,H)&=O_H\!\left(N^{1+\lfloor(H+2)/4\rfloor}\right).
+ \label{ce:degree}
+\end{align}
+另有不依赖机器核验的 $S(n,n)\le5400\alpha^n$。
+若固定 $a,b>1$ 满足
+\begin{equation}\label{ce:critical}
+ (a-1)(b-1)(a+b+3)=4,
+\end{equation}
+则对任一非空有限格点集 $D$，在 $D$ 内连续读色的次数 $T$ 满足
+\begin{equation}\label{ce:product}
+ T\le C_{a,b}\sqrt{\left(\sum_{(x,y)\in D}a^xb^y\right)
+                         \left(\sum_{(x,y)\in D}a^{-x}b^{-y}\right)} .
+\end{equation}
+特别地，$S(N,H)=O_{a,b}(a^{(N-1)/2}b^{(H-1)/2})$。
+坐标轴可以交换或单独反向。
+\end{thm}
+
+Ke 的整数时钟给出的正方形上界主项为 $(13/6)3^n$，矩形上界为
+$\tfrac92(NH+16)(4N+1)^{\lfloor H/2\rfloor}+3$
+\cite[定理 1.1、2.1]{keclock}。本章沿用其棋盘奇偶性、带权着色与朝向修正的思路，
+把实际行走中禁用的方向串也纳入时钟。
+Etse 研究过两行之间反复越过同一列的情形\cite[第 4.3.1 节、引理 6、图 9]{etse}，
+并给出两行和三行的线性界。其一般多项式界对偶数高度为 $H-1$ 次，
+对奇数高度为 $H-2$ 次\cite[定理 7、8、12]{etse}。
+四行已有 Ke 的精确结果，例如 $N\ge13$ 时 $S(N,4)=34N-150$
+\cite[定理 1]{kefourrows}。
+与这些结果相比，式 \eqref{ce:degree} 从 $H=5$ 起改进次数。
+它来自两行带中同侧进出的精确方向限制。
+若直接让式 \eqref{ce:product} 的参数趋于 $1$，其中的常数未必有界，
+因而固定高度的估计需要单独证明。
+
+\subsection{方向乘积与可实现性}\label{ce:actual}
+
+向东、向北记正号，向西、向南记负号。第 $t$ 步在 $P_t=(x_t,y_t)$ 读色，
+入射单位向量为 $h_t$，按白右黑左转向，翻色后沿 $h_{t+1}$ 走到 $P_{t+1}$。
+记入射、出射两符号的乘积为 $g_t$，读白时 $\sigma_t=1$，读黑时 $\sigma_t=-1$。
+直接按入射轴分类给出
+\begin{equation}\label{ce:kappa}
+ \kappa=x_t+y_t+|h_{t,x}|\pmod 2,\qquad
+ g_t=(-1)^{\kappa+x_t+y_t}\sigma_t .
+\end{equation}
+格点的奇偶性和入射轴每步同时改变，故 $\kappa$ 不变。
+同一格的历次乘积交替取正负。反之，一段横纵交替的有限路径，只要在每个格点都满足
+这条交替规则，就能用有限支撑初态实现。按首访所需的颜色设定每个读点即可。
+测试路径时须连同首读之前的入射边和末读的出射边一起指定。
+
+这给出两个常用操作。第一，对任意实值权 $F$ 和一段读点都在 $D$ 内的行走，
+\begin{equation}\label{ce:alternate}
+ \left|\sum_{t<T}g_tF(P_t)\right|\le\sum_{p\in D}|F(p)|.
+\end{equation}
+第二，交换两轴、反射坐标或倒走都保留可实现性。倒走将读点顺序反转，
+取各边的反向，乘积不变而 $\kappa$ 翻转。单独反射一个坐标时所有乘积取反。
+每项操作都可按新路径的首访颜色重新布置棋盘。
+
+\subsection{逃逸时间与时钟值域}\label{ce:scope}
+
+本章把每步至少增加 $1$ 的实值量称为时钟。
+以 $B_t$ 记第 $t$ 步前的黑格集，以 $J_t$ 记允许依赖位姿、棋盘和行走历史的修正项。
+由 \eqref{ce:kappa}，下列第一式给出的量成为时钟，当且仅当第二式成立。
+\begin{equation}\label{ce:gain}
+ \begin{aligned}
+ \Phi_t&=-(-1)^\kappa\sum_{p\in B_t}(-1)^{p_x+p_y}F(p)+J_t,\\
+ \Phi_{t+1}-\Phi_t&=J_{t+1}-J_t-g_tF(P_t)\ge1 .
+ \end{aligned}
+\end{equation}
+估计逃逸时间时，若黑格集无限，只须在求和时限制 $p\in D$。
+末步读点仍在 $D$ 内，读后修正项在走出的位置计算。
+
+时钟还引出一个与实际逃逸时间不同的极值问题。固定一类 $\kappa$，
+要求同一个 $F\colon\ZZ^2\to\mathbb R$ 对所有尺寸通用，在任意有限支撑棋盘、
+任意起点及与 $\kappa$ 相容的初始朝向下都有 \eqref{ce:gain}。
+每个固定点 $p$ 处要求 $|J_t|\le C_p$，对棋盘、朝向和历史一致。
+允许从路径开头初始化历史，允许 $C_p$ 随 $p$ 任意增长。
+
+\begin{thm}[固定加性场的最小指数率]\label{ce:fixed}
+给定 $u,v>0$，取
+\[
+ D_R=([-uR,uR]\times[-vR,vR])\cap\ZZ^2,\qquad
+ \Lambda(u,v)=\min_{\substack{a,b>1\\(a-1)(b-1)(a+b+3)=4}}
+               (u\log a+v\log b).
+\]
+在上述假设下，
+\begin{equation}\label{ce:mass}
+ \liminf_{R\to\infty}\frac1R\log\sum_{p\in D_R}(1+|F(p)|)
+ \ge\Lambda(u,v).
+\end{equation}
+固定原点的相容位姿，只改变支撑在 $D_R$ 内的初态，时钟值域宽度也满足同样的
+指数率下界。对每个固定长宽比，都有一个固定时钟取到此率。
+正方形对应 $\Lambda(1,1)=2\log\alpha$。
+\end{thm}
+
+实际一次行走只经过时钟值域中的一部分。
+定理 \ref{ce:fixed} 限定了用固定场的整个值域证明上界所能达到的指数率。
+它没有给出 $S(n,n)$ 的指数下界，也没有排除按每个尺寸另选权场的证明。
+以下先证明定理 \ref{ce:main}，再把一条双峰路径先后用于单个投影和任意平面权场，
+最后说明在加入若干种颜色乘积后，值域结论在哪些条件下依然成立。
+
+\input{escape-strip}
+\input{escape-curve}
+\input{escape-square}
+\input{escape-hand}
+\input{escape-profile}
+\input{escape-field}
+\input{escape-more}
+

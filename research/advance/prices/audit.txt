@@ -1,0 +1,25 @@
+Compared both independent chart projections and parent census
+mass 1 length 5 values 569 first last 2 2850
+mass 2 length 5 values 4164 first last 1 7501
+mass 1 length 6 values 1012 first last 12 11371
+mass 2 length 6 values 13924 first last 5 29901
+mass 1 length 7 values 1183 first last 22 21896
+mass 2 length 7 values 24343 first last 8 57247
+mass 1 length 8 values 1276 first last 32 35423
+mass 2 length 8 values 36493 first last 11 92461
+mass 1 length 9 values 1318 first last 44 46989
+mass 2 length 9 values 46371 first last 16 122604
+mass 1 length 10 values 1331 first last 56 56163
+mass 2 length 10 values 53759 first last 23 146154
+Minimum-mass histogram on 0..7501: [1, 568, 3595, 3338]
+Best worst-length margins vs X at 225..239
+95 113 83 75 83 122 81 77 73 28 49 6 44 8 37
+Best thereafter, price, length -209 245 25
+Best worst-length margins vs A at 225..239
+65 83 53 44 53 32 51 47 43 -2 15 -290 0 -293 -117
+Best thereafter, price, length -541 245 25
+Minimum A advantage at 6..19 [(4261, 1810), (11927, 1776), (16188, 1776), (27828, 1776), (39348, 1776), (51871, 1776), (63381, 1776), (76835, 1776), (86489, 1776), (93566, 1776), (96487, 1776), (99793, 1776), (103255, 1776), (105365, 1776)] and 20 vs stationary E (83755, 1775)
+Two-cell moving costs 2633 with 213 quadrant costs
+Union plus unrestricted pairs, b>=199, infinite 3331 first finite 2464, last infinite 8011
+Replayed examples and checked large-integer placement
+PASS

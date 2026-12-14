@@ -1,0 +1,59 @@
+\input{article}
+\newcommand{\ShortTitle}{Population and local consistency}
+\newcommand{\bloc}{b^{\mathrm{loc}}}
+\newcommand{\good}{\mathcal F}
+\newcommand{\om}{\omega}
+\hypersetup{pdftitle={One exceptional window length in black-population bounds for Langton's ant}}
+\begin{document}
+\topmatter{One exceptional window length in\\black-population bounds for Langton's ant}{%
+How much can local consistency tell us about the change in the number of black cells? For a finite record of length $n$, put $D=3n-26(\#0-\#1)$ and count by $N_k$ the $k$-blocks missing from the standard highway. We compute the least intercept in $D\le a N_k+b$ under bounded checks of physical realizability, for every $k$ and every nonnegative $a$. The result is exact on genuine records at every length except fifteen. There, $43D-693N_{15}\le14723$ holds sharply on every genuine record, yet its left side is unbounded under every fixed subword check. A regular obstruction involving two arbitrarily long straight runs proves the gap. We also obtain the joint penalty region for $9\le k\le12$ and the maximum number of black reads at every length.}
+
+\section{A question about the history of a cell}
+
+The ant starts at the origin of the square lattice facing north. It reads its cell, turns right on white (0) and left on black (1), flips the color and moves forward one unit. East and north give the positive coordinate axes. A proposed word specifies a path. It is \emph{physical} if, at each visited site, consecutive readings there have opposite colors. This condition is both necessary and sufficient. Set each visited cell to its first reading and leave all other cells white. In particular every physical finite word can start on a finite black set. We do not prescribe what happens after the last read.
+
+The standard highway period $W$ is the concatenation of the following lines,
+\[
+\begin{array}{@{}l@{}}
+\texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+\texttt{1010000100001111010000101100111100110000110010110110}.
+\end{array}
+\]
+It has 58 white reads and 46 black reads. Every period thus adds twelve black cells. For a finite record $w$ of length $n$, measure the shortfall from that rate by
+\[
+ D(w)=3n-26\Delta(w)=29\#1-23\#0,\qquad \Delta=\#0-\#1 .
+\]
+Here $\Delta$ is the change in the black population. On an infinite support it still measures the finite net change on the visited cells. Write $\FF_k$ for the cyclic factors of $W$ of length $k$, and $N_k(w)$ for the number of starts of complete $k$-blocks in $w$ outside $\FF_k$. Overlaps count. If $n<k$ there are no such starts.
+
+\lead{Two possible tests}
+Fix $a\ge0$ and set $b_k(a)=\sup_w(D(w)-aN_k(w))$ over physical words. Define $b_{k,s}(a)$ by requiring only that every subword of length at most $s$ be physical. Different subwords may require different boards. Let
+\[
+ \bloc_k(a)=\inf_{s\ge k} b_{k,s}(a).
+\]
+Clearly $b_k\le\bloc_k$. A proof using just a finite list of physically impossible factors is an upper bound on $\bloc_k$. Does this limitation on proofs ever matter?
+
+\begin{thm}[A unique exceptional window]\label{b:gap}
+For each $k\ne15$ there is a finite $s$ for which
+\[
+ b_k(a)=\bloc_k(a)=b_{k,s}(a)\qquad(a\ge0).
+\]
+For $k=15$, on the whole interval $693/43\le a<661/41$,
+\[
+ b_{15}(a)=2921-160a,\qquad \bloc_{15}(a)=+\infty .
+\]
+In particular $43D-693N_{15}\le14723$ on all physical words, with equality on one of length 809.
+\end{thm}
+
+A finite automaton can remember that a particular turn occurred before an arbitrarily long straight run. The theorem separates full physicality from tests of all subwords up to a fixed length. It imposes no such limitation on general finite automata.
+
+\fig{turns}{Three paths in the coordinates $(x-y,x+y)$. In A a single half-turn joins disjoint straight runs. In B the two indicated time indices read the same color at one site. Increasing the lengths of the two straight runs separates the visits further. C realizes equality in Theorem~\ref{b:gap}.}{b:turnfig}
+
+\lead{Prior results}
+Ke introduced the mass--defect bounds studied here~\cite{ke,kesource}. The cited version gives $D\le1033N_9+1004$ and $D\le351N_{10}+322$, and exhibits a 90-letter equality witness for the intercept 322. It also establishes the threshold nine for bounded deficit on legal words. We use that witness and the same normalization. Our questions concern the full trade-off between slope and intercept, simultaneous penalties, and the effect of restricting the physical test. All comparisons are to the cited versions.
+
+\input{balance-results}
+\input{balance-joins}
+\input{balance-turns}
+\input{balance-long}
+\input{balance-audit}
+\end{document}

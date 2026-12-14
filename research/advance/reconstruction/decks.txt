@@ -1,0 +1,14 @@
+tail 21 1 range F -4 6 D 0 9 initial support box [(-1, 5), (-3, 1)]
+tail 102 2 range F -3 7 D 0 12 initial support box [(0, 7), (-3, 0)]
+tail 21 0 range F 0 9 D -6 4 initial support box [(-1, 3), (-1, 5)]
+e 8..127: stairs, equal internal and crossing counts, separation at k+1 OK
+e 1 words with phase 22 threshold 0 pair None
+e 2 words with phase 37 threshold 0 pair None
+e 3 words with phase 60 threshold 0 pair None
+e 4 words with phase 102 threshold 0 pair None
+e 5 words with phase 164 threshold 2 pair ('01101', '11001', 30, 18, 7)
+e 6 words with phase 269 threshold 3 pair ('010010', '010100', 24, 17, 9)
+e 7 words with phase 441 threshold 4 pair ('0100101', '0101001', 30, 18, 8)
+tags, entry 120 k 20 distinct 720
+tags, entry 121 k 20 distinct 720
+PASS

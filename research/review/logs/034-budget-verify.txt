@@ -1,0 +1,6 @@
+PASS. r 6 inclusive endpoints 0.. 285 Pareto records 151 universal offset 33
+PASS. r 7 inclusive endpoints 0.. 282 Pareto records 144 universal offset 74
+PASS. r 8 inclusive endpoints 0.. 300 Pareto records 117 universal offset 173
+PASS. r 9 inclusive endpoints 0.. 284 Pareto records 121 universal offset 221
+PASS. r 10 inclusive endpoints 0.. 281 Pareto records 126 universal offset 258
+PASS. No simultaneous optimizer at B= 299 unique common optimizer thereafter.

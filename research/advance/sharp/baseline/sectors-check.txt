@@ -1,0 +1,11 @@
+Marginal after 176 minimum label and pops -23 82543
+Marginal after 177 minimum label and pops -23 82543
+Every return ends via 26 to 16. Unique 20-bit phases and 180-bit states.
+180-potential finite labels and active graph 69927 2312 2339
+Origin 26 raw, rejected 0/1/2, kept 216 188 12 12 4
+Origin 16 raw, rejected 0/1/2, kept 2 0 0 0 2
+Minimum return mass at 26 is 7. Small starts raw and retained 33 [(0, 1), (6, 1), (7, 1), (8, 4), (9, 9)]
+At r=45, K=9, best value -133 at B_0 and C_1.
+Four two-power tests for arbitrarily many D sectors passed.
+Tail tests for low mass, T and final R/G blocks 3 3 3 3 3 3 3 3 3 3
+PASS

@@ -1,0 +1,33 @@
+L box 35 45 18 28
+A- box -69 -57 18 40
+Y+ box 105 119 6 40
+X- box -133 -119 6 52
+Z+ box 69 79 46 64
+Y- box -103 -89 54 88
+A+ box 71 83 66 88
+in box -3 1 66 72
+C box -7 23 0 94
+out box -3 23 -3 65
+tail box 9 19 -14 -4
+W+ box 1 11 -6 4
+W- box -9 1 -2 8
+Deletion visits [(20, 4), (21, 5), (20, 6), (19, 5), (18, 6), (19, 7), (20, 6), (19, 5)]
+Trim, start, mass, radius offset 0 (41, 23, 1) 108 101
+Trim, start, mass, radius offset 1 (40, 24, 2) 109 100
+Trim, start, mass, radius offset 2 (39, 23, 3) 110 100
+Trim, start, mass, radius offset 47 (40, 22, 2) 110 101
+Long spans 3937 5767 463 7459 671 6567 5647 463 5809 3343 210
+Spectrum correction 0 0 0 0 1 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 -1 -2 -3 -4 -5 -6 -7 -8 -8 -8 -8 -8 -8 -8 -8 -8 -8 -8
+Independent replays and 128-letter histograms 24
+Permuted gaps, equal histograms 1536
+Cluster sample, e b k 169565 123 2050
+Changes 0 5 6 7 10 12 13 19 20 22 26 28 30
+Changes 0 5 7 9 13 15 16 19 20 21 27 28 30
+Exact congruence checks 3932
+e b n a s t 1000000 111 69 957 47 1
+e b n a s t 100000001 125 25280 779 2 15
+e b n a s t 1000000000002 1200 254323336 851 1 1091
+e b n a s t 100000000000000003 9000 25432349949056 482 0 8892
+e b n a s t 1000000000000000000000000000091 12345 254323499491353001017293984 166 0 12237
+Trillion example, margins and binomial 98041 98040 147264742 1089
+PASS

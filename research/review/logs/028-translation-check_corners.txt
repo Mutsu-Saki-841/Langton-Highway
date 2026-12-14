@@ -1,0 +1,4 @@
+PASS. 27,032 representatives, caps at N5<=5348 and full-range fixed maxima.
+PASS. Both obstructing finite placements, including permanent-tail checks.
+PASS. Simultaneous dominance in every listed rectangle.
+PASS. All boundary obstructions and the 3822 ordinary competitor.

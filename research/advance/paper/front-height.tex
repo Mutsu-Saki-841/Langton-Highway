@@ -1,0 +1,156 @@
+\section{From local constraints to a height bound}\label{sec:front-height}
+
+Write \(t_q=\min\{t:F_t=q\}\) for a reached height \(q\ge F_0\).
+Each increment has size one, so these times are increasing. An
+\emph{epoch} of record \(q\) consists of the times \(t\) with \(H_t=q\).
+A record interval \([u,v)\) refers to the complete epochs with those
+records, hence to times \([t_u,t_v)\).
+
+In this section two conventions give parallel estimates. For a seed one
+can include the head in the initial set, write \([D_-,D_+]\) for its
+span in the rows,
+\(R_D=D_+-D_-\), \(R_F=\max F-F_0\), and use the charge \(Z\) in
+Table~\ref{tab:front-height}. Alternatively, on any initial colouring
+use only the head to measure the spans, so \(R_D=R_F=0\), and add \(M\)
+to the indicated charge. In either convention charge a bad factor at
+its last reading, and count all costs incurred on the same step.
+Write \(Z(I)\) for the charge on a time interval \(I\).
+
+\begin{prop}[Record bounds]\label{prop:front-height}
+Use any line of Table~\ref{tab:front-height} and let
+\(C=C_-+C_+\). For every reached \(q\ge F_0\),
+\begin{equation}\label{eq:front-height}
+ q-F_0\le R_F+C R_D+(3w-2)C+2B+(3wC+B)Z([0,t_q)).
+\end{equation}
+In particular the bound does not require any later record to be reached.
+\end{prop}
+
+\begin{table}[htbp]\centering
+\caption{Height bounds. The last two columns give the constant and the
+coefficient of \(Z\) in \eqref{eq:front-height}. On an arbitrary
+colouring add \(M\) to the charge in the second column and use zero
+spans.}\label{tab:front-height}
+\begin{tabular}{@{}clrrrrrr@{}}
+\toprule
+\(B\)&Charge on a seed&\(w\)&\(C_-\)&\(C_+\)&\(C\)&Constant&Coefficient\\
+\midrule
+7&\(J_7\)&18&87&12&99&5\,162&5\,353\\
+8&\(J_8+N_6\)&17&93&8&101&4\,965&5\,159\\
+8&\(J_8+N_5\)&25&173&4&177&12\,937&13\,283\\
+8&\(J_8\)&25&213&4&217&15\,857&16\,283\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second and third lines exhibit smaller constants when certain short
+defects are rare. The time and limit theorems use only the first and
+last lines. A variant with an infinite background of old highway traces
+is given in Appendix~\ref{sec:front-wakes}.
+
+\subsection{Two finite tests}
+
+Take \(q_0=F_0+R_F+B+1\). For a reached \(a\ge q_0\) set
+\[
+ m(a)=\min_{t_{a-B}\le t<t_a}D_t,\qquad
+ m^+(a)=\max_{t_{a-B}\le t<t_a}D_t .
+\]
+At time \(t_a\), all squares outside these rows at height \(F\ge a-B\)
+are unvisited. Earlier than \(t_{a-B}\) every read was lower, and the
+square at \(t_a\) is still unread. In the convention with spans these
+unvisited squares are white. When using the charge \(M\), every first
+visit to black is paid for, so any such square queried at zero cost can
+be taken white.
+
+\begin{lem}[Crossing fresh rows]\label{lem:front-wall}
+Group the rows outside \([m(a),m^+(a)]\) in disjoint groups of \(w\) on
+each side, starting next to the interval. Reaching the last row of any
+group after \(t_a\), including the reading there, requires a charge at
+some row of that group since \(t_a\). Thus for \(t_a\le t<T\),
+\begin{equation}\label{eq:front-wall}
+ m(a)-(w-1)-wz\le D_t\le m^+(a)+(w-1)+wz,\quad
+ z=Z([t_a,T)).
+\end{equation}
+One can also start at time zero with \([D_-,D_+]\) in place of the
+recent span.
+\end{lem}
+
+\begin{lem}[Retiring a minimum row]\label{lem:front-hard}
+Let \(u\ge q_0\) and suppose \([u,v)\) has zero charge. If \(a\) is the
+minimum row read in that interval, then \(a\) is absent throughout
+\([u+C_-,v-C_+)\).
+\end{lem}
+
+Both lemmas depend on finite searches detailed in
+Section~\ref{sec:front-vertical}. For Lemma~\ref{lem:front-wall} we allow
+arbitrary motion back toward the rows already used. For
+Lemma~\ref{lem:front-hard} we allow arbitrary initial colours below a fresh
+record. These concessions make it possible to combine local checks
+regardless of what happened on the rest of the board.
+
+\fig{front-height}{Schematic of the two tests. Left, only the recent
+record interval is needed to find fresh rows. A completed group on either
+side incurs a cost. Right, trimming a clean record interval at both ends
+removes its lowest numbered row. Iteration increases the minimum while the
+remaining interval shortens.}{fig:front-height}
+
+\subsection{Summing only across charged epochs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:front-height} from the two lemmas]
+If \(q<q_0\) the bound is immediate. Otherwise designate as charged each
+epoch in \([q_0,q)\) containing a charge. Remove these \(d\) epochs
+separately, leaving \(d+1\) clean intervals \([u_i,v_i)\), numbered from
+zero, including empty intervals. Define
+\[
+ L_i=v_i-u_i,\qquad
+ k_i=\max\{0,\lfloor(L_i-B)/C\rfloor\},\qquad
+ a_0=q_0,\qquad a_{i+1}=v_i-k_i C_+ .
+\]
+Let \(z_i=Z([t_{a_i},t_{v_i}))\). Successive time intervals may overlap,
+but only in clean epochs. Hence with \(Z=Z([0,t_q))\) and
+\(Z_0=Z([0,t_{q_0}))\) we have \(\sum_i z_i=Z-Z_0\) and \(d\le Z\).
+
+We claim that
+\begin{equation}\label{eq:front-trim}
+ m(a_{i+1})\ \ge\ m(a_i)-(w-1)-wz_i+k_i .
+\end{equation}
+Up to \(t_{v_i}\), Lemma~\ref{lem:front-wall} bounds the minimum since
+\(t_{a_i}\) by the first three terms on the right. If \(k_i>0\), apply
+Lemma~\ref{lem:front-hard} successively \(k_i\) times to the clean
+interval. Each trimming raises its minimum by at least one. The final
+interval ends at \(a_{i+1}\) and contains at least \(B\) epochs.
+If \(k_i=0\), part of the new history may precede \(t_{a_i}\). That part
+is already included in the definition of \(m(a_i)\), since
+\(a_{i+1}\ge a_i\). This includes the case of an empty interval and
+proves \eqref{eq:front-trim}.
+
+Apply Lemma~\ref{lem:front-wall} from time zero at the two ends to get
+\[
+ m(a_0)\ge D_--(w-1)-w Z_0,\qquad
+ m(a_{d+1})\le D_++(w-1)+wZ.
+\]
+Summing \eqref{eq:front-trim} now gives
+\(\sum_i k_i\le R_D+(d+3)(w-1)+2wZ\).
+Each \(L_i\le B+C-1+C k_i\), including when \(L_i<B\).
+Substitution in \(q-q_0=d+\sum_i L_i\) proves \eqref{eq:front-height}.
+\end{proof}
+
+For later use, write \(h\) for the number of different records in a
+nonempty prefix \([0,T)\). Apply \eqref{eq:front-height} to its largest
+record in the convention with charge \(M\). The first and last lines give
+\begin{equation}\label{eq:front-both-h}
+ h\le 5\,163+5\,353\,Z_7(T),\qquad
+ h\le 15\,858+16\,283\,Z_8(T).
+\end{equation}
+The two sides in the grouping from time zero are disjoint, so for
+\(Z=Z_8(T)\) the last line also gives
+\begin{equation}\label{eq:front-span}
+ \max_{t<T}D_t-\min_{t<T}D_t\le48+25Z,\qquad
+ |D_T-D_0|\le25(1+Z).
+\end{equation}
+The second inequality allows one extra unit for the last move.
+For an eventually translating period with positive \(F\)-increment
+\(\delta\) and \(M(T)=o(T)\), the relative record becomes periodic.
+Applying the height bound at successive records gives
+\(\delta\le16\,283 j_8\), where \(j_8\) is the number of drawdowns
+greater than eight in a settled period. The same argument applies to
+the other charges in the table.

@@ -1,0 +1,66 @@
+Physical check on original profiles
+verified 42376 roots, total E 4946951565, returning tails 409 (first id 251), m/count 3/37039 4/5031 5/297 6/9
+Canonical contraction
+verified 42376 roots, total E 4946951565, returning tails 409 (first id 251), m/count 3/37039 4/5031 5/297 6/9
+Fresh physical check on all contracted seeds
+verified 42376 roots, total E 3223584225, returning tails 409 (first id 251), m/count 3/37039 4/5031 5/297 6/9
+Physical input / output SHA256 with LF 480d4d1228f0fa177a12ec4fa18b852dd91fc3b76023a560a6ae0f0bdbc14ca1 33ec33a9bb07ee8ef7071aee551e6e33c695cce3be798ad0ef25ef0e02f41d5a
+Contracted full output SHA256 with LF d74e1fb9478490c7b6f7b3240fd155444134eabba4ecbef800aaf1f764c7933d
+Entries before and after contraction 4946951565 3223584225
+Contraction histogram [(4, 10), (5, 64), (6, 159), (7, 350), (8, 1178), (9, 1935), (10, 2929), (11, 5121), (12, 5744), (13, 4957), (14, 7139), (15, 8390), (16, 2200), (17, 820), (18, 311), (19, 335), (20, 174), (21, 169), (22, 319), (23, 72)]
+roots.txt.gz uncompressed SHA256 bfd52e9fc21a89f820459a565a589436f59047565795b515944886906adc02a9
+matches.txt.gz uncompressed SHA256 c0b1416b212a5ee52be220ed2feefa6a802dd6cabcc16ed95642552446a63aa8
+Bad inputs rejected without partial output 12
+Cartesian replay 0 returning 0 clean periods 9 9
+Cartesian replay 251 returning 1 clean periods 50 128
+Cartesian replay 37071 returning 1 clean periods 61 169
+Cartesian replay 37183 returning 0 clean periods 2 2
+Cartesian replay 40131 returning 0 clean periods 15 15
+Cartesian replay 40132 returning 0 clean periods 2 2
+Aligned profiles 42376
+Two-cone E bounds 290426 102412
+Terminal-only upper bound for 1413..12536 142347, at 1719
+Length sweep parameters 4797354, changes 6142808
+r 201..1412, absent residue classes 304, finite gaps at or above 119166 = 8828
+r >= 1413, uniform threshold 177474, first at 29771, finite gaps at or above 119166 = 23254
+Last tested length 99278, threshold 119166 from 32254
+Aligned profiles 42376
+Two-cone E bounds 290426 102412
+Terminal-only upper bound for 1413..12536 142347, at 1719
+Price sweep parameters 4797354, finite progressions 8520497
+r 201..1412, absent residue classes 304, finite gaps at or above 119166 = 8828
+r >= 1413, uniform threshold 177474, first at 29771, finite gaps at or above 119166 = 23254
+Last tested length 99278, threshold 119166 from 32254
+Both sweeps agree, SHA256 e91667e40f8d32f09a9cb51dd3aab6dd2c14c8b1aa03c91ffad496791b46695d
+Aligned profiles 42376
+Two-cone E bounds 254090 72550
+Terminal-only upper bound for 1413..12536 126327, at 1719
+Length sweep parameters 5349549, changes 7474970
+r 201..1412, absent residue classes 304, finite gaps at or above 119166 = 3452
+r >= 1413, uniform threshold 152753, first at 24372, finite gaps at or above 119166 = 2720
+Last tested length 99278, threshold 79490 from 27886
+Aligned profiles 42376
+Two-cone E bounds 254090 72550
+Terminal-only upper bound for 1413..12536 126327, at 1719
+Price sweep parameters 5349549, finite progressions 9852605
+r 201..1412, absent residue classes 304, finite gaps at or above 119166 = 3452
+r >= 1413, uniform threshold 152753, first at 24372, finite gaps at or above 119166 = 2720
+Last tested length 99278, threshold 79490 from 27886
+Both sweeps agree, SHA256 c3f16c33b3df160d86bf3039c61bf4228b25651d6266aaec8db03c8166f1619c
+Terminal threshold 119166 from 32254 computed to 99278
+Range 201 1412 absent classes 304 maximum present-class threshold 263122 first attained at 669 remaining pairs 8828 distinct prices 8630
+Range 1413 99278 absent classes 0 maximum present-class threshold 177474 first attained at 29771 remaining pairs 23254 distinct prices 2652
+Terminal threshold 79490 from 27886 computed to 99278
+Range 201 1412 absent classes 304 maximum present-class threshold 239626 first attained at 491 remaining pairs 3452 distinct prices 3438
+Range 1413 99278 absent classes 0 maximum present-class threshold 152753 first attained at 24372 remaining pairs 2720 distinct prices 419
+caps.txt.gz uncompressed SHA256 e3a84ea40606703cad65bad6ba8b2e9b97ad4a8c116862a9482a55434376f94f
+holes.txt.gz uncompressed SHA256 ad0ea9a50ba064aa11f4fbbc194032ae4f4f63632abb8c055aaaf3d0a4977d32
+original-holes.txt.gz uncompressed SHA256 192a504c431dbdc1baab13d22194ce5a788749f4f9e05683d6f085a55fd39fa1
+Root count 42376 contractions 4 23
+Archived checks for contracted roots
+Present-class gaps at or above 119166 6172 short residue histogram {0: 921, 1: 278, 2: 13}
+Independent progression inversion and boundary queries agree
+Archived checks for original roots
+Present-class gaps at or above 119166 32082 short residue histogram {0: 921, 1: 278, 2: 13}
+Independent progression inversion and boundary queries agree
+PASS

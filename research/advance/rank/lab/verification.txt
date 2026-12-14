@@ -1,0 +1,9 @@
+Finite counts for windows 5 to 8 [182, 446, 580, 684] maximizers 400
+Seeds 42 change points 369 bridges 7 blank saturated at 72 shared periods [32, 34]
+Independent law.py queries 4200 across 30129 budget cases {'delay': 12123, 'finite': 14847, 'none': 3159}
+Base types 42 bridges 7 including 6 canonical winners
+Engine simulations: base 4200 delayed 3968 distinct maximum additions 223
+Stored finite maximizers 400 symbolic delays 82 frames 31165592
+Exact replay hashes and infinite tails 394 distinct seeds, 1663920 frames.
+First occurrence by view {'alternative': 1, 'base': 42, 'delay': 128, 'latest': 223}
+PASS. Static HTML, thresholds, coordinates, timings, censuses and trajectories.

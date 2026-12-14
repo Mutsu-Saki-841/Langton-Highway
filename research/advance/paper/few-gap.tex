@@ -1,0 +1,50 @@
+\section{A sufficient test for independent period insertions}\label{sec:clear}
+We give the local argument behind the finite reduction. The hypotheses refer to a single simulated seed whose infinite standard tail has been proved. No hypothesis of attraction for other seeds enters the proof.
+
+\subsection{Marking the short failures}
+Choose a signed diagonal height $h\in\{\pm(x+y),\pm(x-y)\}$. Let $d$ have both coordinates of absolute value two and $h(d)=4$. One period from any phase of $W$ restores the heading. Its displacement is $d$, $-d$, or perpendicular to $d$. The following bounds follow by walking one period from each of the 104 phases and four headings. If the displacement is $d$, no later height lies more than 9 below an earlier one in the two-sided walk. Reverse the inequality for $-d$. For perpendicular displacement the total range is at most 10. In checking the first bound, one need only minimize over time differences $0,\ldots,103$, since additional periods add four units. The check uses the literal word in Section~\ref{sec:intro}.
+
+The 104 cyclic factors of length 20 are distinct. Two consecutive good 21-windows therefore have consistent phases on their twenty-letter overlap. Mark time zero and $i+2$ for each bad 21-start $i$. A mark carries the position \emph{before} its read. Each half-open interval between consecutive marks reads a piece of $W^\infty$ in some phase. Indeed, good starts from $i+1$ to $j-1$ between consecutive bad starts $i,j$ cover $[i+2,j+2)$ when $j\ge i+2$. For $j=i+1$ there is one letter. The initial piece follows in the same way, using that both letters and all two-letter words occur. The last piece is infinite. When there is a bad start, the last one equals $E-1$ by phase consistency and its mark is at $E+1$. Otherwise $E=0$.
+
+Include zero among the heights of seed sites. Let $0\le a<b$ be consecutive levels, reversing the sign of $h$ if needed. Call an integer $c$ a \emph{clear cut} if
+\begin{equation}\label{eq:cut}
+ a+11\le c\le b-4,\qquad
+ h(P_t)\le c-11\quad\text{or}\quad h(P_t)\ge c+14
+ \quad\text{for every mark }t .
+\end{equation}
+Call the two alternatives left and right. Assign the end of the infinite piece to its drift side, or its starting side in the transverse case. A piece with both ends left stays below $c$, by the drawdown and transverse bounds. With both ends right it stays at or above $c+4$. A crossing has drift toward its endpoint. A finite crossing has length at least 125. Indeed, its height changes by at least 25. At most 104 steps change the height by at most 13, by comparing with the height after one period. At 104 through 124 steps the change is at most $4+20$.
+
+\begin{lem}[Insertion]\label{l:cut}
+Translate every seed site with $h\ge b$ by $nd$ for $n\ge0$. Move right marks by the same vector. Each finite crossing lengthens by $104n$, with its old phase. Every other finite piece keeps its word, and the last piece remains infinite with the same starting phase. The resulting word is the actual reading. The marks correspond in order, and $N_r$ is unchanged for $r\le21$.
+\end{lem}
+\begin{proof}
+The proposed pieces join at the stated positions and headings by their displacements. It remains to prove the colors. Fold a new site $z$ onto $y=z-qd$, where
+\[
+ q=\min\{n,\max\{0,\lfloor(h(z)-c)/4\rfloor\}\}.
+\]
+Their initial colors agree. When $0<q<n$, the original height is in $[c,c+3]$, which is empty of seed sites. The same conclusion or an unchanged initial color holds at the ends.
+
+Compare the ordered visits to $z$ with those to $y$ piece by piece. In a positive crossing of original length $L$, a visit at old local time $t$ becomes a visit at $t+104q$. In a negative crossing it becomes a visit at $t+104(n-q)$. The starting position is shifted in the latter case. Both formulas preserve the read and heading. To see that no visits are added, extend the old piece periodically in both directions. For positive drift, a recovered $t<0$ would require $q>0$, yet its height would be at most the starting height plus 9 and hence below $c$. A recovered $t\ge L$ would require $q<n$, yet its height would be at least the final height minus 9 and hence at least $c+4$. Both contradict the folding rule. For negative drift exchange the roles of the two sides. For an infinite crossing use only the starting endpoint. Noncrossing pieces are confined to one side.
+
+Thus each new site has precisely the ordered list of reads at the folded site, including returns in other pieces. Since one visit flips one bit, every read is correct. The map from new sites to old sites can be many-to-one.
+
+Each changed finite piece retains its first and last 20 letters. Windows of length at most 21 meeting joints therefore correspond in order, even if they meet several joints. Other windows are legal. In particular every bad 21-start still defines its mark two steps later. This also identifies the exact entry via the last mark.
+\end{proof}
+
+Several outward gaps can be enlarged independently. For two cuts on the same signed axis, translating a further part moves a cut with its adjacent band when necessary and never moves a mark closer to the other cut. The statement follows directly by ordering the two separating intervals. For cuts on opposite sides of the origin the translations move away from each other. Moving in the perpendicular direction leaves the other height unchanged. The marks and their side assignments at each cut persist. This gives commuting parameter increments, including the case in which the same finite piece crosses two cuts.
+
+\subsection{A profile determined by finite matches}\label{sec:profile}
+Label each good 20-start by its phase. Join consecutive such starts when the phase increases by one modulo 104. A finite run of $s$ starts specifies a maximal matching interval of length $L=s+19$. The intervals can overlap in letters, but their sets of starts are disjoint. The infinite run begins at $E$. List the finite lengths as $L_i$. For all $r\ge20$,
+\begin{equation}\label{eq:profile}
+ N_r=E-\sum_i [L_i-r+1]_+,\qquad [x]_+=\max(0,x).
+\end{equation}
+Indeed every good $r$-start before $E$ arises from consecutive phases in exactly one finite run. Lengths below 20 can be counted directly on the first $E$ starts with the required lookahead.
+
+Each finite crossing lies inside a finite match, since it has length at least 125. A bad start two steps before the joint separates two such pieces. A crossing also cannot belong to the infinite run, because its end mark is preceded by a bad 21-start inside the crossing interval of starts. The 20- and 21-window correspondences preserve runs at every joint. Consequently a match can grow across several different cuts, at most once per cut. If $a_{ig}\in\{0,1\}$ indicates whether match $i$ grows at cut $g$, then the changes when adding $n_g$ periods are
+\begin{equation}\label{eq:lift}
+ T_i=104\sum_g a_{ig} n_g,\qquad
+ E'=E+\sum_iT_i,\qquad
+ N'_r=N_r+\sum_i\min\{T_i,[r-1-L_i]_+\}.
+\end{equation}
+For $r\ge20$ this follows from~\eqref{eq:profile}. For shorter lengths both sides give unchanged counts. In particular the apparent divergence in the entry time cancels in each fixed-window count.
+

@@ -1,0 +1,30 @@
+\section{The change at nine}\label{sec:nine}
+
+We include a finite description of the entire calculation for Theorem~\ref{t:small}. Since entry is prescribed, only the portion of the overlap graph leading to the highway is needed. The graph and its return test are also used in the companion work on the minimum mass of legal readings. The factor approach originates in~\cite{mass}. In the present count there is no assumption about what happens to paths outside this part of the graph.
+
+\subsection{Reverse closure}
+
+Begin with the 104 cyclic 149-letter words of $W$. For every word $v$ already included, try $b=0,1$. If the first nine letters of $bv$ are standard and $bv$ passes site alternation, insert $u=(bv)[:149]$ and an edge $u\to v$. Repeat to closure. Any 9-legal stream with finite entry gives a path of this graph. The graph has 925 vertices and 932 edges, and the following checks are finite.
+\begin{itemize}
+\item Its only cyclic components are simple cycles of the 149-letter phases of $W$ and of $T=\texttt{000011011000011000011011}$, of length 24. Contracting both cycles leaves an acyclic graph. The standard cycle has no exit.
+\item Every vertex is 12-legal. An edge first entering the standard cycle has a source whose first 13 bits are nonstandard.
+\item Each nonstandard vertex has a longest initial standard match of some length $l(u)$ between 12 and 73. The distribution on the 24-cycle is two of each length $12,\ldots,19$ and one of each length $20,\ldots,27$.
+\end{itemize}
+
+A graph of local tests could have spurious paths. To exclude them, start each vertex at the origin facing north. At 504 vertices the next visit to the origin occurs within the initial word and at most 120 steps later, with opposite bit. At each of the remaining 421 vertices, compute all forward simple paths, with the first bit of a vertex used for the next step. For the position $z$ at each positive-time endpoint of such a path list the possible inserted full cycles, one per cyclic component encountered. Their displacements are evaluated with the actual incoming headings. Full cycles restore heading. Test that the negative of $z$ is outside the nonnegative integer span of these vectors. There are $30390,54604,7696$ comparisons with zero, one or two generators, respectively. With two generators the axial displacement has length two and the diagonal components have magnitude two, so the absolute determinant is four. Cramer's rule suffices. Full cycles giving a walk based at its initial vertex also need consideration. A nonempty nonnegative combination of the encountered vectors cannot vanish. Any return would reduce by deletion of full cycles to one of these tests. Therefore no further visit is possible. This establishes alternation at all sites of every path. Paths reaching the highway are realized with finite mass.
+
+\subsection{Sets of histograms}
+
+For $u$ a vertex, let $H_e(u)$ be the set of vectors giving the multiplicities of longest matches of lengths 12 through 73 at starts before entry, when the path begins at $u$ and enters at time $e$. The counts are their strict prefix sums. For $e=0$ the set is $\{0\}$ at the 104 standard vertices and empty elsewhere. For $e>0$ set it empty on the standard cycle. On the other vertices use
+\[
+ H_e(u)=\bigcup_{u\to v}
+       \left(\mathbf e_{l(u)}+H_{e-1}(v)\right).
+\]
+The ambient vector has 62 coordinates. Repeated profiles are removed by taking sets. Let $C$ be the vector contributed by one full 24-cycle. Direct computation gives $H_{162}(u)=C+H_{138}(u)$ for every $u$. The same equality with both indices shifted forward follows by induction. Taking the union over $u$ and comparing the finite initial rows proves that translation by $C$ holds from $e=48$, failing at 47. Taking cardinality instead gives the earlier onset 47. In increasing order of $e\bmod24$ the eventual counts are
+\[
+ 5,4,6,6,6,6,6,6,6,5,6,6,\quad
+ 6,6,6,6,6,8,8,8,8,8,8,7 .
+\]
+The unique 4 certifies the least period. The first 47 counts are shown in Figure~\ref{f:terminal} and listed in the transcript. The edge property at 13 forces entry at zero for $k\ge13$. This proves Theorem~\ref{t:small}.
+
+\fig{basincount}{The first 97 values for any of $k=9,10,11,12$. At entry time zero the 104 phases have a single common profile.}{f:terminal}

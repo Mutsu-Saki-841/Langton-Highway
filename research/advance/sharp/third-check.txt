@@ -1,0 +1,12 @@
+175 return raw, accepted, required 33 29 29
+175 fragment raw, accepted, required 553 553 553
+176 return raw, accepted, required 2709 34 34
+176 fragment raw, accepted, required 546 546 546
+177 return raw, accepted, required 2621 24 24
+177 fragment raw, accepted, required 462 385 385
+178 return raw, accepted, required 33 9 9
+178 fragment raw, accepted, required 152 152 152
+terminal triple 3127 21889
+Three-turn witness mass K N175..178 181 40 1123 1126 1129 1132
+Guard states, stopped profiles 5663 {0: 34971, 1: 24220, 2: 406, 3: 255}
+PASS

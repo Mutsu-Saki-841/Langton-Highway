@@ -1,0 +1,114 @@
+\section{An explicit coefficient for squares}\label{ee:square}
+
+For any colouring of the square of side $n$, including arbitrary exterior colours, and any internal starting pose, we now prove $S(n,n)\le18q^n$ with $q=\alpha=(3+\sqrt{17})/4$.
+
+\subsection{Direction words}\label{ee:square:s1}
+
+Write $s=x+y-c$, $c$ a fixed integer, $\chi(z)=(-1)^{x+y}$. Put $\varepsilon_\kappa=\chi(P)$ for a vertical heading at $P$ and $\varepsilon_\kappa=-\chi(P)$ for a horizontal heading. Each step changes both parities, so $\varepsilon_\kappa$ stays fixed. Define $a,b=\pm1$ to be the incoming and outgoing changes in $s$ at one update. The initial $a$ is given by the heading. If $\delta=1$ when reading white and $-1$ when reading black, direct inspection of the turns gives
+\[
+ ab=\delta\varepsilon_\kappa\chi(P).
+\]
+Use 1 for a positive direction and 0 for a negative direction in \code{blocked.txt}. Each bit records the sign of the change of $s$. The successive axes alternate. A direction string determines the sequence of position coincidences independently of its first axis. At consecutive visits to a cell the products $ab$ must alternate, which is also sufficient by assigning first-visit colours. For each of 29 strings of lengths 6, 10, 14 or 18 in the input file the checker finds a same-product collision. Thus every physical sign string avoids them. Negating all signs also preserves the collision test.
+
+\begin{center}\small\begin{tabular}{@{}rl@{}}\toprule
+Length & Forbidden direction words\\\midrule
+6 & \code{000111}\quad \code{001100}\quad \code{010010}\quad \code{011001}\quad \code{100110}\quad \code{101101}\\
+ & \code{110011}\quad \code{111000}\\
+10 & \code{0000110111}\quad \code{0001001111}\quad \code{0010011100}\quad \code{0011100100}\quad \code{0101100010}\\
+ & \code{0110110001}\quad \code{0111001001}\quad \code{1000110110}\quad \code{1001001110}\quad \code{1011100101}\\
+ & \code{1100011011}\quad \code{1101100011}\quad \code{1110110000}\quad \code{1111001000}\\
+14 & \code{00100011011100}\quad \code{11000100111011}\quad \code{11101110010000}\quad \code{11110010110000}\\
+ & \code{11110110001000}\\
+18 & \code{111100101110010000}\quad \code{111101100010110000}\\
+\bottomrule\end{tabular}\end{center}
+
+Retain the longest suffix of the sign string that is a nonempty proper prefix of a forbidden string, always allowing either one-bit suffix. Initialize with the incoming sign. Every shorter candidate is a suffix of the retained one. Append $b$, rejecting if any forbidden suffix ends, and shorten again. This 154-state automaton with 228 edges keeps all physical paths. Each edge $i\to j$ carries $b$ and $g=ab$.
+
+\subsection{The homogeneous part}\label{ee:square:s2}
+
+Construct labels $h_i\in\mathbb Q(q)$ in $[-5/2,7/2]$ with
+\begin{equation}\label{ee:square:e1}
+ z=q^b h_j-g-h_i\ge0.
+\end{equation}
+Initialize each state with a self-loop appending $-1$ and product $1$ to $-q/(q-1)=-q-1/2$ and all others to $+\infty$. Take minima with the right sides of $h_i\le q^b h_j-g$. Thirteen passes in the ordering of \code{verify.py}, including its final stability check, suffice. Recheck \eqref{ee:square:e1} independently on all edges. There are 156 tight edges. The arithmetic uses $2q^2=3q+1$ and $q^{-1}=2q-3$.
+
+Run two copies simultaneously, on the signs and on their negatives, from either pair of opposite one-bit starts. This gives 212 reachable pairs and 306 edges. Write a pair as $v=(i,i')$. The slack on the second copy is $y=q^{-b}h_{j'}-g-h_{i'}$. The leading correction at a position of height $s$ is $q^s h_i+q^{-s}h_{i'}$. For the field with weight $q^s+q^{-s}$ the combined change including this correction is $q^s z+q^{-s}y\ge0$.
+
+\subsection{Strict progress at the critical base}\label{ee:square:s3}
+
+Let $r(s)=\min(7,\max(-7,s))$. For $j=0,\ldots,7$ let $B_j$ be the successive integers
+\[
+ 1000,\ 837,\ 407,\ -93,\ -265,\ -35,\ 265,\ 175.
+\]
+Put
+\[
+ f(s)=q^s+q^{-s}-B_{|r(s)|}/500,\qquad
+ J(s,v)=q^s h_i+q^{-s}h_{i'}+A(r(s),v)/3000.
+\]
+Here $A$ is a table of integers between $-25455$ and 0 defined by the difference inequalities below. Use the clock
+\[
+ \Phi=-\varepsilon_\kappa\sum_{z\in B\cap Q}\chi(z) f(s(z))+J(s(P),v)
+\]
+where $B$ is the current black set and $Q$ the square. Between internal states the only cell that changes lies in $Q$. Thus the increase at an edge $v\to w$ is
+\[
+ q^s z+q^{-s}y+\frac{g B_{|r(s)|}}{500}
+      +\frac{A(r(s+b),w)-A(r(s),v)}{3000}.
+\]
+
+Make a finite graph with vertices $(r,v)$, $-7\le r\le7$. For $|r+b|\le7$, use an edge to $(r+b,w)$ with $L=q^r z+q^{-r}y$. Additionally at $r=\pm7$ include the edge to $(r,w)$ for the same underlying transition. Set $e=7+\mathbf1_{rb<0}$ and take $L=q^e z$ at the positive end, $L=q^e y$ at the negative one. This is a lower bound for the homogeneous increment whenever both clipped levels stay at that end, since a move towards the center in this case starts at absolute height at least eight.
+
+Write $u,u'$ for the endpoints of any such finite edge. Require
+\begin{equation}\label{ee:square:e2}
+ A(u)\le A(u')+\lfloor3000L\rfloor+6gB_{|r|}-1000.
+\end{equation}
+Starting at zero and lowering labels to meet the right sides gives the stated range in 18 passes. Rechecking \eqref{ee:square:e2} takes 4,896 comparisons on 3,180 vertices. Exact floors of $(i+jq)/d$ use the integer square root of $17j^2$, rounding the radical down for positive $j$, and using $-\lfloor\sqrt{17j^2}\rfloor-1$ for negative $j$. Equations \eqref{ee:square:e1} and \eqref{ee:square:e2} prove an increase of at least $1/3$ per update. In particular an infinite internal path is impossible.
+
+\subsection{The coefficient 18}\label{ee:square:s4}
+
+Assume the square has coordinates $0\le x,y<n$ and take $c=n-1$. For $k\ge1$ let $D(k)$ bound the escape time from $x,y\ge0,\ x+y<k$, and $D(0)=0$. Branch on either colour at the first visit to a site and use the forced colour at all later visits. From all positions and four headings the exact maxima $D(1),\ldots,D(6)$ are
+\[
+ 1,\quad 3,\quad 7,\quad 17,\quad 27,\quad 45 .
+\]
+The numbers of internal search nodes are $4,24,144,916,6286,52654$. No length cutoff is used. This also covers the opposite corner by a half-turn.
+
+The range of the field is at most
+\[
+ S_n=\sum_{|s|<n}(n-|s|)f(s)
+ \le\frac{2q}{(q-1)^2}(q^n+q^{-n}-2).
+\]
+Indeed $q^s+q^{-s}\ge2$ gives $f(s)\ge0$, and the positive contribution $1000n$ in the subtracted sum dominates the three negative entries even when counted twice. The remaining geometric sum has the displayed value.
+
+For $0\le M<n$, $k=n-1-M\le6$, start the clock at the first internal state with $|s|\le M$ and stop it at the last such state. Their correction difference is at most $6(q^M+q^{-M})+9$. There are at most $D(k)$ earlier and $D(k)$ later internal positions, each group in a single corner triangle. If there is no such state, the whole path stays in a single corner until exit. Counting internal positions, including the last one, gives
+\begin{equation}\label{ee:square:e3}
+ T\le 1+2D(k)+3S_n+18(q^M+q^{-M})+27.
+\end{equation}
+
+For $n\ge15$ choose $M=n-7$. We have $6q/(q-1)^2<17.53$, $18q^{-7}<0.32$, and $136<0.15q^{15}$. Thus \eqref{ee:square:e3} is at most $18q^n$. For $3\le n\le14$ the checker tries every permitted $M$ and takes the best integer bound. In order it gives
+\[
+ 94,\ 156,\ 284,\ 532,\ 969,\ 1745,\ 3142,\ 5622,\ 10061,\ 17987,\ 32123,\ 57320.
+\]
+The first two squares have exact maxima 1 and 6 by direct simulation. This proves the theorem. The same argument for general $k$, with the actual triangle bound $D(k)$ in place of the six tabulated values, allows $k$ to increase slowly to infinity in \eqref{ee:square:e3}. Taking $k=\lfloor\sqrt n\rfloor$ and using $D(k)\le S(k,k)\le18q^k$, the upper limit of $T/q^n$ is at most $6q/(q-1)^2<17.53$.
+
+\subsection{A matching obstruction for single-diagonal additive clocks}\label{ee:square:s5}
+
+Consider any fixed weight function $f:\mathbb Z\to\mathbb R$ and any correction $J$ bounded in absolute value at each fixed level $s$, uniformly over the other position coordinate, heading, physical history and board. Take
+\[
+ -\varepsilon_\kappa\sum_{z\in B}\chi(z) f(s(z))+J
+\]
+on finite-support boards. Suppose its increment is always at least one on physical paths, allowing history initialized at the beginning of each path. The preceding clock multiplied by three is in this class. We prove $f(n),f(-n)\ge c q^n$ for all large $n$ and some $c>0$.
+
+A path alternating positive and negative steps can have arbitrary finite length without a repeated cell. It uses just levels $k,k+1$. Take its initial incoming sign opposite its first step. Every product is $-1$. Sum the clock inequalities, divide by the number of pairs of steps and let this number tend to infinity. It follows that $f(k)+f(k+1)\ge2$ for every $k$, with no sign restriction assumed on $f$.
+
+Now start at level zero with incoming sign $+$ and take
+\[
+ +^n\, -\, +\, -^n
+\]
+as outgoing signs. The two peaks are at level $n$ and the valley is at $n-1$. These paths have no repeated site. For example with the first peak at the origin and vertical arrival, the rising arm has $x-y\in\{0,1\}$, the intermediate point has $x-y=-1$, and the falling arm has $x-y\in\{-2,-3\}$. Each arm is monotone in height. Any such finite path is realized by its first reads. With $C$ bounding the correction at level zero and $F_n=\sum_{k=0}^n f(k)$, telescoping gives
+\[
+ 2F_n-3F_{n-1}-F_{n-2}+f(0)
+ =2f(n)+f(n-1)-2F_{n-1}+f(0)
+ \ \ge\ 2n+2-2C,\qquad n\ge2.
+\]
+The alternating paths give $F_n\ge n- |f(0)|$, by pairing adjacent indices. Once the last right side minus $f(0)$ is positive, induction in the recurrence gives $F_n\ge c_1q^n$ for some $c_1>0$. Also $2f(n)\ge F_{n-1}+F_{n-2}+2n+2-2C-f(0)$, giving the claim. Negate the signs for negative levels.
+
+In particular any such fixed clock has range at least of order $q^n$ on centered squares of side $n$, even with the ant at the central level, by toggling one corner at the initial time. This restriction concerns a single diagonal. Section~\ref{ee:field} treats fixed weights depending on both coordinates. Choosing a different field for each square size remains outside both arguments.

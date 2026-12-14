@@ -1,0 +1,88 @@
+\section{同时保留所有短词的出现次数}\label{cf:clusters}
+
+\subsection{分组保留相邻改动的间距}
+
+一次局部改动只影响附近的词频。但若一个窗口能看见两次改动，就可能分辨这两次改动的距离。为容许更长窗口，将相近的改动放在同一组中，记录组内所有相邻间距，同时在不同组之间留出足够的距离。
+
+一次改动的位置取改为 $\mathrm C'$ 的周期编号 $j\in\{0,\ldots,n-1\}$。令
+\[
+ A_0=1+\lceil k/1020\rceil,\qquad g=\lceil(k+8)/1020\rceil .
+\]
+开头可以先放若干个固定的改动。其余改动按次序分组，每组含 $D$ 个。此节的 $D$ 表示组大小。把组内 $D-1$ 个相邻位置差按顺序写成向量，称为该组的类型。上一组末点与下一组首点的位置差至少为 $g$。在可变部分前后各留至少 $A_0$ 个未改动的周期，以便和固定改动及外部词分隔开。
+
+\begin{lem}[组间分隔]\label{cf:cluster}
+固定 $n,a,s,t$ 和开头的改动。在上述间隔条件下，只要每种类型的组数相同，长度不超过 $k$ 的每个二进制词的出现次数就相同，且两种窗口口径均成立。
+\end{lem}
+\begin{proof}
+保留开头的固定改动，从左到右依次放回被删的八位。对 $r\le k$，一次插入只改变紧邻插入点之前至多 $r-1$ 个起点的窗口，另有新增的八个起点。其余起点不动或整体平移。因此计数差只取决于插入词及两侧各 $r-1$ 个字母。最早入轨时刻相应向后移八步而相位不变。两端所留的空隙使这一论证对只计完整窗口同样成立。
+
+处理一组时，左侧至少 $k$ 位已经恢复为原周期。向右看，即使从本组最后一个尚未恢复的改动算起，距下组首个改动也至少有 $1020g-8\ge k$ 位。同组内部的环境由本组类型和已完成的恢复步骤决定。因此整组的计数差只由类型决定。对所有组求和，最终恢复出的词总是同一个，故原计数相同。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{front-clusters.pdf}
+\caption{取 $e=169\,565,b=123$ 的两个初态。除固定的第一处改动外，各有四组，每组三个改动。四种组内间距各出现一次，次序不同。两者在长度直到 $2050$ 的全部词频上相同。}\label{cf:clusterfig}
+\end{figure}
+
+\subsection{一个可以精确计数的例子}\label{cf:large}
+
+取 $e=10^{12}+2$，$b=1200$，$k=10^8$。由式~\eqref{cf:design} 算得
+\[
+ (n,a,s,t)=(254\,323\,336,851,1,1091).
+\]
+不放开头的固定改动，每组只含一次改动。首末改动分别固定在 $A_0=98\,041$ 和 $n-1-A_0$，要求相邻位置差至少为 $g=98\,040$。把 $t-1$ 个间距各自扣去 $g$ 后，剩余部分为若干非负整数，和为 $n-1-2A_0-g(t-1)$。故选择数恰为
+\[
+ \binom{n-2A_0-2-(g-1)(t-1)}{t-2}
+ =\binom{147\,264\,742}{1089}>5.8\cdot10^{6058}.
+\]
+首末点固定，故凸包固定。代入前节公式，得到
+\[
+ \rho=2\,034\,588\,490,\quad N_5=4\,832\,144\,500,\quad
+ N_6=25\,940\,982\,543 .
+\]
+引理~\ref{cf:cluster} 保证了要求的全部词频相同。式~\eqref{cf:longprice} 还保证即使缺陷窗口远长于 $10^8$，仍不能区分这些初态。上式给出这一具体构造的个数，未断言它是最大的同谱族。
+
+\subsection{分组数和组内自由度的选择}
+
+\begin{proof}[定理~\ref{cf:reveal} 的证明]
+沿用式~\eqref{cf:design}。组大小 $D$ 暂取任意固定正整数，或取定理中的 $D_0$。设
+\begin{align*}
+ \eta&=\max\left\{\sqrt{(k+b)/e},\frac1{\log(2+e/b)}\right\},\qquad
+ z=\min\{b/D,\alpha e/k\},\\
+ m&=\left\lfloor(1-\eta)\min\{t/D,\alpha e/k\}\right\rfloor .
+\end{align*}
+则 $\eta\to0$，$k+b=o(\eta e)$，$\log(1/\eta)=o(\log(e/b))$。又因 $D_0\le2+\log b/\log(e/b)=O(1+\log b)$，有 $m\sim z\to\infty$。
+
+在 $0,\ldots,f-1$ 连续放 $f=t-mD$ 个固定改动，第一组的首点放在 $f+A_0$。对 $m-1$ 个组间间距各允许 $J$ 种取法，即 $g,\ldots,g+J-1$。组内的每个间距可在 $1,\ldots,G$ 之间任选。取
+\[
+ J=\left\lfloor\frac{\eta n}{8m}\right\rfloor,\qquad
+ G=\left\lfloor\frac{\eta n}{8mD}\right\rfloor.
+\]
+由 $mD\le b$ 及 $b=o(\eta e)$，两者都趋于无穷。所有选择都能放入 $n$ 个周期并在右端留出 $A_0$ 个未改动的周期。事实上
+\[
+ mg\le(1-\eta)e/3932+O(m),\quad
+ mJ+mDG\le\eta n/4,\quad n=e/3932+O(b+1).
+\]
+开头的固定改动与两端空隙合计只有 $O(k+b+1)=o(\eta n)$，取整后仍有余量。
+
+任取 $U=\min\{m,G^{D-1}\}$ 种不同的组内间距向量。若 $D=1$，类型只有空向量。共有 $U^m J^{m-1}$ 个不同选择，因为把各改动按位置递增排列后就能按每组固定大小恢复所有间距。各类型的组数向量至多有 $\binom{m+U-1}{U-1}\le4^m$ 种，最后改动的位置至多有 $n$ 种。把这两项固定，最前的改动位置原本已经固定，故凸包也固定。由引理~\ref{cf:cluster} 和抽屉原理，
+\begin{equation}\label{cf:clusterineq}
+ \log K^*_k(e,b)\ge m\log U+(m-1)\log J-O(m+\log n).
+\end{equation}
+先从全部组内向量中选出 $U$ 种，能使这里的误差在 $D$ 增大时仍受控制。
+
+先取 $D=D_0$。由 $mD\le b$，
+\[
+ \log G\ge(1-o(1))\log(e/b),\qquad
+ (D_0-1)\log(e/b)\ge\log b\ge\log m.
+\]
+因此 $\log U\ge(1-o(1))\log m$，并且 $\log J\sim\log(e/m)$。式~\eqref{cf:clusterineq} 中误差为 $o(m\log e)$，从而得到式~\eqref{cf:d0}。令 $R=\log e/\log(e/b)\ge1$，则 $R/\lceil R\rceil\ge1/2>\alpha$。式~\eqref{cf:d0} 右端最小值中的两项分别乘以 $\log e$，均不小于 $\alpha H$。这就给出式~\eqref{cf:order} 的下界。
+
+最后假定式~\eqref{cf:d} 成立，取 $D=d+1$。第二个条件即使在界上取等也给出 $m\sim b/D$。当 $D\ge2$ 时，第一个条件说明
+\[
+ \liminf\frac{\log m}{(D-1)\log(e/b)}\ge1,
+\]
+所以 $\log U\ge(1-o(1))(D-1)\log(e/b)$。当 $D=1$ 时，最后一个不等式自动成立。再用 $\log J\sim\log(e/b)$ 和 $\log n=o(b\log(e/b))$，由式~\eqref{cf:clusterineq} 得到完整的对数主项。
+\end{proof}
+
+这个构造容许初始黑格数远小于 $\sqrt e$，代价是半径达到 $e$ 的量级。下一节把所有改动移入横向往返中，既能控制半径，也能保证入轨前没有一次回撤超过八级。

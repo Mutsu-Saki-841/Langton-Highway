@@ -1,0 +1,20 @@
+example 312097 65903 1045202 703794
+example 312098 65902 1057467 705321
+example 312150 65911 1053141 703794
+example 312151 65912 1041386 705321
+last mismatch 1 block 0 at 106257 literal 19345 predicted 19346
+last mismatch 1 block 1 at 106257 literal 3674 predicted 3673
+last mismatch 1 block 2 at 69009 literal 332 predicted 333
+last mismatch 1 block 3 at 69009 literal 1 predicted 0
+last mismatch 1 block 4 at 34504 literal 1 predicted 0
+last mismatch 1 block 5 at 23003 literal 1 predicted 0
+last mismatch 1 total at 96246 literal 21276 predicted 21277
+last mismatch 2 block 2 at 160843 literal 158134 predicted 158135
+last mismatch 2 block 3 at 250573 literal 103773 predicted 103774
+last mismatch 2 block 4 at 250573 literal 11540 predicted 11539
+last mismatch 2 block 5 at 142943 literal 132 predicted 131
+last mismatch 2 total at 217973 literal 758454 predicted 758453
+last mismatch first gap at 142319 literal 369041 predicted 368417
+last mismatch gap outside global interval at 82067 literal 86443 predicted 86321
+visited 9849 through 324479, decreases 123772 146546
+PASS

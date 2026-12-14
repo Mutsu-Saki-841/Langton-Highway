@@ -1,0 +1,42 @@
+0 65 71769 1.7 1.72 failed [48] +filters 2 ratio (171, 8, 'F', False)
+1 67 71983 0.89 0.91 failed [48] +filters 2 ratio (171, 8, 'F', False)
+2 69 72257 1.0 1.02 failed [48] +filters 2 ratio (171, 8, 'F', False)
+3 71 72667 0.88 0.91 failed [48] +filters 2 ratio (171, 8, 'F', False)
+4 73 73232 1.05 1.08 failed [48] +filters 2 ratio (171, 8, 'F', False)
+5 75 73831 1.09 1.11 failed [48] +filters 2 ratio (171, 8, 'F', False)
+6 76 73807 1.02 1.03 failed [48] +filters 2 ratio (171, 8, 'F', False)
+7 78 74290 1.11 1.12 failed [48] +filters 2 ratio (171, 8, 'F', False)
+8 80 74973 1.02 1.03 failed [48] +filters 2 ratio (171, 8, 'F', False)
+9 81 74966 1.0 1.03 failed [48] +filters 2 ratio (171, 8, 'F', False)
+10 83 75505 0.98 1.02 failed [48] +filters 2 ratio (171, 8, 'F', False)
+11 85 75678 1.02 1.05 failed [48] +filters 2 ratio (171, 8, 'F', False)
+12 87 76445 1.31 1.34 failed [48] +filters 2 ratio (171, 8, 'F', False)
+13 89 77040 1.31 1.34 failed [48] +filters 2 ratio (171, 8, 'F', False)
+14 91 77891 1.17 1.19 failed [48] +filters 2 ratio (171, 8, 'F', False)
+15 93 78138 1.27 1.31 failed [48] +filters 2 ratio (171, 8, 'F', False)
+16 95 78789 1.11 1.14 failed [48] +filters 2 ratio (171, 8, 'F', False)
+17 97 79724 1.23 1.27 failed [48] +filters 2 ratio (171, 8, 'F', False)
+18 99 80431 1.31 1.33 failed [] +filters 0 ratio (171, 8, 'F', False)
+40 28 3 C False
+48 104 11 F False
+57 45 4 F False
+64 47 4 F False
+74 47 4 F False
+90 12 1 F False
+98 37 3 F False
+105 38 3 F False
+110 157 12 F False
+115 27 2 F False
+120 14 1 F False
+125 117 8 F False
+130 61 4 F False
+140 33 2 F False
+150 71 4 F False
+158 75 4 F False
+164 39 2 F False
+169 161 8 F False
+172 41 2 F False
+175 167 8 F False
+177 169 8 F False
+178 85 4 F False
+179 171 8 F False

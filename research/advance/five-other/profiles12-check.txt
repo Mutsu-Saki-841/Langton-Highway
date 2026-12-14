@@ -1,0 +1,5 @@
+profiles 449 145 excluded 143
+boards 122161006 steps 3309407070 maximum relative height 14
+final profile count 145 boards 875814031 steps 23932901387
+V interval -34 -22 prior W -28 -18 profile 0000003221112 canonical 0000003112221
+PASS

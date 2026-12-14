@@ -1,0 +1,17 @@
+PASS. 1,832,969 paired records, minimum costs [199, 227, 333, 522, 1419, 3823], ties [9713, 1, 1, 1, 1, 1].
+PASS. p=1, 0x0001, cost=199, span<=2, lengths=(6433,).
+PASS. p=2, 0xEF6C, cost=227, span<=2, lengths=(6348, 6566).
+PASS. p=3, 0xB14E, cost=333, span<=2, lengths=(6208, 6405, 6585).
+PASS. p=4, 0xAD17, cost=522, span<=2, lengths=(5350, 5380, 6065, 6416).
+PASS. p=5, 0xD9CE, cost=1419, span<=3, lengths=(4860, 5459, 6104, 6476, 6896).
+PASS. p=6, 0x597F, cost=3823, span<=3, lengths=(1887, 3078, 3792, 4949, 4951, 6415).
+PASS. Uniform error estimates and all finite menu margins.
+PASS. Scaling diagram checked at 7,774 rational points.
+PASS. Exact finite envelope at B=630000, R=1000000.
+  r=104..10175668: S6E3E@499929
+  r=10175669..10362747: L3@9958
+  r=10362748..10926770: L4@9959
+  r=10926771..10926771: L4@9959, S6E3E@499929
+  r=10926772..11577215: S6E3E@499929
+  r=11577216..infinity: O597F@499930
+J_10926771(630000,1000000)=68961928. Maximizing endpoints: L4@9959, S6E3E@499929.

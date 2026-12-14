@@ -1,0 +1,8 @@
+Stored transcript and terminal cycles only
+Layer 22 start 1 visits 40 shift -8
+Layer 23 start 0 visits 76 shift 8
+Layer 23 start 1 visits 40 shift -8
+Layer 23 start 1 visits 40 shift -8
+Total pruning loss 525
+Weighted error upper bound 273371185661
+PASS

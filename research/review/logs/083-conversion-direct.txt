@@ -1,0 +1,7 @@
+Tower: consistent prefixes, final failures 3127 21889
+Maximum a, b, c 22 24 24
+Admissible prefixes outside the old box 2087
+Finite witness mass, K, N175..178 107 23 646 648 650 652
+Finite witness mass, K, N175..178 158 56 1564 1572 1580 1588
+Finite witness mass, K, N175..178 181 40 1123 1126 1129 1132
+PASS

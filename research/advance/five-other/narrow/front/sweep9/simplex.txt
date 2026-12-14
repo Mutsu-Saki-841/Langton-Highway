@@ -1,0 +1,17 @@
+Layer 22 start 1 visits 40 shift -8
+Recovery Q1 0 3 9 9 6 5 5 3 0
+Layer 23 start 0 visits 76 shift 8
+Recovery P 3 10 12 9 7 6 13 13 3
+Layer 23 start 1 visits 40 shift -8
+Recovery Q2 0 0 3 9 9 6 5 5 3
+Layer 23 start 1 visits 40 shift -8
+Recovery Q0 3 9 9 6 5 5 3 0 0
+Cap 0 length 17 first blacks 9
+Cap 1 length 29 first blacks 15
+Cap 2 length 33 first blacks 14
+Independent Cartesian replays 162
+Dyadic sample 0 508 40236 930 2362 6859 7717 5322 3995 3627 5239 4185 930
+Dyadic sample 1 612 40548 930 1484 4869 7405 6330 4643 3783 5937 5167 930
+Dyadic sample 2 586 40652 1912 1432 3965 5571 6122 5547 4301 5989 5813 1912
+Loss and extra cost per symbol 54674237113 29701940
+PASS

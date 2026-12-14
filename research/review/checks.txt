@@ -1,0 +1,187 @@
+# Run in the script's directory, except advance/budget which uses the project root.
+[quick]
+output/seven.py 0
+output/seven.py 1
+advance/link/twins.py 0,1 2 5 6 10 45
+advance/link/twins.py 1,0 2 5 6 10 45
+advance/thesis-cn/words.py
+advance/lean-nine/check_examples.py --n 17
+advance/reconstruction/check.py
+advance/prescribe/total.py 56 212 --uniform --replay
+advance/prescribe/total.py 463 381969 --uniform
+advance/prescribe/pairs/scale.py 312150
+advance/prescribe/pairs/switches.py 1872569
+advance/lean13/inspect13.py
+[translation]
+review/census.py
+tools/bundle.py --verify
+tools/reproduce.py
+tools/placement.py 4238 -1664 -1635 --length 6 104 85501 85502
+tools/sharp.py --at 1663 6 --replay
+tools/sharp.py --at 1664 6 --replay
+tools/longlaw.py
+tools/test_placement.py
+advance/coverage/audit.py --packed-only
+advance/coverage/slice200.py --replay
+advance/lowcost/audit.py --global-tables
+advance/strips/check_strips.py
+advance/strips/check_standard.py
+advance/strips/check_six.py --census ../../data
+advance/strips/check_winding.py --census ../../data
+advance/strips/check_corners.py
+advance/strips/check_switches.py
+advance/strips/eight/check_wakes.py
+advance/strips/check_joint.py --tables --at 630000 1000000 10926771
+[budget]
+advance/budget/hashes.py --surface
+advance/budget/frontier.py --at 300
+advance/budget/verify.py
+advance/budget/exact.py
+advance/budget/inverse.py --replay
+advance/budget/high.py
+advance/budget/finite.py
+advance/budget/all_lengths.py
+advance/budget/test_decode.py
+advance/budget/test_basis.py
+advance/budget/stability.py
+advance/budget/verify_spectra.py
+advance/budget/lanes.py
+advance/budget/cutoff.py
+advance/budget/verify_common.py
+[negative]
+advance/budget/test_checkers.py --base @bench
+[local]
+advance/compact-nine/verify.py
+advance/compact-nine/make_lean.py
+advance/lean-entry/three_trees.py --check-lean
+advance/lean-nine/make_language.py
+advance/entry/entry.py
+advance/local/nine_linear.py
+advance/local/nine_bounds.py
+advance/local/onset_check.py
+advance/local/deficit.py
+advance/local/mass.py
+advance/local/memory.py
+advance/local/locality.py
+advance/local/bounded.py
+advance/compact-eight/check.py
+advance/eight-general/check.py
+advance/eight-general/front.py
+advance/normal/check.py
+advance/normal/clip_check.py
+advance/language/recheck.py
+advance/balance/verify.py
+advance/profiles/nine/check.py
+advance/profiles/nine/reverse.py --compare
+advance/profiles/nine/weighted.py
+[conversion]
+advance/area/ratio/verify.py
+advance/area/ratio/short.py
+advance/area/ratio/folds.py
+advance/area/ratio/three.py
+advance/area/ratio/audit/fold.py
+advance/area/ratio/audit/graph.py
+advance/sharp/audit/words.py
+advance/sharp/audit/reverse_dual.py
+advance/sharp/audit/reverse_dual.py --empty
+advance/sharp/audit/finite.py
+advance/sharp/audit/mass.py
+advance/sharp/baseline/returns.py
+advance/sharp/audit3/direct.py
+advance/sharp/fourth/fees.py
+advance/sharp/fourth/fees177.py
+advance/sharp/fourth/fees175176.py
+advance/sharp/fourth/straight.py
+advance/sharp/fourth/boundary.py
+advance/sharp/fourth/critical.py
+advance/sharp/fourth/neighbor.py
+advance/sharp/fourth/shortguard.py
+[profiles]
+advance/profiles/ports.py
+advance/profiles/price.py
+advance/profiles/terminal.py 47 48 1000000000000
+advance/profiles/tiles.py
+advance/profiles/samples.py
+advance/profiles/middle.py
+advance/profiles/dimension.py
+[targets]
+advance/prescribe/smoke.py
+advance/prescribe/total.py 297 381637 --uniform --replay
+advance/prescribe/total.py 463 381969 --uniform --replay
+advance/prescribe/pairs/verify.py
+advance/prescribe/pairs/scale_check.py
+advance/prescribe/pairs/switch_check.py
+advance/prescribe/pairs/last_check.py
+advance/prescribe/triple/supplements.py
+advance/prices/zero.py
+advance/prices/single.py
+advance/prices/three.py
+advance/prices/audit.py
+advance/pair-theory/verify_law.py
+advance/pair-theory/verify_population.py
+advance/prices/tiny/diagonal.py --local
+advance/prices/tiny/diagonal.py --prefix
+advance/prices/tiny/tiny_check.py --outer
+advance/prices/triples/restore.py
+advance/prices/triples/cascade.py
+advance/prices/triples/waves.py --replay
+advance/prices/triples/neighbor.py
+advance/prices/triples/passages.py
+advance/prices/triples/forest.py
+advance/prices/triples/inventory.py
+advance/prices/triples/schedules.py
+advance/prices/triples/quotients.py
+advance/prices/triples/budgets.py
+advance/prices/triples/decode.py
+advance/prescribe/tests-cross/check.py
+[geometry]
+advance/rank/audit/seams.py
+advance/rank/audit/exclude.py
+advance/rank/verify.py --full
+advance/reconstruction/bridges.py
+advance/reconstruction/pack.py
+advance/reconstruction/decks.py
+advance/reconstruction/sparsecheck.py
+advance/area/check.py
+advance/area/growth.py
+advance/five-other/ports.py
+advance/five-other/narrow/verify.py
+advance/five-other/narrow/white.py
+advance/five-other/narrow/mixed.py
+advance/five-other/narrow/whole.py
+advance/five-other/narrow/cycles/crossing.py
+advance/five-other/narrow/cycles/between.py
+advance/five-other/narrow/cycles/family.py
+advance/five-other/narrow/cycles/catalog.py
+advance/five-other/narrow/cycles/seven.py
+advance/five-other/narrow/cycles/ten.py
+advance/link/law.py
+advance/clock/verify.py
+advance/clock/audit/replay.py
+advance/clock/rectangle/critical_audit.py
+advance/clock/rectangle/row_check.py
+advance/clock/rectangle/row_cross_check.py
+advance/clock/rectangle/field_check.py
+[formal_inputs]
+advance/lean-exclusion/spotcheck.py
+advance/lean-exclusion/snapshots.py
+advance/lean-exclusion/cost_spotcheck.py
+advance/lean-radius/spotcheck.py --long --offers
+advance/lean-nine/check.py --list
+[records]
+advance/lean-exclusion/verify_record.py
+advance/lean-exclusion/cost_verify.py
+advance/lean-exclusion/observer_verify.py
+advance/lean-radius/verify.py
+[boards]
+advance/link/turncheck.py --replay @replay
+advance/link/mixed.py --replay @replay
+advance/link/attach.py --replay @replay
+advance/link/price.py --replay @replay
+advance/link/compact_counts.py --replay @replay
+advance/link/residues.py --replay @replay
+advance/link/slots.py --replay @replay
+advance/link/verify.py --direct --replay @replay
+[html]
+advance/explorer/verify.py
+advance/rank/lab/verify.py

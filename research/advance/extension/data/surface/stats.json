@@ -1,0 +1,104 @@
+{
+  "short_records": 7792,
+  "extra_curves": 42056,
+  "profiles": 1270,
+  "profile_comparisons": 43085,
+  "updated_budgets": 1063,
+  "longest_index_row": 11,
+  "prefix_pieces": 4739,
+  "largest_fixed_length": 8782,
+  "first_cost": [
+    199,
+    225,
+    333,
+    522,
+    1419,
+    3823
+  ],
+  "ceiling_changes": {
+    "unique": 7907,
+    "value": 7909
+  },
+  "long_ranges": {
+    "unique": 56,
+    "value": 56
+  },
+  "difference": {
+    "budgets": 655,
+    "last": 2701,
+    "intervals": 8164,
+    "divergent": [
+      [
+        225,
+        -858,
+        1,
+        1376
+      ],
+      [
+        226,
+        -962,
+        1,
+        1273
+      ]
+    ],
+    "positive_constant": 543,
+    "largest_bounded_piece": [
+      3159,
+      2377,
+      43423
+    ]
+  },
+  "low_improvements": 15,
+  "lines": [
+    [
+      982,
+      3
+    ],
+    [
+      -12580,
+      204
+    ],
+    [
+      -14589,
+      225
+    ],
+    [
+      -21103,
+      333
+    ],
+    [
+      -36649,
+      522
+    ],
+    [
+      -106005,
+      1419
+    ],
+    [
+      -294390,
+      3823
+    ]
+  ],
+  "intercept_changes": {
+    "8": [
+      225,
+      33,
+      [
+        134891,
+        3,
+        -2,
+        0
+      ]
+    ],
+    "9": [
+      230,
+      8,
+      [
+        134911,
+        3,
+        -2,
+        0
+      ]
+    ]
+  }
+}

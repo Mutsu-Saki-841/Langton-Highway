@@ -1,0 +1,46 @@
+At time zero place the ant at the origin of $\ZZ^2$, facing north.
+A white cell is read as $0$, a black cell as $1$. The ant turns right
+on $0$ and left on $1$, changes the colour and steps forward.
+The initial black set is the \emph{seed}. We always specify when
+finiteness of this set is required. A translation and a rotation
+through a multiple of a right angle preserve readings.
+
+Write $w[i:j]$ for the letters at $i,\ldots,j-1$, starting the indexing
+of a finite or right-infinite word at zero. A finite word is
+\emph{physical} if the requests at each site alternate in chronological
+order. The word itself fixes every pose, so this condition is decidable
+by direct replay. It is necessary by the colour change and sufficient
+by prescribing the first request at each visited site
+\cite{gajardo}. For an infinite future the same prescription works.
+It gives a finite seed precisely when only finitely many sites have a
+black first request. We use this criterion also after truncating a
+finite number of initial letters.
+
+Use the following phase of the standard highway, with the two lines
+concatenated.
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+Call a word of length $r$ \emph{standard} if it is in $\FF_r$, the
+set of factors of $W^\infty$ of that length. For a right-infinite
+reading put
+\begin{align*}
+ N_r&=\#\{i\ge0:w[i:i+r]\notin\FF_r\},\\
+ E&=\min\{i\ge0:w[i:]\text{ is a phase of }W^\infty\}.
+\end{align*}
+Allow infinity, including for the minimum of an empty set.
+The \emph{complete profile} is $(N_r)_{r\ge1}$. At finite entry
+$E=n$, each $i<n$ has a finite longest initial standard match $L_i$.
+Otherwise one of the 104 phases would agree indefinitely. Consequently
+\begin{equation}\label{eq:hist}
+ N_r=\#\{0\le i<n:L_i<r\},\qquad
+ h_j=\#\{0\le i<n:L_i=j\}=N_{j+1}-N_j
+\end{equation}
+with $N_0=0$. Thus $h$ and the profile determine each other, and
+$\sum_j h_j=n$. We call $i$ a \emph{bad start} if its nine-letter
+window is nonstandard. A word with no such start is \emph{nine-legal}.
+For finite words we test only contained windows unless a continuation
+is specified. All logarithms are natural.

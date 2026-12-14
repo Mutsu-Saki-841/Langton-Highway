@@ -1,0 +1,170 @@
+\section{Prescribing an exact integer mass or area}\label{sec:density}
+
+\subsection{The appropriate tilt}
+Use $\alpha_B,\alpha_C,J_0,\rho,j_0$ from Theorem~\ref{thm:level}.
+The two individual token densities are unequal, so their mixture
+density is strictly monotone in the probability of $B$.
+Set $\lambda_t$ to the root in~\eqref{eq:lambda} with parameter
+$t$ on the chosen resource and zero on the other. To obtain
+$p=p_\rho$ and $q=1-p_\rho$ take
+\[
+      t=\frac{28\log p-18\log q}{28\alpha_B-18\alpha_C}.
+\]
+Indeed $p=e^{t\alpha_B}\lambda_t^{-18}$ and
+$q=e^{t\alpha_C}\lambda_t^{-28}$ follow by solving for the
+two logarithms. Multiplication by $p,q$ and addition gives
+\begin{equation}\label{eq:tiltrate}
+       \log\lambda_t-t\rho=\frac{H(p)}{18p+28q}.
+\end{equation}
+The parameter is nonnegative for $\rho\ge\typ$ and small for
+$\rho$ just below $\typ$. This gives the required range of
+Theorem~\ref{thm:weight} for some $\epsilon>0$. On each compact
+interval $I_0$ the probabilities are bounded away from zero and
+the estimates are uniform. The weighted upper bound immediately
+gives the upper estimate at $J_0=j_0$, and on $J_0\ge j_0$
+when $t\ge0$.
+
+\subsection{Two integer steps and a finite prefix adjustment}
+Consider the widening spiral of Section~\ref{sec:steer} with
+these probabilities, using $j=4\lfloor\delta a_n/4\rfloor$ bends.
+Fix a realization up to and including the long straight exit
+before the filling word $V$. Keep the same terminal pieces.
+For now leave $V$ empty. When we insert a straight word $V$
+with $r$ copies of $B$ and $s$ copies of $C$, the resource
+increases by \emph{exactly} $\alpha_B r+\alpha_C s$.
+The preceding and following $C$ buffers keep the straight
+charges at the join unchanged, the terminal contacts translate
+together and the exit is above the spiral. The identical assertion
+holds for mass over the full tail.
+
+At fixed even filling length the integral solutions for $r,s$
+have step $(14,-9)$. Its change in resource is
+\[
+          \delta_J=14\alpha_B-9\alpha_C=
+               \begin{cases}-17& J_0=m,\\14&J_0=v.\end{cases}
+\]
+We next arrange the residue class modulo $|\delta_J|$ by changing
+the beginning of the word. This removes any need to thicken
+the target level.
+
+Let $\nu=0$ or 1 supply the required parity and let $i$ be
+a nonnegative integer. Just before the first $C^{128}$ of
+the spiral use the prefix $H_i$ given below, with
+$G=BBBCAB$ and $\operatorname{end}_h(G)$ its last $h$ bits
+(empty for $h=0$).
+\[
+ \begin{array}{@{}llcc@{}}
+      \text{Case}&H_i&\text{Range of }i&\sigma_0\\\midrule
+      d=b\text{ at entry}&
+           (W^{16}J)[\nu+2i: ]&0,\ldots,51&-1\\
+      \text{Other cases}&
+          \operatorname{end}_{2i}(G)(C^{32}G)^\nu&0,\ldots,30&1
+ \end{array}
+\]
+Use the second row also in the finite language with no prescribed
+entry. We have $|H_i|-|H_0|=2\sigma_0 i$.
+Both rows allow either total parity since $|G|=115$ is odd.
+In the first row use Lemma~\ref{lem:account} with
+$\nu+2i\le103$. In the second row the new initial part is a
+suffix of
+\[
+                       C^{128}G(C^{32}G)^\nu C^{128}.
+\]
+This finite word is physical, nine-legal and has no standard
+149-window, by direct replay and comparison. Its full tokens
+satisfy~\eqref{eq:triples}. One may attach the complete prefix
+and then truncate, so the extra letters introduce neither a
+bad start nor a long standard interval. This leaves the
+prescribed $b,d$ unchanged. For either row the bounded initial
+piece fits within the clearance of the first arm for large $n$.
+Align the first arm by a rigid motion before resetting the
+initial pose.
+
+Let $(a_i,b_i)$ be the changes from $i=0$ in the isolated
+counts of mass and area of $H_i C^{16}$. These are the exact
+changes before inserting $V$. Indeed any contact with the
+variable prefix is exhausted in the initial $C$ buffer, and
+later reads have the same relative poses. In the second row
+the incoming piece before the last $G$ lies on or to one side
+of the previous corner. In particular the old parallel ray
+when $\nu=1$ is at anchor distance $4\cdot32+16$ from the new
+one. The listed bounded words can also be checked with $C^{128}$
+in place of $C^{16}$.
+
+To compensate the change in bit length use
+$(r,s)\mapsto(r+3\sigma_0 i,s-2\sigma_0 i)$, since
+$18\cdot3-28\cdot2=-2$. The two respective changes modulo
+the two step sizes are therefore
+\[
+                a_i-4\sigma_0 i\pmod {17},\qquad
+                b_i+2\sigma_0 i\pmod {14}.
+\]
+Each covers its entire residue system. The table records the
+largest of the first indices at which the individual residues
+are reached. It suffices to replay $H_i C^{16}$ retaining at
+each site its first bit. Sum those bits for mass and count the
+sites for area, then subtract the two values at $i=0$.
+\begin{center}
+\begin{tabular}{@{}lcrr@{}}
+ \toprule
+ Prefix&$\nu$&Mass modulo 17&Area modulo 14\\\midrule
+ Standard&0&43&22\\
+ Standard&1&48&21\\
+ Bend&0&30&29\\
+ Bend&1&30&29\\\bottomrule
+\end{tabular}
+\end{center}
+Thus for the selected resource we can start from any integral
+solution of the bit length equation at $i=0$, compensate the
+length at an appropriate $i$, and finally apply an integral
+multiple of $(14,-9)$ to reach $j_0$ exactly. The two residue
+systems here are used separately.
+
+\subsection{The price of the final choice}
+After choosing $i$, let $L'$ be the exact remaining bit length
+for $V$ and let $J_{\mathrm{empty}}$ be the value without $V$.
+Uniformly over all preceding choices,
+\begin{equation}\label{eq:empty}
+       L'\ge n/2,\qquad
+       J_{\mathrm{empty}}=\rho(n-L')+O_{b,I_0}(jw)
+\end{equation}
+for large $n$, with $w$ from~\eqref{eq:width}. The length estimate
+in Section~\ref{sec:steer} leaves a linear margin even after the
+bounded prefix change. Each of the $j+1$ confined arrays has its
+$B$ count within $O(w)$ of $p$ times its total number of tokens.
+There are $O_b(j+1)$ fixed letters and the exterior charges are
+bounded at fixed $b$. This proves~\eqref{eq:empty} for both
+conventions on mass and for area.
+
+The exact solution found above satisfies
+\[
+     18r+28s=L',\qquad \alpha_Br+\alpha_Cs=j_0-J_{\mathrm{empty}}.
+\]
+Inverting this system gives
+\[
+             (r,s)=\frac{L'}{18p+28q}(p,q)+O_{b,I_0}(jw).
+\]
+Both counts are positive for large $n$ since $jw=o(n)$.
+Use every ordering of these letters. Their total probability is
+\begin{equation}\label{eq:exactprob}
+          \binom{r+s}{r}p^r q^s
+             \ge \exp\big(-C\log n-C(jw)^2/n\big).
+\end{equation}
+To check this, first change the binomial parameter to $r/(r+s)$.
+Then $r$ is a mode and its probability is at least $1/(r+s+1)$.
+Changing back costs $r+s$ times a relative entropy in the
+exponent. That entropy is quadratic in the deviation of the two
+parameters on the compact range in question. This proves the
+bound.
+
+The loss in~\eqref{eq:exactprob} is $o(F_n)$ in the logarithm,
+since $(jw)^2/n=O(w)$. The weight gain of~\eqref{eq:sumweight}
+therefore survives the new filling rule. If different prefix
+choices could give the same word, retain a choice of maximum
+total weight before decoding. There are at most 52 choices,
+and for each fixed prefix the original injectivity argument
+applies. The bounded prefix changes affect the comparison to
+$\lambda_t^n$ by bounded factors. The resulting weighted count
+is at least $\lambda_t^n\exp(c_{b,I_0}F_n)$, uniformly on $I_0$.
+Dividing by $e^{t j_0}$ and using~\eqref{eq:tiltrate} proves
+Theorem~\ref{thm:level}.

@@ -1,0 +1,236 @@
+{
+  "thresholds": [
+    {
+      "r": 6,
+      "exact": 285,
+      "ceiling": 285,
+      "linear_gap": 26,
+      "closest": [
+        "2x6",
+        1254,
+        14,
+        -14,
+        280,
+        1383
+      ],
+      "exact_changes": 70,
+      "ceiling_changes": 81,
+      "last_exact_change": 275,
+      "last_ceiling_change": 275
+    },
+    {
+      "r": 7,
+      "exact": 280,
+      "ceiling": 282,
+      "linear_gap": 43,
+      "closest": [
+        "12x1",
+        1851,
+        6,
+        -11,
+        280,
+        2766
+      ],
+      "exact_changes": 57,
+      "ceiling_changes": 57,
+      "last_exact_change": 254,
+      "last_ceiling_change": 254
+    },
+    {
+      "r": 8,
+      "exact": 299,
+      "ceiling": 300,
+      "linear_gap": 198,
+      "closest": [
+        "6x2",
+        4043,
+        14,
+        2,
+        311,
+        5058
+      ],
+      "exact_changes": 83,
+      "ceiling_changes": 88,
+      "last_exact_change": 286,
+      "last_ceiling_change": 259
+    },
+    {
+      "r": 9,
+      "exact": 280,
+      "ceiling": 284,
+      "linear_gap": 136,
+      "closest": [
+        "6x2",
+        3948,
+        -15,
+        7,
+        284,
+        6247
+      ],
+      "exact_changes": 83,
+      "ceiling_changes": 111,
+      "last_exact_change": 270,
+      "last_ceiling_change": 272
+    },
+    {
+      "r": 10,
+      "exact": 280,
+      "ceiling": 281,
+      "linear_gap": 388,
+      "closest": [
+        "6x2",
+        3948,
+        -15,
+        7,
+        284,
+        7497
+      ],
+      "exact_changes": 72,
+      "ceiling_changes": 104,
+      "last_exact_change": 270,
+      "last_ceiling_change": 271
+    }
+  ],
+  "infinite_fibres": 3244,
+  "low_placements": 57299435,
+  "separation": {
+    "isolates": 2288,
+    "gaps": [
+      [
+        3830,
+        2309
+      ],
+      [
+        10644,
+        2309
+      ],
+      [
+        14574,
+        2309
+      ],
+      [
+        25221,
+        2309
+      ],
+      [
+        35752,
+        2309
+      ],
+      [
+        47160,
+        2309
+      ],
+      [
+        18607,
+        2309
+      ]
+    ]
+  },
+  "low": {
+    "saturation": 592,
+    "low_onset_winners": 207,
+    "success": {
+      "exact": [
+        14,
+        18,
+        36,
+        52,
+        64,
+        67,
+        70,
+        76,
+        87,
+        97,
+        99,
+        109,
+        116,
+        140,
+        173,
+        193
+      ],
+      "ceiling": [
+        14,
+        18,
+        19,
+        87,
+        140
+      ]
+    },
+    "tests": [
+      [
+        0,
+        678,
+        "4x4",
+        "0x1955",
+        -7,
+        -7,
+        [
+          [
+            8,
+            8
+          ]
+        ]
+      ],
+      [
+        25,
+        2934,
+        "4x4",
+        "0xceb2",
+        -1,
+        -6,
+        [
+          [
+            6,
+            6
+          ]
+        ]
+      ],
+      [
+        33,
+        3722,
+        "12x1",
+        "0xeeb",
+        3,
+        -2,
+        [
+          [
+            7,
+            7
+          ]
+        ]
+      ],
+      [
+        137,
+        8981,
+        "4x4",
+        "0xd0c6",
+        12,
+        11,
+        [
+          [
+            10,
+            18
+          ]
+        ]
+      ],
+      [
+        56,
+        4746,
+        "4x4",
+        "0xfff",
+        3,
+        11,
+        [
+          [
+            10,
+            17
+          ],
+          [
+            29,
+            37
+          ]
+        ]
+      ]
+    ]
+  }
+}

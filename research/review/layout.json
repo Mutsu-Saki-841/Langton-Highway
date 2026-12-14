@@ -1,0 +1,344 @@
+{
+  "files": [
+    {
+      "file": "output/pdf/langton-thesis-cn-review.pdf",
+      "pages": 555,
+      "sha256": "4986d5f0432b141786fd5dd0a1f6e7c83a7beb81072a1dee317fff965d2d8d46",
+      "internal_links": 1626,
+      "external_links": 42,
+      "outline": 297,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 34,
+      "nonembedded": [
+        "/Helvetica",
+        "/Helvetica-Bold",
+        "/Helvetica-Oblique"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/balance.pdf",
+      "pages": 10,
+      "sha256": "c61ffaa0772178df3edcdb422af3684c4419c9b08be0d479ab69728680db7757",
+      "internal_links": 33,
+      "external_links": 5,
+      "outline": 15,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 21,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/cascade.pdf",
+      "pages": 30,
+      "sha256": "3e720ca72456a53f034209dcd01ef9b66b96b9e851c4faee2d79418d817d1a7e",
+      "internal_links": 121,
+      "external_links": 9,
+      "outline": 27,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 29,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/diagonal.pdf",
+      "pages": 11,
+      "sha256": "4dc947caaaf3487b158eb2955dc4502879fff8a69d3191e77f6c9971361e937e",
+      "internal_links": 52,
+      "external_links": 5,
+      "outline": 6,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 24,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/escape.pdf",
+      "pages": 72,
+      "sha256": "a6666f355cdeec2ebcac65467e859dbf7a333ac1a1e3bfac6f49b305f22b201b",
+      "internal_links": 440,
+      "external_links": 4,
+      "outline": 17,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 28,
+      "nonembedded": [
+        "/Helvetica",
+        "/Helvetica-Bold",
+        "/Helvetica-Oblique"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/few.pdf",
+      "pages": 13,
+      "sha256": "edaf605c417bf9b8e9341f20ff438436c9a5e60394107dc869bf80da00c4b2a4",
+      "internal_links": 44,
+      "external_links": 7,
+      "outline": 16,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 23,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/front-count.pdf",
+      "pages": 19,
+      "sha256": "c749f7453c83a0f447b3fb2dc802b96f8b532d03a9fd2f3c1954ff877cb9baf5",
+      "internal_links": 72,
+      "external_links": 9,
+      "outline": 26,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 27,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/front.pdf",
+      "pages": 27,
+      "sha256": "6d65db1af33aa6057c348b7717db04be09a9c735e0bc71c4e40f61e7646c756d",
+      "internal_links": 96,
+      "external_links": 8,
+      "outline": 35,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 26,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/language.pdf",
+      "pages": 13,
+      "sha256": "1fa1c2563e37480c349a066812e5d762b03aeb2c5b287e93c4f5ae782f5f936c",
+      "internal_links": 13,
+      "external_links": 5,
+      "outline": 17,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 22,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/local.pdf",
+      "pages": 16,
+      "sha256": "cd84b22883280226d10a7ae8e7ec6b304ca980af54f34928a2c64b95dd35b32f",
+      "internal_links": 40,
+      "external_links": 5,
+      "outline": 17,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 25,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/nine-profiles.pdf",
+      "pages": 22,
+      "sha256": "a58ca071a0a5d808b3a5adbd43a53fd0c602a7203c4a36e1e9619916fb6c3c9d",
+      "internal_links": 86,
+      "external_links": 7,
+      "outline": 30,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 28,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/nine-resources.pdf",
+      "pages": 39,
+      "sha256": "54cc6d0927500bd99245eed29d0411f6677b607d150b3f885b7b5444d4fd9d4e",
+      "internal_links": 167,
+      "external_links": 9,
+      "outline": 63,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 30,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/nine-words.pdf",
+      "pages": 34,
+      "sha256": "0bd530933db41fed591eea8ed730e460a1a9a085a24a2e04c5b7cd4af57c6479",
+      "internal_links": 121,
+      "external_links": 13,
+      "outline": 53,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 30,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/prescribe.pdf",
+      "pages": 17,
+      "sha256": "a7fcab53801b8bc946abed436724ed5abf8696a1ac697b04972e665991067ba0",
+      "internal_links": 58,
+      "external_links": 6,
+      "outline": 18,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 21,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/prices.pdf",
+      "pages": 15,
+      "sha256": "d1159a44c5dc0bc1baf6740e93f72078c80aa978830ab1fdf336894f6c12a8e3",
+      "internal_links": 52,
+      "external_links": 9,
+      "outline": 20,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 23,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/profiles.pdf",
+      "pages": 15,
+      "sha256": "e9b124224e41c46c105bd008847018579fbda6f15a11091d7515c53be8dd9d70",
+      "internal_links": 43,
+      "external_links": 7,
+      "outline": 20,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 23,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/reconstruct.pdf",
+      "pages": 13,
+      "sha256": "909a2e4a97a9f097a40bc761ecfa73356447602652df44b8dd24ed9284219dbb",
+      "internal_links": 50,
+      "external_links": 8,
+      "outline": 17,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 22,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/scale.pdf",
+      "pages": 11,
+      "sha256": "9b5e1128d997257c4a5048ea4f3742e307428a79d7b5da83ebde47d4ebeaf641",
+      "internal_links": 38,
+      "external_links": 2,
+      "outline": 11,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 21,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/sparse.pdf",
+      "pages": 9,
+      "sha256": "1e1fb0cd8a48e98fde684406b5ab28ddb8fd8216447b43caf5855b15cd6625b6",
+      "internal_links": 32,
+      "external_links": 8,
+      "outline": 8,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 23,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/tests.pdf",
+      "pages": 11,
+      "sha256": "a6c940d657e4ada481e5ddd4426bd8329ac29af64f1292c4c64f64d0ce71b0e0",
+      "internal_links": 28,
+      "external_links": 5,
+      "outline": 14,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 23,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/translation.pdf",
+      "pages": 41,
+      "sha256": "5403b51c28b88ea14028178d799289fd579acfaa48a14e9c2b4d0b1a0a91285b",
+      "internal_links": 69,
+      "external_links": 12,
+      "outline": 0,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 30,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "output/pdf/companions/turns.pdf",
+      "pages": 12,
+      "sha256": "c07d13d79f5e316cc6ebaa61c4d5b5e51e06558518c9ca1ac9429d347dbbf692",
+      "internal_links": 38,
+      "external_links": 4,
+      "outline": 10,
+      "unresolved_internal_links": 0,
+      "unresolved_bookmarks": 0,
+      "font_subsets": 23,
+      "nonembedded": [
+        "/Helvetica"
+      ],
+      "diagnostics": []
+    }
+  ],
+  "source_only_recompile": {
+    "pages": 555,
+    "matched_rasters": 555,
+    "dpi": 72,
+    "hash_of_page_hashes": "55fe37b4eb13475be6b13499708d3ce82cc603235558723e2fb7373c277df51c"
+  }
+}

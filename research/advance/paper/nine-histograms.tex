@@ -1,0 +1,138 @@
+\section{Nine counts and an integral inverse}\label{sec:histograms}
+
+Count occurrences inside regular token runs, adding over runs and
+allowing overlaps. Use the ordered list of patterns
+\begin{equation}\label{eq:patterns}
+               B,\ C,\ CB,\ DB,\ DCB,\ DCC,\ AA,\ CA,\ BA.
+\end{equation}
+Let $a$ be their row of counts, $a_T$ the total number of complete
+$T$ laps, and
+\[
+                       K=\#A+2\#D .
+\]
+We use the decomposition on the infinite reading when $E=n$.
+All token and axial pieces then end before $n$.
+A token $D$ begins $DB$, $DCB$ or $DCC$, and $A$ is preceded by
+$A$, $C$ or $B$, apart from bounded ends. Thus the last six counts
+in~\eqref{eq:patterns} are each at most $K$.
+
+For $i\le j$ write $[i,j]$ for the row vector with ones in
+coordinates $i$ through $j$ inclusive and zeros elsewhere, and
+$[i]=[i,i]$. Table~\ref{tab:Q} gives a matrix $Q$ with nine rows
+and a separate axial row $q_T$. All are supported on $9,\ldots,59$.
+
+\begin{table}[htbp]\centering\small
+\caption{Histogram weights. The sum of a row is the number of bits
+it contributes, allowing the zero sum of a change of neighbour.}
+\label{tab:Q}
+\begin{tabular}{@{}clrc lr@{}}
+\toprule
+Pattern&Weight&Sum&Pattern&Weight&Sum\\
+\midrule
+$B$  &$[9,26]$&18&$DCC$&$[12]+[22,59]+[39,45]$&46\\
+$C$  &$[13,38]+[20,21]$&28&$AA$&$[20,34]$&15\\
+$CB$ &$[39]-[26]$&0&$CA$&$[20]-[26]+[39,53]$&15\\
+$DB$ &$[11,17]+[20,25]+[27,59]$&46&$BA$&$[20]+[27,40]$&15\\
+$DCB$&$[12]+[22,59]+[40,46]$&46&$T$&$[12,27]+[12,19]$&24\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lem}\label{lem:score}
+At entry $n$ and cost at most $b$, the short histogram satisfies
+\begin{equation}\label{eq:histmatrix}
+             (h_0,\ldots,h_{148})=aQ+a_Tq_T+\eta,\qquad
+             \|\eta\|_1=O(1+b).
+\end{equation}
+The ten rows admit an integral inverse on the
+coordinates $9,11,12,13,20,21,26,27,28,39$.
+For two token runs with identical first and last four tokens
+and the same exterior contexts, the difference of their contributions
+on $9,\ldots,59$ is exactly the difference of their counts times $Q$.
+\end{lem}
+
+\begin{proof}
+Use two-token vertices and the 31 triples in~\eqref{eq:triples}
+as edges. For a triple $p$, expand it and append one bit $0$
+if its last token is $A$. This extra bit is forced when there
+is a following token, since only $A$ and $B$ can follow $A$.
+Let $g(p)$ count the $L_i$ for starts in the first token and
+$a(p)$ indicate which patterns in~\eqref{eq:patterns} begin there.
+We claim that all these scores are determined within the expanded
+word just specified and on the edge $v\to u$ one has
+\begin{equation}\label{eq:cocycle}
+                 g(p)-a(p)Q=z(u)-z(v).
+\end{equation}
+Here is the complete potential, with $V=[9,12]+[22,26]+[26]$.
+\[
+\begin{array}{@{}r@{\;=\;}l@{\qquad}r@{\;=\;}l@{}}
+ z(AA)&[31,34]-[9,26]-[20]& z(CA) &[44,53]-V\\
+ z(AB)&-[9,16]-[20,26]& z(CB) &[30,39]-V\\
+ z(BA)&[34,40]-[20,26]& z(CC)=z(CD) &[29,38]-V\\
+ z(BB)&0& z(DB)=z(DC) &[41,59]-[9,26]-[26]\\
+ z(BC)&[21]-[26]& z(BD) &[59]-[26]
+\end{array}
+\]
+To verify the 31 identities, at each bit of the first token
+check its nine-window and find the first failing length no larger
+than 60 and no larger than the available suffix. Compare to
+the cyclic factors of $W$ at each length. This succeeds everywhere.
+The failing length minus one is the coordinate to increment in
+$g(p)$. For example, $p=BBC$ gives
+$g(p)=[9,26]+[21]-[26]$ and $p=BBB$ gives $[9,26]$.
+The axial row is a cyclic replay of $T$.
+
+An independent check can use the 253 admissible five-token words
+as edges on 89 four-token vertices. The last four tokens always
+supply at least 60 extra bits. Propagating~\eqref{eq:cocycle}
+from $BBBB$ with value zero reaches every vertex and the value
+at a four-token vertex is just $z$ on its first two tokens.
+
+Summation telescopes. The last four tokens of each run, the ends
+of axial runs and the exceptional bits contribute bounded errors
+per run or bit. Standard interiors contribute no scores below
+149, and each finite standard run contributes only bounded end
+errors to this range. For the difference assertion, the terminal
+four tokens have identical context, the end values of $z$ agree
+and any short score in the exterior uses at most 60 bits for
+the stated coordinates. Finally the indicated minor of the
+ten-row matrix, in order~\eqref{eq:patterns} followed by $T$, has
+determinant $-1$.
+\end{proof}
+
+One way to find the table is to compare cyclic pattern counts and
+cyclic bit histograms on the nine words
+\begin{align*}
+ &B,\quad C,\quad BC,\\
+ &C^4F B^4\qquad(F=D,CDC,CCDCC,CAABB),\\
+ &C^4G C^4\qquad(G=BBBCAB,BBCBAB).
+\end{align*}
+The pattern matrix has determinant one. Its inverse times the
+histogram matrix gives $Q$. No physical assertion about unbounded
+repetitions of these test words is needed. The finite identity
+\eqref{eq:cocycle} is the reason the rows apply on all runs.
+
+\lead{Sparse readings of the counts}
+Write $\doteq$ for equality up to an additive $O(1+b)$ error.
+The following formulas use just unit coefficients with either sign.
+They follow by applying the displayed combinations to
+Table~\ref{tab:Q}, using the possible neighbours of $A,D$.
+\[
+\begin{array}{@{}r@{\;\doteq\;}l@{\qquad}r@{\;\doteq\;}l@{}}
+ \#B & h_9 & \#D & h_{54}\\
+ \#C & h_{18}-h_{12}+h_{54} & \#A & h_{20}-h_{21}+h_{28}-h_{35}\\
+ \#CB & h_{39}-h_{40}+h_{46}-h_{47} & a_T & h_{27}-h_{28}\\
+ \#DB & h_{11}-h_9 & \#AA & h_{28}-h_{35}\\
+ \#DCB & h_{46}-h_{47} & \#CA & h_{47}-h_{54}\\
+ \#DCC & h_{41}-h_{46} & \#BA & h_{40}-h_{41}
+\end{array}
+\]
+In particular, for the two statistics in~\eqref{eq:stats},
+\begin{align}
+ K&=\turn+O(1+b),\qquad a_T=\sigma+O(1+b),\label{eq:turn}\\
+ K&=-2h_9+h_{11}+2h_{12}-2h_{13}+h_{20}-h_{27}+h_{28}
+                                             +O(1+b).\notag
+\end{align}
+The exact row identity for differences will preserve discrete
+choices in the lower bound. The approximate formulas suffice for
+upper bounds and distribution estimates.

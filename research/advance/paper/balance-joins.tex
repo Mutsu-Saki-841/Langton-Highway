@@ -1,0 +1,55 @@
+\section{Straight stretches and expanding turns}\label{b:coils}
+
+A physical word can fail to extend because a new visit asks for an inconsistent color. We verify repeated words by enclosing their visited sites, including the first site and excluding the terminal site unless it was visited earlier. The displacement always refers to the terminal site.
+
+\lead{Repetition at thirteen}
+The word $Q$ in the appendix has length 150, $D=242$, and $N_{13}=12$. Its heading is unchanged, its displacement is $(-3,7)$ and its read box is $[-3,7]\times[-4,8]$. The second coordinate separates nonadjacent copies. Two copies replay physically with 24 bad starts. Therefore $Q^m$ forces $a\ge242/12=121/6$ at every finite intercept.
+
+\lead{Common geometry for three spirals}
+For each construction let the $j$th arm, numbered from zero, have local displacement $(L_j,c)$ with $L_{j+1}=L_j+40$ and turn the frame counterclockwise by a right angle. For $4h+r>0$, $0\le r<4$, the beginning of the arm $4h+r$ places later is given in the current frame by
+\begin{equation}\label{b:shift}
+\begin{array}{@{}c|rr@{}}
+ r&u&v\\\hline
+ 0&-80h&-80h\\
+ 1&L_j+80h&c-80h\\
+ 2&L_j+80h-c&L_j+40+80h+c\\
+ 3&-80h-80-c&L_j+40+80h .
+\end{array}
+\end{equation}
+This follows by adding four consecutive displacements at a time. The later box must also be rotated by $r$ quarter-turns. In all three cases in Table~\ref{b:arms}, compare vertical ranges at $r=0,2$ and horizontal ranges at $r=3$ and at $r=1$ with $h>0$. They are disjoint. It remains to check one arm and its immediate successor.
+
+\begin{table}[htbp]\centering\small
+\caption{Local coordinates, parameters and enclosing rectangles for the spirals. $U=W[16:]W[:16]$ is a rotation of $W$. Slices use zero-based, half-open indices.}
+\label{b:arms}
+\begin{tabular}{@{}cclccl@{}}
+\toprule
+&$(u,v)$&Arm $j$&$L_0$&$c$&Read box\\\midrule
+A&$(y-x,-x-y)$&$W^{10+10j}C$&51&5&$[0,L_j+6]\times[-5,11]$\\
+B&$(x-y,x+y)$&$U^{10+10j}T$&59&3&$[-2,L_j+4]\times[-6,9]$\\
+C&$(-y,x)$&$JI^{20+20j}$&46&1&$[-2,L_j+1]\times[-6,2]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{corners}{Seven arms of each construction. Teal marks repeated straight pieces, rust marks turns. In A and B a standard straight piece has zero deficit. In C each added eight-letter piece has deficit 128.}{b:armsfig}
+
+\lead{A. The joint lower bound}
+In the first coordinates, $W$ advances $(4,0)$ without turning and $C$ advances $(11,5)$ with a quarter-turn. Their respective boxes are $[0,10]\times[-3,7]$ and $[0,17]\times[-5,11]$. At a join the new arm starts at height 5. Its third and later straight copies begin at heights at least 13 and cannot touch the preceding arm. The new arm stays to the right of $L_j-11$ or on that line, so only the last two incoming straight copies can be involved. In an uninterrupted run of $W$, copies separated by at least three periods have disjoint boxes.
+
+Replaying $W^3 C W^3$ now checks all possible interactions. It gives $D(C)=227$. For $k=9,\ldots,12$ the bad starts relative to the beginning of $C$ are $6-t$ and $49-t$ for $0\le t\le k-9$, all inside the turn. For the first $m$ arms together,
+\[
+ D=227m,\qquad(N_9,N_{10},N_{11},N_{12})=m(2,4,6,8).
+\]
+Letting $m$ grow proves $2L\ge227$ in Theorem~\ref{b:joint}.
+
+\lead{B. The lower bound at fourteen}
+In the second coordinates $U$ advances $(4,0)$ and $T$ advances $(19,3)$ with a quarter-turn. Their boxes are $[-2,8]\times[-1,9]$ and $[-2,23]\times[-6,9]$. The following arm stays at horizontal coordinate at least $L_j-9$, beyond the last incoming straight copy. Only the first three outgoing copies can reach height 9 or below. The replay of $U^4 T U^4$ checks all interactions and gives 37 bad starts and deficit 653. The first $m$ arms followed by $U^4$ force $a\ge653/37$.
+
+\lead{C. A strict obstruction at sixteen for the fifteen-letter count}
+In the third coordinates $J$ advances $(6,1)$ with a quarter-turn and has box $[-2,7]\times[-6,2]$. With this new heading, $I$ advances $(2,0)$ in a relative box $[0,3]\times[-1,1]$. At a join only the last two incoming copies of $I$ reach the left edge $L_j-2$ of the next box. The next outgoing copies lie above height 2. Thus two consecutive $JI^4$ arms suffice to check the physical joins. The same test covers windows that cross the joins and those in the periodic interior.
+
+An arm $JI^n$, $n\ge4$, has $D=513+128n$. It contributes $32+8n$ bad starts at length 15 when it has a successor, and fourteen fewer when it is last. Thus the first $m$ arms give
+\begin{equation}\label{b:strict}
+ D-16N_{15}=m+224 .
+\end{equation}
+Even at $a=16$ a finite intercept is impossible on genuine records. None of the spiral constructions fixes the number of initial black cells as $m$ increases.

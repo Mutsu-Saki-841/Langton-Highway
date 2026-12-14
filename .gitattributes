@@ -1,0 +1,10 @@
+# Identical bytes on every platform. Hashes also cover the original CSV and TeX files.
+* -text
+*.pdf binary
+*.docx binary
+*.zip binary
+*.bin binary
+*.gz binary
+*.xzpack binary
+*.xz binary
+*.png binary

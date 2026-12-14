@@ -1,0 +1,135 @@
+\section{Turns and local statistics in uniform readings}\label{sec:statistics}
+
+\input{nine-observables}
+
+\begin{thm}\label{thm:typical}
+Fix $b,d$ as in~\eqref{eq:Z} and give equal weight to the different
+entire readings in that stratum at entry $n$. Then
+\[
+           \Pr\{c_b a_n\le\turn\le C_b a_n\}
+                        \ge1-\exp(-c'_b F_n).
+\]
+The estimate holds for uniform pre-entry words with any rule
+selecting an admissible continuation, for either ensemble at
+a largest single profile, and for uniform length-$n$ words of
+$\Adm_b$ with $K$ in place of $\turn$. In the last case $b=0$
+is also permitted.
+\end{thm}
+\begin{proof}
+By~\eqref{eq:fk}, for small $c_b$ and large $C_b$ the total count
+outside the indicated range for $K$ is at most
+$\lambda^n\exp(c_1 F_n/2)$, where $c_1>0$ is any sufficiently
+small lower-bound constant from Theorem~\ref{thm:finite}.
+The polynomial factors from summing over $K$ and the at most
+104 choices of phase are absorbed by the strict gap in the
+exponent. Apply~\eqref{eq:observables}.
+\end{proof}
+
+The law changes when the sampling unit is a profile.
+At the same fixed $b,d$, under uniform sampling of distinct complete
+profiles, the companion profile count~\cite{profiles} gives
+\[
+             \Pr\{\turn\le k\}\asymp_b
+                     (k/\sqrt n)^{\,6-\ind_{\{d=b\}}}
+                     \qquad(k_b\le k\le\sqrt n).
+\]
+In that estimate six independent counts cost $O_b(k)$ each.
+When $d=b$ their range is also limited by $O_b(n/l)$ at prescribed
+shortest long length $l$. Summing over $l$ changes the exponent
+from six to five. Thus $\turn\le n^{5/12}$ separates the two
+sampling laws with probability tending to one. This comparison
+uses the separate profile theorem. The word estimates in this
+paper do not depend on it.
+
+\subsection{Counts in bounded-width bands}
+Let $Z_n(k)$ count entire readings in a fixed stratum $(b,d)$
+with $k\le\turn\le k+C_*$, or length-$n$ words of $\Adm_b$ with
+$k\le K\le k+C_*$. There are constants $C_*,C_1$ sufficiently
+large and $c_1,c_2$ sufficiently small, allowed to depend on $b$,
+such that uniformly
+\begin{equation}\label{eq:bands}
+ \log Z_n(k)-n\log\lambda=
+ \begin{cases}
+   \Theta_b(k\log n)&1\le k\le c_1 a_n,\\
+   -\Theta_b(k^4/n)&C_1 a_n\le k\le c_2\sqrt n .
+ \end{cases}
+\end{equation}
+The first line also holds for the cumulative count through
+$k+C_*$. The second holds for the cumulative count from $k$
+upwards.
+
+For the upper bounds sum~\eqref{eq:fk} over the corresponding
+range, using~\eqref{eq:observables} for entire readings.
+For the lower bounds choose a multiple of four $j\ge16$ with
+$j=k+O_b(1)$ just above $k$ and use Section~\ref{sec:steer}.
+The prescribed bends contribute exactly $j$, and the measured
+$\turn$ differs by $O_b(1)$ by applying the local identity
+directly to the displayed token part. In the finite construction
+the initial and final 149-windows are on the $C$ cycle in $H$,
+so the whole graph path stays there and the parsed $K$ agrees
+up to bounded ends. Choose the offset and $C_*$ to contain
+all these observations, reducing $c_2$ so~\eqref{eq:width} is
+available even with that offset.
+
+By~\eqref{eq:sumweight} the logarithmic gain over $n\log\lambda$
+is at least
+\[
+              j\log(c s)-Cj^2 w/s^2-O_b(j+1).
+\]
+In the first range $\log s\gg\log n$ and $j^2w/s^2=O(j+j^4/n)$,
+giving the result with small $c_1$. In the second range
+$j^2w/s^2=O(j^4/n)$, and $s$ is bounded below. These are also
+lower bounds for the respective cumulative counts.
+
+\subsection{Frequencies}
+For a fixed finite bit word $v$ let $\operatorname{freq}_n(v)$
+be the number of its occurrences wholly in the first $n$ bits
+divided by $n$. Write $\bern[v]$ for its cylinder probability.
+In each ensemble of Theorem~\ref{thm:typical}, except with
+probability at most $\exp(-c_b F_n)$,
+\begin{align}
+ \text{bit length outside straight arms}&=O_b(F_n),\notag\\
+       \operatorname{freq}_n(v)&=\bern[v]+O_{b,v}(\sqrt{F_n/n}),\label{eq:freq}\\
+       n_B/(n_B+n_C)&=p_*+O_b(\sqrt{F_n/n}).\notag
+\end{align}
+The bounds apply simultaneously to any fixed finite list of words.
+Here $\sqrt{F_n/n}=n^{-1/3}(\log n)^{2/3}$.
+
+Restrict to $K\le C_b a_n$ by the same tail estimate as before.
+There are then at most $\exp(C'_b F_n)$ records in
+Lemma~\ref{lem:cost}. A record with at least $L$ bits outside
+the straight arms allows at most $\lambda^{n-L}$ compatible
+arrays, by their independent weights. Use $L=C''_b F_n$ with
+large $C''_b$, since each ensemble has at least $\lambda^n$
+elements eventually.
+
+At a fixed record concatenate the free straight arrays of the
+independent trial. This gives an independent $p_*,q_*$ sample
+of a fixed number $m$ of tokens. If $J$ is its random bit length
+and $H_v$ its internal occurrence count, then
+\[
+                      \mathbb E(H_v-\bern[v]J)=O_v(1).
+\]
+Indeed, continuing independently, the expected number of starts
+in one token is $(18p_*+28q_*)\bern[v]$ by summing over its
+type and offsets with the stationary edge weights.
+Truncation loses at most $|v|-1$ starts. Altering one token
+changes $H_v-\bern[v]J$ by at most a constant depending on $v$,
+because occurrences away from this token and its two boundaries
+are preserved.
+
+If a function of $m$ independent variables changes by at most
+$D$ on altering one variable, successive conditional expectations
+have martingale increments in $[-D,D]$. By convexity each has
+conditional exponential moment at parameter $u$ bounded by
+$\cosh(uD)\le\exp(u^2D^2/2)$. Multiply and optimize in $u$ for
+a two-sided tail bound $2\exp(-t^2/(2mD^2))$ at deviation $t$.
+Apply this to the displayed centred statistic and to $n_B-p_*m$
+with $t=C_{b,v}\sqrt{nF_n}$. The independent weight of each
+compatible array is at least $\lambda^{-n}$, so a sufficiently
+large constant absorbs the exponential number of records.
+Restoring the omitted pieces changes $H_v$ by $O_{b,v}(F_n)$
+and the length by $O_b(F_n)$. Thus $m\gg n$ and~\eqref{eq:freq}
+follows. In particular, a uniformly sampled interior bit in
+these finite ensembles sees the finite-dimensional marginals
+of the same stationary law in the limit.

@@ -1,0 +1,7 @@
+Six isolated boards passed the exact onset, phase, N5 and N10 checks.
+Ten deep residues recovered. Both inverse lists passed at costs 8012..8693.
+The example at exact cost 279 also violates the claimed line at budget 280.
+Ten winning translations passed, including f = 280, 281, 288 and 8012.
+The 8011 ray has two equal 81-entry logs and 312 free strip visits.
+Ten critical translates passed through the 8th and 9th increments.
+PASS: small examples only. Run cost_check.py --mode all for the exclusion.

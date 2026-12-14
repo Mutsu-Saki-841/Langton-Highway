@@ -1,0 +1,64 @@
+\input{article}
+\newcommand{\ShortTitle}{Local legality and exact entry}
+\hypersetup{pdftitle={Nine-letter legality and exact highway entry for Langton's ant}}
+\begin{document}
+\topmatter{Nine-letter legality and exact highway entry\\for Langton's ant}{%
+Call a reading legal at length $k$ if all of its $k$-letter factors occur in the standard 104-step highway. For a finite black set, legality of the entire future has the same meaning at lengths $9,10,11,12$. At length 13 it is equivalent to already following a phase of the highway. We determine the largest possible time of entry under the first condition. No such start has fewer than eleven black cells. With $m\ge11$ cells the maximum is $12m-97$ for odd $m$ and $12m-106$ for even $m$, with one maximizing seed in a fixed frame. The proof uses a nonnegative score on overlapping squares, followed by an exact first-return test on 925 vertices. A separate finite certificate gives the best mass-deficit penalties at the smallest admissible intercept for lengths 9 through 12. For arbitrary initial colorings we prove sharp comparisons between fourteen-letter defects and all longer defects. None of the arguments establishes convergence of every finite seed.}
+\noindent{\small\textbf{Keywords.} Langton's ant, symbolic dynamics, cellular automata, finite certificates, combinatorics on words.}
+
+\section{What can be inferred from local observations?}
+On the square lattice an ant reads the color of its present cell, turns a quarter turn to the right on white or to the left on black, flips the color and takes one step. Normalize the starting pose to the origin facing north, with $x$ increasing to the east and $y$ to the north. Write $0$ for white and $1$ for black, always before the flip. A reading determines the position and heading at each step. The binary reference word, split after 52 letters for display, is
+\[
+\begin{array}{@{}l@{}}
+\texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+\texttt{1010000100001111010000101100111100110000110010110110}.
+\end{array}
+\]
+Denote it by $W$, and let $W_i$ be its cyclic shift beginning at zero-based position $i$. This is the usual highway period, with the phase fixed by the all-white trajectory at time $9977$. Only the literal word is needed for the proofs. One period restores the heading and moves the ant by two units in each coordinate in absolute value.
+
+Let $\FF_r$ consist of the length-$r$ factors of $W^\infty$. For a reading $w$, let $D_r(w)$ be the set of starts of factors of length $r$ outside $\FF_r$. We use $N_r=|D_r|$, counting overlapping starts separately. In a finite word the window must be entirely present. Write $L_r=\sup D_r$ with $\sup\varnothing=-1$. A $k$-legal reading has $N_k=0$. For an infinite reading define
+\[
+ E=\min\{e\ge0:\ w[e:\infty)=W_i^\infty\text{ for some }i\},
+\]
+with $E=\infty$ if no such $e$ exists. The pose is allowed to translate and rotate. Accumulated changes off the future path are immaterial.
+
+\begin{thm}[Two suffix tests]\label{t:suffix}
+For any finite initial black set,
+\[
+ L_9=L_{10}=L_{11}=L_{12},\qquad L_r=E-1\quad(r\ge13),
+\]
+with the convention $\infty-1=\infty$. Both lower endpoints are sharp. In particular a future legal at length nine eventually becomes standard.
+\end{thm}
+
+\begin{thm}[Exact entry]\label{t:entry}
+A finite seed with $m$ black cells and a 9-legal future exists exactly for $m\ge11$. At each such mass the latest entry is attained by one seed in the fixed frame and equals
+\begin{equation}\label{eq:entry}
+ E_*(m)=
+ \begin{cases}
+ 12m-97&\text{if $m$ is odd},\\
+ 12m-106&\text{if $m$ is even}.
+ \end{cases}
+\end{equation}
+Let $R=\texttt{000011000011011000011011}$ and $b=\texttt{00001100001}$. For $m=11+2j$ the maximizing stream is $R^{j+1}bW^\infty$. For $m=12+2j$ prepend $\texttt{011}$ to that stream.
+\end{thm}
+
+\fig{entry}{Three unique maximizing seeds. The solid red point is the initial position and the ring is the position at time $E$. Adding two black cells to an odd extremal seed increases the length of the axial part by 24. The pictures use the same scale.}{f:entry}
+
+The hypothesis in Theorem~\ref{t:entry} applies to every window of the \emph{future}. It does not suffice to see a long legal prefix. Also, when applying the theorem at a later time, one must use the complete mass then present. A delayed encounter with even one remote cell can make $E$ arbitrarily large at fixed initial mass~\cite{one}. As a concrete contrast, a one-cell seed cannot have a 9-legal future from time zero.
+
+\lead{Relation to earlier results}
+The finite-seed highway conjecture asks whether $E$ is always finite. Its scope differs from the computational complexity of the ant with a prescribed background~\cite{gmg}. The closest comparison here is Ke's local factor theory~\cite{ke}. It gives attraction under 10-legality, with $E\le12m+212$ and the sharp slope 12. Its counterexample at length nine allowing arbitrary initial colorings uses unbounded support. The present argument excludes perpetual motion in two nonstandard components by charging the \emph{current} finite board. It uses the 150-letter graph scale and the axial and diagonal words of that work. The new steps are the common square score, the long-return exclusion in the terminal part of the graph, and the exact distribution of mass there. We also revisit the intercept and penalties specifically separated in the limitations of that version~\cite{kesource}. Comparisons are to the versions cited, without a claim of exhaustive priority.
+
+\lead{Other consequences}
+Section~\ref{sec:control} bounds every fixed-length count in a finite prefix using the initial mass and the nine-letter count. Section~\ref{sec:deficit} gives sharp penalties for the deficit in black-cell growth. Section~\ref{sec:arbitrary} and the appendix treat unrestricted colorings. The latter require an additional letter for immediate recognition and admit a particularly precise conversion law. The arguments use no geometric enumeration of translated patches.
+
+\input{local-potential}
+\input{local-entry}
+\input{local-balance}
+\input{local-conversion}
+\input{local-audit}
+\appendix
+\input{local-reverse}
+\input{local-endpoints}
+\input{local-references}
+\end{document}

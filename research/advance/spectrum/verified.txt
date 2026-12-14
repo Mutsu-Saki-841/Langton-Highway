@@ -1,0 +1,17 @@
+one least eventual quasi-period and first valid index 208 106259
+two least eventual quasi-period and first valid index 6240 267794
+all least eventual quasi-period and first valid index 6240 267794
+mass=3 look=17 nodes=554780580 phases=2893957 checks=9479 hits=193 last=210
+mass=4 look=12 nodes=85145675 phases=3946774 checks=328 hits=62 last=136
+mass=5 look=10 nodes=162827708 phases=13771136 checks=197 hits=42 last=61
+mass=6 look=8 nodes=24755431 phases=8047734 checks=11 hits=6 last=57
+mass=7 look=6 nodes=65112239 phases=71479249 checks=424 hits=10 last=46
+mass=8 look=5 nodes=58041675 phases=80696770 checks=705 hits=6 last=39
+mass=9 look=4 nodes=47335500 phases=113836817 checks=1272 hits=7 last=35
+mass=10 look=2 nodes=32655776 phases=350820758 checks=5285 hits=11 last=31
+mass=11 look=1 nodes=16799388 phases=169462812 checks=5059 hits=11 last=13
+mass=12 look=1 nodes=8991 phases=142504 checks=511 hits=6 last=6
+mass=13 look=1 nodes=197 phases=4616 checks=168 hits=5 last=-1
+PASS all 955 exact-time optima, 359 beyond mass two, last obstruction 954
+PASS base and gap checks. Entries replayed sum to 29908854
+PASS

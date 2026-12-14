@@ -1,0 +1,18 @@
+0x0CA3 (20,-5) E=300655 N5=8630 N6=34451 N10=169247
+0xB2F3 (-92,-75) E=320197 N5=8605 N6=34715 N10=173750
+0x4238 (-1644,-1615) E=692076 N5=8654 N6=34714 N10=179849
+0x4238 (-1664,-1635) E=698988 N5=8717 N6=34964 N10=181173
+PASS. Finite witnesses and both sides of the threshold by direct replay.
+PASS. Common threshold 1664. Last losing margin at 1663 is one at length 6.
+{
+  "R": 1664,
+  "r": 6,
+  "H": 698988,
+  "F": 34964,
+  "mask": "0x4238",
+  "anchor": [
+    -1664,
+    -1635
+  ],
+  "first_saturating_length": 85502
+}

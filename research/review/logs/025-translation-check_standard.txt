@@ -1,0 +1,8 @@
+PASS. (s, i, j3, length) = [(0, 0, 150, 150), (1, -1, 149, 150), (2, -2, 56, 58), (3, -83, 55, 138)]
+PASS. Four replays of ordinary root 0x3C16, including both growing intervals.
+PASS. p=1: 0x0001, base (-139,-117), first increasing length 6391.
+PASS. p=2: 0xEF75, base (-141,-123), first increasing length 673.
+PASS. p=3: 0xCCF8, base (-143,-119), first increasing length 1311.
+PASS. p=4: 0xB5EA, base (-145,-120), first increasing length 2050.
+PASS. p=5: 0x4F5E, base (-145,-119), first increasing length 2569.
+PASS. p=6: 0x597F, base (-140,-123), first increasing length 1889.

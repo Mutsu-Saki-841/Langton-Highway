@@ -1,0 +1,4 @@
+Expanded prefixes 2292
+Terminal words 124
+Latest first standard width-20 start 49
+PASS

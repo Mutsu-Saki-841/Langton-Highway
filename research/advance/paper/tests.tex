@@ -1,0 +1,115 @@
+\input{article}
+\newcommand{\ShortTitle}{Testing all window lengths}
+\hypersetup{pdftitle={Fifty window lengths suffice. Testing defect totals for Langton's ant}}
+\begin{document}
+\topmatter{Fifty window lengths suffice\\[2pt]
+{\fontsize{17.3}{20}\selectfont Testing defect totals for Langton's ant}}{%
+With at most two initial black cells, exactly 3,354 defect totals can be
+attained at every window length from five onwards. A separate board may
+be used at each length. We ask for a shortest list of lengths whose tests
+certify this property for every target. Exactly fifty tests are needed,
+every valid list reaches at least 95, and precisely two lists attain
+both bounds. We give all twenty shortest lists. With one initial cell
+allowed, every pair of tests leaves at least five totals in common,
+although three tests can leave none. We classify all shortest triples
+by integer intervals. We also enumerate all inclusion-minimal test sets,
+without bounding their largest member in advance. Their possible sizes
+are 3 through 8 for one cell and 50 through 56 for two. In each case
+the count below a variable width bound is eventually affine, with an
+explicit earliest onset. The computation uses a finite partition of
+board positions, a reduction to sets of failed tests, and a separate
+description of the unbounded one-cell columns.}
+\noindent{\small\textbf{Keywords.} Langton's ant, word factors, inverse problems,
+minimal transversals, computer-assisted proofs.}
+
+\section{Testing a universal statement}\label{et:intro}
+
+Start at the origin of the square lattice facing north. The initially
+black sites form a finite set $S$. At each step read the site, turn right
+on white ($0$) or left on black ($1$), flip its colour and move forward
+one unit. The readings $w_0,w_1,\ldots$ begin at time zero. The following
+two lines form the reference word of length 104, the period of the blank
+reading starting at time 9977.
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+A start $i$ is good at width $r$ if $w_i\cdots w_{i+r-1}$ occurs in
+$W^\infty$ at some phase. Write $N_r(S)$ for the number of other starts,
+counting overlaps throughout the infinite reading. Write $E(S)$ for the
+first time from which the reading follows a phase of $W^\infty$ forever.
+The results on one and two initial cells~\cite{et:one,et:two,et:few}
+ensure $E(S)<\infty$ in the range considered here. The spatial positions
+are unrestricted. All four-bit strings occur in $W^\infty$, so we take
+widths in $\mathcal R=\{5,6,\ldots\}$.
+
+For the budget $m$ define the attainable totals and their common part by
+\[
+ A_m(r)=\{N_r(S): |S|\le m\},\qquad
+ \mathcal U_m=\bigcap_{r\in\mathcal R}A_m(r).
+\]
+An initial board attaining $n$ may depend on $r$. A \emph{test list}
+is a set $Q\subseteq\mathcal R$ of distinct widths, written in increasing
+order. It is \emph{valid} for $m$ if
+\begin{equation}\label{et:valid}
+                 \bigcap_{r\in Q} A_m(r)=\mathcal U_m .
+\end{equation}
+Thus someone able to answer only the queries at the widths in $Q$
+can decide membership in $\mathcal U_m$ for any $n$. A shortest list
+minimizes cardinality. A minimal list is minimal under inclusion.
+Let $M_{m,k}(R)$ count minimal lists of size $k$ with largest width
+at most $R$, and put $M_m(R)=\sum_kM_{m,k}(R)$.
+
+The inverse problem of prescribing the number of defects was studied
+by Ke~\cite{et:ke}. The companion paper~\cite{et:prescribe} determines
+the totals attainable at every width with at most two cells. Our focus
+is on how few of the width tests retain the entire decision, and how
+many different irredundant choices there are. Even though $N_r(S)$
+is nondecreasing for a fixed board, membership in $A_m(r)$ can change
+in either direction. In particular there are isolated obstructions far
+outside a shortest list. The use of unbounded widths is essential in
+counting all minimal lists.
+
+\begin{thm}[Two cells]\label{et:main2}
+The set $\mathcal U_2$ contains 3,354 integers, with least 395 and
+greatest 7501. A valid list has at least 50 members and must contain
+95. Exactly 20 lists have size 50, with largest members 95, 97 and 101
+in 2, 12 and 6 cases respectively. Every valid list for two cells is
+also valid separately for one and for zero cells. The sizes of minimal
+lists are exactly $50,\ldots,56$. For integers $R\ge609$,
+\[
+                 M_2(R)=1\,158\,983+2437(R-609).
+\]
+The affine formula does not extend to 608.
+\end{thm}
+
+\begin{thm}[One cell]\label{et:main1}
+The set $\mathcal U_1$ is empty. Every pair of distinct widths has at
+least five common attainable totals. The minimum list size is three.
+All the optimal tradeoffs between size and largest member are
+\[
+                 (3,13),\qquad(4,10),\qquad(5,9).
+\]
+All shortest lists are given by 558 intervals for the third width over
+89 possible initial pairs, including 28 unbounded intervals. The sizes
+of minimal lists are exactly $3,\ldots,8$. For integers $R\ge21\,281$,
+\[
+                 M_1(R)=1\,589\,473\,146+76\,058(R-21\,281).
+\]
+The affine formula does not extend to $21\,280$.
+\end{thm}
+
+We give the individual counts by cardinality in
+Tables~\ref{et:count2} and~\ref{et:count1}. Validity permits a new
+board for each query. Section~\ref{et:boards} records a separate
+reduction if the boards must be fixed in advance.
+
+\input{tests-projection}
+\input{tests-two}
+\input{tests-one}
+\input{tests-family}
+\input{tests-boards}
+\input{tests-audit}
+\end{document}

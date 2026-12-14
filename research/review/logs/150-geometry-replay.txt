@@ -1,0 +1,25 @@
+Contradictions by word length [(6, 8), (10, 14), (14, 5), (18, 2)]
+Single prefix states, arcs, tight arcs 154 228 156
+Leading minimum, maximum (-5-1sqrt(17))/4 (9+1sqrt(17))/4
+Union prefix states and arcs 212 306
+Height classes (-,+) 16 16
+Correction states, constraints, exact tight arcs 3180 4896 2160
+Scaled correction interval -25455 0
+Sorted correction digest 6c0df153584bcf013dca1c5f6fec72a84eeec109920c318af6157c5369116660
+Corner lengths 1 to 6 [1, 3, 7, 17, 27, 45]
+n= 1 central width=-1 bound=    1
+n= 2 central width=-1 bound=    6
+n= 3 central width= 0 bound=   94
+n= 4 central width= 1 bound=  156
+n= 5 central width= 1 bound=  284
+n= 6 central width= 1 bound=  532
+n= 7 central width= 1 bound=  969
+n= 8 central width= 2 bound= 1745
+n= 9 central width= 2 bound= 3142
+n=10 central width= 3 bound= 5622
+n=11 central width= 4 bound=10061
+n=12 central width= 5 bound=17987
+n=13 central width= 6 bound=32123
+n=14 central width= 7 bound=57320
+Uniform tail n >= 15 verified
+PASS

@@ -1,0 +1,16 @@
+Nonzero rotation classes by parity [2033, 607]
+W strip: 34 positions, exterior assignments 168242 largest increase 0
+9-legal graph: edges / vertices / SCCs 164283 157114 122277
+Cycling component T: 24 24
+Cycling component W: 104 104
+Cycling component H: 34712 36277
+condensation depth 362
+W predecessors, all 10-legal: 925
+Nontrivial square transitions 15
+Maximum graph height 2129 reward 63 relaxations 103
+Nontrivial square transitions 654
+Maximum graph height 15593 reward 63 relaxations 331559
+Exact constant numerator 33958720 denominator 63
+N_l <= 520m + (550000 + l - 1)(N_9 + 1)
+E=1 eight/legal nine/illegal witness, first nine reads: 001011000
+PASS

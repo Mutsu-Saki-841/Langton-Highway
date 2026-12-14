@@ -1,0 +1,11 @@
+Minimum, states, bounds 0 75 {'tail': 23, 'general': 44, 'BC': 33, 'unmarked': 31, 'GT': 35}
+Minimum, states, bounds 7 54 {'tail': 11, 'general': 32, 'BC': 21, 'unmarked': 19, 'GT': 23}
+Minimum, states, bounds 6 56 {'tail': 12, 'general': 33, 'BC': 22, 'unmarked': 20, 'GT': 24}
+Minimum, states, bounds 5 66 {'tail': 19, 'general': 40, 'BC': 29, 'unmarked': 27, 'GT': 31}
+Witness mass, K, N175..178 181 40 1123 1126 1129 1132
+Witness mass, K, N175..178 275 61 1712 1716 1720 1724
+Witness range, excesses 10 22 1 2
+Witness range, excesses 23 39 2 4
+Witness range, excesses 40 60 3 6
+Witness range, excesses 61 81 4 8
+PASS

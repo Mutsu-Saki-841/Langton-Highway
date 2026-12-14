@@ -1,0 +1,4 @@
+Fourteen rows 532 compatible at the left edge 411
+Tested prefixes by length [(6, 17), (7, 3), (8, 3), (9, 5), (10, 11), (11, 6), (12, 5), (14, 1)]
+States processed 374598099 read attempts 5602651658 largest set 10289598
+PASS coverage and recorded totals only

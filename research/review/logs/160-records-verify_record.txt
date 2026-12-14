@@ -1,0 +1,7 @@
+ExNearSix 20 batches, 1497.09 process-seconds
+ExNearSeven 38 batches, 3436.32 process-seconds
+ExAllRays 67 batches, 4751.28 process-seconds
+ExAllNear 265 batches, 53619.83 process-seconds
+474 Lean source digests matched, including ExAudit.
+41 Lean source digests matched, including ExAudit.
+PASS  Receipt and transcription check. No Lean proof was run.

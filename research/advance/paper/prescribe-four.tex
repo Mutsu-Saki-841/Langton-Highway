@@ -1,0 +1,100 @@
+\section{A four-site construction with a uniform bound}\label{a:four}
+First we give an independent route to an upper bound, without the more extensive three-site families. It uses one short return word and a grid of positive examples. This section contains the only input needed for the sharp thresholds of Theorem~\ref{a:budget} besides the small and short target theorems.
+
+\subsection{A return of length 116}
+The return word in this section is
+\[
+ V=\begin{array}{@{}l@{}}
+ \texttt{0101011000011010010110000110101111000010000100001111011110}\\[-2pt]
+ \texttt{1000011110100111100100001111010000101100001100001101000010}.
+ \end{array}
+\]
+Put $d_r=d_r(V)$. Comparing all cyclic starts gives
+\[
+\begin{array}{@{}lrrrrrrrrrrr@{}}
+\toprule
+ r&5&6&7&8&9&10&11&12&13&14&15\\
+ d_r&1&7&16&24&36&47&58&68&79&87&93\\
+\midrule
+ r&16&17&18&19&20&21&22&23&24&25\\
+ d_r&96&99&102&104&106&109&111&113&115&116\\
+\bottomrule
+\end{array}
+\]
+Thus $d_r=116$ at all larger widths as well.
+
+Use 530 records of the form $(E,s,t,u,v,c,\epsilon,S)$ in \code{ribbons.txt}. The height is $H(x,y)=-x-y$, $D=4$. The first three sites are high and the fourth is high precisely when $\epsilon=1$. The standard match $[s,t)$ and the reverse passage $[u,v)$ carry rotations of $W$ and $V$, with displacements $(-2,-2)$ and $(2,2)$. The program checks the side conditions, every initial contact, the entry and the entire tail. The initial standard length $L=t-s$ is at least 3244, and the return length is at least 232. By Lemma~\ref{a:foldlem}, increasing $q$ by one shifts each high initial site by $(-2,-2)$ and increases entry by 220. For $r\le200$, Proposition~\ref{a:count} gives
+\begin{equation}\label{a:shortfour}
+ N_r(q)=N_r(0)+qd_r.
+\end{equation}
+At $25\le r\le200$ this follows because the growing match is already active. The other finite matches remain unaltered.
+
+\lead{Finite sets of widths}
+For each residue $j\bmod d_r$ find the least starting price $a_j$ among records having $N_r(0)\equiv j$. Every residue occurs. The threshold for full coverage by this list at this width is exactly $1+\max_j a_j-d_r$. The previous integer is missed by its own residue. Table~\ref{a:base} compares the resulting thresholds to the open endpoints of a finite grid.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrr@{\hspace{20pt}}lrr@{}}
+\toprule
+Widths&Threshold&Grid end&Widths&Threshold&Grid end\\
+\midrule
+5&249&250&10&8194&8300\\
+6&1408&1450&11--15&17713&18000\\
+7&2925&3000&16--25&21991&22000\\
+8&4686&4700&26--45&28989&29000\\
+9&6493&6500&46--200&32000&32000\\
+\bottomrule
+\end{tabular}
+\caption{The threshold column is the maximum of the individual thresholds in a group, using just the 530 constructions. Grid endpoints are excluded. For $r\ge201$ the chosen grid end is 50000.}\label{a:base}
+\end{table}
+
+\subsection{Arbitrarily long windows}
+We can avoid every secondary match by keeping only the 503 records in which all such lengths are below 201. This filtering matters. For instance zero-based record 129 has $E=34969$, $L=6480$ and another match of length 691. Omitting that match at $r=201$ would overcount by 491. With the filtered set put
+\[
+ A=E-L-1,\qquad K=26E-55(L+1),\qquad H_*=26n-55r .
+\]
+For $r\ge201$ the exact price becomes
+\begin{equation}\label{a:crease}
+ N_r(q)=\min\{E+220q,\ A+116q+r\}.
+\end{equation}
+To use the first term set $q=(n-E)/220$ and require $H_*\le K$. For the second, set $q=(n-r-A)/116$ and require $H_*\ge K$. Both conditions are simply the comparison with the other term, and equality gives the same value. The finite records give
+\begin{equation}\label{a:barrier}
+ \max_{j\bmod116}\ \min_{A\equiv j}K=536234
+ \le540800\le540915=\min_{j\bmod220}\ \max_{E\equiv j}K,
+\end{equation}
+with both systems of residues full. When $H_*\le540800$, use the maximizing record for $E\equiv n\bmod220$. Otherwise take the minimizing record for $A\equiv n-r\bmod116$. The calculated integer $q$ always satisfies $E+220q\ge n$. As $E\le48494$ on the whole list, $n\ge48275$ suffices for $q\ge0$.
+
+For perspective, the full 530-record set has threshold exactly 48275 for every $r\ge17888$. Indeed the last doubtful price is $n_*=48274$. The sole row with $E\equiv n_*\bmod220$ has $E=48494$. Above the largest secondary length 3146, equation~\eqref{a:crease} applies to every row. The largest width where the other branch could supply $n_*$ is
+\[
+ \max_i\left(n_*-A_i-116\max\!\left(0,
+       \left\lceil\frac{n_*-E_i}{220}\right\rceil\right)\right)=17887 .
+\]
+Zero-based row 66 achieves it with $E=24091,L=6463,q=110$. The limit here concerns this family only.
+
+\fig{fourrules}{The last occurrence of price 48274 in this four-site list is at width 17887, just before the marked breakpoint. Above 3146 every secondary correction vanishes. The two lines plot the count for a fixed input as the width varies.}{a:figure4}
+
+\subsection{Filling the finite grid and bounding geometry}
+For each width use $211\le n<B(r)$, with $B(r)$ the grid end of Table~\ref{a:base} and $B(r)=50000$ from 201 on. The single row marked 201 represents every width from there on. It uses only representatives with $E=n$ and no finite match of length 201. Replay the 160,055 seeds in \code{points.txt.gz}, check \eqref{a:permanent} and the phase predecessor, and recompute the histogram of maximal matches. Each grid address has an index into this list. Verification of that index needs one exact count, or the entry and longest-match test for the last row. The numbers of addresses served by the respective masses one through three are
+\[
+ 37\,601,\qquad 5\,819\,167,\qquad 25\,865.
+\]
+They sum to all 5,882,633 addresses. This is a positive cover. It is unnecessary to prove here that the list minimizes mass at each address.
+
+\begin{proof}[Proof of Theorem~\ref{a:geom}]
+The grid and the two infinite parts above exhaust the parameter space. On the grid the minima of $220n-E$, $2n-R$, $220n-d_rE$ and $2n-d_rR$ are $37531,405,-24178,-556$, respectively. The maximum of $110R-E$ over all the finite seeds is at most 694. For the strip bases and $5\le r\le25$ the least weighted margins $220N_r-d_r E$ and $2N_r-d_r R$ are $30689,354$. At larger widths monotonicity of $N_r$ and constancy of $d_r$ preserve these margins. Every increment increases $E$ by 220 and $R$ by at most two, while $N_r$ increases by at least $d_r$, even across the change of branch. Finally $E-110R\ge6166$ on the strip bases and cannot decrease. This proves the joint bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{a:budget}]
+The exact small-target table for $0\le n\le210$ in~\cite{diag,price} covers all widths by its final column. Its maximum over widths has the distribution
+\[
+\begin{array}{@{}lrrrrrrrrrrr@{}}
+\toprule
+U&3&4&5&6&7&8&9&10&11&12&13\\
+\text{targets}&18&59&61&17&10&6&7&10&11&7&5\\
+\bottomrule
+\end{array}
+\]
+Reading off the last target above each budget and using Theorem~\ref{a:geom} gives the asserted $C_m$. The two-site maximum $N_5=7501$ excludes a finite threshold at lower budgets.
+\end{proof}
+
+\fig{uniformprice}{Small targets. The lower point is the minimum for prescribed entry. A red point shows the extra cell sometimes needed to handle a prescribed count at every width. The two costs differ at 72 targets in this range.}{a:uniform}
+
+Among the ten finite thresholds, precisely one differs from its analogue for prescribed entry. At mass five, all entry times from 62 are attainable, but for exact totals there are still 36 failing pairs at $62\le n\le78$ with widths between 25 and 39. At target 78 the three failures are exactly $35,38,39$. This explains the jump from 62 to 79.

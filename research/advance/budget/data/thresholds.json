@@ -1,0 +1,410 @@
+{
+  "6": {
+    "additive_constant_witnesses": [
+      {
+        "E": 1277,
+        "N5_through_N10": [
+          6,
+          75,
+          150,
+          263,
+          334,
+          395
+        ],
+        "anchor": [
+          -5,
+          -2
+        ],
+        "delay": 0,
+        "kind": "P",
+        "mask": "0xF523"
+      }
+    ],
+    "constant": -586,
+    "elementary_threshold": 5044,
+    "finite_max": 34715,
+    "first_permanent": {
+      "B": 285,
+      "actual": 1409,
+      "witness": {
+        "E": 25047,
+        "N5_through_N10": [
+          285,
+          1409,
+          2889,
+          4632,
+          6419,
+          7932
+        ],
+        "anchor": [
+          -145,
+          -116
+        ],
+        "delay": 220,
+        "kind": "V",
+        "mask": "0x453A"
+      }
+    },
+    "first_permanent_equality": 285,
+    "first_permanent_unique": 285,
+    "last_obstruction": {
+      "B": 284,
+      "actual": 1404,
+      "affine": 1402,
+      "witnesses": [
+        {
+          "E": 15485,
+          "N5_through_N10": [
+            284,
+            1404,
+            2771,
+            4579,
+            6069,
+            7312
+          ],
+          "anchor": [
+            7,
+            -10
+          ],
+          "delay": 0,
+          "kind": "P",
+          "mask": "0x0458"
+        }
+      ]
+    },
+    "long_max_initial": -7532,
+    "optimal_global_additive_constant": 33,
+    "runner_up_short": -589,
+    "slope": 7
+  },
+  "7": {
+    "additive_constant_witnesses": [
+      {
+        "E": 1083,
+        "N5_through_N10": [
+          3,
+          53,
+          122,
+          243,
+          327,
+          398
+        ],
+        "anchor": [
+          3,
+          -4
+        ],
+        "delay": 0,
+        "kind": "P",
+        "mask": "0xB2BD"
+      },
+      {
+        "E": 1079,
+        "N5_through_N10": [
+          3,
+          52,
+          122,
+          245,
+          329,
+          399
+        ],
+        "anchor": [
+          3,
+          -4
+        ],
+        "delay": 0,
+        "kind": "P",
+        "mask": "0xBEB9"
+      }
+    ],
+    "constant": -1671,
+    "elementary_threshold": 4318,
+    "finite_max": 67408,
+    "first_permanent": {
+      "B": 282,
+      "actual": 2841,
+      "witness": {
+        "E": 24387,
+        "N5_through_N10": [
+          282,
+          1388,
+          2841,
+          4560,
+          6311,
+          7791
+        ],
+        "anchor": [
+          -139,
+          -110
+        ],
+        "delay": 0,
+        "kind": "P",
+        "mask": "0x453A"
+      }
+    },
+    "first_permanent_equality": 282,
+    "first_permanent_unique": 282,
+    "last_obstruction": {
+      "B": 281,
+      "actual": 2829,
+      "affine": 2825,
+      "witnesses": [
+        {
+          "E": 16148,
+          "N5_through_N10": [
+            279,
+            1395,
+            2829,
+            4766,
+            6382,
+            7701
+          ],
+          "anchor": [
+            -11,
+            6
+          ],
+          "delay": 0,
+          "kind": "P",
+          "mask": "0xBD9F"
+        }
+      ]
+    },
+    "long_max_initial": -20584,
+    "optimal_global_additive_constant": 74,
+    "runner_up_short": -1686,
+    "slope": 16
+  },
+  "8": {
+    "additive_constant_witnesses": [
+      {
+        "E": 1079,
+        "N5_through_N10": [
+          3,
+          52,
+          122,
+          245,
+          329,
+          399
+        ],
+        "anchor": [
+          3,
+          -4
+        ],
+        "delay": 0,
+        "kind": "P",
+        "mask": "0xBEB9"
+      }
+    ],
+    "constant": -2208,
+    "elementary_threshold": 4652,
+    "finite_max": 109416,
+    "first_permanent": {
+      "B": 300,
+      "actual": 4992,
+      "witness": {
+        "E": 28347,
+        "N5_through_N10": [
+          300,
+          1514,
+          3129,
+          4992,
+          6959,
+          8637
+        ],
+        "anchor": [
+          -175,
+          -146
+        ],
+        "delay": 220,
+        "kind": "V",
+        "mask": "0x453A"
+      }
+    },
+    "first_permanent_equality": 300,
+    "first_permanent_unique": 300,
+    "last_obstruction": {
+      "B": 299,
+      "actual": 4974,
+      "affine": 4968,
+      "witnesses": [
+        {
+          "E": 16276,
+          "N5_through_N10": [
+            298,
+            1423,
+            2845,
+            4974,
+            6656,
+            7948
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "delay": 0,
+          "kind": "P",
+          "mask": "0x9925"
+        }
+      ]
+    },
+    "long_max_initial": -28460,
+    "optimal_global_additive_constant": 173,
+    "runner_up_short": -2219,
+    "slope": 24
+  },
+  "9": {
+    "additive_constant_witnesses": [
+      {
+        "E": 1079,
+        "N5_through_N10": [
+          3,
+          52,
+          122,
+          245,
+          329,
+          399
+        ],
+        "anchor": [
+          3,
+          -4
+        ],
+        "delay": 0,
+        "kind": "P",
+        "mask": "0xBEB9"
+      }
+    ],
+    "constant": -3841,
+    "elementary_threshold": 4148,
+    "finite_max": 145469,
+    "first_permanent": {
+      "B": 284,
+      "actual": 6383,
+      "witness": {
+        "E": 24827,
+        "N5_through_N10": [
+          284,
+          1402,
+          2873,
+          4608,
+          6383,
+          7885
+        ],
+        "anchor": [
+          -143,
+          -114
+        ],
+        "delay": 0,
+        "kind": "P",
+        "mask": "0x453A"
+      }
+    },
+    "first_permanent_equality": 284,
+    "first_permanent_unique": 284,
+    "last_obstruction": {
+      "B": 283,
+      "actual": 6382,
+      "affine": 6347,
+      "witnesses": [
+        {
+          "E": 16148,
+          "N5_through_N10": [
+            279,
+            1395,
+            2829,
+            4766,
+            6382,
+            7701
+          ],
+          "anchor": [
+            -11,
+            6
+          ],
+          "delay": 0,
+          "kind": "P",
+          "mask": "0xBD9F"
+        }
+      ]
+    },
+    "long_max_initial": -48108,
+    "optimal_global_additive_constant": 221,
+    "runner_up_short": -3895,
+    "slope": 36
+  },
+  "10": {
+    "additive_constant_witnesses": [
+      {
+        "E": 1079,
+        "N5_through_N10": [
+          3,
+          52,
+          122,
+          245,
+          329,
+          399
+        ],
+        "anchor": [
+          3,
+          -4
+        ],
+        "delay": 0,
+        "kind": "P",
+        "mask": "0xBEB9"
+      }
+    ],
+    "constant": -5463,
+    "elementary_threshold": 3814,
+    "finite_max": 173750,
+    "first_permanent": {
+      "B": 281,
+      "actual": 7744,
+      "witness": {
+        "E": 24167,
+        "N5_through_N10": [
+          281,
+          1381,
+          2825,
+          4536,
+          6275,
+          7744
+        ],
+        "anchor": [
+          -137,
+          -108
+        ],
+        "delay": 0,
+        "kind": "P",
+        "mask": "0x453A"
+      }
+    },
+    "first_permanent_equality": 281,
+    "first_permanent_unique": 281,
+    "last_obstruction": {
+      "B": 280,
+      "actual": 7701,
+      "affine": 7697,
+      "witnesses": [
+        {
+          "E": 16148,
+          "N5_through_N10": [
+            279,
+            1395,
+            2829,
+            4766,
+            6382,
+            7701
+          ],
+          "anchor": [
+            -11,
+            6
+          ],
+          "delay": 0,
+          "kind": "P",
+          "mask": "0xBD9F"
+        }
+      ]
+    },
+    "long_max_initial": -67472,
+    "optimal_global_additive_constant": 258,
+    "runner_up_short": -5566,
+    "slope": 47
+  }
+}

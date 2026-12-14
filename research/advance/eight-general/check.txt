@@ -1,0 +1,30 @@
+period, 116-step lag, delayed family and record grades checked
+cut test 19 nodes 12657 max depth 18
+cut test 24 nodes 16994 max depth 23
+all four horizon witnesses checked
+deviation phase / nodes / max length / min f
+14 630868 416 -4
+27 4 3 4
+32 4865679 224 -10
+60 11391463 244 -14
+61 616846 204 -8
+62 13471216 244 -14
+75 2696902 224 -16
+unique survivor: 14 11 W^4
+f lower bounds by cost 0 0 0 0 -2 -4 -6 -8 -10 -12 -14 -16
+max visited depth by cost 0 39 86 100 107 121 140 156 194 205 230 416
+max dead length by cost 0 39 86 100 107 121 140 156 194 205 230 244
+catalogue rows 21626
+cost / count excluding delayed family / max entry / max N9
+5 1 71 3
+6 4 76 3
+7 6 77 4
+8 9 78 4
+9 17 91 4
+10 46 119 5
+11 106 127 6
+12 231 167 7
+13 593 207 11
+14 1636 228 12
+15 4669 282 13
+16 14301 294 14

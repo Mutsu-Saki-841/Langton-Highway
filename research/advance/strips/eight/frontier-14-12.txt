@@ -1,0 +1,16 @@
+lo=-14 patterns=340 nodes=464881939 repeats=0 fresh=2 length=339 unknown=0 found=0 elapsed=6.6641
+lo=-13 patterns=289 nodes=673474156 repeats=0 fresh=4 length=339 unknown=0 found=0 elapsed=11.565
+lo=-12 patterns=340 nodes=2405986636 repeats=0 fresh=4 length=341 unknown=0 found=0 elapsed=50.2552
+lo=-11 patterns=289 nodes=2828650794 repeats=0 fresh=4 length=341 unknown=0 found=0 elapsed=58.9746
+lo=-10 patterns=340 nodes=4710428250 repeats=0 fresh=5 length=341 unknown=0 found=0 elapsed=101.586
+lo=-9 patterns=289 nodes=5158907642 repeats=0 fresh=5 length=341 unknown=0 found=0 elapsed=111.465
+lo=-8 patterns=340 nodes=8006706974 repeats=14748 fresh=16 length=516 unknown=0 found=0 elapsed=176.961
+lo=-7 patterns=289 nodes=8571800119 repeats=16095 fresh=16 length=516 unknown=0 found=0 elapsed=190.049
+lo=-6 patterns=340 nodes=12216529864 repeats=17891 fresh=16 length=516 unknown=0 found=0 elapsed=271.173
+lo=-5 patterns=289 nodes=12763486529 repeats=17933 fresh=16 length=516 unknown=0 found=0 elapsed=283.54
+lo=-4 patterns=340 nodes=16260221362 repeats=18017 fresh=16 length=516 unknown=0 found=0 elapsed=365.724
+lo=-3 patterns=289 nodes=16834893879 repeats=18017 fresh=16 length=516 unknown=0 found=0 elapsed=378.524
+lo=-2 patterns=340 nodes=20562842856 repeats=22377 fresh=18 length=648 unknown=0 found=0 elapsed=460.736
+lo=-1 patterns=289 nodes=20570310954 repeats=22377 fresh=18 length=648 unknown=0 found=0 elapsed=460.873
+lo=0 patterns=340 nodes=20572389532 repeats=22377 fresh=18 length=648 unknown=0 found=0 elapsed=460.909
+TOTAL width=14 lag=12 steps=1024 fields=4743 nodes=20572389532 repeat=22377 unresolved=0 bad=0

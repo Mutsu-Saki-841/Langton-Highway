@@ -1,0 +1,210 @@
+\subsection{将远处路径的两端接回固定方框}\label{ce:arms}
+
+取带符号坐标置换 $P$，用局部坐标写 $z=P(X,Y)$。
+在一个充分小的方向邻域内，可使 $X>0$ 与 $|z|_2$ 同阶，
+且 $Y\ge-\eta X$，其中 $\eta>0$ 充分小。
+离坐标轴有正距离时可使两个坐标都为正。
+在坐标轴方向上须保留对第二坐标的两种符号选择。
+以下 $\nu$ 在局部坐标中使用相应顺序的 $u,v$。
+
+在原点放置一段路径，称为中心段。它可以是表 \ref{ce:ninetab} 中的任意一条，
+也可以对固定 $k\ge1$ 依次读
+\[
+ (0,0),\ (0,-1),\ (1,-1),\ (1,-2),\ \ldots,\ (k-1,-k),\ (k,-k).
+\]
+入射向东，最后向南出射。后一类的全部乘积为负。
+两类中心段的首末读点都可写成 $(0,0)$ 与 $(k,-l)$，
+前一类取 $k=2,l=0$，后一类 $l=k$。
+每端接 $2K$ 个读点。下表按从中心段往外的方向列点，$0\le i<K$。
+实际读色时左臂逆序，右臂正序。
+\[
+ \begin{array}{c|cc}
+ &\text{每对第一点}&\text{每对第二点}\\\hline
+ \text{左臂}&(-i-1,-i)&(-i-1,-i-1)\\
+ \text{右臂}&(k-i,-l-i-1)&(k-i-1,-l-i-1)
+ \end{array}
+\]
+左端向东入射，右端向南出射。两臂分别位于
+$x-y\in\{-1,0\}$ 与 $x-y\in\{k+l,k+l+1\}$，
+与中心段均无公共读点，乘积均为正。记本段局部带符号计数为 $v_K(d)$，
+将中心段首读点移至 $z$，令
+\begin{equation}\label{ce:test}
+ Y_K(z)=\sum_d\omega v_K(d)F(z+Pd).
+\end{equation}
+
+\begin{lem}[端点接续]\label{ce:completion}
+固定中心段和 $K$。只要 $z$ 在上述方向邻域内且距原点够远，
+便可用全新的读点接续两端，使首末位置落在仅依赖于中心段的固定方框内。
+所有新增读点 $z+Pd$ 都满足
+\begin{equation}\label{ce:drop}
+ \|d\|_\infty\ge K-C,\qquad
+ \nu(z)-\nu(z+Pd)\ge c_1\|d\|_\infty-C ,
+\end{equation}
+其中 $c_1>0,C$ 与 $K,z$ 无关。对 $|z|_2$ 的起始要求可依赖 $K$。
+\end{lem}
+
+\begin{proof}
+先把两臂延长到各有 $h=\max(K,\min(X,Y))$ 对读点，可设 $X\ge K+6$。
+令 $U=X-h,V=Y-h$，两端已到达局部坐标 $(U,V)$ 和 $(U+k,V-l)$。
+左端再向西，右端再向南，保持 \eqref{ce:test} 内的乘积不变。
+下面均从中心段向外叙述。
+
+若 $V>0$，则 $U=0$。左侧先向西到列 $-1$，用列 $-1,-2$ 间的横步分隔南步，
+下降至零层。右侧在列 $k,k+1$ 间向下，若原高度已非正，就只用规定的第一南步。
+左右两侧分离，左侧使用新列，右侧在原右臂下方。
+若 $U<6,V\le0$，由 $X\ge K+6$ 可知 $V=0$，只用规定的两步即可。
+
+剩下 $U\ge6,V\le0$。左侧向西到列 $4$，
+在西步之间用竖步交替经过高度 $V,V+1$。
+右侧先向南，再向西到列 $-4$，交替使用高度 $V-l-1,V-l-2$。
+两条走廊分离。到达各自目标列后，若仍为负高度，就用相邻列间的横步分隔北步，
+上升至高度零。左侧用列 $4,3$，右侧用列 $-4,-5$。
+前一走廊高于后一走廊，所以左侧上升部分不相交。
+右侧上升部分在其余全部读点左侧。左侧的第一新点严格在旧左臂以西，
+下方走廊在开始上升前一直在两条原臂下方。
+最外的左端点提供首读的入射边，右端点为末读后的落点。
+全部新增读点互异，且与原段的读点分离，给出 \eqref{ce:drop} 的第一个下界。
+
+证明第二个下界时，先设 $Y\ge K$。
+两个非负坐标同时递减时，$\nu$ 的下降速率至少为 $1/\max(u,v)$，
+因为 Euler 齐次公式给出
+\[
+ \nu\le\max(X,Y)(\nu_x+\nu_y),\qquad
+ \nu\ge\max(X,Y)/\max(u,v).
+\]
+沿对角线下降后，已有一个坐标在零附近，另一坐标继续减少到有界值。
+中心段宽度和横纵交替带来的偏移均为常数。
+对每个读点单独和相应的直线位置比较，三角不等式只带来固定加法误差。
+
+若 $Y<K$，取 $X\ge K/\eta$，此时对角部分恰有 $K$ 对读点，
+随后基本沿高度 $Y-K$ 向西，再在纵轴附近向北。
+因 $|Y-K|\le2\eta X$，在横坐标下降到 $X/2$ 以前，
+该水平线上的斜率绝对值至多为 $4\eta$。
+取 $\eta$ 充分小，使这一方向范围中的 $\nu_x$ 有正下界，
+且 $|\nu_y|$ 小于该下界的一半。于是从 $(X,Y)$ 到 $(X-K,Y-K)$ 的范数下降
+至少为 $cK$，随后每单位西移也有一致的正下降量。
+横坐标过半以后，依次是横坐标绝对值和纵坐标绝对值减少，
+除固定偏移外范数不再增加。此时已有至少正的常数倍 $X$ 减去常数的下降量，
+而位移为 $O(X)$。逐点与上述折线比较，不累加每一步的偏移误差，
+即得 \eqref{ce:drop}。
+\end{proof}
+
+中心段本身若有再访，原有各点的交替规则仍由路径表保证。
+
+\subsection{两个相反符号的测试}\label{ce:twosigns}
+
+令 $\phi$ 为支撑在该方向邻域中的非负连续函数。由 \eqref{ce:path} 和
+引理 \ref{ce:completion}，对充分大的 $K$ 有
+\begin{equation}\label{ce:positive}
+ \limsup_{j\to\infty}\frac1{Z_j}\sum_z w_j(z)\phi_z(Y_K(z))_+
+ \le C_\phi e^{-c_2K},\qquad c_2>0 .
+\end{equation}
+事实上，完整路径上的估计给出
+$Y_K(z)\le C+\sum_{\text{新增读点}}|F(z+Pd)|$。
+其中常数项可忽略，因为
+\[
+ \sum_z w_j(z)\le
+ \sum_z\exp\big(-(\ell-1/j)\nu(z)-T_j/(2j)\big)
+ =O(e^{-T_j/(2j)})=o(Z_j).
+\]
+固定 $K$ 时，不能使用引理的有界区域也可略去。
+当 $K$ 充分大时，每个新点的范数均更小，若原点 $z$ 在截断范围内，则新点也在。
+由 \eqref{ce:drop}，
+\[
+ \frac{w_j(z)}{w_j(z+Pd)}
+ \le \exp\big(-(\ell-1/j)(\nu(z)-\nu(z+Pd))\big)
+ \le C'e^{-c_3\|d\|_\infty}.
+\]
+对固定 $d$，把 $w_j(z+Pd)|F(z+Pd)|$ 对 $z$ 求和至多给出 $Z_j$。
+满足 $\|d\|_\infty=m\ge1$ 的整位移有 $8m$ 个。
+从 $m\ge K-C$ 起求和，取任意 $0<c_2<c_3$ 即得 \eqref{ce:positive}。
+
+定义角方向上的带符号平均
+\[
+ \mathcal A_j(\phi)=Z_j^{-1}\sum_z w_j(z)\phi_z F(z),
+ \qquad |\mathcal A_j(\phi)|\le\|\phi\|_\infty .
+\]
+在邻域内各方向上写
+$a=\exp(\xi\cdot Pe_1),\ b=\exp(\xi\cdot Pe_2)$。
+选择坐标使中心方向满足 $X>0,Y\ge0$，于是 $a>1,b\ge1$。在该方向有
+\begin{equation}\label{ce:sub}
+ (a-1)(b-1)(a+b+3)<4 .
+\end{equation}
+因为按原坐标顺序由 \eqref{ce:norm} 得绝对对数比的带权和至多为
+$2^{1/p}\ell<\Lambda(u,v)$。若 $a,b>1$ 而左端至少为四，
+同时按比例减小 $\log a,\log b$ 直至等号成立，
+便与 $\Lambda$ 的定义冲突。若 $b=1$ 则显然有 \eqref{ce:sub}。
+
+把 \eqref{ce:test} 中每一项 $F(z+Pd)$ 换成 $a^{d_x}b^{d_y}$，
+得连续方向函数 $A_K$。对固定 $K$，由 \eqref{ce:translate} 有
+\begin{equation}\label{ce:response}
+ Z_j^{-1}\sum_z w_j(z)\phi_z Y_K(z)
+   =\mathcal A_j(\phi A_K)+o(1).
+\end{equation}
+中心方向有 $ab>1$，故缩小邻域后两臂的几何级数在闭邻域内一致收敛，
+$A_K$ 一致趋于某个 $A$。合并 \eqref{ce:positive} 和 \eqref{ce:response}，
+\emph{先令 $j\to\infty$，再令 $K\to\infty$}，即得
+$\limsup_j\mathcal A_j(\phi A)\le0$。
+
+用向下、向右交替的中心段，记 $t=a/b$。两臂求和后减去中心段的 $2k+1$ 项，
+除去共同符号 $\omega$，极限为
+\[
+ B_k(a,b)=\frac{b+1+(a+1)t^k}{ab-1}
+           -\sum_{i=0}^k t^i-\frac1b\sum_{i=0}^{k-1}t^i .
+\]
+特别地，
+\[
+ B_1=\frac{4-(a-1)(b-1)(a+b+3)}{b(ab-1)}>0 .
+\]
+若 $a,b>1$，总可找一个固定 $k$ 使 $B_k<0$。
+当 $t=1$，被减去的和线性增长。当 $t>1$，
+\[
+ \lim_{k\to\infty} B_k/t^k
+ =(a+1)\left(\frac1{ab-1}-\frac1{a-b}\right)<0 .
+\]
+当 $t<1$，用 $B_k(a,b)=t^kB_k(b,a)$ 交换两轴即可。
+若中心方向在坐标轴上，$b=1$，则对 $k=1$ 的测试反射第二坐标，
+中心方向的局部比值不变而 $\omega$ 变号。引理 \ref{ce:completion}
+对两种取向都能使用。
+
+因此在每个方向上都有两个测试，其极限分别为 $A_+>0$ 和 $A_-<0$。
+缩小邻域使两者在闭邻域上仍严格同号于各自中心值。
+将 $\phi/A_+$ 和 $\phi/(-A_-)$ 代入前述上极限估计，
+一正一反得到
+\begin{equation}\label{ce:vanish}
+ \mathcal A_j(\phi)\longrightarrow0 .
+\end{equation}
+分解为正部和负部后，该式也适用于支撑在邻域内的一般连续函数。
+
+\subsection{从带符号平均回到绝对值}
+
+对表 \ref{ce:ninetab} 中的九条路径接上相同的两臂。
+对任意固定 $K$，由 \eqref{ce:response} 与 \eqref{ce:vanish}，
+九条路径的带符号平均均趋零。
+合并 \eqref{ce:positive} 和 $|t|=2t_+-t$，对充分大的 $K$ 得
+\[
+ \limsup_j Z_j^{-1}\sum_z w_j(z)\phi_z|Y_K(z)|\le 2C_\phi e^{-c_2 K}.
+\]
+以 \eqref{ce:nineid} 的整数系数相加，共同的两臂恰好抵消，
+只剩 $4\omega F(z+Pe_1)$。
+由三角不等式并让 $K\to\infty$，
+\[
+ \lim_j Z_j^{-1}\sum_z w_j(z)\phi_z|F(z+Pe_1)|=0 .
+\]
+再用 \eqref{ce:translate}，其指数因子有正常数下界，
+故将 $|F(z+Pe_1)|$ 换成 $|F(z)|$ 后仍趋零。
+取上述方向邻域的有限子覆盖及从属于它的非负连续单位分解，
+相加使 $\phi=1$，这就与 $Z_j$ 的定义矛盾，证明了 \eqref{ce:mass}。
+
+对固定原点位姿，分别选 $D_R$ 中场系数为正和为负的格点构成两份初始黑格集，
+两场值之差为 $\sum_{D_R}|F|$，修正之差至多是 $2C_0$。
+点数只按多项式增长，故值域宽度的下指数率也至少为 $\Lambda(u,v)$。
+在曲线两端目标函数都趋于无穷，最小值必取到。
+对最小化参数取第 \ref{ce:27} 节构造中 $\rho=1$，两个几何权求和便达此率。
+当 $u=v=1$ 时，曲线上
+\[
+ ab=\frac{(a+b+1)^2}{a+b+3}
+\]
+随 $a+b$ 增大。固定和时 $(a-1)(b-1)$ 在 $a=b$ 处最大，
+故最小和在 $a=b=\alpha$ 处取得。这就证明了定理 \ref{ce:fixed}。
+

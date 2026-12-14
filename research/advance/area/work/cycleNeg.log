@@ -1,0 +1,14 @@
+new depth 1 states 245 edges 2 trials 3320 steps=5473209
+trials=20000 steps=145705246 success=796 ms=1227 states 558 edges 7 tries 7934 steps 13520169
+trials=40000 steps=292663190 success=1510 ms=2466 states 984 edges 10 tries 13940 steps 23770722
+trials=60000 steps=438580717 success=2279 ms=4190 states 1416 edges 12 tries 20302 steps 35009146
+trials=80000 steps=584918403 success=3015 ms=5973 states 1805 edges 14 tries 26056 steps 44734212
+trials=100000 steps=732120926 success=3813 ms=7620 states 2239 edges 17 tries 32144 steps 54993465
+trials=120000 steps=878489496 success=4630 ms=9379 states 2674 edges 18 tries 38794 steps 66596121
+trials=140000 steps=1024813742 success=5406 ms=11078 states 3068 edges 21 tries 44794 steps 77192761
+trials=160000 steps=1171989662 success=6197 ms=13151 states 3486 edges 29 tries 51146 steps 88256858
+trials=180000 steps=1317013486 success=6926 ms=14853 states 3826 edges 34 tries 56212 steps 97035008
+trials=200000 steps=1463059969 success=7696 ms=16641 states 4201 edges 46 tries 61902 steps 107437460
+trials=220000 steps=1608840253 success=8460 ms=18293 states 4577 edges 55 tries 67826 steps 118310867
+trials=240000 steps=1754149013 success=9242 ms=19846 states 4966 edges 62 tries 73764 steps 128811327
+trials=250000 steps=1826743635 success=9603 ms=20645 states 5149 edges 67 tries 76592

@@ -1,0 +1,2 @@
+PASS. Equal-onset pairs: 16 pointwise comparisons: 6581443
+PASS. Finite-fibre lower pairs: 4908 pointwise comparisons: 29723170

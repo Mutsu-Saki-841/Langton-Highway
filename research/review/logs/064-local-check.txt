@@ -1,0 +1,10 @@
+0 mass 0 entry 9977 N5 199 cuts 0 passes []
+1 mass 1 entry 9978 N5 199 cuts 0 passes []
+2 mass 1 entry 29042 N5 485 cuts 1 passes [1]
+3 mass 4 entry 43901 N5 256 cuts 7 passes [0, 1, 1, 1, 0, 0, 0]
+4 mass 4 entry 28301 N5 256 cuts 6 passes [0, 1, 1, 0, 0, 0]
+5 mass 5 entry 9977 N5 199 cuts 8 passes [0, 0, 0, 0, 0, 0, 0, 0]
+6 mass 11 entry 174156 N5 3823 cuts 0 passes []
+7 mass 11 entry 423756 N5 3823 cuts 1 passes [6]
+exponent 10^100 test, independent pass count 6
+PASS

@@ -1,0 +1,14 @@
+Witness mass, K, N175..178 340 144 4016 4038 4060 4082
+Center, score, margin, tie-right, states 1 7 4 False 1809
+Left stop depths (older neighbor required, depth) {(False, 0): 1266, (False, 1): 867}
+Right attachments by index {0: 24}
+Older-neighbor tests by depth {}
+Forward states, by remaining demand 379 {6: 199, 7: 180}
+Backward states, by remaining demand 0 {}
+Center, score, margin, tie-right, states 0 12 4 False 5468
+Left stop depths (older neighbor required, depth) {(False, 0): 3788, (False, 1): 2207, (False, 2): 148, (True, 0): 114, (True, 1): 57, (True, 2): 24}
+Right attachments by index {0: 216, 1: 140, 2: 64}
+Older-neighbor tests by depth {0: 30, 1: 12}
+Forward states, by remaining demand 42517 {1: 1353, 2: 4169, 3: 7037, 4: 8223, 5: 9494, 6: 7675, 7: 4566}
+Backward states, by remaining demand 4658 {1: 4658}
+PASS

@@ -1,0 +1,75 @@
+\section{Reproduction and boundaries of the results}
+
+\input{nine-audit}
+
+\lead{Further checks}
+In the same directory use the following commands.
+\begin{itemize}
+\item \code{python -B dynamics.py} verifies the marker joins,
+root bracket, periodic count through 300, collision sites and
+five-turn examples. The stationary measure and two-sided
+classification use the arguments of Section~\ref{sec:shifts}.
+\item \code{python -B growth.py} checks histogram identities,
+the coordinates of the straight steps, bend data, the one-step
+subset kernel on six sites and illustrative pre-entry programs.
+The general matrix estimate is proved in Section~\ref{sec:walks}.
+The auxiliary unit-cost token is checked by \code{weighted.py}.
+\item Run \code{grammar.py} for the fold, \code{stream.py} for the
+stages and \code{coupled.py} for the combined construction,
+congruences and histograms. Here is one positive example with
+$b=d=3$. Changing the first message to \code{[1]} breaks
+physicality and preserves the formal observations.
+\end{itemize}
+{\small\begin{verbatim}
+from coupled import instance, verify
+from grammar import physical
+u, v, phase = instance(471043, 3, 3, [0], [1])
+print(len(u+v), physical(u+v+phase*16))
+verify(942083, 4, 2, 128, 389)
+\end{verbatim}}
+All four pairs at length 471043 have finite lengths $1724,1678,1685$
+and common 149- and 311-word counts. The last line checks all
+sixteen pairs at length 942083, with finite lengths $1685,1685$
+and common 149- and 389-word counts.
+
+\lead{Scope}
+The invariant probabilities allow unrestricted backgrounds.
+The pre-entry results assume finite entry. They require no
+convergence theorem for general finite seeds. The selected
+classes of Theorem~\ref{thm:recognition} need not have maximum
+size. A limiting coefficient of $F_n$ and the precise polynomial
+factor in $|\Lang_n(X_b)|$ remain open here.
+
+\lead{Preparation}
+OpenAI Codex was used extensively in the research, proof design,
+software, verification and writing. The separate programs
+are checks within the project. The manuscript has not been
+externally refereed or fully formalized.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\input{nine-refs}
+\bibitem{memory} H. Ke.
+\href{https://www.kehao.me/papers/langtons-ant-memory-feedback/}{Finite-Memory
+Prediction and Remote Feedback in Langton's Ant}. Preprint (2026).
+\bibitem{language}
+\emph{How much of a Langton ant's past must a reader remember?}
+Companion research manuscript, 14 December 2026.
+\bibitem{profiles}
+\emph{A half-integer power law for defect profiles of Langton's ant}.
+Companion research manuscript, 14 December 2026.
+\bibitem{parry}
+W. Parry. Intrinsic Markov chains. \emph{Trans. Amer. Math. Soc.}
+112 (1964), 55--66.
+\href{https://doi.org/10.1090/S0002-9947-1964-0161372-1}{DOI 10.1090/S0002-9947-1964-0161372-1}.
+\input{nine-pathrefs}
+\bibitem{gs}
+S. Ginsburg and E. H. Spanier. Bounded ALGOL-like languages.
+\emph{Trans. Amer. Math. Soc.} 113 (1964), 333--368.
+\href{https://doi.org/10.1090/S0002-9947-1964-0181500-1}{DOI 10.1090/S0002-9947-1964-0181500-1}.
+\bibitem{bjks}
+Z. Bar-Yossef, T. S. Jayram, R. Kumar and D. Sivakumar.
+An information statistics approach to data stream and communication
+complexity. \emph{J. Comput. System Sci.} 68 (2004), 702--732.
+\href{https://doi.org/10.1016/j.jcss.2003.11.006}{DOI 10.1016/j.jcss.2003.11.006}.
+\end{thebibliography}

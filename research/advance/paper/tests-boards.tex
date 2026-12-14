@@ -1,0 +1,54 @@
+\newpage
+\section{A separate question about boards prepared in advance}
+\label{et:boards}
+
+So far the list specifies the \emph{questions} to ask about an
+unknown total. Now fix $n\in\mathcal U_2$, prepare several boards
+with at most two black sites each, and wait for $r\ge5$ to be
+announced. One of the prepared boards must then give $N_r=n$.
+The following reduction does not enter either list theorem.
+
+\begin{lem}\label{et:plateau}
+On a board with at most two initial black sites, if
+$N_r=N_{r+1}=n>49$, then $E=n$.
+\end{lem}
+\begin{proof}
+There is a good width-20 start at or before 49. This small finite
+check uses no entry data. From the empty reading, at a fresh site try
+white and, if fewer than two first visits have read black, also black.
+At a revisit use the colour left on the last departure. Stop a branch
+when its last 20 letters occur in $W^\infty$ and reject the check
+if any branch reaches 69 letters without success. The script
+\code{boards/prefix.py} expands 2,292 prefixes and ends at 124 words,
+with latest first success at start 49. A black site outside the visited
+set cannot affect these decisions.
+
+Every bad width-$r$ start is bad at width $r+1$. Equality of the
+finite counts makes the two sets equal. Hence every good width-$r$
+start extends by one good letter, making the next start good at
+width $r$ too. The bad starts must be exactly $[0,n-1]$. This rules
+out $r\le20$ by the prefix check. For $r>20$ consecutive good
+windows overlap in at least 20 letters, fixing a consistent phase from
+$n$ onward. Thus $E\le n$, and $N_r\le E$ gives equality.
+\end{proof}
+
+Define
+\[
+ s_2(n)=\min\{r\ge5:\ \exists S,\ |S|\le2,\ E(S)=N_r(S)=n\}.
+\]
+For every one of the 3,354 totals this set contains 105 by the
+static entries checked in \code{prescribe/pairs/last_check.py}.
+Since all these $n$ exceed 49, a board serving two distinct widths
+has $E=n$ by monotonicity and Lemma~\ref{et:plateau}. Each width from
+5 to $s_2(n)-1$ therefore needs a separate board. They exist by the
+definition of $\mathcal U_2$. A board attaining the minimum serves
+every width from $s_2(n)$ on. The minimum number of boards is
+consequently $s_2(n)-4$. This is a reduction to a saturation width.
+We have not tabulated the individual minima $s_2(n)$.
+
+If the mass of each board is unrestricted, the companion
+result~\cite{et:prescribe} gives exactly two boards for every $n\ge2$.
+Their least total mass is
+$\mu_5(n)+14+\lfloor(n-1)/2\rfloor$, where $\mu_5(n)$ is the
+least mass realizing $N_5=n$ with finite entry. That problem allows
+a single large board to handle the entire range from width six on.

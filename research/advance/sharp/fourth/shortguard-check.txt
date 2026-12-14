@@ -1,0 +1,27 @@
+Outgoing margin, both open, one open 8 5359 29032
+Compatible endpoint classes [(0, 'B', 6), (0, 'C', 6), (0, 'GT', 5), (0, 'GT', 6), (0, 'T', 6), (1, 'GT', 6)] infinite legs [(0, 6)]
+Incoming margin, both open, one open 4 1649 14580
+Compatible endpoint classes [('C', 'T', 5), ('C', 'T', 6), ('GT0', 'T', 6)] infinite legs [('C', 6), ('GT0', 6)]
+Backward states, by remaining demand 4732 {1: 4732}
+Forward states, by remaining demand 96550 {1: 1528, 2: 5342, 3: 11625, 4: 17526, 5: 24209, 6: 22526, 7: 13794}
+Low center, states, right stops, older stops, backward, forward 0 5468 1136 280 4732 96550
+Backward states, by remaining demand 4732 {1: 4732}
+Forward states, by remaining demand 96550 {1: 1528, 2: 5342, 3: 11625, 4: 17526, 5: 24209, 6: 22526, 7: 13794}
+Low center, states, right stops, older stops, backward, forward 1 5236 1136 280 4732 96550
+Backward states, by remaining demand 4732 {1: 4732}
+Forward states, by remaining demand 96632 {1: 1556, 2: 5353, 3: 11636, 4: 17537, 5: 24220, 6: 22536, 7: 13794}
+Low center, states, right stops, older stops, backward, forward 2 4737 1136 280 4732 96632
+Backward states, by remaining demand 4732 {1: 4732}
+Forward states, by remaining demand 95014 {1: 1373, 2: 5088, 3: 11310, 4: 17211, 5: 23894, 6: 22304, 7: 13834}
+Low center, states, right stops, older stops, backward, forward 3 3972 1136 280 4732 95014
+Backward states, by remaining demand 4732 {1: 4732}
+Forward states, by remaining demand 73580 {1: 976, 2: 3475, 3: 7845, 4: 12377, 5: 18784, 6: 18018, 7: 12105}
+Low center, states, right stops, older stops, backward, forward 4 2941 1083 280 4732 73580
+Backward states, by remaining demand 4223 {1: 4223}
+Forward states, by remaining demand 33773 {1: 579, 2: 1854, 3: 3911, 4: 5141, 5: 8097, 6: 7701, 7: 6490}
+Low center, states, right stops, older stops, backward, forward 5 1644 809 255 4223 33773
+Backward states, by remaining demand 324 {1: 324}
+Forward states, by remaining demand 3118 {1: 157, 2: 274, 3: 478, 4: 433, 5: 712, 6: 555, 7: 509}
+Low center, states, right stops, older stops, backward, forward 6 184 162 30 324 3118
+Totals 24182 6598 1685 28207 495217
+PASS

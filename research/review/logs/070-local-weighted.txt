@@ -1,0 +1,14 @@
+Independent unit costs in all 27 B,C,X triples
+Internal exclusions certified 4040
+Stage 1 new exclusions certified 9559
+Stage 2 new exclusions certified 3156
+Stage 3 new exclusions certified 563
+Stage 4 new exclusions certified 29
+All closed intersections excluded 796
+One-sided pass 1 survivors / crossings 29419 31
+One-sided pass 2 survivors / crossings 25550 3
+One-sided pass 3 survivors / crossings 24813 0
+One-sided pass 4 survivors / crossings 24784 0
+One-sided pass 5 survivors / crossings 24781 0
+Six weighted tables SHA-256 137ff2859f700bb612d35bea893a6acc48cad2c9fb8ae10c103a2fb9374753d3
+PASS

@@ -1,0 +1,20 @@
+0 28 47433 0.86 0.88 failed [24, 29, 34, 35, 46, 53, 66, 73, 76, 82, 88, 91, 102, 105] +filters 6 ratio (161, 19, 'F', True)
+1 34 47576 0.36 0.38 failed [24, 29, 34, 35, 46, 53, 66, 73, 76, 82, 88, 91, 102, 105] +filters 7 ratio (55, 7, 'F', True)
+2 41 47855 0.38 0.38 failed [24, 29, 34, 35, 46, 53, 66, 73, 76, 82, 88, 91, 102, 105] +filters 14 ratio (112, 15, 'F', True)
+3 54 48757 0.34 0.36 failed [34, 53, 73, 76] +filters 6 ratio (97, 13, 'F', False)
+4 59 48983 0.52 0.53 failed [73] +filters 2 ratio (97, 13, 'F', False)
+5 61 49096 0.53 0.53 failed [] +filters 0 ratio (97, 13, 'F', False)
+24 11 7 F False
+29 53 21 F False
+34 77 25 F False
+35 81 25 F False
+46 118 25 F False
+53 5 1 F False
+66 49 8 F False
+73 49 8 F False
+76 94 15 F False
+82 20 3 F False
+88 106 15 F False
+91 109 15 F False
+102 37 5 F False
+105 97 13 F False

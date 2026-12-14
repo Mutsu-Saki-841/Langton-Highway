@@ -1,0 +1,89 @@
+\section{The complete terminal graph}\label{sec:terminal}
+Attraction reduces the question to paths reaching $\mathcal W$. Here it is possible to decide the full infinite compatibility of a path using finite data. We give the details because a transition consistent on 150 consecutive letters could in principle force a contradiction much later.
+
+\subsection{Reachability and the two suffix tests}
+Build the graph backwards starting with all 104 standard 149-letter vertices. For an existing word $v$ try both $av$, $a\in\{0,1\}$. Retain the edge to $v$ from the first 149 letters of $av$ when the new leading nine-block is standard and $av$ is physically possible. Close the list under this operation. In order to count the initial part of a reading we now emit the \emph{first} letter of each vertex in forward time.
+
+There are 925 vertices and 932 edges in this list. Its only cyclic components are $\mathcal W$ and $\mathcal T$, each internally just one cycle. The former has no exit. Every 12-block in every vertex is standard. Every edge entering $\mathcal W$ from outside it begins with a bad 13-block at the source. All four statements are checked by closure, comparison with cyclic factors and topological sorting after contraction.
+
+A finite-support 9-legal future reaches this graph by Section~\ref{sec:attract}, so its entire future is 12-legal. A 13-legal future cannot first enter $\mathcal W$ from outside, and is therefore standard already. Conversely, a standard future is legal at every length. This reasoning applies at every checkpoint. A suffix beginning at $s$ is legal at length $k$ precisely when $L_k<s$. Consequently the two equalities in Theorem~\ref{t:suffix} follow, including the empty and infinite cases.
+
+The stream $0W_{103}^\infty$ is realized by 13 initial black cells. In the normalized frame their coordinates are
+\[
+\begin{array}{lllllll}
+ (1,-3)&(1,-2)&(1,-1)&(2,-2)&(3,-2)&(3,0)&(4,-3)\\
+ (4,0)&(5,-3)&(5,-1)&(6,-2)&(6,-1)&(7,-1).
+\end{array}
+\]
+The ant moves east at its first step. The following period repeats by the comparison of translated boards described below, and all future reads have $x\ge1$. The first eight bits $\texttt{00101100}$ are standard, but $\texttt{001011000}$ is absent. Thus $L_8=-1$ and $L_9=0$. The first example in Figure~\ref{f:entry} is 12-legal with $E>0$. This proves both sharpness assertions once we verify that example.
+
+\subsection{Why no remote first return has been missed}
+\begin{lem}\label{l:return}
+Every infinite path in the terminal graph is physical on some coloring. At each vertex the next visit to the current cell is either within 120 steps or absent forever. Which case occurs is determined by the vertex.
+\end{lem}
+\begin{proof}
+For 504 vertices, direct replay finds a next visit within the 149 letters, at latest at time 120. Its bit is opposite. At each of the other 421 vertices traverse all forward simple paths, normalized to start at the origin facing north. At the first vertex of a cyclic component put its full-cycle displacement into a list. Write $z$ for the position at a vertex on this path and $d_1,\ldots,d_j$ for the displacements collected up to and including that vertex. For every positive-time vertex check
+\begin{equation}\label{eq:noreturn}
+ -z\notin\NN d_1+\cdots+\NN d_j,\qquad\NN=\{0,1,2,\ldots\}.
+\end{equation}
+The checks for $j=0,1,2$ number $30390,54604,7696$, respectively. For no vectors test $z\ne0$. For one, test divisibility and signs. The two vectors, when both present, are an axial displacement of length two and a diagonal displacement $(\pm2,\pm2)$. Their determinant has absolute value four, so ordinary integer elimination suffices.
+
+Deleting complete turns from any walk prefix gives a simple path, because after contraction there is no cycle and each component has just one internal cycle. Complete turns preserve heading, so restoring them gives exactly the displacements tested in \eqref{eq:noreturn}. At the initial vertex a positive number of turns of its own cycle cannot give zero displacement. Thus a vertex without a recorded first return has none anywhere on the path. Apply this at each time. Assigning the first color to each visited cell now realizes the whole reading.
+\end{proof}
+
+\subsection{A polynomial count by necessary black cells}
+Every eventually standard reading has a unique least seed under inclusion, consisting of the black first reads. To find this seed on a standard phase, take all black first reads in six periods as a candidate. Let $A$ be the candidate board, $A'$ the board after one period, $d$ its displacement and $P$ the footprint of that period, including the cells read. Check
+\begin{equation}\label{eq:tile}
+ \bigl(A'\mathbin{\triangle}(A+d)\bigr)
+ \cap\bigcup_{i\ge1}(P+id)=\varnothing.
+\end{equation}
+This is a finite set of integer ray tests. A discrepancy off that set cannot affect the translated future. More explicitly, agreement with the translated initial state on all future reads propagates one update at a time, proving the repeat by induction. All 104 phases pass. The candidate cells really are necessary, since they are read black at first visit in the prescribed six periods.
+
+When a letter is prepended to a suffix, the change in the number of necessary black cells depends only on the new vertex $u$. It is
+\[
+ c(u)=
+ \begin{cases}
+ 1 & u_0=1,\\
+ -1 & u_0=0\text{ with a return to this cell},\\
+ 0 & u_0=0\text{ with no return}.
+ \end{cases}
+\]
+For a return, the suffix previously required the opposite bit on that cell. Lemma~\ref{l:return} makes the rule exact even before a long axial part. There are $437,243,245$ vertices in the three cases. The sum of the costs on $\mathcal T$ is 2 and on $\mathcal W$ is zero.
+
+Let $P_{e,u}(z)$ count distinct infinite readings beginning at $u$ with exact onset $e$, weighted by $z$ to the power of the least mass. At $e=0$ give each standard vertex its one monomial and put zero elsewhere. For $e>0$ put zero on standard vertices and use
+\begin{equation}\label{eq:transfer}
+ P_{e,u}(z)=z^{c(u)}\sum_{u\to v} P_{e-1,v}(z)\quad(u\notin\mathcal W).
+\end{equation}
+The first standard vertex is precisely the onset. Each reading determines all its overlapping 149-blocks, so the count has no duplication. The verified equality of all 925 entries
+\begin{equation}\label{eq:repeat}
+ \mathbf P_{162}(z)=z^2\mathbf P_{138}(z)
+\end{equation}
+persists after any common forward shift by \eqref{eq:transfer}. A scalar coincidence alone would not suffice for that conclusion.
+
+\begin{prop}\label{p:mu}
+Let $\mu(e)$ be the minimum possible mass at exact onset $e$ under 9-legality. Its values for $0\le e<18$ and for $18\le e<42$ are, respectively,
+\[
+\begin{array}{@{}l@{}}
+\texttt{11 14 14 14 14 13 14 15 14 13 12 11 12 13 12 13 13 13}\\
+\texttt{12 12 11 12 13 12 13 13 14 14 14 13 14 15 14 13 12 11 12 13 12 13 13 14}.
+\end{array}
+\]
+For every $e\ge18$, $\mu(e+24)=\mu(e)+2$. The start 18 is sharp.
+\end{prop}
+\begin{proof}
+Take the smallest exponent of $P_e=\sum_uP_{e,u}$ in the computed rows through 162 and apply \eqref{eq:repeat} thereafter. At 17 and 41 the masses are 13 and 14.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:entry}]
+The table gives $e\le E_*(\mu(e))$. On either parity both sides increase by 24 on shifting $e$ by 24 from the second row onward. The right side is strictly increasing with mass. Equality holds exactly for $e=35+24j$ and $38+24j$, $j\ge0$. The coefficient of the smallest exponent is one at these entries, checked through 162 and then by \eqref{eq:repeat}. Every black cell is necessary at the maximum. Hence the normalized seed as well as its reading is unique.
+
+The displayed words in Theorem~\ref{t:entry} are checked by \eqref{eq:tile} and the vertex costs for $11\le m\le27$. The last letter of $b$ disagrees with the predecessor of the displayed phase of $W$. Once seven copies of $R$ are present, the initial 149 bits are in the axial cycle, including when the three-letter prefix is used. Inserting another $R$ adds precisely one traversal of cost two and leaves the rest unchanged. This proves the formulas for every $m$.
+\end{proof}
+
+\lead{How many different readings?}
+The full scalar identity $P_{e+24}=z^2P_e$ first holds for all $e\ge47$. Summing and putting the result over the denominator $1-z^2$ gives a numerator with coefficients in degrees 11 through 29
+\[
+\texttt{5 16 23 28 14 2 3 10 6 4 1 6 6 7 11 6 4 3 1}.
+\]
+All other coefficients vanish. Any excess black cells can be placed away from the finite prefix and terminal strip. Taking cumulative coefficients therefore counts the distinct 9-legal infinite readings at mass $m$. This number is $5,21,49$ for $m=11,12,13$, and is $78m-1243$ for odd $m\ge27$ and $78m-1239$ for even $m\ge28$.
+

@@ -1,0 +1,4 @@
+seeds 160055 steps 3110728652 used 160055
+covered by 1,2,3 37601 5819167 25865
+total 5882633 missing 0
+PASS

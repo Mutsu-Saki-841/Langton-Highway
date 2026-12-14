@@ -1,0 +1,3 @@
+finite11 83 literals 19 folds 583 paired states, largest 45
+9048 vertices 16378 edges
+5*N12 <= 9*N11 least integer label -39

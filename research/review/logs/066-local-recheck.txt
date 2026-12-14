@@ -1,0 +1,30 @@
+10 physical terms 4701 last 35729254 numerator degree 502
+10 minimal terms 4701 last 0 numerator degree 301
+10 return terms 4701 last 0 numerator degree 289
+validation total 43856689940
+12 physical terms 4701 last 34025713 numerator degree 499
+12 minimal terms 4701 last 0 numerator degree 305
+12 return terms 4701 last 0 numerator degree 289
+validation total 41161485591
+13-legal graph 862 865 delta 28 = 165 from n = 177
+14-legal graph 123 121 constant 107 from n = 126
+physical checks through 5200 10 5191 47776581
+physical checks through 5200 12 5189 45694955
+10 physical least period 2184 degree 3 start 235
+10 vertices 6501 edges 6605 components [24, 104, 366] connectors {(0, 1): 2, (0, 2): 12, (1, 2): 4}
+  4 (0, (0, 2), '00001000011110100001011', (-4, 0), (-54, 92, 3, -1, 0))
+  4 (0, (0, 2), '00001011', (0, 4), (-14, 76, 1, 1, 0))
+  4 (0, (2, 0), '00001011', (0, 4), (-54, 92, 3, -1, 0))
+  4 (1, (2, 2), '11', (0, 4), (-94, 76, 1, 1, 0))
+10 minimal least period 56 degree 1 start 190
+10 return least period 56 degree 1 start 178
+12 physical least period 2184 degree 3 start 232
+12 vertices 4649 edges 4713 components [24, 104, 366] connectors {(0, 1): 2, (0, 2): 8, (1, 2): 4}
+  4 (0, (0, 2), '00001011', (0, 4), (-14, 76, 1, 1, 0))
+  4 (0, (2, 0), '00001011', (0, 4), (-54, 92, 3, -1, 0))
+  4 (1, (2, 2), '11', (0, 4), (-94, 76, 1, 1, 0))
+12 minimal least period 56 degree 1 start 194
+12 return least period 56 degree 1 start 178
+13-legal graph 862 865 delta 28 = 165 from n = 177
+14-legal graph 123 121 constant 107 from n = 126
+PASS

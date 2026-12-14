@@ -1,0 +1,82 @@
+\input{article}
+\newcommand{\ShortTitle}{Exact totals at every width}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\gapset}{\mathcal G}
+\newcommand{\pool}{\mathcal B}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\Zp}{\mathbb Z_{\ge0}}
+\hypersetup{pdftitle={Four black cells suffice. Exact defect totals at every window length for Langton's ant}}
+\begin{document}
+\topmatter{Four black cells suffice\\[2pt]
+{\fontsize{17.2}{20}\selectfont Exact defect totals at every width for Langton's ant}}{%
+Choose a window length $r\ge5$ and a total $n\ge137$. Four initially black sites suffice to make Langton's ant read exactly $n$ windows absent from the standard highway, and 137 is sharp. We give all thresholds through the universal budget of thirteen, and a separate four-site construction with explicit time and radius bounds. For every target through 381,968 we determine the minimum at every width. Beyond that range at most one width per target remains unresolved, with bounds three and four. The uncertain targets lie in a computable ultimately periodic set of upper density less than $0.000058$. The proof uses a partition of one- and two-site inputs and translated three-site and four-site families. A finite list of passage records suffices even when the target and the width both vary without bound.}
+\noindent{\small\textbf{Keywords.} Langton's ant, prescribed counts, periodic words, discrete dynamics, computer-assisted proof.}
+
+\section{An inverse problem with two inputs}
+At each step the ant reads the color at its site on the square lattice. It turns right on white ($0$) and left on black ($1$), flips the color and advances. Start at the origin facing north with a finite black set $S$ and record the successive bits $w_0,w_1,\ldots$. Use the following word of length 104, the period from time 9977 of the blank reading.
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+An $r$-window is good if it occurs in $W^\infty$, in any phase. Count its failures by their starting times, including overlaps. Write
+\[
+ N_r(S)=\#\{i\ge0:w[i,i+r)\text{ is not good}\},\qquad
+ \mu_r(n)=\min\{|S|:N_r(S)=n,\ E(S)<\infty\},
+\]
+where $E$ is the \emph{first} time from which all subsequent bits agree with one phase of $W$. The phase and the placement of the eventual path may vary. At widths below five all binary windows are good. The interesting range starts at five.
+
+Let $U(n)=\sup_{r\ge5}\mu_r(n)$. Each width can use a different seed. This order of quantifiers is essential. If the boards must be prepared in advance, two boards always suffice, with a sharp tradeoff in mass (Section~\ref{a:two}). In particular, a fixed board with finite entry has $N_r=E$ for all large $r$. Prescribing $E=n$ alone can underestimate the necessary budget at intermediate widths.
+
+\begin{thm}[Universal budgets]\label{a:budget}
+Let $C_m$ be the least nonnegative integer such that every $n\ge C_m$ satisfies $U(n)\le m$, or $\infty$ if there is none. The following values are exact. For $m>13$ the value is zero. The last row gives a width at which $n=C_m-1$ requires $m+1$ cells.
+\[
+\begin{array}{@{}lrrrrrrrrrr@{}}
+\toprule
+m&4&5&6&7&8&9&10&11&12&13\\
+C_m&137&79&58&47&40&36&32&14&7&0\\
+r&157&39&78&67&60&56&52&34&27&\text{--}\\
+\bottomrule
+\end{array}
+\]
+The only $n$ with $U(n)=13$ are $1,2,4,5,6$. For $m\le2$, $C_m=\infty$.
+\end{thm}
+
+\begin{thm}[Exact inversion and its remaining uncertainty]\label{a:price}
+There is an explicit set $\gapset$ of pairs $(r,n)$ with the following properties.
+\begin{enumerate}
+\item Each pair outside $\gapset$ has a computable exact minimum and attaining coordinates. In particular this holds whenever $n\le381968$, $r\le10$ or $r\ge1412$.
+\item Inside $\gapset$, $3\le\mu_r(n)\le4$, with coordinates for the upper bound. At most one pair in $\gapset$ has any given $n$. The projection to the target axis has natural density less than $5.8\cdot10^{-5}$.
+\item For $n\ge211$, exactly 3,354 targets have $U(n)=2$. The least is 395 and the greatest is 7501. At the remaining targets $U(n)=3$ except possibly on the projection of $\gapset$.
+\end{enumerate}
+\end{thm}
+
+The set $\gapset$ records where the present proof leaves a choice. It is not a list of lower bounds of four. For example, the methods below give three cells at every width for every $211\le n\le381968$, while $U(210)=4$. Whether three suffice at every width for \emph{every} $n\ge211$ is left open. Any two-site impossibility asserted here is unconditional over the whole plane.
+
+\begin{thm}[Effective geometric synthesis]\label{a:geom}
+For every $n\ge211$ and $r\ge5$ there is a single witness to $N_r=n$ with
+\[
+\begin{gathered}
+ |S|\le4,\qquad E\le220n-30689,\qquad R\le2n-354,\qquad
+ 110R\le E+694,\\
+ d_r E\le220n+24178,\qquad d_r R\le2n+556 .
+\end{gathered}
+\]
+Here $R=\max_{z\in S}\|z\|_\infty$, zero on the empty set. The positive $d_r$ are defined in Section~\ref{a:four}, and $d_r=116$ for all $r\ge25$.
+\end{thm}
+
+\lead{An example}
+The three sites $(13029,-13040)$, $(13020,-13041)$ and $(-4,10)$ give $N_{10}=10^6$ and $E=3294124$. Two fail since their maximum ten-letter count is 146154~\cite{few}. Now allow the width to be chosen adversarially after the target. Theorem~\ref{a:budget} still ensures a uniform budget of four. The rest of the paper explains the reduction from arbitrarily large widths to a finite computation, and why a fourth cell can usually be avoided.
+
+\lead{Relation to existing problems}
+Ke studies semilinear placement sets and resource bounds, in particular demand for at least a prescribed number of defects~\cite{ke}. Here a single extra bad start spoils the construction. At exact counts one must control every late encounter and every window crossing into the final tail. We use the two-site partition and entry-time spectrum in~\cite{few}, with the two-site convergence problem and a three-site propagation mechanism discussed in~\cite{two,wave}. The short-width solution is in~\cite{price}. For the small targets we use only the finite prefix theorem and the elementary phase bound in~\cite{diag}, which do not depend on the current paper. Conversely the cost-comparison part of~\cite{diag} uses our finite \emph{positive} grid. The statements do not presuppose that all finite seeds ultimately enter a highway.
+
+\input{prescribe-fold}
+\input{prescribe-four}
+\input{prescribe-pairs}
+\input{prescribe-main}
+\input{prescribe-extra}
+\input{prescribe-two}
+\input{prescribe-audit}
+\end{document}

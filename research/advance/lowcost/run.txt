@@ -1,0 +1,9 @@
+blank motif 1 ends at 230
+blank motif 2 ends at 275
+blank motif 3 ends at 277
+blank motif 4 ends at 322
+anchors 195, normalized masks 57856, product 11281920, tested 10302335, steps 3365495501, future comparisons 13686497
+N5 0, count 409, greatest E 678
+N5 1, count 3196, greatest E 717
+N5 2, count 20084, greatest E 911
+N5 3, count 41465, greatest E 1330

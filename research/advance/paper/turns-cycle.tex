@@ -1,0 +1,93 @@
+\section{A return across previously visited strips}\label{tu:body}
+
+\subsection{Coordinates and standard strips}
+
+Work first in a translated and rotated frame. Set $F=x+y$, $D=x-y$ and use headings $0,1,2,3$ for north, east, south, west. A pose is $(F,D,\text{heading})$. Rotate and translate the entire construction at the end. All the words below determine their path without knowing the initial colors. They are physical exactly when the visits to each site alternate in color. First reads of 1 give the required initial sites, provided their number is finite.
+
+One period $W$ with heading 1 advances $F$ by 4, with $D$ fixed. With heading 3 the advance is $-4$. For a lane on rows $D=a,\ldots,a+10$ choose an even $a$, a sign $s\in\{1,-1\}$ and a flag $\eta\in\{0,1\}$. Put
+\begin{equation}\label{tu:lane}
+ d=a+5+2s,\qquad \rho=(d+2\eta)\bmod4\in\{1,3\}.
+\end{equation}
+Its phase-zero poses are $(v+\rho,d,2-s)$ for $v$ divisible by four. During a period the directed $F$ offset ranges from 0 to 10 and all reads are in the lane. Thirteen first-black cells start a perpetual standard run. In the interior, after traversal, the lane has a two-bit color per row. The low and high bits give the colors at even and odd $y=(F-D)/2$. In order of increasing $D$ the masks for signs $+$ and $-$ are respectively
+\[
+ \texttt{32102111223},\qquad \texttt{32211120123}.
+\]
+A flag of 1 interchanges the digits 1 and 2. Blank rows have digit 0.
+
+Here and below the following finite check suffices. For bit $b$ replace the heading $j$ by $(j+1-2b)\bmod4$, then add $(1,-1),(1,1),(-1,1),(-1,-1)$, respectively, to $(F,D)$ for the four new headings. At a site store its last read bit. For $W^5$ the checks give the thirteen sites in the first three periods and alternating visits. Copies three or more periods apart have disjoint reads, so extension needs only the same local checks. In the interior, group one period's reads by $(D,y\bmod2)$. Each site in a group sees the listed events in decreasing order of $sF$ with ties in chronological order. They start white and alternate. Taking the parity of the list lengths gives the masks. This computation also applies to a finite lane wherever the full list is present. A margin of 10 levels from either phase-zero end suffices.
+
+\subsection{The return word}
+
+Let the $h+6$ target lanes, numbered $0,\ldots,h+5$, have $a_i=6+12i$. Their signs and flags in order are
+\[
+ \begin{array}{c|c|c}
+ -- & +^{h+1} & --+\\
+ \texttt{10} & (j\bmod2)_{j=0}^h & \texttt{011}\ \text{with each bit XOR }\epsilon .
+ \end{array}
+\]
+In this subsection allow $h=0$ for one reference check. Temporarily fill the whole infinite length of each target with its final mask and leave all other rows white. From
+\[
+ O_h=(-1-2h,53+12h,3)
+\]
+let the ant run for $p_h=920+100h$ steps. Denote this word by $C_h$. The following gives a short specification of the entire sequence of words.
+
+\begin{lem}\label{tu:lap}
+The word has the form
+\[
+ C_h=0\,I B^h L_0 G^h T_0 R_0,\qquad
+ (|I|,|B|,|L_0|,|G|,|T_0|,|R_0|)=(54,46,469,54,100,296).
+\]
+The six words are obtained by splitting $C_1$ at the indicated lengths. From the indicated masks the ant reads $C_h^\infty$, gaining $(16,0)$ in $(F,D)$ per lap. In one lap all reads satisfy $-5-2h\le F\le23$ and $0\le D\le82+12h$. Each row has $F$ range of length at most 14. The cyclic counts at lengths $5,6,10$ are $18+h,92+10h,447+65h$.
+\end{lem}
+
+\begin{proof}
+Table~\ref{tu:pieces} gives the motions of the parts before their translations. Translate the initial bit, $I,T_0,R_0$ by $h v$ where $v=(-2,12)$. The $B$ copies use $(h-1)v,\ldots,0$, the $G$ copies use $0,\ldots,(h-1)v$, and $L_0$ stays fixed. Endpoints concatenate and give the asserted displacement.
+
+\begin{table}[htbp]\centering\small
+\caption{Base poses and row spans. The first column refers to the cut of the return word.}\label{tu:pieces}
+\begin{tabular}{@{}cccr@{}}
+\toprule
+Part&Start&End&Rows read\\\midrule
+$0$&$(-1,53,3)$&$(0,52,0)$&53\\
+$I$&$(0,52,0)$&$(6,40,0)$&41--52\\
+$B$&$(4,52,0)$&$(6,40,0)$&41--54\\
+$L_0$&$(6,40,0)$&$(7,41,1)$&0--42\\
+$G$&$(7,41,1)$&$(5,53,1)$&38--52\\
+$T_0$&$(7,41,1)$&$(7,53,1)$&38--52\\
+$R_0$&$(7,53,1)$&$(15,53,3)$&52--82\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $0\le h\le3$ replay the cuts on the masks by the stated update rule. Check alternation at every site including its first read against the mask, the coordinate extrema and the span in each row. To see why this is sufficient, group the rows by $j=\lfloor(D-29)/12\rfloor$. For $h\ge3$, groups $j<2$ are the same as for $h=3$. For $2\le j<h$ the only possible parts meeting a row are, in order,
+\[
+ B_{j-1},\ B_{j-2},\ G_{j-1},\ G_j,
+\]
+where the subscript is the translation multiplier. These events are precisely the translation by $(j-2)v$ of the corresponding group at $h=3,j=2$. The groups $j\ge h$ are the right end at $h=3$ shifted by $(h-3)v$. The shift $v$ changes $y$ by $-7$, hence the alternating flags give the required initial bits. The span 14 is smaller than 16, so the next period uses new sites and the same background. For the counts, compare each cyclic factor directly against $\FF_r$. For $h\ge1$ one added $B$ and one added $G$ contribute their two cyclic counts, since the two words already have a copy and are longer than these windows. The values for $h=0,1,2$ give the stated formulas.
+\end{proof}
+
+\subsection{Starting and stopping the return}
+
+At the end of laying the targets, lane $h+4$ will be traversed last. Stop its west-facing standard path at the phase-zero pose
+\[
+ B_h=(3-2h,57+12h,3).
+\]
+Place an additional initial black cell at $(-2h,54+12h)$. This row is read by the next standard period at phases 15 and 29, both white, with the first of these two sites higher by two. Earlier periods are shifted up by multiples of four. The new site therefore first changes the phase-15 bit. Reading $W[0:15]1$ now gives pose $O_h$. The omitted part of the last lane could change its completed colors only at $F\le3-2h$. The return reads that lane at $F\ge4-2h$ by Table~\ref{tu:pieces} and the same small checks.
+
+After $n$ complete returns the prefix of $C_h$ of length $273+46h$ reaches $(16+16n,0,0)$. This is the unique read on row 0 in the next lap and would be white. Set both this site and $(16+16n,-2)$ initially black. The path reads \texttt{1010} to $(16+16n,-4,0)$. The intermediate odd rows are blank. To its left put $h-1$ auxiliary negative lanes, indexed by $i=-j$ for $1\le j\le h-1$, with
+\[
+ a_i=12i-2,\qquad \eta_i=(j-1)\bmod2 .
+\]
+Their completed masks will be in place by this time. One short word $X$ crosses each lane and the following blank row.
+
+\begin{lem}\label{tu:exit}
+From this point the reading is $X^{h-1}W^\infty$, with one more set of thirteen first-black sites. Permanent entry is exactly two steps before the start of the displayed $W^\infty$.
+\end{lem}
+\begin{proof}
+The word $X$ is listed in the appendix. At $(0,0,0)$ with the negative mask on rows $-10,\ldots,0$ and row $-11$ white, it takes 54 steps to $(6,-12,0)$, reading only $-1\le F\le9$, $-11\le D\le0$. This follows by one pass through its bits. At the first actual crossing the pose has even $y$. Successive crossings add 9 to $y$, giving exactly the flags above. Their row sets are disjoint. At the end the pose is
+\[
+ (16+16n+6(h-1),-4-12(h-1),0).
+\]
+The new standard tail advances to smaller $D$ through unvisited rows and uses its thirteen initial sites. In all cases the previous three bits are \texttt{010}. Since $W$ ends in \texttt{110}, two bits agree and the preceding one disagrees. Uniqueness of the 20-letter phases proves the assertion.
+\end{proof}
+

@@ -1,0 +1,5 @@
+PASS. r 6 exact/at-most thresholds 285 285 largest penalty 36 unused budget 8
+PASS. r 7 exact/at-most thresholds 280 282 largest penalty 82 unused budget 10
+PASS. r 8 exact/at-most thresholds 299 300 largest penalty 198 unused budget 11
+PASS. r 9 exact/at-most thresholds 280 284 largest penalty 293 unused budget 11
+PASS. r 10 exact/at-most thresholds 280 281 largest penalty 311 unused budget 12

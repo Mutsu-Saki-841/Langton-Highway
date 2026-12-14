@@ -1,0 +1,3 @@
+58 Lean source digests matched, including ExAudit.
+95 Lean source digests matched, including ExAudit.
+PASS  Receipts only. Run observer_check.py to recompile the Lean proofs.

@@ -1,0 +1,45 @@
+\section{Closing the finite comparison}\label{d:finite}
+We now give both the algorithm for the remaining entries of Theorem~\ref{d:last} and the proof of Theorem~\ref{d:unif}. A benefit of working backwards from a guaranteed equality is that we need to know only whether a lower price is possible. The three-site partition in its full generality is not required.
+
+\lead{How many masses must be compared?}
+For $n\le210$ read the short rows and Proposition~\ref{d:tiny} up to $n+20$. Thereafter equality holds. At $211\le n\le13221$, $\lambda(n)\le3$ and the finite part of~\cite{all} supplies a seed with at most three cells for each width. More explicitly, use the $5$ through $10$ solution of~\cite{prices}, the positive grid through width 200 at these targets, and for all larger widths its row with $E=n$ and every finite match shorter than 201. For these targets deciding the three tests with zero, one and two sites therefore gives the true minimum. At $13222\le n<106259$ the two-site entry cases are already settled by Section~\ref{d:large}. For the rest $\lambda(n)=1$, so it suffices to check just the blank and the one-site readings. This avoids any circular use of the general cost result.
+
+\lead{Finite widths through 221}
+At $5\le r\le10$ use the histograms of~\cite{prices}. At widths 11 through 104 every growing segment is already longer than the window, so stretching it adds no failures. The same holds through width 789, the minimum of the growing lengths plus one. Use \eqref{d:price} beyond 104. For each root, on each range with a fixed set of contributing lengths, the projection is
+\[
+ N_r=hr+b,\qquad h=\#\{\ell\ge r\},\qquad
+ b=E-\sum_{\ell\ge r}(\ell+1).
+\]
+A sorted list of triples $(b,r_{\min},r_{\max})$ for each $h$ implements this exact test. For an equal intercept, an interval contained in an earlier one is redundant. The two physical programs give the same 2,359,806 full base records before this reduction.
+
+\lead{Large widths with a two- or three-site entry cost}
+At $r\ge222$, each two-site entry minimum between 211 and 13221 has a base witness with every finite length below 222. Thus a discrepancy can only come from a cheaper reading. A target in this range with entry price three satisfies $n\le954$. Test the nonconstant two-site projections at $r\ge222$ and $n\le954$. After containment removal, exactly 29 segments remain. They all have the form $r+b$ with $b\ge345$. No moving case beyond its base is needed. Indeed there is no increment through width 789 and every moving base already exceeds 954 at width 790. Formula~\eqref{d:price} makes every nonnegative extension nondecreasing in both the width and the parameters. For $n\le954$ the same test for one-site readings gives no hits from nonconstant segments in this range. The two-site list suffices to determine all disagreements involving price three after width 221.
+
+\lead{The remaining one-site comparisons}
+At a prescribed $n$, record the union of all widths $r\ge222$ at which some one-site reading gives that count. A constant base segment supplies a whole interval and a nonconstant segment supplies at most one width. In addition each ray~\eqref{d:ray} supplies the point $r=n-c_j$ when in range, and all greater widths as well if $n=e+104k$ with $k\ge0$. The double ray~\eqref{d:tworay} supplies the following parts, always intersected with $r\ge222$:
+\begin{enumerate}
+\item the point $r=(n-69010)/2$ if integral,
+\item the interval $r\ge3193+104k$ if $n=75309+208k$ for $k\ge0$,
+\item the point $r=n-72116-104k$ for every $k\ge0$ with $3106+104k\le r\le3193+104k$.
+\end{enumerate}
+The last condition allows at most one parameter since the interval has length 87 and the equation for $n$ changes by 208 between such intervals. At $r\ge222$ the blank always yields 9977. At a one-site entry cost take the last uncovered width. At a two-site entry cost take the last width covered by a one-site reading. Combine this with the earlier-width scan. In the absence of any discrepancy return 5, otherwise add one to the largest discrepant width.
+
+This calculation, including the separate blank and small costs, yields precisely 32 targets with $Q(n)=5$ and the last exceptional pair $(\lambda(106258),Q(106258))=(1,99)$. In the fixed frame a single black site at $(7,7)$ realizes that entry and has no good start of width 99 before entry. At width 98 the one-site projection misses this target. The large-target rule extended backwards by one would have given $(2,96247)$. This finishes the proof of Theorem~\ref{d:last}.
+
+\begin{proof}[Proof of Theorem~\ref{d:unif}]
+Call $n$ eligible for $D$ if there is any width $r\ge\max(5,n-D)$ with unequal prices. The exact criterion and the last such width are
+\[
+ Q(n)>5,\qquad n-Q(n)+1\le D,\qquad r_{\rm last}=Q(n)-1 .
+\]
+For $D<10012$ no target from Theorem~\ref{d:last}'s large range is eligible. The table of smaller values gives
+\[
+ q(D)=\max\bigl(\{5\}\cup\{Q(n):n\ \text{eligible}\}\bigr).
+\]
+Sorting by $n-Q(n)+1$ gives the ten changes of Theorem~\ref{d:unif}. At $D=345$ the critical target is 954. At $D=10012$ the infinite two-site branch with $Q(n)=n-10011$ is eligible, proving nonexistence for this and every larger difference.
+
+One can instead remove the smallest targets. Define $p(D)$ to be the least nonnegative lower bound on $n$ making the implication true with the width floor five. It is zero if the eligible set is empty and otherwise one plus its greatest member, with infinity allowed. In particular $p(155)=211$, $p(156)=213$ and $p(10011)=10087$. The pair $(n,r)=(212,56)$ gives prices $2$ and $3$. Together with the target 2 at width 13 this proves both sharp offsets.
+\end{proof}
+
+\fig{lastfloor}{For each listed $D$ the first admissible width floor $q(D)$ is printed above its bar. The baseline is 5 and heights are logarithmic. The last value marks the onset of unbounded counterexamples.}{d:floor}
+
+The two threshold functions answer different questions even in a family with just one moving site. If the prescribed entry is the objective, following an exact-time representative can be necessary. To match the minimum cost for a defect count, a later arrival with a sufficiently long initial standard segment can do just as well.

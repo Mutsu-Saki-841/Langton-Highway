@@ -1,0 +1,10 @@
+Each tuple gives the first and last index, winding, word length and span.
+X [(1, 31, 1, 104, 2), (32, 60, -1, 116, 2)]
+G [(1, 19, 1, 1040, 1), (20, 50, -1, 1040, 1), (51, 83, 1, 1040, 1), (84, 114, -1, 1040, 1), (115, 145, 1, 2752, 1)]
+Y [(1, 21, 1, 104, 2), (22, 54, -1, 104, 3), (55, 85, 1, 104, 2), (86, 104, -1, 104, 2), (105, 125, 1, 104, 2), (126, 158, -1, 104, 3)]
+Z [(1, 33, 1, 104, 3), (34, 64, -1, 104, 2), (65, 97, 1, 104, 3), (98, 118, -1, 104, 2), (119, 151, 1, 104, 3)]
+PASS. All 26,365 merged chronological orders with 1 to 17 crossings per cut.
+W record phase, starting height parity, fall, crossing count [(45, 0, 6, 21), (46, 1, 7, 19), (55, 0, 8, 31), (56, 1, 9, 33)]
+Ordinary roots by number of span-three cycles {0: 1796336, 1: 29320, 2: 7285, 3: 1}
+All standard cycles by crossing count {19: 76844, 21: 46143, 31: 1818349, 33: 43893}
+All standard cycles 1985229

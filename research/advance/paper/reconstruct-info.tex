@@ -1,0 +1,74 @@
+\section{The cost of recording all defect counts}\label{sec:info}
+
+We now prove the first part of Theorem~\ref{t:all}. The other parts are in Section~\ref{sec:stairs}. We first check how much the auxiliary data can reduce a counting lower bound.
+
+\begin{lem}\label{l:profiles}
+At fixed $E=n$ the number of possible tuples~\eqref{eq:data} is at most $\exp(O(\sqrt n))$.
+\end{lem}
+\begin{proof}
+A maximal standard interval of length at least 20 means a maximal contiguous match to a phase of the standard period, of at least that length. Two such intervals cannot overlap in 20 sites, by phase uniqueness. There is one infinite interval, starting at $n$. If the finite intervals have lengths $s_1,\ldots,s_t$, their sets of 20-starts are disjoint subsets of $[0,n)$. Thus
+\[
+ \sum_i(s_i-19)\le n,\qquad
+ N_j=n-\sum_i(s_i-j+1)_+\quad(j\ge20).
+\]
+The multiset of positive integers $s_i-19$ has $\exp(O(\sqrt n))$ possibilities by the partition estimate of Section~\ref{sec:unfold}. The first 19 counts have at most $(n+1)^{19}$ choices. There are 104 phases. For the smallest seed, every required black site lies among the first $n$ reads or in the first few periods of the tail. As in~\eqref{eq:phase}, a read in a period after four earlier copies either has a prior read or is a new white read. This last fact for every phase follows by taking a suffix of a standard observation, or checking eight periods in each phase. Consequently $M,R\le n+832$.
+\end{proof}
+
+Apply this lemma to $C_n$ to get the assertion for $k=0$. At positive $k$ split the length-$n$ word into consecutive pieces of length $k$ and a final remainder. Each complete piece is one of at most $n$ words having a positive count in $\mathcal D_k$. The remainder is fixed by the suffix. Together with Theorem~\ref{t:free}, this gives
+\begin{equation}\label{eq:ub}
+ \log L(n,k)\le\min\{hn+O(\sqrt n),\lfloor n/k\rfloor\log n\}.
+\end{equation}
+
+\subsection{Short factors and the transition on the logarithmic scale}
+
+Assume $1\le k\le(\log n)^{5/4}$. First use the packing in Section~\ref{sec:packing} with odd $m\sim\sqrt{\log n}$. Write $\epsilon=(\log n)^{-1/8}$ and restrict $\mathcal B_m$ to
+\begin{equation}\label{eq:Q}
+ Q=\left\lfloor\exp\left((1-\epsilon)\min\left\{\log|\mathcal B_m|,\frac{m\log n}{k}\right\}\right)\right\rfloor
+\end{equation}
+words. In this range the exponent tends to infinity. By~\eqref{eq:alphabet} the logarithm of the number of independent choices, $2qt\log Q$, is asymptotic to the expression on the right of~\eqref{eq:log}.
+
+Across \emph{all} these choices the total number of different factors of lengths at most $k$ is bounded by
+\begin{equation}\label{eq:patterns}
+ O\big((k+m+1)^4\big)\,Q^{k/m+2}.
+\end{equation}
+Indeed a factor in a lane can start at just $m$ offsets in either kind of block. It meets at most $\lceil k/m\rceil+1$ blocks. A factor crossing a turn cannot meet another turn, since a lane has length $2mq\gg k$. There are just two turn words, and we can fix the factor length and offset from the turn. Even if it meets variable blocks on both sides, their number is at most $k/m+2$ by deleting the turn, whose sides are block boundaries. The final alternating stretch, including its join, adds only polynomially many choices of length and offset times the same power. This proves~\eqref{eq:patterns}.
+
+By~\eqref{eq:Q}, the bound is at most
+\[
+ \exp\big((1-\epsilon)\log n+O(m+\log\log n)\big).
+\]
+Giving each such factor one count between zero and $n$ therefore costs $o(n/(\log n)^A)$ in the logarithm of the number of classes, for every fixed $A$. Apply Lemma~\ref{l:profiles} as well, and retain a largest class. This proves the lower bound here.
+
+When $k=O(\log n)$ and the additional radius condition in the theorem is imposed, choose odd $m\to\infty$ with $m\le\sqrt{\log n}$ and $\sqrt m=o(b(n))$. The minimum in~\eqref{eq:Q} still tends to infinity, and the factor and count bounds still hold. Equations~\eqref{eq:lanes} and~\eqref{eq:mass} give the radius and mass restrictions.
+
+\subsection{A second alphabet for longer factors}\label{sec:two}
+
+To reach the upper bound for longer $k$, we need both many possible orders of identifiable pieces and many possible distances between them. The physical construction for this purpose is particularly simple. Write
+\[
+ U=\texttt{01},\qquad V=\texttt{10},\qquad z=\lfloor n/2\rfloor,\qquad \delta=n-2z .
+\]
+Use any $z$ pairs in this alphabet, with at least three final $U$'s, prefixed by a single zero if $\delta=1$. For even $n$ start facing east, for odd $n$ start facing north. Always rotate the resulting initial set so that the ant starts facing north. In the construction frame each pair starts facing east, first takes a vertical step, down on $U$ and up on $V$, and then takes a step east. Thus no sites are repeated. At the end append $W_{21}^\infty$ with heading east.
+
+The third row of~\eqref{eq:phase} guarantees compatibility. It uses $D$ at least as large as at entry, so misses the final three $U$ pairs, which increase $D$ at each step. Every earlier read has $x$ at least three below the terminal $x$, and the infinite tail stays at most two units to the left of the entry abscissa or farther right, since $F\ge-4,D\ge0$ relative to the end. The last prefix bit 1 differs from $W[20]$. Thus $E=n$ and
+\begin{equation}\label{eq:z}
+ M=z+14,\qquad R=z+\delta+5 .
+\end{equation}
+Indeed, $|y|$ at entry is at most $z$ and the largest $x$ of an initial black site is attained at the right side of the tail box in~\eqref{eq:phase}.
+
+Every internal length-13 factor fails the standard test. For a finite check, in any 13-bit factor of $W^\infty$ there is an equal adjacent pair starting at an even offset, and another at an odd offset. A word in our pair alphabet, including the optional leading zero, cannot have this property. At the right boundary, the final six prefix bits suffice. Appending the tail to \texttt{010101} gives six bad length-7 starts at offsets $0,\ldots,5$ by direct comparison. A length-13 window reaching into the tail from any earlier site contains all of \texttt{010101}, which is itself forbidden. Thus $N_{13}=n$ in these constructions, and all larger $N_j$ equal $n$. Equal internal counts through $k\ge13$ now fix the entire defect profile, using the common terminal phase and suffix.
+
+\lead{Tags and gaps}
+Suppose $(\log n)^{5/4}<k=o(n)$. In units of pairs define
+\[
+ d=\lceil k/2\rceil,\quad p=2+\lceil\log_2 z\rceil,\quad
+ m=\left\lfloor\frac{z}{d+p+\lfloor d/\log d\rfloor}\right\rfloor .
+\]
+Take $m-1$ distinct tags of length $p$, each beginning and ending with $V$. There are enough by the number of interior choices. Arrange the tags in any order separated and flanked by $m$ gaps $U^{a_i}$ with $a_i\ge d$ and sum of all lengths equal to $z$. A gap is recognizable as a run of $U$ of length at least $d>p$. The order and all gap lengths can be recovered from the prefix.
+
+Every length-$j$ window for $j\le k$ meets at most one tag. The windows reaching a tag have the same multiset under all orders and gap choices, by the common $U$ contexts and complete pairing. Within a gap, adding one $U$ adds one window of each of the two alternating phases, counted with multiplicity, because its previous length was at least $k$. The optional leading zero sees the same context in every case. Thus all choices give equal $\mathcal D_k$ and the argument after~\eqref{eq:z} gives equal data~\eqref{eq:data}.
+
+Put $l=z-md-(m-1)p$. The number of readings is
+\[
+ (m-1)!\binom{l+m-1}{m-1}\ge l^{m-1}.
+\]
+Here $m\sim n/k\to\infty$, $l\ge m\lfloor d/\log d\rfloor$, and $\log l\sim\log n$. The lower bound matches~\eqref{eq:ub}, proving~\eqref{eq:log}.

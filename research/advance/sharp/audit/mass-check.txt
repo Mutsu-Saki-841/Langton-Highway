@@ -1,0 +1,6 @@
+Initial mass 12 all n>=14, E=104 n + 32421 terminal fall bound -54
+Initial mass 13 all n>=14, E=104 n + 552 terminal fall bound -4
+Different finite profiles with L<=103 4961
+Certified finite representatives 35
+Peak for each initial mass limit from 0 to 27 [0, 29, 30, 31, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 38, 39, 40, 41, 43, 44, 46, 47, 49, 50]
+PASS all initial mass limits and window lengths.

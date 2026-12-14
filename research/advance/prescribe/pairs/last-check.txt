@@ -1,0 +1,19 @@
+one-site entry residues 21 second ray [(75309, ((1, 3106), (1, 3193)))]
+two-site base bound in every residue 11808
+uniform two-site targets with static row by width 105 3354
+entry histogram [(0, 1), (1, 19345), (2, 86554), (3, 193), (4, 62), (5, 42), (6, 6), (7, 10), (8, 6), (9, 7), (10, 11), (11, 11), (12, 6), (13, 5)]
+latest mismatch at width <=221, offset 156
+offset changes 2805 last (10010, 610, 10087, 954, 76)
+-11 14 3 2 13
+-10 17 7 6 16
+-9 20 11 10 19
+-7 39 32 31 38
+18 40 58 57 39
+67 56 123 122 55
+68 57 125 124 56
+82 99 181 180 98
+177 100 277 276 99
+345 610 955 954 609
+finite-offset targets 10052
+always equal 32 last always equal 4283
+PASS

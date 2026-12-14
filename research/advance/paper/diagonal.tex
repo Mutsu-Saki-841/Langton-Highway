@@ -1,0 +1,113 @@
+\input{article}
+\newcommand{\ShortTitle}{Entry from a defect count}
+\newcommand{\ex}{\mu}
+\newcommand{\cutword}{C}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\cp}{\mathcal C}
+\hypersetup{pdftitle={When does a defect count recover highway entry in Langton's ant?}}
+\begin{document}
+\topmatter{When does a defect count recover\\highway entry in Langton's ant?}{%
+For a given total $n$ of nonstandard windows, we find the exact width from which that count is equivalent to permanent entry at time $n$. It is $1+\operatorname{median}(n+8,58,n+12)$. The proof classifies all phase changes from a standard block to the permanent tail at the sharp bound. One splice gives arbitrarily late entry with 22 initial cells and a fixed count. We then determine the corresponding threshold for equality of minimum initial masses. For every $n\ge106259$ it is linear on each residue class modulo 208. Its slope is one except on a single class with slope one half. The two minima agree whenever $r\ge610$ and $n-r\le10011$. Reducing 610 fails, and allowing a difference of 10012 produces arbitrarily large counterexamples. We give every intermediate cutoff and executable certificates for the finite comparisons.}
+\noindent\small\textbf{Keywords.} Langton's ant, word overlaps, periodic tails, inverse problems.\normalsize
+
+\section{Two ways of measuring the end of a transient}
+On the square lattice the ant starts at the origin facing north. The finite set $S$ of initially black sites is unconstrained in space. At each time $i$ the ant reads its site, turns right for white ($w_i=0$) or left for black ($w_i=1$), flips the site and advances one step. Time starts at zero. Throughout, the two lines below form one word of length 104.
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+A good width-$r$ start is an index $i$ with $w[i,i+r)$ a factor of $W^\infty$. Let $N_r$ be the number of other starts in the entire reading. Define $E$ as the first time from which $w$ agrees forever with one phase of $W$. We first restrict to $E<\infty$. The inequality $N_r\le E$ is immediate. A long block before $E$ can still look standard, so a measured count might understate the time to entry.
+
+\begin{thm}[Individual readings]\label{d:edge}
+The least possible $N_r$ strictly below $E$ is
+\[
+ a(r)=
+ \begin{cases}
+ 0&1\le r\le12,\\
+ r-12&13\le r\le58,\\
+ r-8&r\ge59 .
+ \end{cases}
+\]
+It is attained with $E=a(r)+1$ at every width. The least $h$ for which
+$N_r=n\ \Longleftrightarrow\ E=n$ on every reading at every $r\ge h$ is
+\[
+ h(n)=1+\operatorname{median}(n+8,58,n+12).
+\]
+For $n\ge1$ the one-way test $E=n\Rightarrow N_r=n$ has least threshold $h(n-1)$.
+\end{thm}
+
+The functional $N_r$ counts overlapping starts, even when an overlap runs into the permanent tail. No bound on the number or location of initially black sites is used in Theorem~\ref{d:edge}. At $r\ge21$, finiteness of $N_r$ implies $E<\infty$ directly. Consecutive good windows overlap in a unique phase, since the 104 cyclic factors of length 20 are distinct. The stronger finite-seed suffix results at short widths in~\cite{ke,local} are unnecessary for the overlap proof.
+
+\lead{Two inverse costs}
+Let
+\[
+ \ex_r(n)=\min_{N_r=n,\ E<\infty}|S|,\qquad
+ \lambda(n)=\min_{E=n}|S| .
+\]
+These impose different constraints. A useful example is $n=954$. Entry at 954 needs three black sites~\cite{few}. At width 609 the sites $(0,2)$ and $(-22,21)$ give $E=1267$ but $N_{609}=954$. Width 610 is already sufficient for the two minimum costs to agree at this target.
+
+\begin{thm}[Uniform cost comparison]\label{d:unif}
+For an integer $D$, let $q(D)$ be the least $q\ge5$ such that for every $n\ge0$,
+\[
+ \ex_r(n)=\lambda(n)\qquad(r\ge\max(q,n-D)).
+\]
+For $D<-11$ it is 5. The table gives all subsequent changes until $D=10012$, from which point no finite $q$ exists. Each third-row entry is a target witnessing failure one width earlier at the indicated $D$.
+\[
+\begin{array}{@{}lrrrrrrrrrr@{}}
+ \toprule
+ D\ \text{from}&-11&-10&-9&-7&18&67&68&82&177&345\\
+ q(D)&14&17&20&39&40&56&57&99&100&610\\
+ n&2&6&10&31&57&122&124&180&276&954\\
+ \bottomrule
+\end{array}
+\]
+In particular, without a fixed width floor above five, $\ex_r(n)=\lambda(n)$ holds for $r\ge n+12$. If $n\ge211$, it holds for $r\ge n-155$. Both offsets are best possible.
+\end{thm}
+
+For an individual target put
+\[
+ Q(n)=\min\{q\ge5:\ \ex_r(n)=\lambda(n)\text{ for every }r\ge q\}.
+\]
+Equality at one width need not be permanent. We calculate $Q(n)$ for every $n$. Its limiting behavior has a second scale.
+
+\begin{thm}[Last disagreement]\label{d:last}
+For $n\ge106259$, put $j=n\bmod104$. Use this table of offsets.
+\[
+\begin{array}{@{}lrrrrrrr@{}}
+\toprule
+j&14&43&2&19&95&91&31\\
+c_j&10012&10013&10179&10287&10541&10548&10591\\
+\midrule
+j&66&62&88&13&103&89&71\\
+c_j&11876&12273&13532&13621&15664&16284&16343\\
+\midrule
+j&36&68&27&92&26&42&3\\
+c_j&17237&17379&18194&18325&22460&25554&42373\\
+\bottomrule
+\end{array}
+\]
+In the first applicable case,
+\[
+ (\lambda(n),Q(n))=
+ \begin{cases}
+ (1,(n-68923)/2)&n\equiv13\pmod{208},\\
+ (1,n-c_j-\ind_{j=14})&j\text{ in the table},\\
+ (2,n-10011)&\text{otherwise}.
+ \end{cases}
+\]
+The starting index cannot be lowered. For smaller targets the finite algorithm in Section~\ref{d:finite} gives the exact answer. Precisely 32 targets have $Q(n)=5$. All have $\lambda(n)=2$, and the largest is 4283.
+\end{thm}
+
+\fig{lastprice}{Pairs $(n,Q(n))$ near the last exception. At 106258 a stationary one-site example has entry 106258 and saturates at width 99. Its neighbor needs two sites for exact entry. The low point at 106301 lies on the exceptional class modulo 208.}{d:figure}
+
+\lead{Scope and dependencies}
+Ke's resource problem asks how many black cells produce at least a prescribed count~\cite{ke2}. A demand for exactly $n$ is sensitive to the permanent tail and also to late unobserved impacts. We use the all-coordinate partition for one and two cells described in~\cite{few}, building on the two-site question studied in~\cite{two}. The small comparisons additionally require the exact short-width tables~\cite{prices} and positive three-site witnesses from a finite rectangle~\cite{all}. We specify which part of each calculation is used. The geometric proof of Theorem~\ref{d:edge} and the classification below need only short words generated from $W$.
+
+\input{diagonal-splice}
+\input{diagonal-pieces}
+\input{diagonal-small}
+\input{diagonal-finite}
+\input{diagonal-audit}
+\end{document}
