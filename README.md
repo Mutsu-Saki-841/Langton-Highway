@@ -10,6 +10,8 @@
 
 本书从两个方向研究这个问题。黑格可以任意分散时，哪些读数足以保证入轨？图形本身很小、位置可以任意远时，哪些图形能让异常读数越来越多？
 
+> **[数学方法与证明技术 · 八种方法](guide/methods.md)**　从[条带复制](guide/methods.md#条带复制与穿越记录)、[九位判据的两条证明路线](guide/methods.md#奇偶局部势函数与访问分组)到[大坐标压缩算例](guide/methods.md#空截面与有限模板)，按问题查阅推导、论文和检查程序。
+
 [作者引言](book/highway.pdf#page=4) · [结论与未决问题](book/highway.pdf#page=565) · [English proof guide](#proof-guide-in-english)
 
 **[阅读 PDF](book/highway.pdf) · [下载 Word](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/download/v1.0.0/Langton-Highway-v1.0.0.docx) · [39 章对照](guide/chapters.md) · [42 个专题](guide/topics.md) · [21 篇英文稿](research/advance/paper/README.md)**
@@ -136,6 +138,8 @@ python -B research/output/seven.py 1
 ## Proof guide in English
 
 *Langton’s Ant and the Highway — Finite Configurations, Defects and Highway Entry* · [Release v1.0.0](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v1.0.0) · [21 English manuscripts](research/advance/paper/README.md) · [Reproduction notes](research/REPRODUCE.md)
+
+[Eight proof techniques](guide/methods.md) (in Chinese) · [Strip replication](research/output/pdf/companions/translation.pdf) · [Local scores](research/output/pdf/companions/local.pdf) · [Synchronized passages](research/output/pdf/companions/cascade.pdf) · [Recovering entry time](research/output/pdf/companions/diagonal.pdf)
 
 The general conjecture remains open. Does every finite set of initially black cells lead to the standard highway? Entry means that the ant's readings agree forever with a phase of the standard 104-step word. A length-$r$ defect is a window absent from that periodic word. Overlapping starts count separately.
 
