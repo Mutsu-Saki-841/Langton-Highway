@@ -71,9 +71,9 @@ We spell out how the chronological order changes when strips are inserted. A str
 Read one cycle of the excursion permutation starting at its least entry ordinal. Expand its excursions into $L$ individual events numbered $0,\ldots,L-1$. Let $\delta_i$ be the change of copy index on following event $i$ to its successor in an infinite array. It is zero within an excursion and $+1$ or $-1$ on exit. Put
 
 ```math
- s_j=\sum_{i<j}\delta_i,\qquad
+ s_j=\sum_{i \lt j}\delta_i,\qquad
  \epsilon=s_L,\qquad
- D=\max_{0\le j<L}s_j-\min_{0\le j<L}s_j .
+ D=\max_{0\le j \lt L}s_j-\min_{0\le j \lt L}s_j .
 ```
 
 The [cycle checker](cycles.cpp) verifies $|\epsilon|=1$ for every cycle. The lifted events, in order, have labels

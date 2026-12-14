@@ -68,9 +68,10 @@ L = 1100111100110000110010110110101100001101100001100001101000010
 [NineLangParse](NineLangParse.lean) 用 12 个提示下标加速同格冲突检查。提示本身不构成排除理由。核验器仍须重算冲突。它只需验证无穷真实轨道存在五词分解，无须事先知道表中每个候选都能无限延拓。[NineLangReturn](NineLangReturn.lean) 与 [NineLangChain](NineLangChain.lean) 证明从一个真实标记得到的下一个标记仍满足相同条件。若 $s_i$ 为第 $i$ 个标记第一位时的真实状态， $X_i$ 为返回词，就有
 
 ```math
-s_{i+1}=\operatorname{run}(|X_i|,s_i),\qquad
-s_i\ \text{的前缀为}\ MX_iX_{i+1}X_{i+2}\cdots .
+s_{i+1}=\mathrm{run}(|X_i|,s_i).
 ```
+
+从 $s_i$ 出发的读数以 $MX_iX_{i+1}X_{i+2}\cdots$ 为前缀。
 
 ## 4　最长词的分支与三块筛选
 

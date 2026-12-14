@@ -291,19 +291,19 @@ guide/additions.md,422c03c7db891b464fe3922d97129007052993d0117ba8a61f75dd9e19d1c
 guide/chapters.md,27ba9caab68d64e0747ff6aabb81e3897152c8a6e810d1d510e4f4702401beda,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
 guide/cover.png,04669cdb9c2587f659dcfb0585cac1eb0e1e7d2f0d20b346ae0f6d68e9e924d1,CC-BY-NC-4.0,专著封面,ADDITIONAL-PERMISSIONS.md,
 guide/history.md,3298ba215d22b24aee6f1ec9ba3738480644879fc21e23971aa7a8142179bc30,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
-guide/methods.md,6f389ae5a130411611c7a1ba137fd4bac1a7febb6e885a338ba6bee04cec53f1,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
+guide/methods.md,819599f1699a81716b3f4f98918a50b9c80fdc7d96fb1ebccc4c4500dfcadfff,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
 guide/reproduce.md,c3233677708efa347190c586695dab31598855f595892492a2eef01a3d98a873,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
 guide/supplement.py,7a63acafa7be2281cba5a1ff87acb0ba4b2e2091579b038c1100454d12e655c4,MIT,程序、测试或构建配置,,
 guide/supplement.txt,a2e7a10dd8521fa69cf03c7236a4c26ee959d1e62d215b7dfe38d359d2c2e9af,CC-BY-4.0,数据、证书或运行记录，仅限剩余权利,,既有 CC0 不受影响，见 LICENSE-HISTORY.md
 guide/topics.md,94375c1f553f802689ae284fee205775b73e40c018fca6b8e077d98ac7da2cc3,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
 index.html,64734f052e4605b2cd278cd7f11b23636ead11e47a0a083e2b1f10e688f212ee,MIT,网页程序及样式,,导航与数据 CC BY，研究笔记和书稿 CC BY-NC，见 LICENSE.md
 license_inventory.py,e0f4010aa155458c1bd86650d5692ab12e94e0e5acbd34dbf5aec0a703a4838a,MIT,程序、测试或构建配置,,程序所含或生成的 Lean 源码适用 Apache-2.0
-research/LONGWINDOWS.md,91eb30e594bf9c852774e81f58a6825c80c493317e501b56c616289b978152cf,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
+research/LONGWINDOWS.md,d81514495eab399d313c878a0bfcb2b6f0ee591ede863dbfc570bb48596afe58,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
 research/QUERY.md,6ffcdee3de6de67c8c65533945f3023437c75983cd86249772db11a067f9291e,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
-research/README.md,2b5ef75924618e90aa8550a416a5a4ea35bded48720518c814f13a13127a8df3,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
+research/README.md,53c0ca0e2b799cbc1f83404b018933056937373f27af121f6578d269975baf60,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
 research/REPRODUCE.md,e29a146f3324dce8e26a49977a3e062c88a0577a09785425c3be0e38a312ea73,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
-research/REVIEW-SHA256SUMS,5d8731fba6b9f7e91d97e408ad7510ac2a9e71665992220bbd9c7764f74d60d6,CC-BY-4.0,校验记录，仅限剩余权利,,既有 CC0 不受影响，见 LICENSE-HISTORY.md
-research/SHA256SUMS,2fd749025d906ef4ef59fda418f7f82a5a9a6ae1a3e83bfab81e3bb22255d250,CC-BY-4.0,校验记录，仅限剩余权利,,既有 CC0 不受影响，见 LICENSE-HISTORY.md
+research/REVIEW-SHA256SUMS,f20bec2a33316f6047f84817d876746e445cdcab668e6a7ac46709451b3e8d32,CC-BY-4.0,校验记录，仅限剩余权利,,既有 CC0 不受影响，见 LICENSE-HISTORY.md
+research/SHA256SUMS,0b08d73b2e57080d0b58daa8a6f4beff51e42a42635ac25d91d9d8c4b2320774,CC-BY-4.0,校验记录，仅限剩余权利,,既有 CC0 不受影响，见 LICENSE-HISTORY.md
 research/SHARP.md,c0d66a01ec997a2ea87d2cb2d9673e01c4e69439ef590c541a78120b49605d5b,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
 research/START-HERE.html,45061ab6d4b6dde8778d6a5f86bcb2af04550a7d4a4eab97ee491ca5656913a8,MIT,网页程序及样式,,导航与数据 CC BY，研究笔记和书稿 CC BY-NC，见 LICENSE.md
 research/START-HERE.md,3f3ccb7f21458cd5521507cfb03b1d319b225b716724be30d4d4260dcbff3a28,CC-BY-4.0,导航与引用元数据,,引用的书稿、封面另见 LICENSE.md
@@ -10490,7 +10490,7 @@ research/advance/lean-nine/NineScoreDataD.lean,aaf48b130d82fcd2bd547a1f5c602029f
 research/advance/lean-nine/NineScoreFactors.lean,ae9d3f2915079d6ea1fbd5216264c9ae72c9032aad9fa763cb27c206efa6b8b8,Apache-2.0,Lean 形式化源码,,
 research/advance/lean-nine/NineScoreQuick.lean,649edb412932b4167d7c84babaa69343cea7c208770bc1966fde1f30adfb86c2,Apache-2.0,Lean 形式化源码,,
 research/advance/lean-nine/NineScoreSym.lean,ff65de86d33e1ce68fb1be902dbbb92cf3660cee4e2f864550886cd0547f2fa1,Apache-2.0,Lean 形式化源码,,
-research/advance/lean-nine/PROOF.md,4465e19f14d4191cca39522cec07241f22a4105e0c9ab0253aba77afd8cc3e44,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
+research/advance/lean-nine/PROOF.md,70f2efd07ccbb3f7aee82d38e9fd6cb867b052be2ef1d3e99c41a2080782b0aa,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
 research/advance/lean-nine/README.md,0459c57609499fe07e54400b0c6c01ca538e1d3c9d3f4d39c808fa19e1cd14e9,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
 research/advance/lean-nine/check.py,6b626b58b50f133d832c5f972ae65387019e183c1e5a06edccf0755ef13f0466,MIT,程序、测试或构建配置,,程序所含或生成的 Lean 源码适用 Apache-2.0
 research/advance/lean-nine/check_examples.py,ea6386bf26e08baab19ca2c3da9fe6fc12e67f1fb8079d13e499042170c84255,MIT,程序、测试或构建配置,,
@@ -12386,7 +12386,7 @@ research/formal/WideSplice.lean,31ff43f716ae904174956a443ee0349b19cd54d04702fecc
 research/formal/WideTransfer.lean,aefe9eb1e2bcaa592d3d6a664c15ede395c813c2d9e54d4db69b4d8419ffb934,Apache-2.0,Lean 形式化源码,,
 research/formal/audit.txt,34763954eba450df68e51956e17639e710c358fc8872c6a6ef6390f4061e63be,CC-BY-4.0,数据、证书或运行记录，仅限剩余权利,,既有 CC0 不受影响，见 LICENSE-HISTORY.md
 research/formal/check.py,b28bccc8e84356dc0c21a405ea0190ea2a7d995daca4fe3e1d62785d18c3e173,MIT,程序、测试或构建配置,,程序所含或生成的 Lean 源码适用 Apache-2.0
-research/literature.md,b8edd28ffa416f34819582afae4f4745f2f5b3d1fe3d96bd12387e5a71c7c84c,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
+research/literature.md,2b691c32274b1e9b166f76f66c9890ec568a118ba64c21de73083a48418cdfd7,CC-BY-NC-4.0,研究笔记、证明或审计说明,,程序与数据另见 LICENSE.md
 research/output/langton-thesis-cn-source.zip,9b643955ebd0b19207a4b6cc2b857841e33bbe89d0092b9e8273038709a521e8,NOASSERTION,中文历史稿源码包，分成员授权,,见本表 !/ 成员行
 research/output/langton-thesis-cn-source.zip!/thesis-cn/README.md,9518c35798110fbf451747af112ea25bd1a2c6f969bb5edbbbaaf54d9ac5a0b7,CC-BY-NC-4.0,中文历史稿或专属图版,,共用科研图及独立代码另见 LICENSE.md
 research/output/langton-thesis-cn-source.zip!/thesis-cn/abstract.tex,8907cc96a004a7369167a47a99a3d315f011952510b32cce6f3d7546cdfc7e89,CC-BY-NC-4.0,中文历史稿或专属图版,,共用科研图及独立代码另见 LICENSE.md

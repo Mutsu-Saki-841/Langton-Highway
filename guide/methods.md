@@ -117,10 +117,10 @@ python -B research/advance/normal/gaps.py "[[-20000000000000145,-200000000000001
 [第 23 章](../book/highway.pdf#page=341)取入轨前首、末两个合法窗口，分别估计两端必有的坏起点数，再构造恰好达到界限的轨道。对任意目标 $n\ge0$，使所有已入轨轨道从此窗长起都满足 $N_r=n\iff E=n$ 的最小门槛为
 
 ```math
-h(n)=1+\operatorname{median}(n+8,58,n+12).
+h(n)=1+\mathrm{median}(n+8,58,n+12).
 ```
 
-例如 $n=954$ 时，门槛是 963。若只问实现这两种目标所需的最少黑格数是否相等，门槛却是 610。两个最小值相等时，达到它们的初态集合仍可能不同。
+其中 $\mathrm{median}$ 取三个数的中值。例如 $n=954$ 时，门槛是 963。若只问实现这两种目标所需的最少黑格数是否相等，门槛却是 610。两个最小值相等时，达到它们的初态集合仍可能不同。
 
 [恢复定理与例子](../book/src/diagonal.tex#L3-L31) · [合法窗口的遮蔽范围](../book/src/diagonal.tex#L47-L106) · [证明笔记](../research/advance/prices/tiny/DIAGONAL.md) · [边界检查](../research/advance/prices/tiny/diagonal.py) · [英文稿 · Diagonal](../research/output/pdf/companions/diagonal.pdf)
 
