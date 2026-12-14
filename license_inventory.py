@@ -177,7 +177,7 @@ def classify(rel, shared):
                        "research/output/pdf/companions/")) or rel == "research/output/pdf/langton.pdf":
         if ext in {".tex", ".pdf", ".md"}:
             return BY, "英文论文、附图及索引", "", EMBEDDED if ext == ".pdf" else "独立代码另见 LICENSE.md"
-    if (rel in {"README.md", "CITATION.cff", "book/README.md", "book/tocpages.json"}
+    if (rel in {"README.md", "README.en.md", "CITATION.cff", "book/README.md", "book/tocpages.json"}
             or rel in {"research/START-HERE.md", "research/review/INDEX.md", "research/review/layout.json"}
             or (rel.startswith("guide/") and ext == ".md" and "REVIEW" not in f.name)):
         return BY, "导航与引用元数据", "", "引用的书稿、封面另见 LICENSE.md"

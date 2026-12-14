@@ -10,19 +10,21 @@
 
 本书从两个方向研究这个问题。黑格可以任意分散时，哪些读数足以保证入轨？图形本身很小、位置可以任意远时，哪些图形能让异常读数越来越多？
 
-> **[数学方法与证明技术 · 八种方法](guide/methods.md)**　从[条带复制](guide/methods.md#条带复制与穿越记录)、[九位判据的两条证明路线](guide/methods.md#奇偶局部势函数与访问分组)到[大坐标压缩算例](guide/methods.md#空截面与有限模板)，按问题查阅推导、论文和检查程序。
+**研究成果**　[核心定理与证明](#核心定理与证明入口) · [八种数学方法](guide/methods.md) · [结论与未决问题](book/highway.pdf#page=565)
 
-[作者引言](book/highway.pdf#page=4) · [结论与未决问题](book/highway.pdf#page=565) · [English proof guide](#proof-guide-in-english)
+**证明与复现**　[Lean 与计算证书](#核验证明) · [七格实验](#七格实验) · [分级复现](guide/reproduce.md)
 
-**[阅读 PDF](book/highway.pdf) · [下载 Word](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/download/v1.0.0/Langton-Highway-v1.0.0.docx) · [39 章对照](guide/chapters.md) · [42 个专题](guide/topics.md) · [21 篇英文稿](research/advance/paper/README.md)**
+**阅读与下载**　[全书 PDF](book/highway.pdf) · [Word](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/download/v1.0.0/Langton-Highway-v1.0.0.docx) · [39 章索引](guide/chapters.md) · [21 篇英文稿](research/advance/paper/README.md)
+
+**English**　[Overview](README.en.md) · [Proof techniques](README.en.md#eight-proof-techniques) · [Licensing](README.en.md#licensing-and-citation)
 
 <br clear="right">
-
-[核心定理与证明入口](#核心定理与证明入口) · [九位判据与缺陷增长](#九位判据与缺陷增长) · [八位合法的边界](#八位合法的边界) · [方框分类与极值](#方框分类与极值) · [核验证明](#核验证明) · [七格实验](#七格实验)
 
 ## 核心定理与证明入口
 
 把蚂蚁每一步读到的白、黑记为 0、1。“入轨”指从某一步起，读数永远按标准的 104 步周期重复。连续几位读数若能在这个循环里找到，就称为合法窗口，否则记一次缺陷。
+
+[九位判据与缺陷增长](#九位判据与缺陷增长) · [八位合法的边界](#八位合法的边界) · [方框分类与极值](#方框分类与极值)
 
 下面四项都有 Lean 4 证明。全域排除和极值上界也有对应的主声明，最后一列标明核验所需的计算依赖。
 
@@ -33,7 +35,7 @@
 | 4×4 方框内，按公式摆放的 `0x4238` 从半径 864 起使入轨最迟，从 1,664 起还使每个窗长 $r\ge5$ 的缺陷数同时最大 | [第 5 章](book/highway.pdf#page=47) · [极值公式](research/advance/lean-radius/PROOF.md) | [`onset`、`joint`](research/advance/lean-radius/MainRadius.lean#L17-L28) · [`joint_threshold`](research/advance/lean-radius/MainRadius.lean#L42-L48) | [含原生计算](research/advance/lean-radius/FULL-AXIOMS.tsv) |
 | 4×4 方框内不限制摆放距离，五位缺陷预算从 199 起允许任意长的入轨时间 | [第 6 章](book/highway.pdf#page=57) · [预算证明](research/advance/budget/THEOREM.md) | [`growing`](research/advance/lean-radius/MainJointBounds.lean#L50) · [无界的定义](research/advance/lean-radius/JointRates.lean#L96-L101) | [含原生计算](research/advance/lean-radius/README.md) |
 
-**记号。** 以[标准的 104 位读数](research/formal/Standard.lean)为准，$N_r(T)$ 统计完全落在前 $T$ 步内的非法窗口，重叠起点分别计数。$N_r$ 是全程总数。$E$ 是从此永久读出标准周期某一相位的最早时刻，若永不入轨则 $E=\infty$。$m$ 为初始黑格数。
+**记号。** 以[标准的 104 位读数](research/formal/Standard.lean)为准， $N_r(T)$ 统计完全落在前 $T$ 步内的非法窗口，重叠起点分别计数。 $N_r$ 是全程总数。 $E$ 是从此永久读出标准周期某一相位的最早时刻，若永不入轨则 $E=\infty$。 $m$ 为初始黑格数。
 
 ## 九位判据与缺陷增长
 
@@ -52,18 +54,22 @@ $$
 
 **沿一条射线平移会怎样？** 对任意固定有限图形，沿两个坐标各改变两格的固定方向平移 $n$ 次，只有两种可能。要么入轨时间最终是 $n$ 的一次函数或常数，每个固定窗长的缺陷数最终恒定。要么所有 $r\ge9$ 的缺陷数都有共同的线性下界 $cn-C$，其中 $c>0$，允许缺陷数为无穷。这一[平移二分定理](research/advance/normal/NORMAL.md#conclusions)不要求事先知道是否入轨。
 
+**证明方法**　[局部评分与访问分组](guide/methods.md#奇偶局部势函数与访问分组) · [返回词与三块检验](guide/methods.md#五种返回词与三块局部检验) · [大坐标压缩算例](guide/methods.md#空截面与有限模板)
+
 ## 八位合法的边界
 
 **全程八位合法能否保证任意有限初态入轨，仍然未知。** 以下结果分别约束等待时间、移动速度、可重复使用的黑格，以及局部势函数能够证明的范围。
 
 | 问题 | 已知结论 | 证明与检查 |
 |---|---|---|
-| 固定初始黑格数能否限制等待时间？ | 至多 16 个黑格且全程八位合法时都入轨。但已有 16 格族满足 $N_8=0$、$N_9=4$、$E=78+104n$，其中 $n$ 可任意大。9 是能给出仅依赖黑格数的统一入轨上界的最小窗长。 | [十六格分类](research/advance/eight-general/README.md) · [Lean 构造](research/advance/lean-nine/NineEntryDelay.lean#L127-L130) · [计数](research/advance/lean-nine/NineEntryCount.lean#L36-L49) · [最短性](research/advance/lean-nine/MainNine.lean#L63-L67) |
-| 坏窗稀少时能走多快？ | 记初始黑格到原点的最大曼哈顿距离为 $R_1$（全白取 0），前 $T$ 步的最远曼哈顿位移为 $L_T$。当 $T\le E$ 时，$L_T\le R_1+T/52+48N_8(T)+39$。若 $N_8(T)=o(T)$，永不入轨的轨道满足 $\limsup L_T/T\le1/52$，入轨轨道则有 $L_T/T\to1/26$。 | [速度分离与有限前缀误差](research/advance/compact-eight/SPEED.md) · [检查程序](research/advance/compact-eight/speed.c) |
+| 固定初始黑格数能否限制等待时间？ | 至多 16 个黑格且全程八位合法时都入轨。但已有 16 格族满足 $N_8=0$、 $N_9=4$、 $E=78+104n$，其中 $n$ 可任意大。9 是能给出仅依赖黑格数的统一入轨上界的最小窗长。 | [十六格分类](research/advance/eight-general/README.md) · [Lean 构造](research/advance/lean-nine/NineEntryDelay.lean#L127-L130) · [计数](research/advance/lean-nine/NineEntryCount.lean#L36-L49) · [最短性](research/advance/lean-nine/MainNine.lean#L63-L67) |
+| 坏窗稀少时能走多快？ | 记初始黑格到原点的最大曼哈顿距离为 $R_1$ （全白取 0），前 $T$ 步的最远曼哈顿位移为 $L_T$。当 $T\le E$ 时， $L_T\le R_1+T/52+48N_8(T)+39$。若 $N_8(T)=o(T)$，永不入轨的轨道满足 $\limsup L_T/T\le1/52$，入轨轨道则有 $L_T/T\to1/26$。 | [速度分离与有限前缀误差](research/advance/compact-eight/SPEED.md) · [检查程序](research/advance/compact-eight/speed.c) |
 | 哪些黑格还会影响未来？ | 数出当前为黑且从当前起还会被读到的格子。若最终八位合法，且这个数在充分晚的每个时刻至多为 28，就必入轨。对每个至多为 61 的上限，反例存在性可归约到同一上限下的非标准平移周期。 | [28 格充分条件](research/advance/compact-eight/FRONTIER.md) · [61 格归约](research/advance/compact-eight/ACTIVE.md) |
 | 九位证明中的局部势能否照搬？ | 在八位合法段上，文中非零、有统一下界的 3×3 加和势都可能线性增长。即使改用任意固定有限图案，并允许有界修正，也无法保证势按九位坏窗数成比例下降。测试段可任意长，初态可随长度改变。 | [第 14.6 节](book/highway.pdf#page=199) · [精确假设](research/advance/compact-eight/THEOREM.md) · [整数证书检查](research/advance/compact-eight/check.py) |
 
 有限前缀估计、模板定理、速度与局部势障碍采用数学论证及配套计算。上表的 Lean 链接只涉及十六格构造、计数与窗长最短性，完整十六格分类的依据见相应专题。
+
+**证明方法**　[活动黑格与周期归约](guide/methods.md#活动黑格) · [折返时如何保留访问历史](guide/methods.md#折返访问次序)
 
 ## 方框分类与极值
 
@@ -77,9 +83,11 @@ $$
 | 限制 | 极值如何变化 | 核对入口 |
 |---|---|---|
 | 锚点为 $(\min x,\min y)$，两个坐标的绝对值均不超过 $R$ | 从 $R=864$ 起，`0x4238` 的指定摆放唯一最大化 $E$。从 $R=1664$ 起，该摆放还同时唯一最大化每个 $r\ge5$ 的 $N_r$。摆放随 $R$ 改变。 | [图形和位置公式](research/advance/lean-radius/RadiusGeometry.lean#L71-L75) · [门槛证明](research/advance/lean-radius/PROOF.md) · [英文稿](research/output/pdf/companions/translation.pdf) |
-| 只限制 $N_5\le B$，不限制半径 | $B=198$ 时最迟在第 12,065 步入轨。$B\ge199$ 时入轨时间无统一上界。若要求 $N_5=B$，则是另一个问题。 | [12,065 的计算与证明](book/src/add6.tex#L10-L36) · [199 的 Lean 定理](research/advance/lean-radius/MainJointBounds.lean#L50) · [精确费用](research/advance/lean-exclusion/COST.md) |
+| 只限制 $N_5\le B$，不限制半径 | $B=198$ 时最迟在第 12,065 步入轨。 $B\ge199$ 时入轨时间无统一上界。若要求 $N_5=B$，则是另一个问题。 | [12,065 的计算与证明](book/src/add6.tex#L10-L36) · [199 的 Lean 定理](research/advance/lean-radius/MainJointBounds.lean#L50) · [精确费用](research/advance/lean-exclusion/COST.md) |
 
 **反过来，指定缺陷总数要几格？** 对每个 $r\ge5$ 和每个 $n\ge137$，至多四个黑格即可实现 $N_r=n$。这项构造允许坐标任意分散。四格是上界，求最少格数仍有未决情形。[第 24 章](book/highway.pdf#page=350) · [精确目标查询与证明](research/advance/prescribe/README.md) · [英文稿](research/output/pdf/companions/prescribe.pdf)
+
+**相关方法**　[条带复制与穿越记录](guide/methods.md#条带复制与穿越记录) · [从缺陷总数反演入轨时刻](guide/methods.md#从缺陷总数反演入轨时刻)
 
 ## 核验证明
 
@@ -103,6 +111,18 @@ python -B research/advance/compact-eight/escape.py
 python -B research/advance/lean-exclusion/verify_record.py
 python -B research/advance/lean-radius/verify.py
 ```
+
+五条命令成功时退出码均为 `0`。按顺序核对输出末尾即可。
+
+| 检查脚本 | 成功标志 |
+|---|---|
+| `make_language.py` | `Language certificates: 2 files matched` |
+| `check.py` | `PASS` |
+| `escape.py` | 最后一行报告相位与长度 `(13, 63)` |
+| `verify_record.py` | `PASS`，核对排除证明的记录与转录 |
+| `verify.py` | 981 项依赖摘要一致，末行含 `PASS` |
+
+**构建时间参考。** [九位判据](research/advance/lean-nine/README.md)单线程冷编译约 17 分 36 秒，随后重放约 16 分 48 秒。[全域排除](research/advance/lean-exclusion/README.md)累计约 17.9 进程小时，[合并极值证明](research/advance/lean-radius/README.md)累计约 64.39 模块小时，后者另计最终重放。两组构建有共用模块，且可并行执行，不能把这两个累计值相加来预测实际等待时间。
 
 <details>
 <summary>从源码运行 Lean 并重放证明</summary>
@@ -135,13 +155,15 @@ python -B research/output/seven.py 1
 
 每再平移一次，时间增加 220 步（104 步标准段加 116 步返回段），五位缺陷增加 1，十位缺陷增加 47。上面两次重放核对前两个摆放。任意多次平移的结论依赖[第 3 章的条带证明](book/highway.pdf#page=28)和[第 4 章的分类](book/highway.pdf#page=38)。另见[穿越时序](research/advance/strips/WINDING.md)与[附录 E 的三个算例](book/highway.pdf#page=581)。
 
+从[作者引言](book/highway.pdf#page=4)了解这个例子的由来。要看两次重放如何推广到无穷多个位置，读[条带复制](guide/methods.md#条带复制与穿越记录)。若同一条带上出现几种不同的周期，再读[多周期同步延长](guide/methods.md#多周期同步延长)。
+
 ## Proof guide in English
 
 *Langton’s Ant and the Highway — Finite Configurations, Defects and Highway Entry* · [Release v1.0.0](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v1.0.0) · [21 English manuscripts](research/advance/paper/README.md) · [Reproduction notes](research/REPRODUCE.md)
 
-[Eight proof techniques](guide/methods.md) (in Chinese) · [Strip replication](research/output/pdf/companions/translation.pdf) · [Local scores](research/output/pdf/companions/local.pdf) · [Synchronized passages](research/output/pdf/companions/cascade.pdf) · [Recovering entry time](research/output/pdf/companions/diagonal.pdf)
+[Full English guide](README.en.md) · [Eight proof techniques](README.en.md#eight-proof-techniques) · [Strip replication](research/output/pdf/companions/translation.pdf) · [Local scores](research/output/pdf/companions/local.pdf) · [Synchronized passages](research/output/pdf/companions/cascade.pdf) · [Recovering entry time](research/output/pdf/companions/diagonal.pdf)
 
-The general conjecture remains open. Does every finite set of initially black cells lead to the standard highway? Entry means that the ant's readings agree forever with a phase of the standard 104-step word. A length-$r$ defect is a window absent from that periodic word. Overlapping starts count separately.
+The general conjecture remains open. Does every finite set of initially black cells lead to the standard highway? Entry means that the ant's readings agree forever with a phase of the standard 104-step word. A defect of length *r* is a window absent from that periodic word. Overlapping starts count separately.
 
 - **Arbitrary finite seeds.** If every nine-letter window from some point onward is legal, the ant eventually enters the standard highway. [Paper](research/output/pdf/companions/local.pdf) · [Lean theorem](research/advance/lean-nine/MainNine.lean#L17-L21) · [Axiom report](research/advance/lean-nine/kernel-check.txt#L162-L175)
 - **Before entry.** For a fixed finite seed that never enters, the number of nine-letter defects in the first $T$ readings is $\Omega(\sqrt T)$. This follows from [finite-prefix control](research/advance/local/NINE-LINEAR.md) and a [quadratic escape bound](research/advance/compact-eight/ESCAPE.md#consequences-for-shorter-windows). See also [eight-window speed separation](research/advance/compact-eight/SPEED.md) and [limits of local potentials](research/advance/compact-eight/THEOREM.md).
