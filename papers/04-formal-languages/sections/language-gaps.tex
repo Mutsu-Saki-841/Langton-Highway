@@ -1,0 +1,45 @@
+\section{Why one counter suffices}\label{sec:gaps}
+
+We give a finite stopping argument as the same method will certify the generating functions. A \emph{template} specifies the fixed portions of a parsed path, the cyclic components visited in order, the chosen entrances and exits, and which folds occur. The free variables are complete turn counts. In $H$ write the repeated part in one of the forms
+\[
+ A^p,\qquad A^pBA^q,\qquad A^pBA^qBA^r .
+\]
+Here $p,q,r$ may be zero. When a connector has supplied $A^h B^e$ we enforce its fixed initial counts. The exit includes a proper partial return, if any. There are only finitely many templates. We always use the graph path to specify the parse, even when a binary string could have another description by overlapping rotations.
+
+\subsection{Arranging the endpoints}
+
+Within $H$ draw a horizontal axis in units of one $A$ displacement, ignoring the bounded displacements of folds. The endpoints occur at
+\[
+ 0,\ p,\ p-q,\ p-q+r
+\]
+as applicable. Sort the endpoints, specifying ties consistently. With one fold and $q\le p$ the successive gaps are $p-q,q$. With $q>p$ they are $q-p,p$. With two folds Lemma~\ref{l:fold} forces $q>p+r$, so the gaps are $r,q-p-r,p$. Their contributions to the length are respectively
+\[
+ 28(p-q)+56q,\qquad 28(q-p)+56p,\qquad
+ 56r+28(q-p-r)+56p .
+\]
+If an earlier simple cycle is present, the folded part lies on the nonnegative side of zero. The preceding complete simple turns form one gap for each cycle, before the folded part.
+
+\fig{fold}{The same $A$ blocks are traversed with opposite headings on alternate arms. Positions shown are on the ideal axis. The offset of each $B$ is retained in the physical coordinates used for collision tests.}{fig:fold}
+
+\begin{lem}[Saturation of a gap]\label{l:gap}
+In a fixed template and endpoint order, legality of the parse and physicality are determined by clipping each gap at a fixed finite threshold. This remains true if instead of physicality one tests for a first return to the initial site at the final letter, distinguishing a successful alternation from an equal-color failure there and requiring alternation everywhere else.
+\end{lem}
+\begin{proof}
+Choose a signed diagonal coordinate $f=\pm x\pm y$. A complete $T$ turn is to gain two units and a complete $W$ turn four. In the frame at the last simple-cycle exit, the table of connectors gives a common such coordinate with the outward $A$ gaining four. For the first row use $y-x$, for the other rows use $x+y$. With both earlier components present, composing the two connectors gives the same positive gains. With only $H$, use $x-y$ in the north-facing frame of the first $A$. With no $H$ the two simple-cycle displacements can likewise be made positive, as checked on the two connectors.
+
+Assign an ideal height to each visit. Fixed parts leave the ideal height unchanged. A complete simple turn and each $A$ copy put their visits at the ideal height of their start, then change the ideal height by their signed gain. Folds move only the actual site. Thus the error $f-\text{ideal height}$ lies in a fixed interval $[l,u]$. All complete turns except $B$ preserve the heading, and the number of folds is bounded. One obtains this interval by erasing the displacement of every free whole turn, retaining the sites of one copy at each erasure. Put $M=u-l$.
+
+Consider the chronological list of visits on a fixed actual level $f=F$. Every one of them has ideal height in $[F-u,F-l]$. This is the \emph{whole} list on that level, so it does not omit any intervening visit to the same site. Inside any gap, away from both ends, the marks on consecutive ideal levels spaced by $\delta$ are translates, with $\delta=2$ in a $T$ gap and $\delta=4$ elsewhere. Every arm traversing one gap uses the same translation for increasing ideal height, including a returning arm read in reverse order of height. The time order between arms is fixed. Thus ordered lists on interior levels recur up to a common translation every $\delta$ actual levels.
+
+The first reading lies in the initial fixed word. To distinguish the final reading when it ends a run, place the entire final copy at the ideal mark of its end. Only this one copy moves, by at most four ideal units. The error interval may grow to width $M+4$. Use $l',u'$ for its new ends. In the open gap all remaining marks are still ordinary repeated marks.
+
+If a gap has ends $a,b$ with $b-a>M+4+\delta$, the levels strictly between $a+u'$ and $b+l'$ see only its interior and include every residue modulo $\delta$. Increasing the gap by one translates all visits at and above the higher end by a common vector and leaves those at and below the lower end unchanged. For levels $F\le a+u'$ the entire ordered list is unchanged. For $F\ge b+l'$ it is copied to $F+\delta$ up to that common translation, since its interval of possible marks is strictly above $a$. All other levels have only interior lists. No new type of list occurs and none is lost. Compare visits at each actual site within its list, including both endpoint tags. This proves the required invariance.
+
+For compatibility of the graph path, each simple turn restores its vertex. Six consecutive $A$ copies already overwrite 149 letters. If the power is longer, its suffix vertex stays the same at the end of every additional copy. The pure $A$ circuit is present. The fixed part of any connector contributes at most six such copies. Clipping thresholds can therefore be taken at least twelve. This covers both the graph and the prescribed connector lengths. The shorter tests of legality do not need a longer memory. The same proof works for each of the ten-, eleven- and twelve-letter tests.
+\end{proof}
+
+\subsection{Streaming implementation}
+
+Retain the fixed parts, the exit phases seen so far and capped individual turn counts in finite control. For the folded part start a signed register at zero, add one for each complete $A$ in the first group, subtract one in the second and add one in the third. At one fold this stores the only possibly large difference $p-q$. At two folds it stores $p-q+r$, whose sign decides the necessary order, with $p,r$ separately retained up to their caps. The comparison with the connector is made before discarding any fixed information. If three folds are completed, reject. A partial final block belongs to the finite control. All choices are determined by the directed graph. A signed register with a fixed interval about zero held in the control is simulated by a nonnegative counter and zero tests. Complete copies already included in a connector can be initialized using a bounded number of deterministic operations.
+
+At termination one has exactly the clipped information of Lemma~\ref{l:gap}. Its acceptance table can be formed by expanding one representative per entry. A counter of magnitude at most linear in the record length takes $O(\log n)$ bits. Direct replay handles bounded initial lengths. This proves the middle row of Theorem~\ref{t:languages} except for its growth claim.

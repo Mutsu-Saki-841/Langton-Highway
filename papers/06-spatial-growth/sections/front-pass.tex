@@ -1,0 +1,181 @@
+% An elementary construction common to the two papers.
+\section{Explicit outward and return sweeps}\label{sec:front-pass}
+
+This construction uses no large enumeration. Take \(P,Q\) as in
+Section~\ref{sec:front-intro}, and put
+\[
+                      R=\code{0101101011010},\qquad L=\code{10010}.
+\]
+
+\begin{prop}[Variable widths]\label{prop:front-pass}
+Let \(1\le n_1\le\cdots\le n_m\) be a nonempty sequence of integers.
+Put \(S=\sum_i n_i\) and \(z=\#\{i<m:n_{i+1}=n_i\}\). There is an
+explicit fully visited seed with word
+\begin{equation}\label{eq:front-pass}
+                  \left(\prod_{i=1}^m P^{n_i} R Q^{n_i} L\right)W^\infty
+\end{equation}
+and the following parameters for one fixed diagonal.
+\begin{align}
+ b&=8n_m+9m+z+13,\qquad
+ \rho=\max\{5m+6,4n_m+3m+1\},\label{eq:front-radius}\\
+ E&=116S+18m-2,\qquad J_8(E)=0,\qquad J_7(E)=3(S-m),\label{eq:front-pass-e}\\
+ N_5&=4S+m+1,\qquad N_6=11S+3m+2,\qquad N_r=E\quad(r\ge38).
+ \label{eq:front-pass-d}
+\end{align}
+Every \(N_r\) is an affine function of \(S,m\) independent of the
+individual widths.
+\end{prop}
+
+\subsection{Positions and colour requirements}
+
+First use relative coordinates \((D,F)\) with starting pose \((1,3)\)
+facing east. For a normalized seed starting at the origin facing north
+in Cartesian coordinates \((X,Y)\) use the rotation and translation
+\begin{equation}\label{eq:front-transform}
+          X=(D-F+2)/2,\qquad Y=(D+F-4)/2,\qquad F=Y-X+3 .
+\end{equation}
+In the following table positions are read positions, excluding the end
+pose. Every entry can be computed by the recurrence in
+Section~\ref{sec:front-check}.
+\begin{center}
+\begin{tabular}{@{}crcccc@{}}
+\toprule
+Word&Length&Start \((D,F,h)\)&End&\(D\) range&\(F\) range\\
+\midrule
+\(P\)&76&\((1,3,\mathrm E)\)&\((9,3,\mathrm E)\)&1 to 8&1 to 9\\
+\(Q\)&40&\((8,8,\mathrm N)\)&\((0,8,\mathrm N)\)&1 to 8&7 to 13\\
+\(R\)&13&\((1,3,\mathrm E)\)&\((0,8,\mathrm N)\)&1 to 5&2 to 8\\
+\(L\)&5&\((0,8,\mathrm N)\)&\((-1,11,\mathrm E)\)&\(-2\) to 0&7 to 10\\
+\(W\)&104&\((1,3,\mathrm E)\)&\((1,7,\mathrm E)\)&\(-6\) to 4&3 to 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A pass \(P^n R Q^n L\) shifts the start by \((-2,8)\).
+It visits \(n\) disjoint groups of eight rows with shifts \((8j,0)\),
+\(0\le j<n\), first by \(P\) in increasing order and later by \(Q\)
+in decreasing order. Write \(U_j\) for the combined log in group \(j\)
+and \(U\) for its untranslated form. Between \(P\) and \(Q\) no other
+piece reads a square in their group. The right connector \(R\) is
+translated by \((8n,0)\), the left connector \(L\) stays at the origin
+of the pass. Their row ranges are disjoint from one another and from
+the groups.
+
+\fig{front-sweeps}{Three passes of widths 3, 4 and 5. Within each group
+of eight rows, the outbound and return readings must be checked on
+the same squares. The right panel shows one such group and its eight
+required black inputs.}{fig:front-sweeps}
+
+The logs \(U,L,R\) alternate at every square. Their first black
+requirements, in their own coordinates, are respectively
+\begin{align*}
+ A&=\{(2,2),(2,4),(4,4),(5,5),(6,2),(6,4),(7,3),(7,5)\},\\
+ B_L&=\{(-1,9),(0,8)\},\\
+ B_R&=\{(2,2),(2,8),(4,2),(4,8),(5,3),(5,5),(5,7)\}.
+\end{align*}
+Set \(A_0=\{(2,2),(2,4)\}\). Only consecutive passes can overlap
+since each has heights 1 to 13 and the height shift is eight.
+An old \(R\) lies below the next pass. The following table counts the
+other possible contacts, with translations of the new origin relative
+to the old and inherited black squares in the new piece's coordinates.
+For each pair the output and input bits agree on every shared square.
+The table is obtained by intersecting the two position lists after the
+indicated translation, and comparing the complement of the last old
+bit with the first new bit there.
+\begin{center}
+\begin{tabular}{@{}lllrl@{}}
+\toprule
+Old&New&Shift&Shared&Inherited black\\
+\midrule
+\(L\)&\(L\)&\((-2,8)\)&0&None\\
+\(L\)&\(U_0\)&\((-2,8)\)&0&None\\
+\(U_j\)&\(U_j\)&\((-2,8)\)&10&\(A\setminus A_0\)\\
+\(U_j\)&\(U_{j+1}\)&\((6,8)\)&3&\(A_0\)\\
+Last \(U\)&\(R\), equal widths&\((6,8)\)&2&\(\{(2,2)\}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The row ranges exclude all other pairs for nondecreasing widths.
+A decrease would bring a new \(R\) against an old \(U_j\) at shift
+\((-2,8)\). Its black requirement \((5,3)\) would meet a white output
+at \((3,11)\). Thus the order of widths is necessary for this
+particular assembly.
+
+\subsection{An explicit seed and a permanent continuation}
+
+Here are direct instructions for the new black squares in pass \(i\),
+with \(1\le i\le m\), \(p=n_{i-1}\), \(n_0=0\). Use the pass origin
+\((-2(i-1),8(i-1))\).
+\begin{enumerate}
+\item Add \(B_L\cup A_0\).
+\item For \(p\le j<n_i\) add \(A\) translated by \((8j,0)\), omitting
+the translated \(A_0\) at \(j=p\).
+\item Add \(B_R\) translated by \((8n_i,0)\), omitting the translated
+\((2,2)\) if \(p=n_i\).
+\end{enumerate}
+By the contact table the listed squares have not been read previously.
+There are \(8(n_i-p)+9\) additions if the width grows, and ten if it
+stays unchanged. At the origin \((-2m,8m)\) for the terminal \(W\), add
+the thirteen squares
+\begin{align*}
+ A_W=\{&(1,3),(1,5),(0,6),(2,4),(3,5),(0,8),(-1,9),\\
+       &(-3,9),(-5,9),(-4,8),(-3,7),(-3,5),(-2,4)\}.
+\end{align*}
+Transform every square by \eqref{eq:front-transform}. All unlisted
+squares are initially white.
+
+For the first \(W\), only high squares of \(U_0\) of the last pass
+can meet its footprint by the ranges above. Their intersection is
+empty on comparing the two lists. The second \(W\) is already above
+that pass. As a finite check, the logs of \(W,W^2,W^3,W^4\) have
+respectively \(40,62,84,106\) distinct squares, alternate everywhere
+and have the same first black set \(A_W\). Since the height span of
+\(W\) is ten and it translates by four, each period can meet only the
+preceding two. Thus the test covers the entire infinite continuation,
+including all new white readings. It also supplies a fully visited
+13-square seed for \(W^\infty\) by itself.
+
+Adding up the new squares gives \(b\) in \eqref{eq:front-radius}.
+On pass \(i\), each added square has relative \(D+F\le8n_i+12\)
+with equality at the translated \((5,7)\) of \(R\). Hence the largest
+\(Y\) there is \(4n_i+4+3(i-1)\). The tail attains \(X=-5m-6\) at
+its relative \((-5,9)\). Substitution of the other listed squares in
+\eqref{eq:front-transform} bounds both absolute coordinates by the
+larger of these final extremes. This proves the radius formula.
+
+\subsection{Counting drawdowns and defects}
+
+The record relative to each pass starts at three for the first pass and
+five thereafter. The first \(P\) has maximum drawdown at most seven.
+All other copies of \(P\) in that pass run with record nine and reach
+height one three times each. The right connector stays at height at
+least two and the return and left connector at least seven. The pass
+reaches height thirteen. This proves the two drawdown counts, including
+the truncation at entry described next.
+
+The longest common suffix of \(L\) and \(W\) has length two. The phase
+at the junction with \(W^\infty\) has a unique periodic extension to
+the left. It extends across the last two readings of \(L\) and fails
+at the third from last. This proves the earliest entry formula
+\eqref{eq:front-pass-e}.
+
+For \(1\le r\le38\) write \(C_r(U\mid V)\) for the number of defective
+starts in \(U\) with \(V\) supplying the continuation. Since both
+repeated words have length at least 40, the following expressions have
+sufficient continuation even at width one.
+\begin{align*}
+ a_r &= d_r(P)+d_r(Q),\\
+ b_r &= C_r(P\mid RQ)+C_r(R\mid Q)+C_r(Q\mid LP)+C_r(L\mid P)-a_r,\\
+ c_r &= C_r(QL\mid W)-C_r(QL\mid P),\\
+ N_r &= a_r S+b_r m+c_r .
+\end{align*}
+Indeed all copies except the last \(P\) and \(Q\) of a pass have
+cyclic continuations for this test. The last pass changes only the
+continuation after its \(QL\). Direct comparison gives
+\[
+ (a_5,b_5,c_5)=(4,1,1),\quad (a_6,b_6,c_6)=(11,3,2),\quad
+ (a_{38},b_{38},c_{38})=(116,18,-2).
+\]
+Thus all starts before \(E\) already fail at length 38, and the longer
+counts equal \(E\) by monotonicity. This proves
+Proposition~\ref{prop:front-pass}.

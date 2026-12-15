@@ -1,0 +1,429 @@
+\newpage
+\sect{Radius parity, lower-equality bands, endpoint rules, and exact-cost rankings}\label{p7:joint-add7-sec}
+
+This section completes the Chapter~7 theory by presenting the origin and
+$B=200$ radius-parity calculations (\code{joint.tex}), the full lower-equality
+radius-interval and tie-periodicity theorems (\code{joint-interval.tex}), the
+formal $28$-endpoint cutoff theorem with its complete proof and switching
+endpoints (\code{joint-rest.tex}), and the complete ordering of all $17$ short
+branches at exact cost (\code{add7.tex}).
+
+\sub{Origin feasibility and persistent radius-parity oscillations}
+At the minimal corner $B=R=0$, filtering the $57\,856$ normalized $4\times 4$
+placements at anchor $(0,0)$ through step $2048$ for occurrences of \key{} and
+certifying every survivor by Lemma~\ref{p7:proof-tail} leaves exactly five
+zero-cost shapes:
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Mask & \hx{21EF} & \hx{BD6E} & \hx{BE1D} & \hx{E56F} & \hx{F86E}\\
+\midrule
+$E$ & 309 & 492 & 405 & 309 & 263\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence the feasible set of $J_r(B,R)$ is nonempty for all $B,R\ge 0$; at
+$B=R=0$, \hx{BD6E} uniquely maximizes $E$ and every $N_r$ ($r\ge 6$), with
+$N_6=15$, $N_{10}=116$, and $N_{104}=E=492$. Moreover, the first $8235$ reads
+of the blank orbit cover all cells in $[-7,10]^2$, so every nonempty shape is
+hit whenever $R\le 7$, while \hx{0001} at $(-8,-7)$ realizes the blank word.
+
+In Lemma~\ref{dominance}, retaining the floor $\lfloor(\rho_z-\rho_c)/2\rfloor$
+is essential because radius parity can affect $J_r(B,R)$ out to arbitrarily
+large $R$. Taking $B=200$, for all $R\ge 25$ and $r\ge 100$ we have the exact
+five-term representation
+\[
+ J_r(200,R)=\max\left\{12414,\;
+  \max_{(a,h)\in P_R}\min(r+a,\; 52R+h)\right\},
+\]
+where the set $P_R$ depends on the parity of $R$ as in Table~\ref{tab:p7-200}
+(here $h$ denotes the intercept in $52R+h$; boundary values are
+$J_{100}(200,24)=12392$ and $J_{99}(200,25)=12413$, checked by
+\code{coverage/slice200.py}). Only $1$-cycle ordinary branches are affordable
+at $B=200$; dropping fixed subtractions in (11) produces $\min(r+a,52R+h)$,
+eliminating dominated pairs leaves five pairs per parity, and direct checks on
+earlier ray points confirm attainability at every $R\ge 25$. Along the ray
+$r=52R-960$ for $R\ge 56$, this evaluates to
+\[
+ J_{52R-960}(200,R)=52R+\begin{cases}9493,&R\text{ odd},\\9522,&R\text{ even},\end{cases}
+\]
+so stepping $(R,r)\mapsto(R+1,r+52)$ alternates increments between $81$ and $23$
+arbitrarily far out.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact five-term parameters $P_R$ for $J_r(200,R)$ ($R\ge 25$, $r\ge 100$).}\label{tab:p7-200}
+\begin{tabular}{crrrrr}
+\toprule
+Radius parity & Term 1 & Term 2 & Term 3 & Term 4 & Term 5\\
+\midrule
+Even, $a$ & 10549 & 10515 & 10432 & 10427 & 10414\\
+Even, $h$ & 9433 & 9522 & 9559 & 9564 & 9672\\
+Odd, $a$ & 10549 & 10453 & 10447 & 10427 & 10414\\
+Odd, $h$ & 9485 & 9493 & 9522 & 9616 & 9724\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\sub{Lower-equality radius bands and tie periodicity (\code{joint-interval.tex})}
+We now determine the explicit radius interval for every lower-equality parameter
+$(B,r)$ of $F-J_r=1114952/7$ (including $J_\infty$ in the limit $r\to\infty$),
+and count the exact number of tying window lengths for each $K$.
+
+\begin{thm}[Lower-equality radius interval]\label{p7:jo-eqband}
+Attaining $F-J_r(B,R)=1114952/7$ (or $F_\infty-J_\infty(B,R)=1114952/7$)
+requires an integer $K\ge 432$ such that
+\[
+ B=63K+11,\qquad H=6912K-158072,\qquad L=20K+4,
+\]
+in which case the maximum value is exactly $H$. For the entry time $J_\infty$,
+equality holds if and only if $L\le R\le D(K)$, where
+\[
+ D(K)=141+2\left\lfloor\frac{6912K-332228}{624}\right\rfloor.
+\]
+For a finite window length $r$, equality additionally requires
+$r\ge 1040K+182$, and the radius condition becomes $L\le R\le D_r(K)$, where
+with $P=(1888,4967,8760,13710,18662,25078)$,
+\[
+ D_r(K)=\begin{cases}
+  142+2\left\lfloor\dfrac{H-43393-r}{116}\right\rfloor,&149078+6r\le H,\\[8pt]
+  141+2\displaystyle\max_{1\le j\le 6}
+   \left\lfloor\dfrac{H-149078-P_j-(6-j)r}{104j}\right\rfloor,&149078+6r>H.
+ \end{cases}
+\]
+We always have $D_r(K)\ge D(K)\ge L+1$. The mask \hx{4238} at
+$a=4+10(K-41)$, anchor $(-146-2a,-117-2a)$, attains the maximum $H$; for
+$J_\infty$, this maximizer is unique.
+\end{thm}
+\begin{proof}
+By the final step in the proof of Theorem~\ref{error}, equality forces
+$b_*-q=2594/63$. Multiplying by $20$ does not produce an integer, so
+$b_*=B/63$. Setting $K=q+41$ yields $B=63K+11$, and $R\ge 20b_*$ yields
+$R\ge L$. The long-branch subtraction upper bound is strict whenever
+$r<1040b_*$, so finite $r$ requires $r\ge\lceil 1040b_*\rceil=1040K+182$.
+
+At the minimal radius $L$ and minimal window length, for $41\le K\le 60$ the
+$5$-cycle endpoint \hx{D9CE} strictly exceeds $H$, and for $61\le K\le 431$ the
+$6$-cycle endpoint \hx{597F} scores $6240K+131724>H$; enlarging $R$ or $r$
+cannot remove either obstruction. For $K\ge 432$, Theorem~\ref{p7:jo-menu}
+below applies. All other long residues have strictly smaller entry-time upper
+bounds, while long residue $j=4$ gives $H$. Putting
+$n=\lfloor(R-140)/2\rfloor$, $m=\lfloor(R-141)/2\rfloor$, and
+$A=\{1888,3079,3793,4950,4952,6416\}$, equality holds if and only if
+\[
+\begin{aligned}
+ Y&=149078+\sum_{t\in A}\min(r,104n+t)\le H,\\
+ U&=\min(49799+220m,\; 43393+116m+r)\le H,
+\end{aligned}
+\]
+where $U$ is the score of \hx{6E3E} (if the budget bound $B-976$ applied first
+on \hx{6E3E}, both terms would already exceed $H$, so the radius index $m$
+governs).
+
+If $149078+6r\le H$, reduction modulo $6$ excludes equality, so $Y<H$. In
+$U\le H$, the second branch governs because whenever $43393+116m+r$ first
+exceeds $H$, $49799+220m$ already exceeds $H$; solving for $m$ (and hence $R$)
+gives the first case of $D_r(K)$. If $149078+6r>H$ and $Y\le H$, then
+necessarily $104n+1888<r$, which implies $49799+220m<Y$ so $U<H$ automatically.
+Taking prefix sums of $A$ in increasing order writes $Y$ as the minimum of
+$149078+6r$ and the six quantities
+\[
+ 149078+104jn+P_j+(6-j)r,\qquad 1\le j\le 6.
+\]
+Hence $Y\le H$ holds if and only if at least one of these six expressions is at
+most $H$; solving each for $n$ and taking the maximum gives the second case of
+$D_r(K)$. Letting $r\to\infty$ reduces $Y\le H$ to $174156+624n\le H$, giving
+$D(K)$; moreover $174156+624n\equiv 4\pmod 8$ whereas $H\equiv 0\pmod 8$, so no
+tie occurs for $J_\infty$. Direct substitution verifies
+$D_r(K)\ge D(K)\ge L+1$.
+\end{proof}
+
+For $K=432$, equality for $J_\infty$ holds precisely at $R\in\{8644,8645\}$;
+increasing $K$ by $13$ increases the interval length by $28$. For finite $r$,
+a second maximizer can occur only at $R=D_r(K)-1$ and $R=D_r(K)$ (always at
+both simultaneously, because $n$ and $m$ increment every two units of $R$ and
+the tying endpoint increases strictly with its index). At most one of $Y=H$ and
+$U=H$ can hold.
+
+\begin{prop}[Periodicity of lower-equality tie counts]\label{p7:jo-377}
+For fixed $K$, let $a(K)$ denote the number of distinct finite window lengths
+$r$ at which a tie occurs for some radius $R$ under $F-J_r(B,R)=1114952/7$.
+Then
+\[
+ a(K+377)=a(K)+364\qquad\text{for all }K\ge 458.
+\]
+Even allowing an arbitrary constant increment, the least eventual positive
+stride is $377$ and the earliest valid starting index is $K=458$. The total
+number of tying pairs $(R,r)$ for fixed $K$ is $2a(K)$.
+\end{prop}
+\begin{proof}
+Suppose the ordinary endpoint \hx{597F} ties ($Y=H$). Write $d=r-104n$ and
+partition by the number $j$ of elements of $A$ below $d$. Cases $j=0,2,3,6$ are
+excluded modulo $6,2,3,8$ respectively. Case $j=4$ requires
+$4950\le d\le 4952$ and $d\equiv 10\pmod{24}$, which has no solution. The
+remaining solutions satisfy one of two systems (subject to the lower bounds on
+$R$ and $r$):
+\[
+\begin{array}{ll}
+ 1889\le d\le 3078,& 624n+5d=6912K-309038,\\
+ 4953\le d\le 6415,& 624n+d=6912K-325812.
+\end{array}
+\]
+Every window length in the first system is strictly shorter than every length
+in the second. For $K\ge 459$, both lower bounds on $R$ and $r$ hold
+automatically. Using $5^{-1}\equiv 125\pmod{624}$, each system counts integers
+in one residue class modulo $624$, giving $5$ solutions in total when
+$K\bmod 13\in\{2,3,4,5\}$ and $4$ solutions otherwise. Direct substitution for
+smaller $K$ yields the exact counts of ordinary tying window lengths:
+\[
+\begin{array}{c|ccccc}
+ K & 432\text{--}441 & 442\text{--}444 & 445\text{--}455 & 456,457 & 458\\ \hline
+ \text{Ordinary tying }r & 0 & 1 & 2 & 3 & 4
+\end{array}
+\]
+
+For the short endpoint \hx{6E3E} ($U=H$), the tying window lengths are
+precisely those satisfying
+\[
+ 1040K+182\le r\le 1152K-51192,\qquad r\equiv H-43393\pmod{116}.
+\]
+Solutions begin at $K=460$. Increasing $K$ by $29$ shifts the lower endpoint
+and the target residue by the same amount modulo $116$, while widening the
+interval by $28\cdot 116$, adding exactly $28$ solutions. Because ordinary and
+short ties occur on disjoint window sets, a shift of $13\cdot 29=377$ increases
+$a(K)$ by $13\cdot 28=364$. Direct check confirms $a(458+377)=a(458)+364$ and
+$a(459+377)=a(459)+364$, whereas $a(457+377)-a(457)=365$.
+
+Suppose $a(K+p)=a(K)+d'$ for all sufficiently large $K$ with $p\ge 1$.
+Iterating to $K+377p$ gives $29d'=28p$, so $29\mid p$. Subtracting the short
+contribution shows that the ordinary count must be invariant under shifting $K$
+by $p$. Since the four consecutive residues $\{2,3,4,5\}\pmod{13}$ form a
+proper subset with trivial stabilizer in $\ZZ/13\ZZ$, we obtain $13\mid p$,
+hence $377\mid p$. For every positive multiple of $377$, the first jump from
+$K=457$ exceeds the eventual increment by $1$, proving minimality of $458$.
+\end{proof}
+
+The earliest ordinary tie occurs at $(K,R,r)=(442,8868,460012)$; the minimum
+radius and minimum window length for a short tie occur at
+$(460,43233,478719)$ and $(460,43235,478603)$ respectively. Independent Lean~4
+formalizations of these integer bands appear in
+\sourcepath{lean-radius/JointIntervals.lean} through \code{JointAllLists.lean}.
+
+\sub{The 28-endpoint cutoff theorem and switching intervals (\code{joint-rest.tex})}
+Define the \emph{28-endpoint comparison} as the rule that takes the farthest
+feasible point on each of the $17$ short branches, the $10$ long residues
+(including the isolated $n=0$ placement of residue $j=7$), and the $6$-cycle
+branch $Y$, omitting infeasible branches; when enumerating all maximizers and
+$Y$ wins, all earlier feasible indices on the same plateau \eqref{p7:bu-plateau}
+are adjoined.
+
+\begin{thm}[Minimal starting pairs for the 28-endpoint comparison]\label{p7:jo-menu}
+Table~\ref{tab:p7-corners} lists all coordinatewise minimal pairs $(B_0,R_0)$
+such that the 28-endpoint comparison produces the exact required output for all
+$B\ge B_0$, $R\ge R_0$, and all specified window lengths $r$. That is, a pair
+$(B_0,R_0)$ is valid for a given row if and only if it is coordinatewise at
+least one listed pair in that row.
+\end{thm}
+
+\begin{table}[htbp]
+\centering\small
+\caption{All coordinatewise minimal starting pairs $(B_0,R_0)$ for the 28-endpoint comparison.}\label{tab:p7-corners}
+\begin{tabular}{lll}
+\toprule
+Lengths & Required output & Minimal $(B_0,R_0)$\\
+\midrule
+$r\ge 6$ & Maximum value & $(3823,8885)$, $(8717,1664)$\\
+$r\ge 6$ & All maximizers & $(3823,8887)$, $(8717,1664)$\\
+$r\ge 5$ & Maximum value & $(3823,15449)$, $(8631,8885)$, $(8717,1664)$\\
+$r\ge 5$ & All maximizers & $(8631,8887)$, $(8717,1664)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\emph{Sufficiency at lower budgets.} Suppose $B\ge 3823$ and $R\ge 7221$; then
+$X_{3823}$ is feasible. For $11\le r\le 21$, $X_{3823}$ strictly exceeds the
+finite and ordinary upper bounds of Theorem~\ref{sharp}; for $22\le r\le 103$,
+it strictly exceeds $320197+6(1456+r)$. For $r\ge 104$ and $T=\min(r,52R)\le 72588$,
+we have $T=r$ and the feasible $Y$-endpoint has already reached its plateau.
+Apply the crossing comparison in the proof of Theorem~\ref{tworays} at budget
+$3823$: $X_{3823}$ and the plateau together beat every unlisted group, whose
+upper bounds are independent of $B$. For $T>72588$, using
+$104\lfloor(R-140)/2\rfloor\ge 52R-7332$ in the $Y$-formula gives
+\[
+ N_r\bigl(Y_{\lfloor(R-140)/2\rfloor}\bigr)\ge 130164+6T,
+\]
+whereas group $p$ ($0\le p\le 5$, setting $U_0=320197$ for isolated placements)
+scores at most $U_p+1456p+pT$; the maximum of $(U_p+1456p-130164)/(6-p)$ over
+$0\le p\le 5$ is exactly $72588$, so every unlisted candidate loses strictly.
+
+For $6\le r\le 10$: if $3823\le B\le 5348$, the upper bounds on all isolated
+and ordinary placements within that cost ceiling are
+$21826,42522,69122,91844,109665$ for $r=6,7,8,9,10$, every one strictly beaten
+by $X_{3823}$. If $B\ge 5349$ and $R\ge8885$, then \hx{6E3E} at index $4372$
+matches or exceeds the unrestricted maxima over isolated placements, ordinary
+branches and the blank orbit at all five lengths. The only possible tie is
+$N_6=34715$. For $R\ge8887$, index $4373$ beats all five maxima strictly.
+
+\emph{Sufficiency at $(8717,1664)$.} Here long residue $j=9$ at $q=75$ is
+feasible. Its counts for $5\le r\le 21$ strictly exceed all unlisted upper
+bounds. For $22\le r\le103$ its score is at least $N_{22}=324017$, whereas
+the unlisted scores are at most $320197$ since ordinary counts remain fixed
+through length $672$. On
+$104\le r\le 72588$, its score is $359452+4r$, strictly exceeding
+$U_p+p(1456+r)$ at both endpoints and hence throughout the interval; for
+$r>72588$, the $Y$-bound above applies.
+
+\emph{Sufficiency at $r=5$.} Once $R\ge 15449$, \hx{6E3E} covers all costs from
+$976$ through $8630$. Once $B\ge 8631$ and $R\ge 1930$, long residue $j=2$ at
+index $q=89$ attains cost $8631$, strictly exceeding every unlisted cost. Thus
+every pair in Table~\ref{tab:p7-corners} is sufficient.
+
+\emph{Necessity.} Four obstructions block every point outside the stated upper
+quadrants. At $B=3822$, $Y$ is infeasible, and for sufficiently large $R$ and
+$r$ the unlisted $5$-cycle branch \hx{D9CE} beats every listed endpoint. At
+$R=1663$ (with arbitrarily large $B$), the highest listed endpoint score at
+$r=6$ is $34714$, beaten by \hx{B2F3} at $(-92,-75)$ with $N_6=34715$; the same
+isolated witness wins at $(8716,8884)$ and ties at $(8716,8886)$. Finally, at
+$(8630,15448)$ the listed endpoints reach cost at most $8629$, whereas
+\hx{0CA3} at $(20,-5)$ attains cost $8630$ (and remains a cost maximizer for
+every larger radius).
+\end{proof}
+
+On $B\ge 3823, R\ge 7221$ or $B\ge 8717, R\ge 1664$, for $r\ge 104$ there are
+at most five intervals of strict single-endpoint leadership (cf.\ Figure~\ref{fig:p7-auto-switch}).
+Writing $q_B=\lfloor(B-2532)/63\rfloor$ and $q_R=\lfloor(R-154)/20\rfloor$,
+when $q_B<q_R$ the strict leaders form a subsequence of: a single short
+endpoint, long residue $j=3$ at $q_B-1$, long residue $j=4$ at $q_B$, the same
+short endpoint again, and the $Y$-endpoint; when $q_B\ge q_R$, only at most
+three long residues can strictly lead. The finite reduction writes each short
+index as $n_i=B-\max\{f_i,\lceil(2B-R+\rho_i)/2\rceil\}$ so that subtracting
+$116B$ from unsaturated short intercepts depends only on $d=2B-R$, which is
+constant for $d\le 425$ and shifts uniformly by $-116$ per $+2$ in $d$ for
+$d\ge 1811$, leaving only $425\le d\le 1812$ (each with a unique leading short
+endpoint crossing $Y$ once before saturation); cancelling the common periodic
+shift leaves $320$ canonical classes on the radius-limited side and two
+contending long residues on the budget-limited side. Table~\ref{tab:p7-switch}
+lists the exact integer endpoints for $B=630000, R=1000000$ (which attains all
+five strict intervals, one more than the continuous-limit sequence because two
+long residues hand off leadership in succession).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact integer switching intervals for $B=630000$, $R=1000000$ ($r\ge 104$).}\label{tab:p7-switch}
+\begin{tabular}{rl}
+\toprule
+Window length $r$ (inclusive) & Maximizing branch endpoint\\
+\midrule
+$104$ to $10175668$ & \hx{6E3E}, $n=499929$\\
+$10175669$ to $10362747$ & \hx{4238}, $j=3$, $q=9958$\\
+$10362748$ to $10926770$ & \hx{4238}, $j=4$, $q=9959$\\
+$10926771$ & Tie of previous and next rows at $68961928$\\
+$10926772$ to $11577215$ & \hx{6E3E}, $n=499929$\\
+$11577216$ onward & \hx{597F}, $n=499930$ (and earlier plateau indices)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\sub{Complete ordering of the seventeen short branches at exact cost (\code{add7.tex})}
+Returning to the $4\times 4$ square at exact cost $N_5=b$, listing only the
+ties of Theorem~\ref{p7:jo-pair} misses swaps that occur between consecutive
+integers without an integer tie (for instance, ranks $6$ and $7$ swap between
+$r=8$ and $r=9$, and again between $r=14$ and $r=15$, with no tie). The full
+ranking is as follows.
+
+\begin{thm}[Ordering of the seventeen short branches]\label{p7:add-order}
+Let $b\ge 8012$. For every integer $r\ge 6$, sort the placements in the exact
+cost fibre $\mathcal F(b)=\{X:N_5(X)=b\}$ in descending order of $N_r$. The top
+$17$ positions are occupied by the $17$ short branches, one each, ordered
+according to the $r=15$ ranking in Table~\ref{tab:p7-ranking-table} subject to
+exactly three adjustments (on a tie, the two positions are kept without
+shifting other ranks):
+\begin{enumerate}
+\item Rows $3$ and $4$ (\hx{1CE8} and \hx{1CFB}) swap for $6\le r\le 10$ and
+tie at $r=11$.
+\item Rows $6$ and $7$ (\hx{9606} and \hx{96CE}) swap for $9\le r\le 14$.
+\item Rows $13$ and $14$ (\hx{1176} and \hx{EFFC}) tie at $r=104b-47114$ and
+swap for all $r>104b-47114$.
+\end{enumerate}
+Any remaining placements in $\mathcal F(b)$ follow in the order determined by
+the fibre count (Section~\ref{inverse}) and the five isolated costs
+$8110,8147,8315,8605,8630$; only at $b=8605$ do two remaining placements
+coexist, where the isolated placement \hx{B2F3} leads the long-branch point
+\hx{4238} by $353$ at $r=6$, while \hx{4238} strictly leads from $r=7$ onward.
+Sorting by entry time $E$ produces the order after the final swap (Rule~3).
+\end{thm}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Descending ranking of the $17$ short branches at $r=15$. Row $i$ has anchor $(x_i-2b,y_i-2b)$; $u_i$ and $c_i$ govern all $r\ge 104$ comparisons.}\label{tab:p7-ranking-table}
+\begin{tabular}{rlrrrr}
+\toprule
+$i$ & Mask & $x_i$ & $y_i$ & $u_i$ & $c_i$\\
+\midrule
+1 & \hx{453A} & 425 & 454 & $-37653$ & $-14489$\\
+2 & \hx{1437} & 437 & 463 & $-38749$ & $-14991$\\
+3 & \hx{1CE8} & 451 & 482 & $-39837$ & $-15309$\\
+4 & \hx{1CFB} & 451 & 482 & $-39841$ & $-15313$\\
+5 & \hx{F273} & 451 & 480 & $-40425$ & $-15911$\\
+6 & \hx{9606} & 477 & 494 & $-42029$ & $-16403$\\
+7 & \hx{96CE} & 477 & 494 & $-42033$ & $-16407$\\
+8 & \hx{9602} & 479 & 496 & $-42241$ & $-16511$\\
+9 & \hx{9603} & 483 & 500 & $-42685$ & $-16747$\\
+10 & \hx{738C} & 533 & 560 & $-47401$ & $-18623$\\
+11 & \hx{639C} & 567 & 594 & $-50601$ & $-20055$\\
+12 & \hx{A3C8} & 853 & 874 & $-76201$ & $-30816$\\
+13 & \hx{1176} & 890 & 917 & $-79645$ & $-32353$\\
+14 & \hx{EFFC} & 866 & 886 & $-78541$ & $-32531$\\
+15 & \hx{E8C1} & 1054 & 1077 & $-95785$ & $-39890$\\
+16 & \hx{7DEF} & 1563 & 1584 & $-143501$ & $-61283$\\
+17 & \hx{6E3E} & 1811 & 1830 & $-164921$ & $-69823$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+If short branch $i$ has root anchor $(a_i,d_i)$, cost $f_i$, entry time $e_i$,
+and initial growing match length $L_i$, attaining cost $b$ requires $b-f_i$
+insertions, giving $(x_i,y_i)=(a_i+2f_i,d_i+2f_i)$ and
+\[
+ u_i=e_i-220f_i,\qquad c_i=e_i-L_i-1-116f_i.
+\]
+For $6\le r\le 104$, sorting the $17$ intercepts $N_r(i,0)-\nu_r f_i$ at each
+of the $99$ lengths reveals that the only deviations from
+Table~\ref{tab:p7-ranking-table} are Rules~1 and~2. Theorem~\ref{p7:jo-pair}
+already places the long-branch point strictly below all $17$ short branches.
+Reinserting the five isolated points into their respective cost fibres, the
+weakest short branch still leads by at least $21436$ (minimum margin at
+$(b,r)=(8110,6)$). At $b=8605$, the long branch advances $89$ steps from its
+cost-$2998$ root ($j=5$), and direct columnwise comparison against \hx{B2F3}
+yields the $r=6$ lead of $353$ for \hx{B2F3} and strict dominance of \hx{4238}
+from $r=7$ onward.
+
+For $r\ge 104$, row $i$ scores
+\[
+ 220b+\min\{u_i,\; r-104b+c_i\}.
+\]
+The columns $u_i$ and $c_i$ induce the exact same strict order on every pair of
+rows except rows $13$ and $14$. Writing $x=r-104b$, rows $13$ and $14$ saturate
+at $x=-47292$ and $x=-46010$ respectively, and their crossing equation
+$-79645=x-32531$ yields $x=-47114$, giving Rule~3. Strict separation of the
+short branches from the remaining placements and dominance of the long point at
+$b=8605$ for $r\ge 104$ follow from Theorem~\ref{p7:jo-pair}. Because
+$\mathcal F(b)$ is finite, choosing $r$ large enough that $N_r=E$ on every
+element yields the ordering by $E$.
+\end{proof}
+
+The top-$17$ ordering of Theorem~\ref{p7:add-order} extends verbatim to every
+finite fibre $\mathcal F(b)$ with $b\ge 199$: every such fibre satisfies
+$b\ge 2309$, so all $17$ short roots are feasible; the long-branch bound of
+Theorem~\ref{p7:jo-pair} remains strictly below all $17$ short branches at
+$b=2309$; and by the proof of Theorem~\ref{common}, the weakest short branch
+beats all isolated placements by at least $3828,10630,14270,24560,34789$ at
+$r=6,\ldots,10$, by at least $3467$ at $r=11$ (via $N_{11}\le 2N_{10}$), and by
+at least $14399$ for $r\ge 12$ (against isolated entry times). In particular,
+on every finite fibre with $b\ge 199$, $X_b$ and $U_b$ are uniquely first and
+second for $E$ and for every $N_r$ ($r\ge 6$), whereas the budget-ceiling
+runner-up $X_{B-1}$ of Theorem~\ref{p7:add-second} is ineligible under exact
+cost. Independent verification uses \code{advance/budget/inverse.py --replay},
+\sourcepath{advance/strips/short-roots.csv}, and \sourcepath{advance/budget/all_lengths.py}.

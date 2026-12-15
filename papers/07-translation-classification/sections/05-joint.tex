@@ -1,0 +1,145 @@
+\newpage
+\sect{Imposing both a budget and a radius}\label{two}
+Write $\rho$ for the maximum norm of the anchor. For nonnegative integers
+$B,R$ let $J_r(B,R)=\max\{N_r:N_5\le B,\ \rho\le R\}$. One may replace
+$N_r$ by $E$. The feasible set is finite and nonempty even at $B=R=0$.
+In that corner five masks are feasible. For $r\ge6$ and for $E$ the sole
+winner is \hx{BD6E}, with $N_6=15$, $N_{10}=116$ and $E=N_{104}=492$.
+
+\sub{An exact algorithm without a lower cutoff}
+On every positive ray use the lesser of the budget and radius index limits.
+Formula (6) proves optimality. For ordinary rays the cost is constant and
+the last allowed index is $n=\lfloor(R-\rho)/2\rfloor$, where $\rho$ now
+refers to the root. All these roots have negative coordinates. With sorted
+$a_i=\ell_i+1$, equation (5) gives the endpoint score at $r\ge20$ as
+\[
+ Q(r)-\sum_{i=1}^p(r-a_i-104n)_+,\qquad
+ Q(r)=e-\sum_i a_i+pr-\sum_{t\in K}(t+1-r)_+.                            \tag{11}
+\]
+For isolated points set $p=0$. The final constant at fixed radius is the
+onset. Shorter lengths use individual tables. The 27 positive rays are
+always evaluated separately.
+
+\begin{lem}[Elimination with two radius parities]\label{dominance}
+For two records $c,z$ with the same $p$, suppose $f_c\le f_z$ and
+$\rho_c\le\rho_z$. A sufficient condition to discard $z$ is
+\[
+ Q_c(r)-Q_z(r)\ \ge\
+ \max_{0\le j\le p}\sum_{i=1}^j
+ \left(a_{z,i}-a_{c,i}-104\left\lfloor\frac{\rho_z-\rho_c}{2}\right\rfloor\right)
+ \qquad(r\ge20).
+\]
+Only $20$, the breakpoints of $Q_z$ and the limiting intercept difference
+need to be tested. The condition preserves the maximum also for $E$.
+\end{lem}
+\begin{proof}
+The subtracted sum in (11) is the maximum of its prefix sums, including
+zero. The difference of two maxima is bounded by the largest difference
+of corresponding prefixes. In both parities,
+$n_c-n_z\ge\lfloor(\rho_z-\rho_c)/2\rfloor$. This gives the displayed
+margin. Between consecutive breakpoints of $Q_z$ the difference on the
+left is concave, since $Q_c$ is concave. The two final slopes agree.
+The limit at any fixed radius gives the onset comparison.
+\end{proof}
+
+The scan keeps a representative under mutual domination. This rule is
+sufficient for the value and a witness. To recover all ties we use
+additional strict comparisons in specified domains. As a consistency check,
+removing the radius bound in the two-constraint tables and accounting for
+the 60 early points gives the same piecewise functions at every integer
+budget and length as in Section~\ref{surface}.
+
+\newpage
+\sect{Three competing growth rates}\label{three}
+Write $a=\min(B,R/2)$, $b_*=\min(B/63,R/20)$ and $T=\min(r,52R)$.
+An ordinary root with $p$ pre-onset cycles has a minimum possible cost
+$m_p$. The census gives
+\[
+ (m_1,\ldots,m_6)=(199,227,333,522,1419,3823),\qquad
+ p_B=\max(\{0\}\cup\{p:m_p\le B\}).
+\]
+These are thresholds for sustained growth with the window length at
+fixed budget and unrestricted radius. In particular
+$M_r(B)=p_B r+O_B(1)$ as $r\to\infty$. At fixed $B$ all positive families
+have bounded indices, while each affordable ordinary plateau has rate $p$.
+
+\begin{thm}\label{rates}
+At every $r\ge5$, uniformly in all three integer parameters,
+\[
+ \begin{aligned}
+ J_r(B,R)=\max\{&d_r(V)a+\min(r,104a),\\
+                &d_r(G)b_*+4\min(r,1040b_*),\quad p_B T\}+O(1).
+ \end{aligned}                                                            \tag{12}
+\]
+\end{thm}
+\begin{proof}
+Each affordable positive index is bounded by $a$ or $b_*$ according to
+type. Conversely a fixed short root and a fixed long residue attain indices
+within a bounded distance of these values whenever affordable. If either
+is unavailable the corresponding term is bounded. Apply (6), absorbing
+the finitely many fixed lengths and base counts into the error. On the
+ordinary rays $n\le R/2$, and an affordable root with $p=p_B>0$ attains
+$n=R/2+O(1)$ once its radius fits. Equation (6) gives the last term.
+The finite exceptions are uniformly bounded. We compute both optimal
+constants and their equality cases in Section~\ref{sharp-errors}.
+\end{proof}
+
+\sub{The return of a short branch}
+Let $B/R\to x>0$, $r/R\to y$, with $R,r\to\infty$. Divide (12) by $R$.
+For $1/2<x<63/20$, put $z=\min(y,52)$ and $t=1040x/63$. The three rates
+are $58+z$, $2752x/63+4\min(z,t)$ and $6z$. The long rate minus the short
+rate grows with slope three up to $t$ and then falls with slope one.
+Its peak $5872x/63-58$ is positive for $x>1827/2936$. The short and
+ordinary rates meet at $z=58/5$. The second short--long intersection
+occurs before this meeting if $6912x/63-58<58/5$. Consequently
+\[
+ \frac{1827}{2936}<x<\frac{203}{320}
+ \quad\Longrightarrow\quad
+ \text{short}\ \longrightarrow\ \text{long}\ \longrightarrow\
+ \text{short}\ \longrightarrow\ \text{ordinary}.
+\]
+This is a region of strict dominance between successive crossings.
+At $x=0$ the last term of (12) retains the actual integer $p_B$.
+A budget ratio alone can therefore lose information about the limit.
+
+\input{sections/05b-error}
+\newpage
+\sect{Sharp cutoffs for a list of 28 endpoints}\label{corner}
+Use the last feasible point on each of 17 short and ten long rays and on
+$Y$. Include the isolated initial point of long residue seven as index zero.
+Omit infeasible roots. To enumerate optimizers, whenever the $Y$ endpoint
+wins, include all its earlier feasible indices on the same plateau.
+The following table gives every coordinatewise minimal pair $(B_0,R_0)$
+for this rule to work on the whole quadrant $B\ge B_0$, $R\ge R_0$.
+\tab{lll}{
+Lengths&Required output&Minimal pairs\\\midrule
+$r\ge6$&Value&$(3823,8885)$, $(8717,1664)$\\
+$r\ge6$&All optimizers&$(3823,8887)$, $(8717,1664)$\\
+$r\ge5$&Value&$(3823,15449)$, $(8631,8885)$, $(8717,1664)$\\
+$r\ge5$&All optimizers&$(8631,8887)$, $(8717,1664)$}
+
+\sub{Why the corners differ}
+At $R=1663$ and arbitrary large budget, the endpoint score at length six
+is 34714. A finite competitor \hx{B2F3} at $(-92,-75)$ costs 8605 and scores
+34715. The same obstruction wins at $(8716,8884)$ and ties at $(8716,8886)$.
+At $(8630,15448)$ the endpoints reach only cost 8629, whereas \hx{0CA3}
+at $(20,-5)$ costs 8630 and remains a cost maximizer at every larger
+radius. At 3822 the unlisted five-cycle ray can outlast all eligible positive
+points. Sufficiency follows by comparing (6) against the finite maxima
+and ordinary bounds. For instance at $(8717,1664)$ the long residue nine
+with index 75 covers the shorter lengths, then its line $359452+4r$
+extends the comparison to 72588. Above that the $Y$ endpoint gives at
+least $130164+6T$. The complete inequalities, including the length-six
+ties, are in \texttt{strips/CORNERS.md} and its arithmetic checker.
+
+\fig{switch}{9}{Strict leaders for $B=630000$, $R=1000000$. The same
+\hx{6E3E} placement wins twice. At $r=10926771$ it ties long residue four
+at $68\,961\,928$. Neighbouring transition lengths need not be ties.}
+
+For $r\ge104$ there are at most five intervals of strict endpoint leadership
+in the two regions $B\ge3823,R\ge7221$ or $B\ge8717,R\ge1664$. The example
+attains five. The proof in \texttt{strips/SWITCHES.md} separates the budget
+and radius limits of long residue four. In the budget-limited case only
+long residues three and four can intervene between two wins of the same
+short point. In the other case only long residues can win. This statement
+counts endpoints. One plateau can represent many placements.

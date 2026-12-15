@@ -1,0 +1,114 @@
+\section{Two barriers for additive local potentials under the eight-letter criterion}\label{add:potential}
+
+Section~\ref{p2:compact} proved nine-letter attraction by summing a lookup table over overlapping $3\times 3$ squares with a bounded correction across adjacent return words. When the legality window shrinks from $9$ to~$8$, can one simply replace the lookup table? To answer this, distinguish two demands: the first asks merely that the total potential not grow unboundedly along $8$-legal segments; the second asks that every bad $9$-window incur a positive potential drop.
+
+For any finite black set $Q\subset\ZZ^2$, fix two real-valued tables $f_0,f_1:\{0,\ldots,511\}\to\RR$ with $f_0(0)=f_1(0)=0$, and set
+\[
+ m(Q,p)=\sum_{i,j=0}^2 2^{3i+j}\ind_Q\bigl(p+(i,j)\bigr),\qquad
+ F(Q)=\sum_{p\in\ZZ^2} f_{(p_x+p_y)\bmod 2}\bigl(m(Q,p)\bigr).
+\]
+The two tables need not agree, may take negative values, and need not be rotationally symmetric. Below, $8$-legality and $N_9$ count only windows lying wholly within the tested finite segment.
+
+\begin{thm}[Growth barrier for $3\times 3$ squares]\label{add:threepotential}
+If $F$ is uniformly bounded below over all finite black sets and does not vanish identically as a function of finite black sets, then there exist a fixed periodic word~$u$ and a constant $c>0$ such that $u^\infty$ is $8$-legal, $d_9(u)>0$, and for every $N\ge 1$ some finite initial board reads $u^N$ with
+\[
+ F(Q_{N|u|}) - F(Q_0) = Nc.
+\]
+\end{thm}
+
+\begin{thm}[Decrease barrier for arbitrary finite shapes]\label{add:generalpotential}
+Replace the $3\times 3$ square by \emph{any} fixed finite offset set $S_{\mathrm{pat}}\subset\ZZ^2$, with two arbitrary real parity tables taking value~$0$ on the all-white pattern. Even without assuming $F$ is bounded below, there exist no $\eta>0$ and finite constant $K$ such that every finite $8$-legal segment satisfies
+\[
+ F(Q_{\mathrm{end}}) - F(Q_{\mathrm{start}}) \le K - \eta N_9.
+\]
+Two starting phases of the single $10$-bit period \texttt{0111100001} already rule out this inequality.
+\end{thm}
+
+Here $K$ absorbs any uniformly bounded endpoint correction: in particular, for coupled functionals like~\eqref{ni:phi3}, if the step count between cuts has a fixed upper bound, then only a bounded number of squares can differ from the current board score, so the difference from $F(Q)$ is uniformly bounded. Any required finite prefix or suffix context can likewise be accommodated by retaining extra periods at the ends. Both theorems allow the finite initial board to depend on~$N$.
+
+\subsection{Exact finite-board realization of a one-period potential difference}
+
+Let a periodic reading of length~$L$ restore heading with nonzero displacement $v=(v_x,v_y)\ne 0$. Because each step flips both coordinate-sum parity and heading parity, $v_x+v_y$ is even. Partition $\ZZ^2$ into $\ZZ v$-cosets written $r+kv$ (taking $k=\lfloor x/v_x\rfloor$ if $v_x\ne 0$, else $k=\lfloor y/v_y\rfloor$). If step~$j$ of one period visits $r+k_j v$, then along the bi-infinite periodic trajectory it corresponds to visiting~$r$ at time $j-k_j L$. Ordering each coset by $j-k_j L$, alternation of reads within each coset is necessary and sufficient for physical realizability of the bi-infinite reading, because all sites in the coset share shifted copies of the same visit history.
+
+For each visited coset~$r$, let $A(r)$ be its first-visit colour and $C(r)$ its colour after its final flip; on unvisited cosets choose $A(r)=C(r)$ arbitrarily. Starting from initial field $A$ and applying all negative-time flips (finitely many per site) yields an auxiliary board that shifts by exactly~$v$ after one period and stabilizes to $A(r)$ as $k\to +\infty$ and $C(r)$ as $k\to -\infty$ along every coset $r+kv$.
+
+Because the auxiliary board may be infinite, subtract term by term: along each anchor coset~$r$, writing $b_k$ for the local score at $r+kv$ at time~$0$, the score after one period is $b_{k-1}$, so telescoping leaves only the negative-end score minus the positive-end score. Letting $S_r(A)$ denote the local score at anchor~$r$ under the asymptotic field~$A$,
+\[
+ \Delta = \sum_{r\bmod\ZZ v}\bigl(S_r(C)-S_r(A)\bigr),
+\]
+where only anchor cosets whose pattern shape intersects a colour-changing coset contribute. Across $N$ consecutive periods the net change is exactly $N\Delta$. Retaining the initial colours of all sites visited during those $N$ periods together with all sites inside pattern shapes touching those visited sites (and setting all other sites white) yields a finite board reading $u^N$ with exact potential change $F(Q_{N|u|})-F(Q_0)=N\Delta$.
+
+\subsection{A ten-step period obstructing arbitrary finite shapes}
+
+\begin{proof}[Proof of Theorem~\ref{add:generalpotential}]
+Starting at the origin facing north, $G=\texttt{0111100001}$ restores heading after $10$ steps with displacement $v=(1,1)$. Indexing cosets by $t=y-x$, direct sorting gives
+\[
+\begin{array}{c|rrrr}
+t & -2 & -1 & 0 & 1\\\hline
+A & 0  & 1  & 1 & 1\\
+C & 1  & 1  & 1 & 0
+\end{array}
+\]
+with all other cosets unvisited. Complete the unvisited cosets by defining $a(t)=1$ on negative odd integers, on $\{0,1\}$, and on even integers $\ge 2$, and $a(t)=0$ elsewhere. Then $C(t)=a(t+2)$ identically for every~$t$. Writing $q(t)$ for the local score at anchor $(0,t)$ under field~$a$, shifting by $2$ preserves anchor parity, so
+\[
+ \Delta = \sum_{t\in\ZZ}\bigl(q(t+2)-q(t)\bigr).
+\]
+Both asymptotic ends are checkerboards: at the positive end ($t\ge 2$) black sites occupy even coordinate sums, whereas at the negative end ($t\le -2$) black sites occupy odd coordinate sums. Thus $\Delta$ equals the sum of the two parity-class local scores of the even checkerboard minus the corresponding sum for the odd checkerboard.
+
+Now shift the starting phase by one step to $(1,0)$ facing east, normalizing coordinates via $(x',y')=(-y,x-1)$. Taking transverse coordinate $-x'-y'=t+1$, the final field is still shifted by~$2$ relative to the initial field, but the checkerboard colours at both ends are inverted relative to absolute coordinate-sum parity. Because checkerboard patterns depend solely on coordinate-sum parity, for \emph{any} fixed finite pattern shape~$S_{\mathrm{pat}}$ the two ends swap their score sums, so the one-period potential changes of the two starting phases are exact negatives of each other. Hence at least one of the two phases has $\Delta\ge 0$.
+
+All ten cyclic $8$-factors of~$G$ are standard, whereas the cyclic $9$-factor at zero-based index~$3$ is the forbidden word \texttt{110000101}. Repeating the chosen phase $N$ times produces at least $N-1$ complete bad $9$-windows inside the finite segment while $F(Q_{\mathrm{end}})-F(Q_{\mathrm{start}})=N\Delta\ge 0$. Letting $N\to\infty$ contradicts $F(Q_{\mathrm{end}})-F(Q_{\mathrm{start}})\le K-\eta N_9$.
+\end{proof}
+
+\subsection{Four orientations and the exact integer certificate for \texorpdfstring{$3\times 3$}{3 x 3} squares}
+
+\begin{proof}[Proof of Theorem~\ref{add:threepotential}]
+First upgrade the uniform lower bound to nonnegativity: if some finite board had $F(Q)<0$, placing arbitrarily many far-apart even translates of~$Q$ (so no $3\times 3$ square meets two copies) would make $F$ arbitrarily negative. Hence $F(Q)\ge 0$ for every finite~$Q$.
+
+For any period visiting all four headings $h\in\{0,1,2,3\}$, shift the start to a visit of heading~$h$ and rotate back to north. The coordinate-sum parity of that visit matches~$h$, while rotating a $3\times 3$ square shifts its lower-left anchor by an even displacement. Writing $\rho$ for the rotation $(i,j)\mapsto(j,2-i)$ on $3\times 3$ masks, the rotated tables and their average are
+\[
+ f_a^{(h)}(m) = f_{(a+h)\bmod 2}(\rho^{-h}m),\qquad \bar f_a(m) = \frac{1}{4}\sum_{h=0}^3 f_a^{(h)}(m).
+\]
+A finite phase shift leaves both asymptotic end fields unchanged, so the average one-period change across the four phases equals $\Delta(\bar f)$. On finite boards, $\bar F$ averages $F$ over four rigid motions including the identity, so $\bar F\ge 0$ and $\bar F$ is not identically zero. Moreover,
+\[
+ \bar f_1(m)=\bar f_0(\rho m),\qquad \bar f_0(\rho^2 m)=\bar f_0(m).
+\]
+Among the $511$ nonempty $3\times 3$ masks, $2^5-1=31$ are $180^\circ$-invariant, collapsing under half-turn symmetry to $271$ independent columns.
+
+Classify all nonempty patterns fitting inside a $3\times 3$ square up to even translations and quarter-turn rotations accompanied by odd translations: iterating over all nonempty masks and both anchor parities, taking tight bounding boxes across all four headings while tracking lower-left parity, yields $218$ symmetry classes. Pick a representative~$P$ for each class and set $V(P)=\bar F(P)$ (summing over all $3\times 3$ squares touching~$P$). At least one class has $V(P)>0$; otherwise define
+\[
+ g(U)=\sum_{J\subseteq U}(-1)^{|U|-|J|}\bar F(J).
+\]
+Every $U$ fitting inside a $3\times 3$ square gives $g(U)=0$, while for any $U$ not fitting inside a $3\times 3$ square, every $3\times 3$ square omits at least one site of~$U$, pairing subsets $J$ with and without that site to cancel its contribution; hence $\bar F(Q)=\sum_{U\subseteq Q} g(U)=0$ for all finite~$Q$, contradiction.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The $13$ eight-legal periods used in the $3\times 3$ growth certificate (displacements from the origin facing north; $d_9$ counts bad $9$-windows per period).}\label{add:strips}
+\begin{tabular}{lrrr@{\qquad}lrrr}
+\toprule
+Period & Length & Displacement & $d_9$ & Period & Length & Displacement & $d_9$\\
+\midrule
+$G$    & 10 & $(1,1)$   & 1 & $H$    & 10 & $(1,-1)$  & 1\\
+$K$    & 14 & $(-3,-1)$ & 1 & $P$    & 22 & $(1,3)$   & 1\\
+$JQ$   & 36 & $(4,4)$   & 4 & $DEGG$ & 36 & $(4,2)$   & 3\\
+$DEHG$ & 36 & $(4,0)$   & 3 & $DEHH$ & 36 & $(4,-2)$  & 3\\
+$CGGG$ & 38 & $(5,3)$   & 3 & $CHGG$ & 38 & $(5,1)$   & 1\\
+$CHHG$ & 38 & $(5,-1)$  & 1 & $JKQ$  & 50 & $(7,5)$   & 5\\
+$JQP$  & 58 & $(5,7)$   & 5 &        &    &           &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The token letters in Table~\ref{add:strips} label the $19$ return words $A,\ldots,S$ (ordered by length then lexicographically) obtained by starting from standard $7$-factors ending in \texttt{100001}, extending under $8$-legality and alternation until \texttt{100001} reappears, and deduplicating the appended segments. For every listed period \code{check.py} verifies cyclic $8$-legality, a positive cyclic $9$-defect count, nonzero displacement, heading restoration, visits to all four headings, and cross-copy alternation. Thus all four starting headings used in the averaging argument are available for each period.
+
+The certificate file \sourcepath{research/advance/compact-eight/strips.txt} lists $205$ strip realizations, each specifying a period name from Table~\ref{add:strips}, a hexadecimal bitmask assigning colours to the unvisited cosets touching colour-changing $3\times 3$ squares (distinct representatives in lexicographic order, the first in the least significant bit, all other unvisited cosets white), and a positive integer weight~$w_i$. These $205$ strips satisfy the exact integer linear identity across all $271$ independent mask columns:
+\[
+ \sum_{i=1}^{205} w_i \Delta_i(\bar f) = \sum_{P} c_P V(P),\qquad
+ 1\le c_P\le 7562,\quad \sum_{i=1}^{205} w_i = 263961,\quad \sum_{P} c_P = 15041.
+\]
+To reconstruct candidate weights $c_P$, give $4a$ to a mask of left-hand coefficient $a$. Give $-2a$ to each of the four restrictions obtained by deleting one outer row or one outer column. Give $+a$ to each of the four $2\times2$ corner restrictions obtained by deleting both an outer row and an outer column. Combine equivalent nonempty patterns, omit empty ones and divide the sums by four. The script \code{check.py} checks integrality and strict positivity, then independently reconstructs all $271$ mask coefficients on the right by counting all squares meeting each~$P$ and compares them with the left side.
+
+Because $V(P)\ge 0$ for all $218$ classes and at least one $V(P)>0$, the right-hand side is strictly positive, so some strip satisfies $\Delta_i(\bar f)>0$. Consequently, at least one of its four rotated starting phases has strictly positive one-period change $c>0$ for the original tables $(f_0,f_1)$. Taking $u$ to be that cyclic shift and realizing $u^N$ on a finite board as above yields $F(Q_{N|u|})-F(Q_0)=Nc$, completing the proof.
+\end{proof}
+
+Running \code{python -B check.py} in \sourcepath{research/advance/compact-eight/} verifies both the $271$-column integer identity and the $10$-step period proof. Note that nonzero table entries alone do not imply $F\not\equiv 0$ (signed tables can cancel identically in the sum). For larger pattern shapes, Theorem~\ref{add:generalpotential} still permits a nonincreasing local potential coupled with an auxiliary argument excluding the zero-drop case; neither finite-segment barrier resolves whether an individual finite initial board can remain $8$-legal forever without entering the highway.

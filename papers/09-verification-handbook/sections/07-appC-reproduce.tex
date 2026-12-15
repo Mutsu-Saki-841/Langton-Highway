@@ -1,0 +1,152 @@
+\section{Appendix C: Reproduction package and tiered verification}\label{hb:appC}
+
+\subsection{Starting from the companion materials}
+
+Enter the \code{research/} directory inside the companion repository. Run the commands in this appendix from there. Paths beginning with \code{research/}, \code{book/}, or \code{papers/} elsewhere in the series are relative to the repository root. Its \code{START-HERE.md} points to the predecessor comprehensive draft (preserving the older page numbers), while \code{README.md} and \code{REPRODUCE.md} preserve the directory organization and census commands of the initial release. The first tier of checks requires only Python~3.10 or newer with the standard library (substitute \code{python3} for \code{python} where needed). Python assertions must remain enabled (never pass \code{-O}). Reference audit environment (December 2026): Windows x86-64, Python~3.12.14, Node.js~24.18.0, Zig~0.14.1 (C++17), Lean~4.30.0, Tectonic~0.17.0. See \sourcepath{papers/build-summary.txt} for the current PDF build.
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B review/check.py files
+python -B review/check.py quick
+python -B review/check.py --list
+\end{verbatim}
+\endgroup
+
+The first command verifies every file listed in \code{REVIEW-SHA256SUMS}. That manifest excludes itself, and newly created local logs do not interfere with verification; a top-level hash manifest for the full book and companion materials is also provided at the repository root. The second command runs only fast smoke checks, and the third lists all optional verification groups and their commands. If a failure occurs, preserve the failing inputs and artifacts and retry in a freshly unpacked empty directory; any discrepancy in original files must never be masked by regenerating a checksum manifest.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Reading order of the comprehensive reproduction package under \code{research/} (Appendix~C, Table~\texttt{rep:dirs}).}
+\label{tab:hb-rep-dirs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Path & Contents\\
+\midrule
+\code{advance/thesis-cn/} & Original comprehensive draft sources, vector figures, and appendix scripts\\
+\code{advance/paper/} & Prior English companion draft sources and figures\\
+\code{output/pdf/companions/} & Typeset PDFs of the prior English companion drafts\\
+\code{review/} & Audit reports, unified verification driver, and recomputation records\\
+\code{data/}, \code{counts/} & Primary census compressed tables, shape lists, and geometric counts\\
+\code{tools/}, \code{audit/} & Single-placement queries, census restoration, and independent replay\\
+\code{formal/}, \code{advance/lean*/} & Base and supplemental Lean~4 proofs and build scripts\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+As a quick benchmark, the seven-cell construction \hx{1176} has initial values $(E, N_5, N_{10}) = (22{,}875, 466, 10{,}308)$, shifting after one translation to $(23{,}095, 467, 10{,}355)$. The ten-line word-count table of Section~\ref{hb:appA} (Appendix~A) offers an independent check. One may also run \code{python -B advance/link/twins.py 0,1 2 5 6 10 45} and repeat with \code{1,0} in place of \code{0,1} to compare the two twin boards encoded by $(0,1)$ and $(1,0)$: both have $3{,}946$ black cells, radius $401$, and $E = 247{,}333$ (note that such spot runs compare only the chosen window lengths).
+
+The typesetting sources of the Chinese monograph itself reside in \code{book/src/} at the repository root, and the chapter-by-chapter correspondence with original materials is recorded in \code{guide/chapters.md}.
+
+\subsection{Selecting checks by conclusion}
+
+Each verification group may be invoked individually or combined in a single command. The flag \code{--jobs 2} runs at most two commands concurrently, and the log directory specified by \code{--log} must be a fresh, non-existent path. Table~\ref{tab:hb-rep-groups} maps the $12$ thematic groups to their verified topics; individual commands and parameters are listed in \code{review/checks.txt} ($173$ commands across $13$ groups in total).
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B review/check.py translation budget --jobs 2 --log run-a
+python -B review/check.py local conversion profiles --log run-b
+python -B review/check.py targets geometry --log run-c
+python -B review/check.py formal_inputs records --log run-d
+\end{verbatim}
+\endgroup
+
+\begin{table}[htbp]
+\centering\small
+\caption{Verification groups covered by the unified check entry point \code{review/check.py} (Appendix~C, Table~\texttt{rep:groups}).}
+\label{tab:hb-rep-groups}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Group name & Primary verified items\\
+\midrule
+\code{translation} & Base reduction tables, both sides of radius thresholds, strips, and joint extrema\\
+\code{budget} & Five-bit cost tables, inversion, ties, and common optimal placements\\
+\code{local} & Finite-support bounds, potentials, delays, and local languages\\
+\code{conversion} & Window-length conversions, forbidden words, cost tables, and turn constraints\\
+\code{profiles} & Defect-profile splicing, concrete instances, and dimension calculations\\
+\code{targets} & Arbitrary-window inversion, two-cell partition, counts, and regime switches\\
+\code{geometry} & Delays, reconstruction, old-wake constraints, and finite-region records\\
+\code{formal_inputs} & Coverage sizes, fixed checkpoints, and formal proof inputs\\
+\code{records} & Verification of formalization logs against source files and archived data\\
+\code{negative} & Tampering with temporary certificates to confirm rejection by verifiers\\
+\code{boards} & Direct cell-by-cell replay of two-patch constructions by standalone engines\\
+\code{html} & Cross-check between the offline interactive page and standalone query tools\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The final three groups require additional tools: \code{negative} and \code{boards} require a C++17 compiler (invoking \code{c++} by default, or configurable via \code{--cxx} or \code{--zig} for a Zig executable), while \code{html} requires Node.js~18 or newer. The interactive HTML page itself can be opened directly in any browser locally without Node.js.
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B review/check.py negative boards html --log run-e
+python -B review/check.py all --jobs 2 --log run-all
+\end{verbatim}
+\endgroup
+
+The second command includes all of the groups above; it does not invoke Lean and does not regenerate the massive upstream enumerations. In the \code{negative} suite, counts, entry times, and tied coordinates in temporary copies of certificates are deliberately mutated, requiring the verifier to reject every corrupted input while accepting the original certificate. Such negative tests catch table-reading and comparison bugs, though they do not prove correctness on all possible inputs.
+
+\subsection{Re-verifying an exact-inversion claim}
+
+The two commands below replay the two target pairs from Table~\ref{tab:hb-aud-two}. Each run prints the result for the chosen window length, the uniform bound across all window lengths, and the direct replay verification.
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B advance/prescribe/total.py 297 381637 --uniform --replay
+python -B advance/prescribe/total.py 463 381969 --uniform --replay
+\end{verbatim}
+\endgroup
+
+On the second command, \code{minimum_proved} is false and \code{unresolved_windows} is the singleton list \code{[463]}. Even when the final line prints \code{PASS}, that confirms only that the four-cell witness passed direct board replay. Passing \code{--certificate} requests an alternative construction carrying explicit geometric guarantees, whose output schema differs from the default query (see Paper~VIII, Chapter~24 of~\cite{qunxingbook}).
+
+For the old-wake records of Paper~VI (Chapter~35 of~\cite{qunxingbook}), inspect the six parameter sets and raw logs listed in \code{advance/wakes/README.md}. The first three cases (with the bounds recorded in the original audit: \code{all18}, \code{legal5-18}, \code{all19}) were recompiled and re-run independently; the remaining three (\code{all20}, \code{d9-21}, \code{legal5-21}) preserve their original computation logs and rebuild commands. When re-running, one may vary the thread count and compare the summary line's search-node count, standard and return-word counts, unresolved count, and other-repeat count. The guard depth is a hypothesis of the check: a trajectory reaching the guard depth can never be treated as automatically excluded.
+
+\subsection{From-source rebuilds and dependency audits}
+
+The three commands below respectively compare the two archived full-replay records, verify the aggregator and negative-input probes on a smaller control subset, and execute a full from-scratch independent trajectory replay across all $29$ units. The last two commands each create a fresh output directory and require C++17 and Node.js~18 or newer; alternatively, one may follow Section~\ref{hb:appA} and \code{audit/README.md} step by step.
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B review/census.py
+python -B review/census.py --prepare control-run
+python -B review/census.py --rebuild replay-run --jobs 4
+\end{verbatim}
+\endgroup
+
+Section~\ref{hb:verification} specifies the exact totals and comparison granularities to check. Full recomputation of the primary census engine and full recomputation of the second trajectory engine should each use a separate output directory, preserving any failing unit so one can diagnose whether failure occurred during geometry generation, finite replay, or final aggregation.
+
+The formal proofs use the official Lean~4.30.0 distribution. Each command below runs from \code{research/}, assuming \code{lean} is on \code{PATH} (or supplied via \code{--lean} with its full path). The first command replays the nine-letter criterion. In a temporary copy of \code{Standard.lean} it replaces only the dictionary-size proof with kernel \code{decide}. The exclusion kernel build proves the seven-cell positive family unconditionally but retains \code{Coverage} and \code{SixChecks} as hypotheses for the exclusion results. The last two commands run the full sharded computations. Using fewer workers reduces peak memory. Native builds require \code{leanc}, and replay requires \code{leanchecker}.
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python -B advance/lean-nine/check.py --replay
+python -B advance/lean-exclusion/check.py --mode kernel --replay
+python -B advance/lean-exclusion/check.py --mode all --jobs 2 --replay
+python -B advance/lean-radius/full_check.py --mode all --jobs 2 --replay
+\end{verbatim}
+\endgroup
+
+Table~\ref{tab:hb-repro} summarizes the complete compute-budget ladder from seconds-long integrity checks through full Lean~4 rebuilds.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Tiered reproduction workflow ordered by compute budget.}
+\label{tab:hb-repro}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Level & Command (from \code{research/}) & Scope\\
+\midrule
+0 (seconds) & \code{python -B review/check.py files} / \code{quick} & Per-file SHA-256 + 12 short checks\\
+1 (seconds) & \code{python -B output/seven.py 0} & Direct 7-cell replay ($E=22{,}875$, $N_5=466$, $N_{10}=10{,}308$)\\
+2 (seconds) & \code{python -B review/census.py} & Compare all 29 census units across two full replays\\
+3 (minutes) & \code{python -B review/check.py local targets --jobs 2 --log out} & Targeted local-legality and inverse checks\\
+4 (hours) & \code{python -B review/check.py all --jobs 2 --log run-all} & All 173 standard verification commands (13 groups)\\
+5 (heavy) & \code{python -B review/census.py --rebuild r --jobs 4} & Full C++17 replay of all 29 units ($1.73\times 10^{12}$ steps)\\
+6 (Lean~4) & Under \code{advance/}: \code{lean-nine/}, \code{lean-exclusion/}, \code{lean-radius/} & Lean~4.30.0 clean rebuild + \code{leanchecker --fresh}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+All three formalization suites maintain their own final declaration lists and dependency explanations; supplemental proofs for exact costs and fixed observer lists have dedicated scripts documented in \code{COST.md} and \code{OBSERVER.md} under \code{advance/lean-exclusion/}. When auditing a specific conclusion, locate its main declaration first and trace downward through the reductions and closed computations it cites. When rebuilding from source, keep all sibling directories intact so shared models, standard words, and shape tables remain available.

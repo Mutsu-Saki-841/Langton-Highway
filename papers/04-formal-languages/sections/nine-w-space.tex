@@ -1,0 +1,119 @@
+\section{Memory in one or more passes}\label{sec:space}
+
+\subsection{Disjointness and the transcript}
+Split the word of Section~\ref{sec:fold} just before $D$.
+Alice prepares the left part from $X$ and Bob the right part
+from $Y$. The parameters, the common phase and the two observations
+$\pi_n,D_n$ may all be public. A $p$-pass algorithm with $s_0$
+bits of state gives a public-coin protocol of at most
+$(2p-1)s_0+1$ bits. Transmit the state at the split and between
+passes, and send the answer bit at the end. Independent public
+random tapes for each segment can also simulate fresh private
+randomness. This decides whether the two $k$-bit sets are disjoint.
+
+For clarity we prove the information lower bound used here by the
+conditional information and Hellinger argument of
+Bar-Yossef, Jayram, Kumar and Sivakumar~\cite{bjks}.
+Use natural logarithms. For each coordinate independently, a fair
+selector $D_i'$ chooses one party. Give that party a fair bit
+and the other party zero in this coordinate. Let $D'$ be the
+selector vector, $R$ the independent public randomness and $Z$
+the transcript including the answer. For a fixed format of $s_1$
+bits,
+\begin{equation}\label{eq:info}
+ s_1\log 2\ge H(Z\mid D',R)\ge I(X,Y;Z\mid D',R)
+               \ge\sum_{i=1}^k I(X_i,Y_i;Z\mid D',R).
+\end{equation}
+The last inequality uses conditional independence of coordinates
+before observing $Z$ and subadditivity afterwards.
+
+Fix the selectors except at coordinate $i$. Let $P_{ab}$ be
+the law of $(R,Z)$ when that coordinate is set to $(a,b)$
+and all other bits sampled as before. For fixed randomness and
+transcript the compatible inputs form a Cartesian product,
+since each message constrains only its sender's input. The other
+random bits of the parties are independent given the selectors.
+Thus at a given $(R,Z)$ the four densities factor as a common
+density for $R$ times one factor depending on $a$ and one
+depending on $b$.
+
+Use $h(P,Q)^2=1-\int\sqrt{dP\,dQ}$, the squared Hellinger
+distance. This is half the squared Euclidean distance of
+square-root densities. The factorization gives
+\[
+                       h(P_{00},P_{11})=h(P_{01},P_{10}).
+\]
+The answer distinguishes $00$ and $11$ since all other coordinates
+are disjoint. Total variation is at least $1-2\epsilon$ and is
+at most $\sqrt2\,h$ by Cauchy--Schwarz on the sum and difference
+of square roots. The triangle inequality through $P_{00}$ gives
+\[
+             h(P_{00},P_{01})^2+h(P_{00},P_{10})^2
+                          \ge (1-2\epsilon)^2/4 .
+\]
+
+For an equiprobable binary choice between laws $P,Q$ the
+information in the observation is at least $h(P,Q)^2/2$.
+Indeed it is the average of the two relative entropies to
+$M=(P+Q)/2$. Each relative entropy is at least twice the
+corresponding squared Hellinger distance, by applying
+$-\log t\ge1-t$ to the square-root likelihood ratio. Use the
+triangle inequality through $M$. In~\eqref{eq:info} the two
+choices for coordinate $i$ compare $P_{00},P_{10}$ or
+$P_{00},P_{01}$. Including independent $R$ in the observation
+is equivalent to conditioning on it. Averaging over the selector
+therefore gives at least $(1-2\epsilon)^2/16$ nats per coordinate.
+We have shown
+\[
+                     ((2p-1)s_0+1)\log2
+                            \ge k(1-2\epsilon)^2/16 .
+\]
+As $k=\lfloor n/(3680g)\rfloor$, this proves the memory part
+of Theorem~\ref{thm:recognition}. The bound also covers
+nonuniform algorithms whose transitions can depend on $n$.
+
+\subsection{A matching tradeoff up to counters}
+Divide the input into $p$ consecutive chunks of size at most
+$\lceil n/p\rceil$, allowing empty chunks. In pass $i$ keep
+the starting pose and bits of chunk $i$. Check every pair of
+successive visits within it by rescanning its stored bits.
+At each later input letter rescan the chunk for the last
+occurrence of its site. If present and unmarked, check the two
+reads and mark that chunk position. A mark means that the first
+subsequent visit has already been checked. Each consecutive pair
+is therefore tested in the pass of its earlier visit.
+One bit per chunk position suffices for marks. Time and pose
+counters cost $O(\log(n+1))$ bits. Internal nine-starts can be
+counted directly. This proves the upper bound for physicality
+and $\Adm_b$.
+
+For pre-entry words try all 104 phases as continuations, with
+separate validity flags and the same chunk information.
+For $n>0$ require that the last input bit disagree with the bit
+preceding the chosen phase. This is necessary and sufficient for
+first entry at $n$ once that continuation is known to work,
+since the infinite phases are distinct. In every pass simulate
+$n+105$ more periods for each phase to check future visits to
+chunk sites. No later visit can reach a prefix site. The prefix
+lies within maximum distance $n$ of the entry pose, each phase
+period returns to the same heading with displacement of maximum
+norm 2, and its footprint lies within 104 of its start.
+The displacement assertion follows by shifting the starting
+pose within $W^\infty$, which rotates the period displacement.
+The tail alone is physical and has finitely many black first
+visits by Section~\ref{sec:ports}, so these tests suffice.
+
+A rolling 149-window including the continuation gives the short
+histogram and the runs of standard starts before entry.
+Reject a phase with more than $b$ finite runs by
+Section~\ref{sec:long}. Store the at most $b$ lengths, the
+short histogram and the nine-count. They determine the complete
+profile, so a prescribed one can be checked from these finite
+data. Any fixed $r$-word histogram costs only a fixed number
+of extra counters. For the particular $\pi_n,D_n$ above one can
+generate the reference bits with logarithmic counters by setting
+both messages to zero in~\eqref{eq:coupled}, and compute the same
+summary on those bits. Thus all the stated finite recognition
+problems use $O_{b,r}(n/p+\log(n+1))$ bits or
+$O_b(n/p+\log(n+1))$ without the last histogram. This matches
+the order of the lower bound for $p\le n/\log(n+1)$.

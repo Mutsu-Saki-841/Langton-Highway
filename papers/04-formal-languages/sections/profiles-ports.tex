@@ -1,0 +1,74 @@
+\section{Standard intervals and their two ends}\label{sec:prof-ports}
+
+A finite word determines the path for a given starting pose. Physical realizability amounts exactly to alternation of the readings at each visited site. To realize a consistent word, mark every site whose first read is black and leave all other sites white. A consistent word with a standard infinite suffix requires only finitely many marks. Indeed a period starting east has displacement $(2,2)$ and uses $0\le x+y\le10$ relative to its origin. New cells read beyond the third period of an unbroken run are white, by checking four periods. More distant periods have disjoint footprints. A partial first period and a finite prefix only add finitely many sites. Rotation carries any starting heading to north.
+
+\subsection{Encoding the long windows}
+
+The 104 phases of $W$ are distinguished by 20 bits. Thus any standard word of length at least 20 has a unique extension in either direction \emph{in the periodic language}. Along the observation, take all inclusion-maximal standard intervals of length at least 20. There is one infinite interval, $[e,\infty)$. Two different intervals overlap in at most 19 positions. For the finite ones write $\ell_i$ for their lengths and let $v_i=\ell_i-19$. Every standard start of length $r\ge20$ before $e$ lies in exactly one such finite interval. Consequently
+\begin{equation}\label{eq:lengths}
+ e-N_r=\sum_i(\ell_i+1-r)_+,\qquad
+ \sum_i v_i=e-N_{20}\le e .
+\end{equation}
+Here $u_+=\max(u,0)$. The difference $N_{r+1}-N_r$ counts intervals of length at least $r$. A second difference recovers each multiplicity. Hence short counts through 19 and an unordered integer partition of weight at most $e$ describe the entire profile. We next find the restriction on the parts of this partition coming from the actual dynamics.
+
+\subsection{End phases}
+
+Write $V=\rc(W)$ for the reversal with every bit complemented. The same operation on a finite path reverses the order of the read sites and interchanges left and right turns. Use the opposite of the last outgoing heading as the new incoming heading. The transformed readings still alternate. Standard factors for the reversed problem are factors of $V^\infty$.
+
+For $Q=W,V$ inspect $Q^8 Q[:a]$, $0\le a<104$, just before the next reading of phase $a$. If the next site has already been read, alternation forces $Q[a]$. A departure is possible only at a fresh site. The eight periods are more than needed for this implication. For each fresh $a$, try the discrepant bit then extend up to 24 new bits in total. A new site may have either color. On a revisit only the opposite bit is allowed. Each newly completed $k$-window must belong to the cyclic language of $Q$.
+
+Let $A_k$ be the surviving phases for $Q=W$ and $B_k$ those for $Q=V$. The computation can be shortened by using the positive witnesses below and only exploring the excluded trees.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$k$&$|A_k|$&$|B_k|$&pairs&$d_k$&rejected nodes&longest rejected path\\\midrule
+4&22&22&484&102&0&--\\
+5&21&19&399&101&29&23\\
+6&14&15&210&88&40&11\\
+7&9&10&90&60&41&8\\
+8&6&6&36&32&47&8\\\bottomrule
+\end{tabular}
+\end{center}
+A rejected node is a visited prefix in an unsuccessful tree, including the root. In the last row
+\[
+ A_8=\{14,32,60,61,62,75\},\qquad B_8=\{0,1,7,78,79,88\}.
+\]
+Set $D_k=(A_k+B_k)\bmod104$. The column $d_k$ is $|D_k|$. A standard interval having forward departure $a$ and reversed departure $b$ starts in phase $-b$ and ends immediately before phase $a$. Its length is $a+b$ modulo 104.
+
+\begin{lem}\label{l:admit}
+Let $1\le k\le8$. For an infinite $k$-legal observation ($N_k=0$), every finite maximal standard interval of length at least 12000 starting at time at least 24 has length modulo 104 in $D_k$. When $N_k\le B$, at most $2B+1$ finite maximal standard intervals of length at least 12000 fail this residue condition.
+\end{lem}
+\begin{proof}
+Apply the two tests inwards from the adjacent discrepancies. The last eight periods plus the needed partial period are available on the interval side at each end. Unspecified earlier history can remove choices from the test. Thus failure excludes the end phase for any history. On the outer side each test only needs the next 24 letters, in its own direction of time. In the budgeted case a rejected phase requires a bad $k$-window within $24+k$ positions of that end. Consecutive left endpoints of long intervals are separated by at least $12000-19$ and so are consecutive right endpoints. Each bad window therefore accounts for at most two such exceptions. At most one additional interval can start before 24.
+\end{proof}
+
+\fig{portgrid}{The sets $D_k$. With no restriction, the only two missing residues are 9 and 10. The right columns show $d=d_k$ and $c=\pi\sqrt{d/156}$.}{f:grid}
+
+\subsection{Prescribing all the long intervals}
+
+\begin{lem}\label{l:assemble}
+Fix $1\le k\le8$. Let $(\ell_1,\ldots,\ell_s)$ be any nonempty ordered list of lengths at least 12000 whose residues belong to $D_k$. For every
+\[
+ e\ \ge\ \sum_i\ell_i+5000(s+1)
+\]
+there is a finite seed with $E=e$ and $N_k=0$ for which these are exactly the lengths in time order of all finite maximal standard intervals of length at least 12000 starting after time zero. The mass is $O(s+1)$, uniformly in the lengths and $e$.
+\end{lem}
+
+\begin{proof}
+The supplementary table \code{profiles/links.txt} has one line for each of 44 fresh phases. A row $(Q,a,K,u)$ is good for all $k\le K$. Its forward-time word, called a joint here, is
+\[
+ Y_a=W[:a]\,u\quad(Q=W),\qquad
+ Z_a=\rc(u)\,W[104-a:]\quad(Q=V).
+\]
+In either case $u[0]\ne Q[a]$. In particular the first $a$ letters of $Y_a$ and the last $a$ letters of $Z_a$ extend the standard interval exactly to a discrepancy. Both ends are also allowed at $a=0$ whenever present in the table. In this case the corresponding standard piece is empty.
+
+Here are the finite checks for a joint $J$. From an east-facing start, replay $W^{16}JW^{16}$ and check alternation together with $K$-legality. A replay of $J$ alone returns to heading east, has $-8\le\Delta F\le14$ for $F=x+y$, and visits only $-11\le F\le20$ relative to its start. Its length is at most 276. These bounds imply that arbitrary sequences of joints separated by at least 40 full periods are consistent. Indeed, a joint can meet only the nearest 16 periods on either side. For a pair of periods separated by the joint to share a cell, both must also lie among those 16. Different joints are separated by at least $160-8$ in their starting $F$. Other pairs belong to uninterrupted standard runs. These pairwise checks suffice for alternation since the whole intervening interval of time is included in each local replay. Only $O(1)$ first black readings are needed per joint or per uninterrupted run.
+
+For each $\ell_i$ choose $a_i\in A_k$, $b_i\in B_k$ with $a_i+b_i\equiv\ell_i$. Form
+\[
+ Z_{b_i}\,W^{(\ell_i-b_i-a_i)/104}\,Y_{a_i}.
+\]
+Join these words in order with $W^{40}$ between them. Start with at least 40 full periods and end with $W^\infty$. The marked intervals extend exactly to their two discrepancies, by uniqueness from 20 bits. Any other finite interval of length at least 12000 would have to overlap one of them by at least 20 letters, except possibly in the initial run. The gap between two marked intervals is at most $40\cdot104+552$ letters. After the last marked interval the infinite run also prevents an extra long interval. Within the initial run a further long interval must start at zero.
+
+The last joint followed by $W^\infty$ determines the entry phase. Extending backwards, the $W$ tail matches at most the length of that joint plus 19 earlier bits. Otherwise two 20-letter coincidences across the joint would extend the left standard interval beyond its forced discrepancy. Thus the initial run of length $40\cdot104$ gives entry at or before the displayed bound. Prepend the required number of ordinary letters in the correct phase to make the time exactly $e$. A suffix of an additional complete standard run works for every integer length.
+\end{proof}

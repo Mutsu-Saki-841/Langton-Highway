@@ -1,0 +1,198 @@
+\section{Returns across two rows and fixed-height strips}\label{ee:rect}
+
+\subsection*{Main bounds}
+
+Assume $N,H\ge2$. Put
+\[
+ \begin{gathered}
+ k=\lfloor H/2\rfloor,\quad D=2(N-2),\quad A=\lfloor N^2/2\rfloor+2D+2,\\
+ P_{-1}=P_0=0,\quad P_j=1+P_{j-1}+D P_{j-2}\quad(j\ge1).
+ \end{gathered}
+\]
+Then
+\begin{equation}\label{ee:rect:e1}
+ S(N,H)\le 2+2A\sum_{i=0}^{H-2}P_{\min(i+1,H-1-i)}.
+\end{equation}
+In particular
+\[
+ \boxed{\displaystyle S(N,H)=O_H\!\left(N^{\,1+\lfloor(H+2)/4\rfloor}\right).}
+\]
+The degrees for heights $4,5,6,7,8,9,10,11$ are $2,2,3,3,3,3,4,4$. Indeed
+\[
+ P_j=\sum_{d=0}^{\lfloor(j-1)/2\rfloor}\binom{j-d}{d+1}D^d\qquad(j\ge1),
+\]
+by the recurrence, and the highest index used is $k$. Bounds with $N,H$ exchanged hold by a quarter-turn. If either dimension is one, the exit takes at most two updates, and just one on a single site.
+
+There is also a continuous family of estimates for varying aspect ratios. For every fixed $a>1$ take the positive root $b$ of
+\[
+ (a-1)b(b-1)=4a.
+\]
+Then $S(N,H)=O_a(a^{(N-1)/2}b^{\lfloor H/2\rfloor})$. An explicit bound at this equality is given in \eqref{ee:rect:e8}. Section~\ref{ee:rect:s6} further decreases the required $b$ to the root of $(a-1)(b-1)(b+1-1/a)=4$. The two estimates are consequences of the same return argument.
+
+\subsection{Signs and horizontal pairs}\label{ee:rect:s1}
+
+At a read, write each of the incoming and outgoing steps as $+1$ for east or north, $-1$ for west or south. Call the product of these two signs $g$. If $h$ denotes the incoming heading, $\sigma$ is $+1$ for white and $-1$ for black, then
+\[
+ g=(-1)^{\kappa+x+y}\sigma,\qquad \kappa=x+y+|h_x|\pmod 2 .
+\]
+The parity $\kappa$ is constant since both location parity and arrival axis alternate. In particular \textbf{products at successive visits to a site alternate}, and the sum of $g$ over all reads of any one site in a time interval has magnitude at most one. This is the only dynamical constraint used. It persists when reflecting a coordinate, or when reversing the path and negating the corresponding signs to reverse the steps.
+
+A horizontal pair is a horizontal edge together with the two reads at its endpoints, the first entered vertically, the second left vertically. Write $u,v\in\{+1,-1\}$ for the entering and leaving vertical signs and $h$ for the signed horizontal step. Its two products are $uh,hv$. Call it a through pair if $u=v$.
+
+\subsection{The two-row return}\label{ee:rect:s2}
+
+\begin{lem}[Same-side return]\label{ee:return}
+Consider a path of whole horizontal pairs that enters row $y$ from below at column $x_0$ and remains in rows $y,y+1$ until its first vertical exit from this band, and let $d\in\{+1,-1\}$ be its first horizontal sign. Then all horizontal positions visited in this band satisfy $d(x-x_0)\ge0$. If the path exits below, the full horizontal sign word has one of the forms
+\begin{equation}\label{ee:rect:e2}
+ d^\ell,\qquad d^\ell(-d)^\ell d^\ell \qquad(\ell\ \text{positive and odd}).
+\end{equation}
+In particular, the final horizontal sign is again $d$, and the midpoint of the final horizontal step lies weakly in direction $d$ from that of the first horizontal step.
+\end{lem}
+
+To prove this, translate to $x_0=y=0$ and reflect $x$ if needed so $d=+1$. Index the horizontal pairs by $i=0,\ldots,m$. Let $X_i$ and $X_{i+1}=X_i+h_i$ be the columns before and after pair $i$. The two sites of that pair are
+\[
+ A_i=(X_i,i\bmod2),\qquad B_i=(X_{i+1},i\bmod2).
+\]
+Every $A$ has even parity, every $B$ odd. The entering signs satisfy $u_0=+1$ and $u_i=(-1)^{i+1}$ for $1\le i\le m$. Products are $u_i h_i$ at $A_i$ and $h_i u_{i+1}$ at $B_i$, with $u_{m+1}$ the exit sign.
+
+If all $h_i=+1$ the assertion follows. Otherwise let $j\ge1$ be the index of the first negative sign. The remainder is forced as far as the pairs exist.
+
+\begin{itemize}
+\item At $i=j+r$ for $1\le r<j$, induction gives $A_i=A_{j-r}$. This is a second visit with unchanged entering sign. Hence $h_i=-1$.
+\item At $i=2j$ the position returns to $A_0$. The entering sign is opposite to the initial one, forcing $h_{2j}=+1$. For $1\le r<j$ the site $A_{2j+r}=A_r$ is visited a third time with the original entering sign. Thus $h_{2j+r}=+1$.
+\item If pair $3j-1$ exists then $B_{3j-1}=B_{j-1}$ is visited a second time with the original horizontal sign. The next vertical sign must be $-u_j$, incompatible with another pair in the band since that would require $u_{3j}=u_j$.
+\end{itemize}
+
+In particular $m\le3j-1$ and every $X_i\ge0$, including $X_{m+1}$. For a lower exit $m$ is even and $u_{m+1}=-1$. If $j\le m<2j-1$, then $B_m=B_{2j-m-2}$ is a second visit. The earlier horizontal sign was positive and the earlier leaving sign positive. The new horizontal sign is negative, forcing a positive leaving sign. If $2j\le m\le3j-2$, then $B_m=B_{m-2j}$ is a third visit, with the second visit at $B_{4j-m-2}$. The initial product there was positive and the final horizontal sign positive, again forcing a positive leaving sign. These contradictions leave $m=3j-1$ and $j$ odd, proving \eqref{ee:rect:e2}. The midpoint assertion follows since the final step goes right and starts at a nonnegative column.
+
+\subsection{Pairing the through terms}\label{ee:rect:s3}
+
+For a time interval of $T$ reads inside the rectangle, take all horizontal pairs with \textbf{both adjacent vertical edges internal to the interval}. In zero-based read indices their first reads have vertical arrivals and $1\le t\le T-3$. They are consecutive pairs of reads, sharing the intervening vertical edges. At most two reads at each end are omitted. With $m\ge1$ pairs there are $m+1$ vertical edges, counting the initial and final ones once each.
+
+Fix a row $y$. Assign a through pair going up at this row to the portion of the path entering rows $y,y+1$ from below and ending on first leaving those rows. A through pair going down at $y$ is assigned in reverse time. If the path goes up through row $y$ and then down through row $y$ without reaching $y+2$, these two through pairs are matched. By the return lemma they have the same horizontal sign $h$, and their horizontal midpoints $z_1,z_2$ satisfy $h(z_2-z_1)\ge0$. Hence for any increasing function $f$,
+\begin{equation}\label{ee:rect:e3}
+ \sum_{\text{two matched pairs}} u h f(z)=h(f(z_1)-f(z_2))\le0.
+\end{equation}
+
+Each unmatched through pair either has a corresponding crossing between rows $y+1$ and $y+2$ or reaches one end of the interval. The crossing is the one first encountered in the indicated direction of time. Different unmatched through pairs assigned crossings get distinct ones, since they lie at opposite ends of a single traversal of the band between its two boundaries. Equivalently, split the pairs into maximal consecutive runs whose rows are in the band. Each run entered and left on the lower side gives a matched pair or no through pair. Each run between the two sides contributes one through pair and one upper crossing. A run between upper crossings contributes none. A run truncated at the time boundary contributes at most one exceptional through pair per truncated end. Thus, writing $D_i$ for the number of vertical edges between $i$ and $i+1$, there are at most $D_{y+1}+2$ unmatched through pairs in row $y$. Counts outside the rectangle are zero.
+
+\subsection{The first moment of the signed reads}\label{ee:rect:s4}
+
+Put $c=(N-1)/2$ and
+\[
+ M_y=\sum_{\text{paired reads in row }y}2(x-c)g .
+\]
+Since the pairs form a single interval, the alternating-site property gives
+\[
+ |M_y|\le\sum_{x=0}^{N-1}|2x-(N-1)|=\lfloor N^2/2\rfloor.
+\]
+For $i=y-1,y$ let $D_i^{(y)}$ count the vertical edges at level $i$ incident at a paired read in row $y$. All the interior edges have such an incidence. The initial and final vertical edges can be missing on one side, so $0\le D_i-D_i^{(y)}\le2$. The exact row identity is
+\begin{equation}\label{ee:rect:e4}
+ M_y=D_y^{(y)}-D_{y-1}^{(y)}
+     +4\sum_{\substack{\text{through pairs}\\\text{in row }y}} u h (z-c).
+\end{equation}
+For a horizontal pair from $x$ to $x+h$ its contribution is $2h((x-c)u+(x+h-c)v)$. If $u=-v$ this is $-2$ for a reflection from below and $+2$ for a reflection from above, as counted by the difference of the corresponding edge incidences. A through pair has one incident edge on each side, and contributes $4uh(z-c)$ with $z=x+h/2$.
+
+Matched terms have nonpositive sum by \eqref{ee:rect:e3}. Each unmatched term has magnitude at most $4(N-2)/2=D$. Thus
+\begin{equation}\label{ee:rect:e5}
+ D_{y-1}\le D_y+D D_{y+1}+\lfloor N^2/2\rfloor+2D+2.
+\end{equation}
+Iterating from the top and, by reflection, from the bottom gives $D_i\le A P_{\min(i+1,H-1-i)}$. Since $T\le2(m+1)+2=2\sum_i D_i+2$, this proves \eqref{ee:rect:e1}. When no pair is available $T\le4$, which is already covered.
+
+\subsection{Anisotropic weights}\label{ee:rect:s5}
+
+For $a>1$, keep $c=(N-1)/2$ and set
+\[
+ w(x)=a^{x-c}+a^{c-x},\qquad f(x)=a^{x-c}-a^{c-x},\qquad
+ W=w(0)=w(N-1).
+\]
+Write $J_i$ and $J_i^{(y)}$ for $D_i$ and $D_i^{(y)}$ weighted by $w$ at the crossing column. Put $L_y=\sum f(x)g$ over the paired reads of row $y$. The analogue of \eqref{ee:rect:e4} is
+\begin{equation}\label{ee:rect:e6}
+ (a+1)L_y=(a-1)(J_y^{(y)}-J_{y-1}^{(y)})+
+ 4a\sum_{\text{through in }y} uh\,F(p),\qquad
+ F(p)=a^{p-c}-a^{c-p-1},
+\end{equation}
+where $p=\min(x,x+h)$ is the smaller column of a horizontal pair. For the term $a^{x-c}$ alone use
+\[
+ (a+1)(a^{p+1-c}-a^{p-c})=(a-1)(a^{p+1-c}+a^{p-c}),\qquad
+ (a+1)^2-(a-1)^2=4a.
+\]
+These handle the reflected and through cases, respectively. Adding the same identity in the horizontally reflected coordinates gives \eqref{ee:rect:e6}, as reflection changes $g$ to $-g$.
+
+The function $F$ increases with $p$, so \eqref{ee:rect:e3} again applies. Put
+\[
+ \theta=\frac{a^{N-2}-1}{a^{N-2}+a},\qquad
+ K=\frac{4a\theta}{a-1},\qquad
+ A_a=\frac{a+1}{a-1}\sum_{x=0}^{N-1}|f(x)|+(2+2K)W.
+\]
+For any unmatched through pair with an assigned upper crossing in column $x'$, one has $u h F(p)\le\theta w(x')$. Indeed reverse time if needed to enter the band from below and reflect horizontally if needed to have $h=+1$. Both transformations preserve the asserted inequality. The return lemma gives $x'\ge p$. If $F(p)>0$ then $p\ge c$, using the integer spacing. Thus $w(x')\ge w(p)$ and
+\[
+ \frac{F(p)}{w(p)}
+  =\frac{a^{2p-2c+1}-1}{a^{2p-2c+1}+a}\le\theta
+\]
+because $p\le N-2$. In the same way an unmatched pair at a time boundary contributes at most $\theta W$. The missing vertical edge incidences weigh at most $2W$, and $|L_y|\le\sum_x|f(x)|$. Hence
+\begin{equation}\label{ee:rect:e7}
+ J_{y-1}\le J_y+K J_{y+1}+A_a.
+\end{equation}
+Let $P_j(K)$ mean the polynomials from \eqref{ee:rect:e1} evaluated at $K$ in place of $D$. Since $w(x)\ge2$, iteration in both directions gives
+\begin{equation}\label{ee:rect:e8}
+ S(N,H)\le2+A_a\sum_{i=0}^{H-2}P_{\min(i+1,H-1-i)}(K)
+ \le 2+2 A_a\frac{b(b^k-1)}{(b-1)^2}.
+\end{equation}
+Here $b>1$ may be \textbf{any} value with $b(b-1)\ge K$, including the positive root of $(a-1)b(b-1)=4a$. To see the second inequality, the first differences $P_j(K)-P_{j-1}(K)$ for $j\ge1$ are bounded above by $b^{j-1}$ by their two-term recurrence. Sum twice and use that each index from 1 through $k$ occurs at most twice. For fixed $a>1$, the geometric series for $\sum |f|$ gives $A_a=O_a(a^c)$, proving the stated varying-aspect bound. In the limit $a\downarrow1$, $K\to D$ and $A_a\to2A$, recovering \eqref{ee:rect:e1} from \eqref{ee:rect:e8}.
+
+
+\subsection{A stronger choice of aspect ratio}\label{ee:rect:s6}
+
+
+This argument improves the varying-aspect part of \eqref{ee:rect:e8}. It keeps the same polynomial degree in the fixed-height limit.
+
+\textbf{Proposition.} Fix $a>1$ and let $b>1$ satisfy
+\begin{equation}\label{ee:rect:e9}
+  (a-1)(b-1)(b+1-1/a)=4 .
+\end{equation}
+Then
+\[
+  S(N,H)=O_a\big(a^{(N-1)/2} b^{\lfloor H/2\rfloor}\big).
+\]
+Equation \eqref{ee:rect:e9} gives a smaller $b$ than the sufficient condition $(a-1)b(b-1)=4a$ above. At $a=b$ it is equivalent to $a^3-2a^2-1=0$ for $a>1$. For equal dimensions the separate diagonal argument in Section~\ref{ee:sharp} goes further. Neither \eqref{ee:rect:e9} nor \eqref{ee:rect:e8} is claimed to be an optimal tradeoff.
+
+\subsubsection*{Crossing the band}
+
+For an upward traversal of the band of rows $y,y+1$ from below, let $x$ be the entering column, $x'$ the column of exit upwards and $h,h'$ the first and last horizontal signs. The return lemma gives $h(x'-x)\ge0$. If $h=h'$ then in fact
+\[
+ h(x'-x)\ge2.
+\]
+The displacement is even because a traversal uses an even number of horizontal pairs. To have displacement zero, the path with first sign $+$ must end its horizontal steps at $X=0$ with a negative sign, since all positions are nonnegative. Reflection gives the other case.
+
+For one orientation take $U(x)=a^{x-c}$, where $c=(N-1)/2$. For a horizontal pair with smaller column $p$, let $t=u h U(p)$ if it is a through pair and zero otherwise. Write $t,t'$ for the first and last pair in that traversal. Then
+\begin{equation}\label{ee:rect:e10}
+ a t+(a-1)t'\le U(x').
+\end{equation}
+To check this, a positive $t'$ is always $U(x')/a$, so $t<0$ is immediate. For $h=h'=+1$ use $a t=aU(x)\le U(x')/a$ and $t'=U(x')/a$. For $h=+1,h'=-1$ use $a t=aU(x)\le aU(x')$ and $t'=-U(x')$. These are all the cases. Traversing the band downwards gives the identical statement by reversing time.
+
+\subsubsection*{Combining adjacent rows}
+
+Use the symmetric weights and the notation $J_i,J_i^{(y)},L_y,F,W$ of \eqref{ee:rect:e6}. Put
+\[
+ T_y=\sum_{\text{through in }y} u h F(p).
+\]
+This is the sum of the two one-sided $t$ totals in the original and horizontally reflected coordinates. One has
+\begin{equation}\label{ee:rect:e11}
+ a T_y+(a-1)T_{y+1}\le J_{y+1}+2aW.
+\end{equation}
+Indeed match the lower-side through pairs exactly as above. The matched ones have nonpositive sum. Whenever an unmatched one is assigned an upper crossing, apply \eqref{ee:rect:e10} to this traversal in both horizontal orientations. Each through pair in row $y+1$ adjacent to an upper crossing unused by \eqref{ee:rect:e10} can still be paid for by that crossing alone, since $(a-1)t'\le U(x')$ when oriented to leave upwards. There is only one incidence of that edge in row $y+1$. The at most two time-boundary exceptions among the lower pairs cost at most $2aW$. All sums are zero for rows beyond the rectangle.
+
+Apply \eqref{ee:rect:e6} at rows $y,y+1$ with multipliers $a,a-1$. For each row the missing edge incidences cost at most $2W$. Using \eqref{ee:rect:e11} and $|L_y|\le\sum |f|$ gives
+\begin{equation}\label{ee:rect:e12}
+ \begin{aligned}
+ J_{y-1}&\le\frac1a J_y+\frac{(a+1)^2}{a(a-1)}J_{y+1}+E_a,\\
+ E_a&=\frac{2a-1}{a}\left(2W+\frac{a+1}{a-1}\sum_x|f(x)|\right)
+             +\frac{8a}{a-1}W .
+ \end{aligned}
+\end{equation}
+The characteristic equation is $b^2=b/a+(a+1)^2/(a(a-1))$, exactly \eqref{ee:rect:e9}. The first-difference argument of \eqref{ee:rect:e8}, now with the two positive coefficients in \eqref{ee:rect:e12}, gives
+\[
+ S(N,H)\le2+2E_a\frac{b(b^{\lfloor H/2\rfloor}-1)}{(b-1)^2}.
+\]
+In particular $E_a=O_a(a^{(N-1)/2})$, which proves the claim at equality.

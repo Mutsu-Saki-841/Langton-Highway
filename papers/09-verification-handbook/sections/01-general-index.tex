@@ -1,0 +1,34 @@
+\section{General index of the eight-paper series}\label{hb:index}
+
+\emph{Mathematical Studies of Langton's Ant} reorganizes all $39$ chapters and $5$ appendices of the Chinese monograph~\cite{qunxingbook} (Electronic First Edition, v1.0.0, December 2026) together with all $21$ prior English companion drafts into eight thematic papers and this Verification Handbook. For the original notation and shared inputs, see \sourcepath{papers/NOTATION.md} and \sourcepath{papers/DEPENDENCIES.md}. Individual entries of \sourcepath{papers/COVERAGE.md} link book statements to the corresponding typeset results by source location and label. A matching label does not certify the mathematical argument.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Complete mapping from the 39 chapters and 5 appendices of~\cite{qunxingbook} to the English thematic series.}
+\label{tab:hb-index}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Volume & Directory & Source Scope & Primary Evidence Tiers\\
+\midrule
+Paper I & \code{01-escape-times/} & Ch.~36 & T3 + T4\\
+Paper II & \code{02-local-legality/} & Ch.~9--12, 14 & T1 (14/13/9 Lean) + T3 + T4\\
+Paper III & \code{03-finite-templates/} & Ch.~15, 27 & T3 + T4 (uses Paper II T1)\\
+Paper IV & \code{04-formal-languages/} & Ch.~13, 16--19 & T3 + T4\\
+Paper V & \sourcepath{05-entropy-reconstruction/} & Ch.~28--29, 32--34 & T3 + T4\\
+Paper VI & \code{06-spatial-growth/} & Ch.~30--31, 35 & T3 + T4\\
+Paper VII & \sourcepath{07-translation-classification/} & Ch.~1--8, App.~D & T1/T2 (Lean) + T3 (C++17) + T4\\
+Paper VIII & \code{08-inverse-problems/} & Ch.~20--26 & T3 + T4 (Lean cross-checks)\\
+Handbook & \sourcepath{09-verification-handbook/} & Ch.~37--39, App.~A--C, E & Audit \& reproducibility guide\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\lead{Evidence-tier definitions}
+Throughout the series we strictly distinguish four evidence tiers:
+\begin{description}
+\item[Tier T1 (Pure-Kernel Lean~4):] For the named declaration, the reported axioms are a subset of \code{[propext, Classical.choice, Quot.sound]} with no native evaluation dependencies. A fresh replay, when recorded, checks the proof terms again. Human inspection of the correspondence between Lean definitions and natural-language statements remains necessary.
+\item[Tier T2 (Lean~4 with \code{native_decide}):] Logical reductions are kernel-checked while finite exhaustive cases are discharged by compiled native evaluation, adding the Lean compiler and native runtime to the trust base. Single-theorem native dependency counts are always reported separately from whole-build totals.
+\item[Tier T3 (Exact Computer-Assisted Proof):] Mathematical reductions paired with exact integer, rational, automaton, or C++17/Python trajectory certificates (no floating-point tolerances in verification).
+\item[Tier T4 (Ordinary Mathematical Proof):] Analytic, combinatorial, or logical arguments without machine formalization.
+\end{description}

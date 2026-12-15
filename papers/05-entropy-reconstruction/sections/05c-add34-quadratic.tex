@@ -1,0 +1,132 @@
+\section{Linear initial resources and quadratic long-window defects}\label{p5:add:quadratic}
+
+A long window can count even a very long straight standard run as defective, provided every trip terminates in a nonstandard turn and the window is long enough to see it. Below we construct a family of boards in which both the number of stripes and the length of every trip grow linearly in a parameter $m\ge 1$, giving the total straight-run duration a quadratic leading term.
+
+\begin{thm}[Linear mass and $N_5$, quadratic entry and long-window saturation]\label{p5:quadformula}
+For every integer $m\ge 1$, there exists a finite initial black set $S$ satisfying
+\[
+ |S| = 448m + 270,\qquad N_5 = 395m + 189.
+\]
+Setting $r_m = 520m + 7042$, we have
+\[
+ N_{r_m} = E = 2080m^2 + 31748m + 36007,\qquad N_{r_m-1} = E - 1.
+\]
+\end{thm}
+
+More generally, let $n\ge 1$ be the number of return laps, with the final lap diverting early into the standard tail. Set
+\[
+ K = 5+4m,\qquad s = 10+2m,\qquad T = 26(248+16m+2sn).
+\]
+Then $|S| = 448m+270$ is independent of $n$, and
+\begin{align*}
+ E &= (3472+3028m+416m^2)n + 1664m^2 + 28720m + 32535,\\
+ N_5 &= (22+15m)n + 380m + 167,\\
+ N_r &= E - (T+15-r)_+ - (K-2)(T+17-r)_+ - (T+74-r)_+ \qquad (r\ge 45).
+\end{align*}
+We now prove these formulas and give the complete construction of $S$ from first principles. Throughout this section, the letters $G,B,R,L$ denote only the four short return segments defined below.
+
+\subsection{Laying order}
+
+Using the $(F,D)$ coordinates and first-row, direction, flag triples $(a_i,s_i,\eta_i)$ of~\eqref{tu:lane}, number the $K=5+4m$ stripes from $0$ in ascending order of first row. Begin with $(6,-1,0)$ and $(20,-1,0)$. For each $0\le j<m$, set $a=32+52j$ and $u=j\bmod 2$, and append
+\[
+ (a,1,u),\quad (a+12,1,u),\quad (a+26,-1,1-u),\quad (a+40,-1,1-u).
+\]
+Finally, set $a=32+52m$ and $u=m\bmod 2$, and append
+\[
+ (a,1,u),\quad (a+12,-1,1-u),\quad (a+24,1,1-u).
+\]
+The resulting direction string is $--(++--)^m+-+$. Set
+\[
+ k = -128-16m,\qquad \ell = k+8,\qquad H = 2sn+128.
+\]
+The phase-zero pose of stripe~$i$ at each baseline $t\in\{\ell,H\}$ is $(t+\rho_i,d_i,2-s_i)$. Positive stripes start at $\ell$, negative stripes start at $H$, and every straight trip has exact length $T=26(H-\ell)$. For each trip, place the $13$ first-visit black sites from its first four $W$-periods. The actual traversal order of the stripes is
+\[
+\begin{aligned}
+ & 4,\quad (4j+3,4j+4)_{1\le j<m},\quad 3,\quad (4j+1,4j+2)_{1\le j<m},\\
+ & 4m+1,\quad 2,\quad 1,\quad 4m+2,\quad 4m+3,\quad 4m+4,\quad 0,
+\end{aligned}
+\]
+where the parenthesized pairs are expanded in increasing order of $j$ (omitted when $m=1$). Every stripe is used once, and directions alternate starting from negative. The initial pose is $(H+3,61,3)$; at the end, the entire board is translated to the origin and rotated so the ant starts facing north.
+
+For two chronologically adjacent trips $i$ and $j$, set $s'=s_i$, $\sigma=s'\operatorname{sgn}(j-i)$, $b=(1-\sigma)/2$, $C=36+4|j-i|$, and
+\[
+ U = C - s'\rho_i - 1,\qquad V = |a_j-a_i| - 4\sigma,\qquad Y = C - s'\rho_j.
+\]
+The turn word is
+\[
+ W[:11]\ \texttt{11}(\texttt{01})^{(U-2)/2}\ b(\texttt{01})^{(V-2)/2}\texttt{0}\ b(\texttt{10})^{(Y-1)/2}.
+\]
+The first $11$ bits continue along the standard path. The subsequent three segments move outward, across, and inward, with the transverse segment oscillating near $F=t+s'C$. The two longitudinal columns use rows $d_i+s',d_i+2s'$ and $d_j+s',d_j$. The first two sites of the outward segment have prior visit histories \texttt{010} and \texttt{0}, so they automatically read \texttt{11}; all remaining sites are first visits and receive initial black cells according to the word.
+
+To verify separation between turns, project each turn onto its index interval. At the lower end, the four fixed directed pairs are
+\[
+ (1,4m+2),\qquad (4m+1,2),\qquad (4m,3),\qquad (4m+3,4m+4),
+\]
+and at the upper end they are
+\[
+ (4m+4,0),\qquad (4m+2,4m+3),\qquad (2,1),\qquad (3,5).
+\]
+For $1\le j<m$, the lower end additionally contains $(4j,4j+3)$ and $(4j+1,4j+2)$, while the upper end contains $(4j+3,4j+4)$ and $(4j+2,4j+5)$. Thus any two intervals at the same end are either disjoint or strictly nested. When disjoint, their first rows are separated by at least $12$; when nested, the outer arc protrudes at least $8$ layers further than the inner arc. Every transverse segment stays at least $39$ layers beyond the baseline, clearing all straight standard runs.
+
+\subsection{Return word and both ends}
+
+On the infinitely extended old stripes along $F$, start from pose $(13,31,1)$. Partition the $D$-rows in ascending order into $[0,30]$, $m$ intermediate blocks of $52$ rows each, and a final $42$ rows. The ant crosses the intermediate blocks forward in turn, traverses the right end, crosses the intermediate blocks in reverse, and traverses the left end, reading $G^m R B^m L$. Table~\ref{p5:add:pieces} gives the local coordinates for segment-by-segment replay: each pose is translated by the shift specified below before evaluating site colours against the row masks. The five-bit defect counts include windows starting inside the segment and crossing into the next.
+
+\begin{table}[htbp]\centering\small
+\caption{The four local segments of one return lap. The row span is the maximum over all rows of the range of $F$ visited within a single row.}\label{p5:add:pieces}
+\begin{tabular}{@{}ccccrrr@{}}\toprule
+Segment & Local rows & Start pose & End pose & Steps & Row span & $5$-bit\\\midrule
+$G$ & $1$ to $52$ & $(1,1,1)$ & $(-13,53,1)$ & 226 & 8 & 7\\
+$R$ & $1$ to $42$ & $(1,1,1)$ & $(10,0,0)$ & 433 & 18 & 13\\
+$B$ & $1$ to $52$ & $(-4,52,0)$ & $(14,0,0)$ & 202 & 8 & 8\\
+$L$ & $-30$ to $0$ & $(0,0,0)$ & $(11,1,1)$ & 439 & 18 & 9\\\bottomrule
+\end{tabular}
+\end{table}
+
+For $0\le j<m$, the $(F,D)$-shifts applied to the local coordinates of Table~\ref{p5:add:pieces} are
+\begin{align*}
+ G_j &: (12-14j,\, 30+52j), &
+ B_j &: \bigl(12-14j+4(m-1-j),\, 30+52j\bigr),\\
+ R &: (12-14m,\, 30+52m), &
+ L &: (22+4m,\, 30).
+\end{align*}
+Traversing $G_j$ in ascending order of $j$, then $R$, then $B_j$ in descending order of $j$, and finally $L$ produces one lap of displacement $(2s,0)$ and length $p=872+428m$. Both left and right ends have per-row $F$-span at most $18<2s$. On every row within block~$j$, the minimum $F$ of $B_j$ exceeds the maximum $F$ of $G_j$ by at least $4+4(m-1-j)$, and the next lap's $G_j$ stays at least $2+4j$ ahead of this lap's $B_j$. Both lower bounds are verified row by row from the local trajectories of Table~\ref{p5:add:pieces}, so distinct passes never read sites modified by another pass, and every outward and return pass matches the original stripe masks. Since $G$ and $R$ share their first five bits, and $B$ and $L$ share their first five bits, the cyclic five-bit defect count per lap is $22+15m$.
+
+The $n$ laps read only $-7-14m\le F\le 2sn+19$, staying more than $20$ layers inside the ends of every straight stripe, where the prescribed residual masks are already in place. To enter the return cycle from stripe~$0$, add the initial black sites
+\[
+ \{(k,16),(k,18),(16,18),(15,17)\}
+ \cup \{(f,19) : k+1\le f\le 15,\ f\text{ odd}\}.
+\]
+After stripe~$0$ reaches $(k+9,9,3)$, the standard period visits row~$16$ only at phases $71$ and $89$, at $(k,16)$ and $(k+2,16)$, while all earlier periods lay higher. The first diversion therefore occurs at phase~$71$, with entry word
+\[
+ W[:71]\ \texttt{1011}\ (\texttt{01})^{(12-k)/2}\ \texttt{01111}\ L[393:].
+\]
+It takes $138-k$ steps and arrives at $(13,31,1)$. On rows $20$ to $30$, this entry uses only $12\le F\le 19$, whereas the first return to these rows satisfies $F\ge 20+4m$. The closest lower turn ends at row~$22$ and is likewise disjoint from the entry.
+
+During the final lap, $L$ visits row~$0$ only at local index~$182$, at $(10+2sn,0)$. Making this site initially black and placing the $13$ standard first-visit black sites for pose $(10+2sn,-2,0)$ changes the reading from the diversion site to \texttt{10}, reaching that pose and entering $W^\infty$ permanently. The tail uses only rows $D\le -2$, moving four rows negatively per period, entirely untouched by earlier motion. Because \texttt{10} equals the final two bits of $W$ while $L[181]\ne W_{101}$, permanent entry begins exactly at the diversion site, $439-182=257$ steps earlier than the end of a full lap.
+
+\subsection{Term-by-term summation and window saturation}
+
+Each turn has length $q=11+U+V+Y$. Counting the ones after the first $13$ bits gives $q/2-7-\sigma$ added initial black sites. Flanking the turn by standard words $W$ and counting five-bit bad starts gives $q/2-11+\sigma$. Both formulas need only be checked for $\sigma=\pm 1$ at $(U,V,Y)=(8,8,7)$, as each added alternating pair increases both counts by~$1$. Summing over the paired turns listed above gives
+\[
+ \sum |i-j| = 24m-2,\qquad \sum |a_i-a_j| = 312m-28,\qquad \sum \sigma = 0,\qquad -\sum s'(\rho_i+\rho_j) = 2,
+\]
+whence $\sum q = 832m+286$. The entry contributes $72+8m$ five-bit defects, and truncating the final lap removes $4$ bad starts relative to a full lap; both are checked directly on the entry word and on $L[:182]\texttt{10}W$. Therefore,
+\begin{align*}
+ |S| &= 13K + \sum(q/2 - 7 - \sigma) + 26 - k/2,\\
+ E &= KT + \sum q + 138 - k + np - 257,\\
+ N_5 &= \sum(q/2 - 11 + \sigma) + 72 + 8m + n(22+15m) - 4,
+\end{align*}
+which simplify directly to the formulas stated after Theorem~\ref{p5:quadformula}.
+
+For long windows ($r\ge 45$), we find all finite standard matches of length at least $45$. Since $W$ contains no $6$-bit alternating string, we may shorten every alternating segment in the turns and entry in even steps down to length at least $6$. Checking $45$-bit windows in the two turns flanked by $W$, the entry joined to $G$, the truncated final lap joined to the permanent tail, and the seven adjacent pairs
+\[
+ GG,\quad GR,\quad RB,\quad BB,\quad BL,\quad LG,\quad B\,L[:182]
+\]
+shows that no $45$-bit standard match occurs inside the return cycle. The first straight standard trip does not extend leftward, whereas all other straight trips extend $2$ bits leftward; on the right, every straight trip except the last extends $14$ bits, while the last extends $71$ bits. Consequently, the finite maximal standard matches have exact lengths
+\[
+ T+14,\qquad \underbrace{T+16,\ldots,T+16}_{K-2\text{ trips}},\qquad T+73.
+\]
+Subtracting the good starting positions of each segment from $E$ yields the long-window formula. Setting $n=1$ gives $T=6968+520m$, so $r_m=T+74=520m+7042$ is the first saturation length, with $N_{r_m}=E=2080m^2+31748m+36007$ and $N_{r_m-1}=E-1$. This proves Theorem~\ref{p5:quadformula}.
+
+In \sourcepath{research/advance/five-other/narrow/cycles/}, the script \code{growing.py} verifies the local trajectories and gaps of Table~\ref{p5:add:pieces}, and \code{connect.py} verifies the entry and tail. Running \code{python -B independent.py --case 1 1 --compare} independently replays the $m=n=1$ board from $718$ initial black sites, recovering $E=69{,}835$ and $N_5=584$. Since both the initial mass and the window length grow with $m$, these identities rule out any uniform upper bound with fixed coefficients on $|S|+N_5+r$, without contradicting bounds valid for a fixed initial shape or a fixed window length.

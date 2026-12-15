@@ -1,0 +1,160 @@
+\section{Preserving counts through a growing window length}\label{sec:front-clusters}
+
+A change to \(\st C\) is local in space and time. If different changes
+can be seen in the same window, the window may reveal their separation.
+We allow a group of nearby changes to be visible, then arrange that
+the collection of these groups is common to many seeds. The number
+of changes in one group will sometimes grow with the parameters.
+
+\subsection{Separation of groups}
+
+Call a shortened copy of \(\st C\) a change, and use its index
+\(j\in\{0,\ldots,n-1\}\) as its position. Put
+\[
+ A_0=1+\lceil k/1020\rceil,\qquad
+ g=\lceil(k+8)/1020\rceil .
+\]
+We allow a fixed leading string of changes followed by a gap, then
+a sequence of clusters. Each cluster consists of \(D\ge1\) changes.
+Its type is the ordered vector of its \(D-1\) internal positive
+index differences. From the last change of one cluster to the first
+of the next require an index difference at least \(g\). Leave at
+least \(A_0\) unaltered copies at both ends of the variable part.
+This gives at least \(k\) unchanged readings between the variable part
+and the fixed leading changes or the external words.
+
+\begin{lem}\label{lem:front-cluster}
+For fixed \(n,a,s,t\), fixed leading changes and the stated separation,
+the histogram of cluster types determines all the word counts through
+length \(k\), under either counting convention.
+\end{lem}
+\begin{proof}
+Restore the deleted eight-bit strings in order from left to right,
+leaving the fixed leading changes alone. For a single restoration,
+the difference of counts of length \(r\le k\) comes from at most
+\(r-1\) starts just before the insertion and the eight inserted starts.
+All other starts correspond by a shift or remain unchanged. Thus the
+difference is determined by the inserted word and the \(r-1\) symbols
+on either side. The entry time shifts by eight and its phase stays fixed.
+The margins ensure the same argument applies to complete internal
+windows.
+
+On reaching a cluster, the left environment is the restored periodic
+word for at least \(k\) symbols. To the right, the next cluster's first
+change is at distance at least \(1020g-8\ge k\) even from the final
+unrestored change of the current cluster. Inside the cluster the
+environment is determined by its type and the progress of restoration.
+Therefore the entire count correction for the cluster depends only on
+its type. Summing these corrections gives the assertion, since the
+fully restored variable part is always the same.
+\end{proof}
+
+\fig{front-clusters}{An exact example with \(e=169\,565,\ b=123\).
+The two rows show indices of changed copies of \(\st C\). The leading
+change is fixed. Four clusters of three changes each have the same
+types in different orders. All counts agree through length 2050, which
+exceeds two full return periods.}{fig:front-clusters}
+
+\subsection{An explicit large family}
+
+With singleton clusters no histogram is needed. At
+\(e=10^{12}+2,\ b=1200,\ k=10^8\), formula \eqref{eq:front-design}
+gives
+\[
+                (n,a,s,t)=(254\,323\,336,851,1,1091).
+\]
+Take no leading changes. Fix the first and last indices at \(A_0=98\,041\)
+and \(n-1-A_0\), and require each successive difference to be at least
+\(g=98\,040\). Subtracting the mandatory gaps and distributing the
+surplus among \(t-1\) differences gives
+\[
+ \binom{n-2A_0-2-(g-1)(t-1)}{t-2}
+        =\binom{147\,264\,742}{1089}>5.8\cdot10^{6058}.
+\]
+Every choice fixes the same outer changed squares, hence the same
+convex hull, and has by \eqref{eq:front-7def}
+\[
+ \rho=2\,034\,588\,490,\quad
+ N_5=4\,832\,144\,500,\quad N_6=25\,940\,982\,543 .
+\]
+Lemma~\ref{lem:front-cluster} proves agreement on the specified word
+counts, and \eqref{eq:front-7long} together with the short-window
+calculation gives the rest of the profile. The example counts a
+particular class, without an optimality assertion.
+
+\subsection{Choosing how many changes to place together}
+
+\begin{proof}[Proof of Theorem~\ref{thm:front-reveal}]
+Use \eqref{eq:front-design}. For now let \(D\) be a fixed positive
+integer or \(D=D_0\) from the theorem. Define
+\begin{align*}
+ \eta&=\max\left\{\sqrt{(k+b)/e},\frac1{\log(2+e/b)}\right\},
+ & z&=\min\{b/D,\la e/k\},\\
+ m&=\lfloor(1-\eta)\min\{t/D,\la e/k\}\rfloor .
+\end{align*}
+Here \(\eta\to0\), \(k+b=o(\eta e)\), and
+\(\log(1/\eta)=o(\log(e/b))\). Also \(m\sim z\to\infty\).
+Indeed \(D_0\le2+\log b/\log(e/b)=O(1+\log b)\).
+
+Put \(f=t-mD\) fixed changes on the consecutive positions
+\(0,\ldots,f-1\) and put the first cluster at \(f+A_0\).
+For each of the \(m-1\) intercluster gaps allow the \(J\) choices
+\(g,\ldots,g+J-1\), and for each internal gap allow \(1,\ldots,G\),
+where
+\[
+          J=\left\lfloor\frac{\eta n}{8m}\right\rfloor,\qquad
+          G=\left\lfloor\frac{\eta n}{8mD}\right\rfloor .
+\]
+Both tend to infinity since \(mD\le b\). All choices fit with a final
+margin of \(A_0\). In fact
+\[
+ mg\le(1-\eta)e/3932+O(m),\qquad
+ mJ+mD G\le\eta n/4,\qquad
+ n=e/3932+O(b+1).
+\]
+The leading changes and both margins cost only \(O(k+b+1)=o(\eta n)\).
+Together these bounds leave positive room even after integer rounding.
+
+Choose an arbitrary list of \(U=\min\{m,G^{D-1}\}\) distinct internal
+gap vectors. For \(D=1\) this is the empty vector alone. There are
+\(U^m J^{m-1}\) placements, all distinct since successive changes
+can be sorted and divided into clusters of the indicated fixed size.
+The histograms of cluster types have at most
+\(\binom{m+U-1}{U-1}\le4^m\) possibilities. The last changed index
+has at most \(n\) possibilities. On fixing both, the first changed
+index is already fixed, so the convex hull is common. By
+Lemma~\ref{lem:front-cluster} the largest resulting class satisfies
+\begin{equation}\label{eq:front-cluster-count}
+        \log\KS_k(e,b)\ge m\log U+(m-1)\log J-O(m+\log n).
+\end{equation}
+The use of complete internal vectors before choosing the \(U\) types
+avoids constants depending exponentially on \(D\).
+
+First take \(D=D_0\). Since \(mD\le b\),
+\(\log G\ge(1-o(1))\log(e/b)\). By definition
+\((D_0-1)\log(e/b)\ge\log b\ge\log m\). Hence
+\(\log U\ge(1-o(1))\log m\). Also
+\(\log J\sim\log(e/m)\). The errors in \eqref{eq:front-cluster-count}
+are \(o(m\log e)\) because \(m\to\infty\). This gives
+\eqref{eq:front-d0}. For \(R=\log e/\log(e/b)\ge1\) we have
+\(R/\lceil R\rceil\ge1/2>\la\). Each member of the minimum on the
+right of \eqref{eq:front-d0}, multiplied by \(\log e\), is thus at
+least \(\la H\). Together with Section~\ref{sec:front-upper}, this
+proves \eqref{eq:front-universal}.
+
+Finally assume \eqref{eq:front-d} and take \(D=d+1\).
+The second condition gives \(m\sim b/D\) even at equality in the
+limit. When \(D\ge2\), the first condition implies
+\(\liminf\log m/((D-1)\log(e/b))\ge1\), so
+\(\log U\ge(1-o(1))(D-1)\log(e/b)\). The latter inequality is
+automatic for \(D=1\). Now \(\log J\sim\log(e/b)\),
+and \(\log n=O(\log e)=o(b\log(e/b))\).
+Equation~\eqref{eq:front-cluster-count} gives the claimed leading term.
+\end{proof}
+
+\lead{Cost of using long lanes}
+The construction has radius of order \(e\) at sublinear mass.
+It deliberately traverses long runs in opposite directions and has
+no small drawdown guarantee. The remainder of the paper uses the
+shorter transverse sweeps to obtain dense sets of choices in a much
+smaller region.

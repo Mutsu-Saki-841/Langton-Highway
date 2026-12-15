@@ -1,0 +1,105 @@
+\section{Finite templates for arbitrary coordinates: cuts and period surgery}\label{p3:ch15}
+
+\subsection{Starting from a distant black cell}
+
+Consider an initial state containing a single black cell located at
+\[
+ (-20000000000000145,\,-20000000000000117).
+\]
+Given a $21$-letter defect budget of $100000$, can one decide whether this initial state qualifies, and compute its defect count at window length $3\cdot 10^{18}$? In this example, it suffices first to process the single trajectory whose black cell lies at $(-143,-115)$. That trajectory enters the highway at time $28938$, containing a standard interval of length $6477$ starting at time $9977$. Inserting $10000000000000001$ complete periods into that segment yields the entry time $1040000000000029042$ of the original problem. The original trajectory has $N_{21}=19212$, while the requested long-window defect count equals the entry time exactly.
+
+When a black cell is pulled far away, the ant may cross the same empty expanse several times in succession. Later passes may even read colours flipped by earlier passes. Consequently, whether the shortening procedure above is valid cannot be judged solely from the displacement during the first crossing of the empty region. What we prove in Part~I of this paper (Chapter~15 of~\cite{qunxingbook}) is that, after choosing suitable cuts, the ordered visit list at \emph{every affected lattice site} corresponds identically before and after scaling. On this basis, finitely many templates handle arbitrarily large coordinates.
+
+\begin{thm}[Finite templates and unified decision]\label{cnorm:main}
+Fix nonnegative integers $m$ and $B$. For every $k\ge 9$, the set of all initial states containing at most $m$ black cells and satisfying $N_k\le B$ admits an effectively computable finite template description. Each template records the orderings, equalities, and gaps of the two diagonal coordinates. Certain gaps may be independently increased by nonnegative integer multiples of~$4$. When $k>21$, one imposes the additional filter $N_k\le B$ on the defect count after these increases. These conditions, together with $E$ and the graph of the entire function $r\mapsto N_r$ on this set, are definable in Presburger arithmetic, allowing both $k$ and $r$ as variables.
+
+For a given initial state, without assuming highway entry in advance, one can also decide $N_k\le B$ in finitely many steps, and upon success output $E$ together with the counting formula for all window lengths. Moreover, there is a compression depending only on the coordinates and $B$ that simultaneously preserves, for \emph{all} initial states, the values of
+\[
+ \min(E,B+1),\quad \min(N_9,B+1),\quad \min(N_{10},B+1),\ \ldots,
+\]
+with the convention that infinity is also clipped to $B+1$.
+\end{thm}
+
+For a fixed mass, Ke~\cite{count,kesource} gives an effective semilinear description of the seeds with $N_{10}\ge B+1$. Complementation within the set of valid seeds already gives $N_{10}\le B$. A finite union handles a mass cap. Here we construct independent changes of diagonal gaps that preserve the order of visits to each affected cell. This gives a description with both the budget window $k\ge9$ and the queried window $r\ge1$ as variables, including the graph of $r\mapsto N_r$ on the admitted seeds. A negative answer certifies only that the defect budget is exceeded. The trajectory may still enter the highway.
+
+\subsection{Marked times and empty cuts}\label{cnorm:mark}
+
+Let $S\subset\ZZ^2$ be the set of initial black cells, with the ant starting at the origin facing north. We retain the standard period-$104$ word $W$ and zero-based time, and write $P_t$ for the ant's position before its $t$-th colour read. Take a signed diagonal height $h$ equal to one of $\pm(x+y)$ or $\pm(x-y)$. Let $v$ be the unique vector whose two coordinates both have absolute value~$2$ and which satisfies $h(v)=4$. Starting from any phase and any heading, walking one complete standard period restores the heading and produces a displacement equal to $v$, $-v$, or a vector along the other diagonal. When the displacement is $v$, along the two-sided periodic continuation of that segment we have
+\begin{equation}\label{cnorm:drop}
+ h(P_t)\ge h(P_s)-9\qquad (t\ge s).
+\end{equation}
+When the displacement is $-v$, the inequality and the direction of drift are reversed. When the displacement lies along the other diagonal, the total range (maximum minus minimum) of $h$ over all visited cells is at most~$10$. It suffices to check one period for each of the $104$ starting phases and four headings, since walking additional full periods merely adds the corresponding drift. This check is performed by \code{normal/bands.py}.
+
+Assume for now that $K=N_{21}<\infty$. Place a mark at time~$0$, and place a mark two steps after each bad $21$-letter window start $i$, that is, at time $i+2$. Between consecutive marks take half-open intervals of the form $[t_1,t_2)$, together with a final infinite interval after the last mark. Every resulting segment reads a factor of $W^\infty$. Indeed, the $104$ cyclic length-$20$ factors of $W$ are pairwise distinct, so consecutive good $21$-letter windows must continue along the same phase. If two consecutive bad starts are $i$ and $j$ with $j>i+1$, the good windows between them cover $[i+2,j+2)$. If $j=i+1$, the segment has length~$1$. The initial segment is either covered by good windows or has length~$2$, and every $2$-letter binary word occurs in $W$. The final infinite segment comes from the good windows following the last bad start. If any bad start exists, the last one must be $E-1$, so the last marked time is $E+1$. If no bad start exists, then $E=0$ and there is only a single infinite standard segment.
+
+Sort the $h$-heights of all cells in $S$ together with~$0$, keeping track of equalities. Pick any two distinct consecutive heights, and choose the sign of $h$ in the direction pointing outward from the origin so that they satisfy $0\le a<b$. An integer $c$ is called a \emph{clear cut} (or \emph{usable cut}) for this gap if
+\begin{equation}\label{cnorm:cut}
+ a+11\le c\le b-4,\qquad
+ \text{every marked position satisfies } h\le c-11 \text{ or } h\ge c+14.
+\end{equation}
+Marks of the first type are said to be on the \emph{inner side}, and marks of the second type on the \emph{outer side}. The far end of the infinite segment is assigned to the side toward which its drift tends, or to its starting side if it has zero drift along $h$. Any segment whose two ends lie on the same side remains entirely in $h<c$ or entirely in $h\ge c+4$: for segments drifting along the $h$-axis this follows from~\eqref{cnorm:drop} applied from the end closer to the cut, while for transverse segments it follows from the height range bound of~$10$.
+
+A segment whose two ends lie on opposite sides of the cut is called a \emph{crossing}. The crossing direction must coincide with the drift direction of that segment. A finite crossing changes height by at least~$25$, and therefore has length $L\ge 125$. Indeed, over one period the height gain along the drift direction is at most $4+9=13$, and over $104$ to $124$ steps the gain is at most $4+20=24$. Reserving this length ensures that after deleting one full period of $104$ steps, at least $21$ letters remain.
+
+\subsection{Inserting and deleting full periods}\label{cnorm:fold}
+
+\begin{lem}[Reversible gap transformation]\label{cnorm:change}
+Suppose~\eqref{cnorm:cut} holds. Then the gap $b-a$ may be increased by any $4j$ with $j\in\ZZ_{\ge 0}$, and may also be decreased by~$4$. In each finite crossing, one correspondingly inserts $104j$ letters or deletes $104$ letters, while all other segments---including the infinite tail---keep their original readings unchanged. The modified reading is indeed produced by the new initial state, all defect counts for window lengths at most~$21$ remain unchanged, and both the order of the marks and the terminal phase remain unchanged.
+\end{lem}
+
+\begin{proof}
+\textbf{Increasing the gap.}
+Translate all outer initial black cells and all outer marks by $jv$, where an initial black cell is classified as outer if $h\ge b$. Extend each finite crossing along its existing phase by $104j$ steps. A forward crossing gains displacement $jv$ and a backward crossing gains displacement $-jv$, so the positions and headings of all segments match up at every mark.
+
+Fix a lattice cell $z$ on the new board, and associate to it the old cell $y=z-qv$, where
+\[
+ q=\begin{cases}
+ 0, & h(z)<c,\\
+ \lfloor (h(z)-c)/4 \rfloor, & c\le h(z)<c+4j,\\
+ j, & h(z)\ge c+4j.
+ \end{cases}
+\]
+Because the old strip $[c,c+3]$ contains no initial black cells, $z$ and $y$ have the same initial colour. This correspondence need not be injective on the plane; for any given $z$, it suffices to compare the ordered visit lists of $z$ and $y$ across all segments. Observe that
+\begin{equation}\label{cnorm:source}
+ q>0\ \Longrightarrow\ h(y)\ge c,\qquad
+ q<j\ \Longrightarrow\ h(y)<c+4.
+\end{equation}
+
+If a segment is a forward crossing, an old visit to $y$ at local time $t$ (measured from the start of the segment) corresponds to a new visit to $z$ at local time $t+104q$. On a backward crossing, it corresponds to local time $t+104(j-q)$. By two-sided periodic continuation, the read colour and heading at corresponding times are identical. Conversely, given a new visit to $z$ during a forward crossing, recover its putative old local time $t$. If $t<0$, then $q>0$ and $h(y)\le h(\text{segment start})+9<c$, contradicting~\eqref{cnorm:source}. If $t\ge L$, then $q<j$ and $h(y)\ge h(\text{segment end})-9\ge c+4$, again contradicting~\eqref{cnorm:source}. For a backward crossing, the two out-of-range cases yield $(q<j,\ h(y)\ge c+4)$ and $(q>0,\ h(y)<c)$, both likewise impossible. For an infinite crossing, only the starting end needs to be checked; the infinite standard word already contains all extra periods. Non-crossing segments stay away from the cut, so their visit lists undergo either the identity map or a rigid translation by $jv$.
+
+\textbf{Shortening by four height units.}
+Translate the outer side by $-v$, and delete one complete period of $104$ steps from every finite crossing. For a new cell $z$ with $h(z)<c$, take the old cell $z$ itself as its source; for all other new cells ($h(z)\ge c$), take the old cell $z+v$, whose old height is at least $c+4$. The omitted middle four layers $c\le h<c+4$ were originally all white, so initial colours match. On a forward crossing, the inner side takes old local times $[0,L-104)$ and the outer side takes old local times $[104,L)$; on a backward crossing, these two intervals are swapped. By periodicity, both map bijectively onto the corresponding visits in the shortened segment. To verify that no visits are missed, we use the endpoint height bounds in the following table, obtained from~\eqref{cnorm:drop} and the single-period drift of~$4$:
+\[
+ \begin{array}{c|cc}
+  & \text{First } 104 \text{ reads of old segment} & \text{Last } 104 \text{ reads of old segment}\\\hline
+  \text{Forward crossing} & h\le c+2 & h\ge c+1\\
+  \text{Backward crossing} & h\ge c+1 & h\le c+2
+ \end{array}
+\]
+For example, on a forward crossing, the deleted final period contains no inner source points (since $h\ge c+1>c-1$), and the skipped initial period contains no outer source points of height at least $c+4$ (since $h\le c+2$). For an infinite crossing, one simply drops the right-endpoint restriction on the local time interval.
+
+Both transformations preserve the order of visits to any fixed lattice cell within each segment, and the chronological order of the segments themselves is unchanged. Hence the complete ordered visit list of every new cell $z$ equals the complete visit list of its corresponding old cell $y$. This handles simultaneously all situations in which several crossings intersect at the same cell. Since initial colours match, stepping forward in time with the ant's turning and flipping rules reproduces the claimed trajectory.
+
+\textbf{Checking the windows.}
+Every modified finite segment still has length at least~$21$, with its first $20$ letters and last $20$ letters unchanged. Any window of length at most~$21$ that straddles a seam---even if it spans several short segments---has its letters in exact one-to-one correspondence before and after the transformation, because it cannot simultaneously cross both ends of any modified segment. Windows lying wholly inside a segment were legal both before and after. Consequently, every bad $21$-letter start remains at precisely two steps before its corresponding mark, so the definition of the marks is preserved. Finally, the relation between the last mark and $E+1$ shows that the number of letters added to or removed from every finite crossing is added directly to~$E$.
+\end{proof}
+
+\subsection{How many cuts are excluded}\label{cnorm:count}
+
+A mark at height $z$ excludes the integers in $[z-13,z+10]$, which is at most $24$ integers. Time~$0$ excludes no candidate cut in $[a+11,b-4]$. Summing over all marks already yields an upper bound of $24K$. Exploiting the fact that bad windows occur in clusters sharpens the number of excluded cuts to
+\begin{equation}\label{cnorm:charge}
+ C=\min\bigl\{31N_{14},\,\lfloor 31K/8\rfloor\bigr\}.
+\end{equation}
+
+First we describe a local check. For lengths $15$ through $20$, there is no illegal word whose prefix and suffix of length one less are both legal. At length~$21$, there are exactly two such minimal forbidden words:
+\[
+ \texttt{000100001111010000100},\qquad
+ \texttt{100100001111010000101}.
+\]
+If a bad $21$-start $i$ contains eight legal $14$-letter windows, it must begin with one of these two words. Extend the word to the right until the first bad $14$-start $l$ appears: on a first visit to a cell branch on both colours, and on a revisit take the unique colour forced by alternation. This search produces exactly $52$ terminal words, all satisfying $8\le l-i\le 79$, with no branch surviving unresolved to length~$93$. For each of these $52$ terminal words, check the $21$-letter windows starting at $i$ through $l-8$ directly, and adjoin the necessarily bad starts $l-7,\ldots,l$. The positions two steps after all of these bad starts have height range at most~$7$ along both diagonal axes. This check establishes both termination and the spatial spread needed below.
+
+Now partition the set of bad $14$-starts into groups by placing consecutive bad $14$-starts at distance at most~$8$ into the same group. For a group whose earliest and latest bad $14$-starts are $l$ and $r$, assign every bad $21$-start to the group containing the earliest bad $14$-start not preceding it. This group receives at least all bad $21$-starts from $\max(0,l-7)$ through $r$. If it also receives any earlier bad $21$-start, then from the earliest assigned start up to $l$ we apply the terminal-word check above; otherwise the initial block of at most eight consecutive starts has marked-height range at most~$7$ directly (since each step changes diagonal height by~$1$). From $l$ to $r$, the marked-height range can grow by at most $r-l$. Therefore, the entire group excludes at most $31+r-l$ integers as cuts.
+
+If this group contains $M$ bad $14$-starts, then $r-l\le 8(M-1)$, so the number of excluded cuts is at most $31+8(M-1)\le 31M$. When $l\ge 7$, the group is assigned at least $8+r-l$ bad $21$-starts, so its number of excluded cuts is also at most $\frac{31}{8}$ times its number of assigned bad $21$-starts. When $l<7$, every marked time in the group is at most $r+2$; hence its mark heights are at most $r+2$, which can exclude at most $r+2$ integers among candidates $c\ge 11$, while the group is assigned at least $r+1$ bad $21$-starts (and $r+2\le \frac{31}{8}(r+1)$ for all $r\ge 0$). Summing over all groups yields~\eqref{cnorm:charge}.
+
+Before subtracting the exclusions caused by marks, a gap of width $g=b-a$ has $\max(0,g-14)$ candidate cuts. Thus whenever $g\ge 15+C$, at least one clear cut remains. After shortening by~$4$, we do not need to assume that the same cut remains usable: if further shortening is required, as long as the gap still satisfies the width condition, we may simply select a fresh clear cut on the transformed trajectory.

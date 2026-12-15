@@ -1,0 +1,113 @@
+\section{Linear-radius covering, truncated spectra, and ray dichotomy}\label{cnorm:compact}
+
+The representative initial state computed deterministically from given coordinates in Section~\ref{cnorm:profiles} is uniquely determined. If we need only to cover all successful initial states---allowing a single initial state to arise from more than one representative---then the radius of the representatives can be shrunk further. The two results differ in quantifier order: the deterministic representative provides a decision procedure, whereas the smaller cover provides a tighter finite enumeration box.
+
+\begin{thm}[Linear-radius cover of successful initial states]\label{cnorm:box}
+Fix $m,k,B$ with $k\ge 9$, and take $A$ as in~\eqref{cnorm:A}. It suffices to enumerate all initial states with at most $m$ black cells inside $\ell_\infty$-radius
+\[
+ R = 18m + \lfloor 35A/8\rfloor
+\]
+that pass the initial screen. Independently expanding each gap that admits a clear cut via Lemma~\ref{cnorm:change}, and adjoining the condition $N_k\le B$ when $k>21$, produces all successful initial states.
+\end{thm}
+
+\begin{proof}
+Starting from an arbitrary successful initial state, strengthen the cut condition~\eqref{cnorm:cut} during contraction to
+\[
+ a+11\le c\le b-8,\qquad
+ h\le c-11 \text{ or } h\ge c+18.
+\]
+After shortening the gap by~$4$, this same cut still satisfies the original condition~\eqref{cnorm:cut}. Any other gap that already holds a retained clear cut continues to retain it: if the other gap lies on the orthogonal diagonal axis, all of its heights are completely unchanged; if it lies on the same axis, translate its cut rigidly along with its two endpoints. For marks lying on the same side of the currently shortened cut as the retained cut, relative distances are unchanged; marks lying on the opposite side remain separated after translation by the clearance guaranteed by the currently shortened cut, so the old cut remains usable. When the same gap is shortened multiple times, keep only the cut from the last shortening. Each step strictly decreases the total span across the two diagonal axes, so the process terminates.
+
+At termination, every gap of width $g$ has $\max(0,g-18)$ strengthened candidate cuts, all of which must be excluded. Count the excluded cuts simultaneously on both sides of the origin along a single diagonal axis. A mark at height $z$ excludes $[z-17,z+10]$ on the positive side and $[z-10,z+17]$ on the negative side, counting only candidates with absolute coordinate at least~$11$. Reuse the grouping of Section~\ref{cnorm:count}. If a group of marks has height span $H$ and its entire height interval has a single sign, it excludes at most $28+H$ cuts. If its height interval straddles zero, the sum of exclusions on the two sides is at most $H$, because on the positive side exclusions extend at most to $\max z + 10$ (so at most $\max z$ candidates $\ge 11$), and on the negative side exclusions extend in absolute value at most to $10-\min z$ (so at most $-\min z$ candidates $\le -11$), whose sum is $\max z - \min z = H$. Hence a single group excludes at most $35+r-l$ cuts across both sides combined. When $l\ge 7$, there are at least $8+r-l$ assigned bad $21$-starts, so the ratio is at most $(35+r-l)/(8+r-l)\le 35/8$. When $l<7$, use $2(r+2)\le 35(r+1)/8$ directly.
+
+Each diagonal axis has at most $m$ gaps, so its total span is at most $18m+\lfloor 35A/8\rfloor$. Since $0$ is included among the sorted levels, the absolute value of every ordinary coordinate $(x,y)$ is also at most $R$ (as $|x|=\frac{1}{2}|u+v|\le \max(|u|,|v|)\le R$ and similarly for $|y|$). The retained clear cuts allow all shortened gaps to be expanded back independently. When $k>21$, use~\eqref{cnorm:lift} to retain exactly the expanded states satisfying $N_k\le B$.
+\end{proof}
+
+A coarser method that requires only the positions of the marks is to sort the heights of the initial black cells, the origin, and all marks together. Whenever two consecutive levels are separated by at least~$29$, one can place a strengthened cut at distance~$11$ from the inner level and shorten by~$4$. Although these two consecutive levels need not be initial black cells, there are still no initial black cells between them, so the cell-by-cell proof applies unchanged. Upon termination this gives a cover of radius at most $28(m+A)$. For either linear-radius cover, the quadratic term in~\eqref{cnorm:steps} already gives $O((m+B+1)^2)$ simulation steps for each representative initial state.
+
+\subsection{A single coordinate compression preserves all smaller budgets}\label{cnorm:clip}
+
+Define the truncation operator $\tau(x)=\min(x,B+1)$, take the gap cutoff $U$ from Table~\ref{cnorm:cap} for $s=9$, and set $J=\lceil(B+1)/104\rceil$. Without running the ant at all, simultaneously replace every gap $g$ on both diagonal axes by
+\[
+ g'=\begin{cases}
+ g, & g<U+4J,\\
+ U+4J+\bigl((g-U)\bmod 4\bigr), & g\ge U+4J.
+ \end{cases}
+\]
+The resulting initial state has radius at most $m(U+4J+3)$. If $N_9>B$, then by the bidirectional equivalence of the initial screen, the nine-letter defect count exceeds $B$ for both the old and the new initial state; since $N_9\le N_r\le E$ holds for all $r\ge 9$, every truncated value equals $B+1$ for both.
+
+If $N_9\le B$, then both the old and new initial states arise from the same $U$-representative initial state, with the new expansion parameters equal to $\min(q_g,J)$. Every gap that changes any $T_i$ still contributes at least $104J\ge B+1$ letters in the new initial state. Therefore, whenever a summand in~\eqref{cnorm:lift} changes at a given $r$, that summand already reaches at least $B+1$ in the new initial state; the same holds for the entry time~$E$. This proves the final assertion of Theorem~\ref{cnorm:main}.
+
+This truncated vector also has a fixed stabilization point. If $0<E<\infty$, then $E-1$ is a bad $21$-letter start; extending that bad window to the left yields $N_r\ge \min(E,r-20)$ for all $r\ge 21$. If $E=\infty$, then there must be infinitely many bad $21$-letter starts, since otherwise the tail after the last bad start would be permanently standard. Hence in every case we have
+\begin{equation}\label{cnorm:stable}
+ \tau(N_r)=\tau(E)\qquad (r\ge B+21).
+\end{equation}
+In particular, one may compute the truncated vector up to length $B+21$, after which any arbitrarily long window length supplied in binary requires only a comparison and a table lookup. The same finite tuple of orderings, congruences modulo~$4$, and short-gap widths simultaneously determines the truth value of $N_k\le b$ and $E\le b$ for all $k\ge 9$ and all $0\le b\le B$.
+
+\subsection{Linear-radius representatives even for initial states failing the screen}
+
+If we do not require a single deterministic formula to select the representative, then \emph{every} initial state can be replaced by an initial state of radius at most
+\begin{equation}\label{cnorm:allbox}
+ 28\bigl(m+217m+351020(B+2)+20\bigr)+2(B+1),
+\end{equation}
+preserving all truncated values $\tau(E),\tau(N_r)$ ($r\ge 9$) together with the gap orderings, equalities, and residues modulo~$4$. No preservation of original distances or other extrinsic geometric constraints is claimed here.
+
+Suppose first that $N_9>B$. Stop the simulation at the exact time $T$ when the $(B+1)$-th bad $9$-letter window finishes. Applying the finite-prefix nine-letter linear control bound (Chapter~9 of~\cite{qunxingbook}, equation~\code{ni:control}) to this finite record gives $N_{21}(T)\le 217m+351020(B+2)$. Place marks at time~$0$ and two steps after every complete bad $21$-letter start as before, and additionally mark every integer time from $\max(0,T-19)$ through $T$. The last $19$ letters are thus divided into single-letter segments. If $T-21$ is a bad $21$-start, its mark at $T-19$ is already present; otherwise the last batch of good $21$-letter windows covers the final segment preceding the newly added marks. When $T\le 20$, all segments are likewise single letters.
+
+Insert all marked heights into the sorted level tables of both diagonal axes, and shorten repeatedly using the $29$-gap threshold described after Theorem~\ref{cnorm:box}. Because of the terminal marks, the contraction proof holds completely within the finite prefix. All complete bad windows of length at most~$21$ correspond in their exact original order, without inventing any fictitious suffix windows. Continuing the shortened prefix along the true future of the new board, the nine-letter budget excess is already witnessed within the prefix, so the entire truncated vector is unchanged. There are at most $20$ extra terminal marks, so the resulting radius satisfies~\eqref{cnorm:allbox}.
+
+Suppose next that $N_9\le B$. First take the coarser linear-radius cover of radius at most $28(m+217m+351020(B+1))$ obtained above; the original initial state arises from this representative by a sequence of expansions. If $E\le B$, simply keep all expansions affecting finite maximal matches: each unit of expansion increases $E$ by at least $104$, so at most $B$ units (in fact at most $\lfloor B/104\rfloor$) can occur. If $E>B$, let $r\ge 9$ be the smallest window length with $N_r>B$; then $r>9$. First restore the exact value of $N_{r-1}$: as long as there is a shortfall, one can always choose an expansion parameter currently below its original value whose increment by one unit strictly increases $N_{r-1}$. Indeed, every summand in~\eqref{cnorm:lift} is a nondecreasing capped linear sum, so whenever a summand has not yet reached its original contribution, some parameter affecting it is still below its original value. Hence this stage uses at most $N_{r-1}$ parameter units. Once the sum equals the original $N_{r-1}$, each individual summand equals its original contribution, so every shorter window length also has its exact original truncated value (counts for lengths at most~$21$ were unchanged from the start). Next increase $N_r$ until it reaches at least $B+1$; by monotonicity this uses at most $B+1-N_{r-1}$ additional parameter units. Every required truncated value is now matched. Since each parameter unit shifts each ordinary coordinate of any cell by at most~$2$, the total coordinate shift is at most $2(B+1)$, proving~\eqref{cnorm:allbox}.
+
+\subsection{Extremal curves and initial states moving along straight lines}\label{cnorm:rays}
+
+\begin{cor}[Eventual affineness of extremal functions]\label{cnorm:affine}
+Fix $m,k,B$ with $k\ge 9$. If the set of initial states satisfying $|S|\le m$ and $N_k\le B$ is nonempty, then for every $r\ge 1$ the defect count $N_r$ attains its maximum on this set. From some window length onward, this maximum is an integer-coefficient affine function of~$r$. Its slope is zero if and only if $E$ is uniformly bounded on the entire set.
+\end{cor}
+
+\begin{proof}
+Apply the finite cover of Theorem~\ref{cnorm:box}. When $k>21$, partition each expansion parameter $q_g$ into the fixed values $0,\ldots,k-1$ and the tail interval $q_g\ge k$. On each resulting sub-template, the validity test $N_k\le B$ is constant, because every summand in~\eqref{cnorm:lift} involving an interval variable has already reached its cap $(k-1-L_i)_+$ at length~$k$. Absorb all fixed contributions and the lower endpoints of the remaining intervals into new base initial states.
+
+On each surviving template, $N_r$ is nondecreasing in all free parameters for $r\ge 20$. Setting all free parameters simultaneously to $\lceil r/104\rceil$ already achieves the template maximum
+\[
+ N_r(\text{base initial state}) + \sum_{i\in I}(r-1-L_i)_+,
+\]
+where $I$ is the index set of finite maximal matches affected by at least one free parameter, with lengths $L_i$ measured in the new base initial state. The first term is eventually constant, and the second term is eventually an affine function of $r$ with slope $|I|$. The maximum of finitely many such functions eventually selects the largest slope and, among those attaining it, the largest intercept. By the formula for $E$ in~\eqref{cnorm:lift}, $E$ can be made arbitrarily large if and only if at least one free parameter affects a finite maximal match ($I\ne\emptyset$); otherwise $E$ takes only finitely many values. Defect counts for lengths below~$20$ are already fixed on each template. The witnessing initial state constructed above has radius at most
+\[
+ R + 4m\bigl(k+\lceil r/104\rceil\bigr),
+\]
+where $R$ is the bound of Theorem~\ref{cnorm:box} (and the term $k$ inside the parentheses may be omitted when $k\le 21$). Note that a single physical gap may affect several finite maximal matches, so the slope $|I|$ cannot simply be identified with the number of independent parameters.
+\end{proof}
+
+\begin{prop}[Two cases for affine motion]\label{cnorm:ray}
+Suppose finitely many lattice sites each move as integer-coefficient affine functions of a nonnegative integer parameter~$n$. On each residue class of $n$ modulo~$4$, indexed by the within-class index, exactly one of the following two cases holds:
+\begin{enumerate}
+\item $E$ is eventually an affine function whose slope is a nonnegative integer multiple of~$104$, and for every fixed $r\ge 1$, $N_r$ is eventually constant (the onset of constancy may depend on~$r$).
+\item There exist common constants $c>0$ and $C$ such that $N_r\ge cn-C$ holds simultaneously for all $r\ge 9$, allowing some of these counts to be infinite.
+\end{enumerate}
+If the entire configuration translates rigidly by $(\pm 2,\pm 2)$ at each step, no splitting into residue classes modulo~$4$ is needed.
+\end{prop}
+
+\begin{proof}
+Keep one representative of each set of permanently coinciding sites and skip the finitely many parameter values with isolated collisions. Along each residue class modulo~$4$, the ordering and equality relations on both diagonal axes eventually stabilize, every gap residue modulo~$4$ stabilizes, and every nonconstant gap grows at least linearly. If there exists an unbounded subsequence along which $N_9=o(n)$, then the finite-prefix nine-letter linear control bound (Chapter~9 of~\cite{qunxingbook}, equation~\code{ni:control}) gives $N_{21}=o(n)$ along that subsequence. By~\eqref{cnorm:charge}, at most $\lfloor 31N_{21}/8\rfloor=o(n)$ candidate cuts are excluded. At a sufficiently late member of the subsequence, every growing gap therefore has width at least $15+\lfloor 31N_{21}/8\rfloor$ and possesses a clear cut. Subsequent members of the residue class are obtained by independent expansions in multiples of~$4$ along those cuts, so~\eqref{cnorm:lift} yields the first case. If no such subsequence exists, then $N_9$ obeys a positive linear lower bound $cn-C$, and every longer window length inherits the same lower bound. For a rigid translation of the whole configuration by $(\pm 2,\pm 2)$, all gap residues modulo~$4$ are already constant. The two cases are mutually exclusive because their behaviours for $N_9$ are incompatible.
+\end{proof}
+
+In particular, consider all translates of a fixed finite shape $S$. Prior to first hitting an initial black cell, the trajectory coincides with the blank-board orbit. Subtracting a chosen cell of $S$ from a read position along the blank-board orbit yields the candidate translation vectors achieving first contact. Because the blank-board orbit enters the standard highway at time~$9977$, these candidate translations lie in a finite set together with finitely many rays of step $(\pm 2,\pm 2)$; when no contact occurs, the reading is identically the blank-board reading. Therefore, if $N_9$ is unbounded over the family of all translates of $S$, then either there exists a single infinite witness, or there is an entire ray along which every $N_r$ ($r\ge 9$) obeys the linear lower bound above. We do not give here a uniform algorithm deciding which alternative occurs for an arbitrary finite shape.
+
+\subsection{Verification and queries}\label{cnorm:check}
+
+In the companion directory \code{research/advance/normal}, run the following commands with assertions enabled under Python~3.10 or higher:
+{\small\begin{verbatim}
+python -B bands.py
+python -B audit/check_local.py
+python -B check.py
+python -B clip_check.py
+python -B ../compact-eight/escape.py
+\end{verbatim}}
+The first two scripts verify the mark heights and cut constants, with the second independently reconstructing the local data. The middle two verify full-segment replay, the long-gap lifting formula, and the truncated-profile representation. The final script verifies the finite phases and remainders required for~\eqref{cnorm:incr}. The large-coordinate example from the opening of Section~\ref{p3:ch15} can be executed directly in PowerShell from that directory via
+{\small\begin{verbatim}
+$s = "[[-20000000000000145,-20000000000000117]]"
+python -B gaps.py $s 21 100000 5 9 14 21 104 3000000000000000000
+\end{verbatim}}
+which returns $485, 8669, 15427, 19212, 22564, 1040000000000029042$ in order. The first argument may also be written as \code{@} followed by the path to a JSON file containing an array of distinct integer coordinate pairs. The script \code{clip.py} accepts the same initial state and a single budget parameter, and its \code{--reduce-only} option performs only the coordinate compression.
+
+The program \code{gaps.py} first tries a small sequence of tighter cutoffs: as soon as explicit clear cuts are found and restored via~\eqref{cnorm:lift}, it decides immediately; if a step cap is exhausted or cuts are insufficient, it moves on to the next cutoff without rejecting. Formula~\eqref{cnorm:steps} counts only the final guaranteed simulation of the certified representative initial state. If a user supplies a custom \code{--limit} and that limit is reached without a certificate, the return value is undecided. Invoking the low-level \code{trace} routine without a budget likewise carries no termination guarantee. The halting proved here applies strictly to the full budgeted decision problem, and cannot be used to assert that every finitely supported trajectory enters the highway.

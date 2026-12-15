@@ -1,0 +1,92 @@
+% Paper V: Entropy, Computability and Trajectory Reconstruction
+\newcommand{\PaperNumber}{PAPER V}
+\newcommand{\ShortTitle}{Entropy and Trajectory Reconstruction}
+\input{../common/monograph}
+\numberwithin{equation}{section}
+
+% Unified collision-free local macros for Parts I-V
+\newcommand{\emp}{\mathsf{E}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\spanw}{\operatorname{span}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\deck}{\mathcal{D}}
+\newcommand{\Ma}{\mathcal{A}}
+\newcommand{\Mh}{\mathcal{H}}
+\newcommand{\KS}{K^{\ast}}
+\newcommand{\st}[1]{\mathsf{#1}}
+\newcommand{\la}{L_*}
+\newcommand{\pp}{\mathord{+}}
+\newcommand{\mm}{\mathord{-}}
+\newcommand{\bk}{\mathcal{B}}
+\newcommand{\run}{\mathcal{I}}
+\newcommand{\cost}{\mathcal{M}}
+
+\hypersetup{pdftitle={Mathematical Studies of Langton's Ant, Paper V: Entropy, Computability and Trajectory Reconstruction}}
+
+\begin{document}
+\monographtitle{PAPER V}{Entropy, Computability\\and Trajectory Reconstruction}{Chapters 28--29 and 32--34 (\code{book/src/reconstruct.tex}, \code{sparse.tex}, \code{front-count.tex}, \code{turns.tex}, \code{link.tex}, \code{add34.tex})}{%
+How many different readings of Langton's ant can have the same statistics? Physical words and finite-seed readings with first permanent highway entry at time $n$ have the same computable growth constant $\mu\in(1.625,1.656636]$. Fix the entry phase, minimal mass, radius, complete defect profile and counts of all words through length $k$ before entry. For $1\le k=o(n)$ the logarithm of the largest class is asymptotic to $\min\{n\log\mu,(n/k)\log n\}$. For six-legal readings with exact entry time $e$, mass $m=e^{d/(d+1)+o(1)}$ for a fixed integer $d\ge1$, and $1\le k\le e^{1/2+o(1)}$, the analogous logarithm is asymptotic to $\min\{m\log(e/m),(e/k)\log e\}$ even with a common convex hull. Without the legality constraint, for $b\to\infty$ and $b=o(e)$ the largest class at mass $b$ sharing a complete profile has logarithmic size asymptotic to $b\log(e/b)$. We construct families attaining this rate within radius $0.7\sqrt e$ when $\sqrt e=o(b)$. Two separating patches yield ratios $N_6/N_5\to10$ and $N_{10}/N_5\to65$. Finally, reordering old highway stripes yields distinct readings sharing an entire profile. Suitable subfamilies also agree on word counts through any prescribed finite length.}{Langton's ant, topological entropy, computability, word reconstruction, k-abelian equivalence, isoprofile seeds, separating patches}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+
+\input{sections/00-intro}
+
+\part*{Part I. Entropy, Bridge Encoding, and Dense Reconstruction (Chapter 28)}
+\addcontentsline{toc}{section}{Part I. Entropy and Dense Reconstruction (Ch. 28)}
+\input{sections/01a-reconstruct-main}
+\input{sections/reconstruct-bridge}
+\input{sections/reconstruct-count}
+\input{sections/reconstruct-pack}
+\input{sections/reconstruct-info}
+\input{sections/reconstruct-deck}
+\input{sections/reconstruct-audit}
+
+\part*{Part II. Sparse Six-Legal Starts and History Hiding (Chapter 29)}
+\addcontentsline{toc}{section}{Part II. Sparse Starts and Reconstruction (Ch. 29)}
+\input{sections/02a-sparse-main}
+\input{sections/sparse-geometry}
+\input{sections/sparse-order}
+\input{sections/sparse-packing}
+\input{sections/sparse-audit}
+
+\part*{Part III. Exact-Mass Isoprofile Families and Small-Radius Packing (Chapter 32)}
+\addcontentsline{toc}{section}{Part III. Exact-Mass Isoprofile Families (Ch. 32)}
+\input{sections/front-model}
+\input{sections/03a-front-count-main}
+\input{sections/front-seven}
+\input{sections/front-clusters}
+\input{sections/front-pass}
+\input{sections/front-inserts}
+\input{sections/front-compact}
+\input{sections/front-bits}
+\input{sections/front-count-audit}
+
+\part*{Part IV. Separating Two Patches Beyond Box Bounds (Chapter 33)}
+\addcontentsline{toc}{section}{Part IV. Separating Two Patches (Ch. 33)}
+\input{sections/04a-turns-main}
+\input{sections/turns-cycle}
+\input{sections/turns-plan}
+\input{sections/turns-count}
+\input{sections/turns-limit}
+\input{sections/turns-audit}
+
+\part*{Part V. Old-Stripe Weak Compositions and Quadratic Saturation (Chapter 34)}
+\addcontentsline{toc}{section}{Part V. Old-Stripe Isoprofile Families and Quadratic Saturation (Ch. 34)}
+\input{sections/05a-link-main}
+\input{sections/05b-link-plan-words}
+\input{sections/05c-add34-quadratic}
+
+\input{sections/99-boundaries}
+
+\appendix
+\input{sections/A01-turns-words}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

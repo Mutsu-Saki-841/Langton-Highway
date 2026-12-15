@@ -1,0 +1,118 @@
+\section{The error from marked rows}\label{sec:front-sum}
+
+Let \(Z=Z_8(T)\) and \(k_q=|A_q|\) with the 23-epoch convention. There
+is at least one mark per epoch. Consecutive epochs share endpoints, so
+\begin{equation}\label{eq:front-marks}
+        \sum_q k_q\le24h+23Z\le390\,815(1+Z).
+\end{equation}
+
+\subsection{Removing exceptional events}
+
+In epoch \(I_q\), consider
+\[
+                  \mathcal B_q=\bigcup_{a\in A_q}[a-580,a+580]
+                       \ \cap\ \ZZ .
+\]
+Each crossing of a noninterior cut starts in these rows. By parity,
+at fixed \(F\) there are at most \(581 k_q\) squares in the set.
+There are at most \(2 k_q\) cuts across which membership changes,
+and each is interior. To see the last assertion, a cut closer than
+580 to some mark has \emph{both} adjacent rows in the set.
+Thus Lemma~\ref{lem:front-cuts} bounds the number of membership changes
+by \(38 k_q\). With \(j_q\) the epoch's count of drawdowns at least
+nine, \eqref{eq:front-local8} bounds the total time in these rows by
+\[
+      \big(232\cdot581+121\cdot40\big) k_q + 242j_q
+      =139\,632 k_q +242j_q .
+\]
+
+One consequence is a decomposition in real time. Delete the readings
+in \(\mathcal B_q\) in each epoch. There are at most
+\(54\,570\,280\,322(1+Z)\) deletions and at most
+\(15\,241\,785(1+Z)\) remaining intervals, by \eqref{eq:front-marks}
+and \(38k_q+1\le39k_q\). Each remaining interval is a consecutive
+piece of \(P^\infty\) or \(Q^\infty\). Its first reading has an interior
+incoming cut since the epoch start is marked, and all subsequent
+crossings within it follow the same temporal cycle. No concatenation
+across deleted times is asserted.
+
+For precise phase counts we instead group each bounded interval of
+interior cuts in eights, leaving at most seven cuts per interval.
+Unbounded intervals have no events. There are at most \(k_q+1\le2k_q\)
+intervals in an epoch, so at most \(2\cdot7\cdot19 k_q\) further
+crossings lack a complete group. Keep all the events of the complete
+groups. Assign to them the starts at their landings. This accounts
+for starts in \([0,T)\) except possibly start zero and the landings
+of discarded events. The very last step is discarded because its
+endpoint is marked. With
+\begin{equation}\label{eq:front-budget}
+ L=\big((139\,632+2\cdot7\cdot19)\,390\,815+242+1\big)(1+Z)
+   =54\,674\,237\,113(1+Z)
+\end{equation}
+both the number of discarded steps and the number of unaccounted starts
+are at most \(L\).
+
+\subsection{Cancellation of signed displacements}
+
+Suppose the groups retained consist of \(p\) copies of the outward list
+and \(q_i\) copies of the three return lists. Write \(q=\sum_i q_i\)
+and \(\lambda_i=q_i/q\), with an arbitrary probability vector for
+\(q=0\). By summing increments in \(D\) and using \eqref{eq:front-span},
+\begin{equation}\label{eq:front-cancel}
+                     8|p-q|\le L+25(1+Z).
+\end{equation}
+This use of the net displacement is why the two reading words have
+a fixed relative frequency even though the drawdown on return can vary.
+
+For a function with values in \([0,1]\) of \(k\) consecutive labelled
+readings, let \(u\) be the sum over all phases of \(P^*\), and \(v\)
+the \(\lambda\)-weighted average of the corresponding sums for
+\(Q_i^*\). Set \(\theta=(u+v)/116\). We have
+\[
+            |u-76\theta|=|v-40\theta|\le76\cdot40/116<32 .
+\]
+For \(k\le38\), the retained events contribute exactly \(pu+qv\).
+Their difference from \(\theta(76p+40q)\) is bounded by \(32|p-q|\).
+For all starts, the error from \(T\theta\) is at most
+\[
+             L+32|p-q|\le5L+100(1+Z)<274\cdot10^9(1+Z).
+\]
+For \(k>38\) use the \emph{same} weights. On each interior interval,
+only events within \(k-38\) cuts of its ends can now lose their
+guaranteed block, since the original construction reserved 38 extra
+cuts and adjacent events move at most one cut apart. Count each such
+event as one extra unit of error. There are at most
+\[
+          2\cdot19\cdot2\cdot390\,815(k-38)(1+Z)
+          =29\,701\,940(k-38)(1+Z)
+\]
+of them. Taking functions that are indicators of arbitrary events
+proves \eqref{eq:front-tv}.
+
+\begin{proof}[Proof of the upper bounds of Theorem~\ref{thm:front-law}]
+For \(1\le r\le38\) use the indicator of a defect in the reading bits.
+Its average under every \(V_i\) equals \(\theta_r\). At length 38 every
+phase of \(P,Q\) fails the reference test, by the cyclic comparison of
+Section~\ref{sec:front-check}. Thus \(\theta_r=1\) for \(r\ge38\), and
+\(0\le T-\dropword r(T)\le T-\dropword {38}(T)\).
+This proves the uniform bound for starts, including windows extending
+far beyond \(T\). Apply it at time \((T-r+1)_+\) and use monotonicity
+of \(Z_8\) to count only complete windows. The five-bit specialization
+uses \(d_5(P)=d_5(Q)=2\). With \(T\le(T-4)_++4\) it yields
+\eqref{eq:front-29}.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:front-simplex}]
+When \(Z_8(T)=o(T)\), summing \eqref{eq:front-tv} with weights \(2^{-k}\)
+shows that the distance to \(\Delta\) tends to zero. Since the triangle
+is compact, every sequence of times tending to infinity has a convergent
+subsequence of laws with limit there. The accumulation set is therefore
+nonempty and compact. Consecutive empirical laws are at distance at most
+\(1/(T+1)\) since just one new start is added for each length. If the
+accumulation set split into two disjoint nonempty compact sets, their
+distance would be positive. Small disjoint neighbourhoods would contain
+the entire tail by subsequential compactness, but the vanishing steps
+would preclude visits to both arbitrarily late. This proves connectedness.
+The same limits result on restricting to complete blocks, since for
+each fixed \(k\) at most \(k-1\) starts are removed.
+\end{proof}

@@ -1,0 +1,95 @@
+\section{Box-constrained counts, uniform saturation width, and averages}\label{sec:few-radius}
+
+\subsection{Two attainment thresholds}
+
+In this section we restore a radius constraint: every initially black cell is required to have both coordinates bounded in absolute value by~$R$. Here the constraint applies to all initial black sites individually, whereas in the rigid-translation problem of Paper~VII the radius bound applies to the translation anchor. Write $C_m(R)$ for the number of unordered initial configurations of exactly $m$ black cells inside $[-R,R]^2$ all of which are actually visited by the ant; we call such configurations \emph{essential}.
+
+Each cut translates outward along a diagonal axis, and since $2\|z\|_\infty = |x+y| + |x-y|$, each unit shift increases the maximum-norm radius of every moved cell by exactly~$2$. For a quadrant basepoint whose two cells have radii $s$ and~$t$, set
+\[
+ A = \lfloor (R-s)/2 \rfloor, \qquad B = \lfloor (R-t)/2 \rfloor .
+\]
+When $A < 0$ or $B < 0$, the quadrant contributes nothing. Among the $506$ quadrants, $484$ are triangular, with one parameter moving both cells and the other moving only the second cell; the admissible box parameters satisfy
+\[
+ 0 \le x \le \min(A,B), \qquad 0 \le y \le B - x .
+\]
+The remaining $22$ quadrants are rectangular, with each parameter moving one cell, giving integer lattice points in $[0,A] \times [0,B]$. Their leading terms are $R^2/8$ and $R^2/4$, respectively. Each ray contributes an interval of integers, and each fixed point enters once $R$ reaches its radius. Summing across all parts yields
+\begin{equation}\label{eq:cu-box-counts}
+\begin{aligned}
+ C_1(R) &= 11R + 1200 && (R \ge 29),\\
+ 2C_2(R) &= \begin{cases}
+  132R^2 + 44947R + 740054, & R\ \text{even},\\
+  132R^2 + 44969R + 741523, & R\ \text{odd}
+ \end{cases} && (R \ge 92).
+\end{aligned}
+\end{equation}
+For example, a triangle contributes $(k+1)(B+1) - k(k+1)/2$ with $k = \min(A,B)$. Since the maximum radius among all basepoints is at most $268$, both the even and odd subsequences become quadratic polynomials thereafter; direct verification through $R = 275$ fixes all coefficients and both onset thresholds, with preceding values $C_1(28) = 1506$ and $C_2(91) = 2\,963\,395$.
+
+\begin{prop}[Positive proportion and infinitely many solutions]\label{cu:q}
+Fix $r \ge 5$. Among essential two-cell initial configurations, let $Q_2(r)$ be the largest $n$ for which the condition $N_r \ge n$ maintains a strictly positive limiting proportion as $R \to \infty$, and let $I_2(r)$ be the largest $n$ for which $N_r \ge n$ admits infinitely many solutions. Then $Q_2(r) < I_2(r)$, and
+\[
+\begin{aligned}
+ Q_2(r) &= 142944 + 4r && (r \ge 101),\\
+ I_2(r) &= \max(250574 + 3r,\ 62481 + 5r) && (r \ge 655).
+\end{aligned}
+\]
+At $n = Q_2(r)$, the attaining proportion converges to $1/264$; at $n = I_2(r)$, the number of attaining configurations inside $[-R,R]^2$ is $R/2 + O_r(1)$. Both statements on the attaining proportion and count hold for every $r \ge 5$.
+\end{prop}
+
+\begin{proof}
+For each quadrant or ray and fixed $r\ge20$, use~\eqref{eq:profile} to evaluate its peak defect count by letting all parameters grow until every growing standard match has reached its full contribution to~$N_r$. For $5\le r\le19$, the count at the base already holds throughout the chart by~\eqref{eq:lift}. Within a quadrant, at most $O_r(R)$ points fail to attain the peak; along a ray, at most $O_r(1)$ points fail to attain it. Hence $Q_2(r)$ compares only the $506$ quadrants, whereas $I_2(r)$ includes the rays as well.
+
+Write $v = (-2,-2)$ and $u = (-2,2)$. The unique maximizing quadrant is the rectangular family
+\[
+ \{(-109,-90) + iv,\ (-85,93) + ju\}, \qquad i, j \ge 0,
+\]
+where each of the two parameters contributes two growing standard matches. Among the rays, the winners are $D$ and $F$ from Theorem~\ref{t:max}. For short windows $5 \le r \le 19$, compare all records directly. For $r\ge20$, dropping the fixed deductions in~\eqref{eq:upper} gives an affine upper bound for each competitor. Each proposed winner has a concave profile on its own interval, so compare the bound at both endpoints of each finite interval and at the left endpoint and by eventual slope on each unbounded interval. For rays, use $D$ on $20\le r\le94046$ and $F$ on $r\ge94047$. All other $505$ quadrants already lag by at least $1016$ at $r = 20$ and have eventual slope at most~$4$. The first winning ray leads by at least $1947$ at $r = 20$ and still leads by at least~$1$ at $r = 94046$; the second winning ray takes over at $r = 94047$. Comparing the quadrant winner and the ray winner breakpoint by breakpoint shows that the ray winner is strictly larger for all $r \ge 5$. All short-window values and match lengths are archived in \code{pair-theory/leaders.json}. The unique winning rectangular quadrant carries weight $2 / (484 + 2 \cdot 22) = 1/264$, and the winning ray gains one point for every increase of~$2$ in~$R$.
+\end{proof}
+
+For a general threshold, the limiting proportion is simply the sum of weights of all attaining quadrants, while rays and fixed points contribute only lower-order terms. For short windows, the stratified archive of fixed two-cell points stores sums and partial frequencies rather than every individual score, so \code{density.py} reports exact upper and lower bounds for certain constant terms when computing finite-box counts at arbitrary thresholds.
+
+\subsection{Uniform saturation width \texorpdfstring{$N_r = E$}{Nr = E} across the box}
+
+Every one-cell and two-cell template possesses a finite standard match of length at least~$20$. If the longest finite match of a configuration has length $L$, then at least one pre-entry start remains legal for $r \le L$, whereas none remains for $r > L$. Taking $1 + \max L$ over all essential configurations inside $[-R,R]^2$ therefore yields the smallest uniform saturation window length $S_m(R)$. Writing $\rho$ for the largest odd integer not exceeding~$R$,
+\begin{equation}\label{eq:cu-sat}
+\begin{array}{@{}lll@{}}
+ S_1(R) = 52\rho - 690 & (R \ge 23), & \{(-\rho, 18-\rho)\},\\
+ S_2(R) = 52\rho + 436 & (R \ge 55), & \{(-12,3), (-\rho, 19-\rho)\}.
+\end{array}
+\end{equation}
+The right-hand column displays the maximizing initial configuration attaining the latest saturation. The two-cell witness is unique throughout $R \ge 55$, and the one-cell witness is unique for $R \ge 25$; the adjacent smaller values are $S_1(22) = 506$ and $S_2(54) = 2903$.
+
+Indeed, each growing match has length $L_0 + 104z$. On a triangular quadrant, the maxima of $x$, $y$, and $x+y$ are $\min(A,B)$, $B$, and $B$, respectively, while rectangular quadrants carry no shared growing match. Once its basepoint enters $[-R,R]^2$, each growing term produces two lines of slope~$52$ according to the parity of~$R$. Adding~$1$ to the match length yields maximal intercepts $(-742, -690)$ for one cell and $(384, 436)$ for two cells (even and odd~$R$, respectively). The two winning rays have basepoints $(-75,-57)$ and $\{(-12,3), (-69,-50)\}$, with initial growing match lengths $3209$ and $4023$, both moving their last cell along~$v$, while non-growing match lengths never exceed $3105$ and $8808$. The verifier \code{verify_law.py} updates maxima and multiplicities at every basepoint entry up to $R = 274$, including fixed-point witnesses active before the winning rays enter; beyond $274$ all static upper bounds are exceeded. Deleting unread black cells shows that smaller-mass saturation widths already lie inside the corresponding upper bounds, so~\eqref{eq:cu-sat} also holds for exact one-cell and two-cell seeds allowing unread cells.
+
+\subsection{Two uniform sampling models}
+
+Group all essential two-cell quadrants by the triple $(p,q,k)$ counting standard matches that grow solely in the first parameter, solely in the second parameter, and in their sum, respectively. Swapping the two axes of a triangular quadrant leaves all limit distributions unchanged. Direct tabulation gives:
+\[
+\begin{array}{@{}lrrrrr@{}}
+\toprule
+\text{Triangles} & (1,1,0) & (1,0,1) & (1,1,1) & (1,2,0) & (2,1,1)\\
+\text{Quadrants} & 448 & 16 & 13 & 6 & 1\\\midrule
+\text{Rectangles} & (2,1,0) & (2,2,0) & & &\\
+\text{Quadrants} & 21 & 1 & & &\\\bottomrule
+\end{array}
+\]
+When $r \to \infty$ with $r = o(R)$, away from the boundary $N_r / r$ converges to $p + q + k$, with boundary effects confined to proportion $O((r+1)/R)$; hence the limiting probabilities of the values $2, 3, 4$ are $464/528$, $61/528$, and $3/528$, respectively. In the scaling regime $r/R \to \alpha > 0$, rescaling the parameters by $R/2$ yields a uniform point $(s,t)$ in the unit right triangle or unit square; selecting quadrants with weight~$1$ for triangles and weight~$2$ for rectangles, the limiting distribution of $N_r / R$ is given by
+\[
+ p \min(52s, \alpha) + q \min(52t, \alpha) + k \min(52(s+t), \alpha),
+\]
+since basepoint differences shift only by bounded offsets. Setting $\alpha = \infty$ (where $\mathbb{E}s = \mathbb{E}t = 1/3$ on triangles and $1/2$ on rectangles) and summing with weights yields the exact mean entry time of a uniformly random essential two-cell seed in $[-R,R]^2$:
+\[
+ \mathbb{E}[E \mid \text{essential two-cell}] = \frac{3965}{99} R + O(1),
+\]
+with error from boundary strips and lower-dimensional strata.
+
+If instead two distinct lattice sites are sampled uniformly at random from the entire box $[-R,R]^2$, then
+\begin{equation}\label{eq:cu-uniform-box}
+ \Pr(E = 9977) \longrightarrow 1, \qquad
+ \mathbb{E} E \longrightarrow 10126.5, \qquad
+ \operatorname{Var} E \sim \frac{16900}{3} R .
+\end{equation}
+To prove~\eqref{eq:cu-uniform-box}, write $M = (2R+1)^2$. Exactly $\binom{M - C_1(R)}{2}$ pairs never touch the blank trajectory. Index the essential one-cell sites $p \in [-R,R]^2$ by $j = 0, 1, \ldots$ in order of first visit along the blank trajectory, and let $B(p)$ count the essential two-cell seeds inside $[-R,R]^2$ whose first contact occurs at~$p$. Then exactly $M - 1 - j - B(p)$ unordered pairs contact only~$p$. Replacing this weight by~$M$ alters the total weight by at most $C_1(C_1+1)/2 + C_2 = O(R^2)$, and the genuine essential two-cell seeds likewise contribute only $O(R^2)$ terms. Since $E = O(R+1)$, for the $a$-th moment ($a = 1, 2$) of $V = E - 9977$, normalization by $\binom{M}{2} \asymp R^4$ renders both error terms $O(R^{a-2})$. Among the $22$ essential one-cell rays, $21$ increase $E$ by $104$ per step and $1$ increases $E$ by $208$ per step, giving
+\[
+ \mathbb{E} V^a = \frac{11}{2R} (52R)^a \frac{21 + 2^a}{22(a+1)} + O(R^{a-2}),
+\]
+which evaluates directly to~\eqref{eq:cu-uniform-box}. Thus examining only the typical trajectory misses the macroscopic contribution of rare long transients to the mean and variance. Stratified sums, arbitrary-width error bounds, and verification scripts are recorded in \code{pair-theory/LAW.md}.

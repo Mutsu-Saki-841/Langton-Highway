@@ -1,0 +1,83 @@
+\section{Three cells give unbounded counts}\label{sec:wave}
+Use imfinn's three-site construction~\cite{wave}. We give a direct check of the earliest entry and exact counts, including both ends of the inserted words. Put $u=(-20,-20)$ and
+\[
+ S_j=\{(-399,-372),(-600,-579),(-200,-217)\}+ju,\qquad j\ge0.
+\]
+Let $w_0$ be its reading at $j=0$. Write $V=w_0[167037,169789)$, so $|V|=2752$. Let $v_r$ count starts in one period of $V^\infty$ with length-$r$ words outside $\FF_r$.
+
+\begin{prop}[Exact counts on the wave]\label{p:wave}
+With $\mathcal L=\{19788,30128,10160,10149\}$, for every $j\ge0$ and every positive integer $r$,
+\begin{align}
+ E(S_j)&=192508+6912j,\label{eq:wavetime}\\
+ N_r(S_j)&=N_r(S_0)+jv_r+\sum_{L\in\mathcal L}\min\{1040j,[r-1-L]_+\}.\label{eq:wave}
+\end{align}
+At entry the ant is at $(-156,-212)+ju$, facing south, starting at phase $0$ of $W$. In particular $N_5=2748+63j$, $N_9=47630+1096j$ and $N_{10}=57150+1324j$.
+\end{prop}
+
+\fig{detour}{The height along the base trajectory of the three-site construction. The five marked intervals cross the replicated band in alternating directions. Intervals A--D insert ordinary highway periods. Interval E inserts the wave. The final point marks the first permanent entry.}{f:wave}
+
+\begin{proof}
+Replay through $e+104$ reads with $e=192508$. At $e$ the head faces south at $(-156,-212)$. The next period is $W$ and displaces the head by $d=(2,-2)$. Let $B,C$ be the black sets before and after it and $P$ its read footprint. For $\Delta=B\diff(C-d)$ the replay gives
+\[
+ \max_{\Delta}(x-y)=62,\qquad \min_P(x-y)=56,\qquad
+ \Delta\cap(P\cup(P+d))=\varnothing.
+\]
+Since $d$ increases $x-y$ by four, the aligned boards agree on every $P+nd$, $n\ge0$. Their union contains its own forward translate. Thus this agreement reproduces after each period and proves the tail. The preceding bit is 1 whereas the last bit of $W$ is 0. This proves that $e$ is the earliest time.
+
+Take height $h=-x-y$, so $h(u)=40$. The five intervals in Table~\ref{tab:wave} read words of period $p$ with displacement $su$ per period and unchanged heading. These and all height ranges are finite tests on the same replay.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+&Interval&$p$&$s$&Before&First $p$&Last $p$\\\midrule
+A&$[9977,29765)$&1040&$+$&$[-35,21]$&$[5,51]$&$[726,771]$\\
+B&$[97385,127513)$&1040&$-$&$[719,1255]$&$[1123,1169]$&$[3,52]$\\
+C&$[133195,143355)$&1040&$+$&$[-33,33]$&$[19,65]$&$[368,417]$\\
+D&$[147257,157406)$&1040&$-$&$[393,441]$&$[359,405]$&$[7,56]$\\
+E&$[167037,189640)$&2752&$+$&$[-39,67]$&$[51,107]$&$[345,398]$\\
+\bottomrule
+\end{tabular}
+\caption{Height ranges for replication. The column headed Before covers the unchanged portion from the preceding interval's end, or from time zero. The unchanged remainder after E has minimum 329.}\label{tab:wave}
+\end{table}
+
+Extend each interval by $jp$ letters. Translate unchanged right parts by $ju$ and leave unchanged left parts fixed. Apply the folding proof of Lemma~\ref{l:cut} with $c=200$, layer width 40 and increment $u$. All seed heights are at least 240. For a positive crossing, the maximum of the first period minus 40 is below 200 and the minimum of the last period plus 40 is at least 240. Therefore a visit recovered by subtracting $qp$ cannot have negative local time or reach the old upper endpoint. The analogous tests for a negative crossing use the first minimum plus 40 and last maximum minus 40. The ordered visits at each folded site are preserved. The infinite remainder stays on the right, since the final standard period has transverse height in $[361,371]$. The bit immediately preceding entry and the tail both translate with it. The total time added is $4\cdot1040j+2752j$, proving~\eqref{eq:wavetime}.
+
+The first four intervals are distinct maximal standard matches. In the last interval the word is $V^8$ followed by the first 587 letters of $V$. None of the nineteen 20-letter windows straddling a $V|V$ joint is legal. Thus insertion at an interior joint adds one cyclic match histogram per copy and changes neither external boundary. There are 1508 finite matches in the base and 41 per wave period, with no wave match longer than 44. At $r\ge20$ apply~\eqref{eq:profile}. The four standard matches grow by $1040j$ each, giving the four corrections in~\eqref{eq:wave}. At shorter lengths one full insertion adds just its cyclic count, zero in the four standard intervals. Direct counts give the three displayed examples. The complete histograms are in \code{wave/certificate.txt}.
+\end{proof}
+
+\begin{table}[htbp]\centering\small
+\caption{Base counts $N_r(S_0)$ and single-wave increments $v_r$ for short windows $5\le r\le 19$ (both vanish for $1\le r\le 4$).}\label{tab:waveshort}
+\begin{tabular}{@{}crr@{\qquad}crr@{\qquad}crr@{}}\toprule
+$r$&$N_r(S_0)$&$v_r$&$r$&$N_r(S_0)$&$v_r$&$r$&$N_r(S_0)$&$v_r$\\\midrule
+5&2748&63&10&57150&1324&15&87612&2066\\
+6&11304&250&11&65020&1509&16&90818&2152\\
+7&22284&521&12&72104&1685&17&93356&2218\\
+8&35762&817&13&78495&1836&18&95623&2277\\
+9&47630&1096&14&83496&1962&19&97450&2319\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:waveshort} tabulates all short-window values $5\le r\le 19$. For hand evaluation at $r\ge 20$, the nonzero base multiplicities $H_\ell$ and single-wave multiplicities $M_\ell$ are
+\[
+\begin{aligned}
+ (H_{20},\ldots,H_{29})&=(300,113,85,69,75,104,65,72,117,61),\\
+ (H_{30},\ldots,H_{39})&=(15,9,5,43,135,6,15,41,15,37),\\
+ (H_{40},\ldots,H_{49})&=(17,45,0,2,29,6,1,1,0,0),\\
+ (M_{20},\ldots,M_{28})&=(7,5,1,2,1,1,5,2,1),\\
+ (M_{34},\ldots,M_{44})&=(8,0,0,1,1,2,0,1,0,0,3),
+\end{aligned}
+\]
+together with $H_{50}=H_{54}=4$, $H_{71}=2$, and $H_\ell=1$ at the fifteen lengths
+\[
+ 56,\ 57,\ 59,\ 63,\ 66,\ 76,\ 78,\ 81,\ 100,\ 103,\ 10149,\ 10160,\ 10266,\ 19788,\ 30128,
+\]
+where $10266$ is a fifth long standard match that does not grow with~$j$. Consequently,
+\[
+\begin{aligned}
+ N_r(S_j)&=112012+5r+2752j &&(104\le r\le 10150),\\
+ N_r(S_j)&=E(S_j) &&\Longleftrightarrow\quad r\ge 30129+1040j.
+\end{aligned}
+\]
+
+\begin{proof}[Proof of Theorem~\ref{t:inverse}]
+All sixteen four-letter words occur cyclically in $W$. For $r\ge5$ the five-letter count of Proposition~\ref{p:wave} tends to infinity, and every longer window at a bad five-start is bad. In fact the first five letters of $V$ are \texttt{01010}, absent from the standard word, so the growing stack of complete waves alone suffices for unboundedness. Theorem~\ref{t:max} gives the exact smaller-mass obstructions, and hence~\eqref{eq:inverse}.
+\end{proof}

@@ -1,0 +1,38 @@
+The directory \code{advance/profiles/nine} in the accompanying
+package contains the finite checks. The Python commands below use
+Python 3.10 or later and the standard library. They read local
+source files in the package, including \code{advance/local} for
+elementary word operations.
+
+\begin{itemize}
+\item Run \code{python -B check.py} for the graph, marker triples,
+score identities, determinants, anchor displacements and finite
+joins. Run \code{python -B reverse.py --compare} for the backward
+enumeration, equality of the 150-word lists and the bound on
+acyclic vertices. The marker pair tests are in
+\code{python -B dynamics.py}.
+\item Run \code{python -B weighted.py} for the placement proof.
+It regenerates the internal and preliminary tables by the
+rectangle method, verifies their exclusion implications and
+computes the five passes in Table~\ref{tab:switch}.
+The independent C++17 implementation supplies an alternative
+source for the internal and preliminary tables. The command
+with \code{--compare} checks every one of their 169280 bits.
+\end{itemize}
+{\small\begin{verbatim}
+c++ -O3 -std=c++17 crossing.cpp -o crossing
+./crossing --tables | python -B audit.py --compare
+./crossing --tables | python -B weighted.py --verify
+\end{verbatim}}
+
+For comparison, the SHA-256 of the six tables $U,G_1,\ldots,G_5$ is
+\begin{center}\small
+\texttt{137ff2859f700bb612d35bea893a6acc48cad2c9fb8ae10c103a2fb9374753d3}.
+\end{center}
+Order by the two block types in $A,B,C,D,T,W$ order, then by
+$(x,y,h)$ lexicographically in the near domain of even $x+y+h$,
+with only the four token types for $U$. Pack an allowed placement
+as one, high bit first. The digest and the recorded transcript
+\code{checks.txt} are for comparison. Correctness depends on the
+finite predicates, the inductive arguments and the geometric
+estimates.

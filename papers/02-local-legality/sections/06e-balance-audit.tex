@@ -1,0 +1,20 @@
+\section{How to check the results}
+
+All computations are integer checks. In \code{research/advance/balance} run the following with Python 3.10 or newer. Each program also has a human-readable description of its proof next to it.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command&What it checks\\\midrule
+\code{python -B verify.py}&Joint polyhedron, fourteen graphs of labels, spiral A\\
+\code{python -B long.py}&Exact black counts, short and long regimes\\
+\code{python -B middle.py}&Table~\ref{b:points}, joins, spirals B and C\\
+\code{python -B turns.py}&The moving collision and the product graph\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checking order is immaterial. The files contain the literal obstruction lists and short equality witnesses. The lists were found by replaying high-scoring paths, recording contradictory returns and searching again. Their selection plays no role in the proofs. A list may omit almost all impossible words as long as its members are individually impossible and the resulting inequalities close. The geometric argument for separated turns is needed even though any particular offending word is finite.
+
+For a concrete boundary of the problem, the construction in \eqref{b:strict} rules out the endpoint 16. The proof of Theorem~\ref{b:gap} produces a finite sharp intercept at $693/43$. Determining the infimum of the admissible physical slopes between those numbers and whether it is attained would settle a question that fixed subword checks cannot resolve.
+
+\lead{Disclosure}
+This research draft was prepared with substantial assistance from OpenAI Codex in the constructions, analysis, programming, testing and writing. The proof claims are relative to the supplied arguments and executable checks. No external refereeing or comprehensive priority verification is claimed.

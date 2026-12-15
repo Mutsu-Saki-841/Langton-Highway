@@ -39,13 +39,13 @@ $$
 Indeed match the lower-side through pairs exactly as in the main note. The matched ones have nonpositive sum. Whenever an unmatched one is assigned an upper crossing, apply (10) to this traversal in both horizontal orientations. Each through pair in row $y+1$ adjacent to an upper crossing unused by (10) can still be paid for by that crossing alone, since $(a-1)t'\le U(x')$ when oriented to leave upwards. There is only one incidence of that edge in row $y+1$. The at most two time-boundary exceptions among the lower pairs cost at most $2aW$. All sums are zero for rows beyond the rectangle.
 
 Apply (6) at rows $y,y+1$ with multipliers $a,a-1$. For each row the missing edge incidences cost at most $2W$. Using (11) and $|L_y|\le\sum |f|$ gives
-$$
+```math
  \begin{aligned}
  J_{y-1}&\le\frac1a J_y+\frac{(a+1)^2}{a(a-1)}J_{y+1}+E_a,\\
  E_a&=\frac{2a-1}{a}\left(2W+\frac{a+1}{a-1}\sum_x|f(x)|\right)
              +\frac{8a}{a-1}W .
  \end{aligned} \tag{12}
-$$
+```
 The characteristic equation is $b^2=b/a+(a+1)^2/(a(a-1))$, exactly (9). The first-difference argument of (8), now with the two positive coefficients in (12), gives
 $$
  S(N,H)\le2+2E_a\frac{b(b^{\lfloor H/2\rfloor}-1)}{(b-1)^2}.

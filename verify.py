@@ -27,6 +27,6 @@ def check():
         except OSError as e:failures.append((str(e),name))
     for kind,name in failures:print(kind,name)
     if failures or not entries:sys.exit('Verification failed.')
-    print('PASS',len(entries),'files match SHA256SUMS. Extra local files are ignored.')
+    print('PASS',len(entries),'files match SHA256SUMS. Integrity only. This does not check mathematical claims. Extra local files are ignored.')
 if __name__=='__main__':check()
 

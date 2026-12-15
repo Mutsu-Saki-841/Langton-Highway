@@ -1,0 +1,158 @@
+\section{Reusable local joins}\label{sec:ports}
+
+This section records the interfaces between a constructed token
+path and the standard tail. Each join is tested in a bounded word.
+The separate geometric requirement is that no other contacts spoil
+the alternating reads. We verify this requirement for the paths
+where we use the joins.
+
+\subsection{Straight token paths and bends}
+At a north-facing pose, $B$ and $C$ have true displacements
+$(1,3)$ and $(0,4)$. Their read heights relative to the initial
+site are $[0,2]$ and $[-1,3]$. All eight triples over $B,C$
+pass both physical replay and the nine-window test. Non-neighbours
+cannot share a site by these height ranges, so every string over
+$B,C$ works in isolation.
+
+Use the following two groups of words, in the displayed order.
+\begin{equation}\label{eq:bends}
+ \mathcal D=(D,CDC,CCDCC,CAABB),\qquad
+ \mathcal G=(BBBCAB,BBCBAB).
+\end{equation}
+For $F$ in the first group, the displacement of the token anchor
+is $(-4,0)$ with a reversal. For $G$ in the second it is $(0,16)$
+with a left quarter turn. All read sites are within maximum
+distance 12 or 18 respectively from the starting anchor, and
+within 6 for a single $B$ or $C$. These data and the following
+local tests are obtained simply by expanding the tokens and
+replaying, checking that a repeated site always has the opposite
+last read. The words
+\[
+ C^{128}F B^{128},\quad C^{128}G C^{128},\quad
+ C^{128}B^{128},\quad B^{128}C^{128}
+\]
+are physical and nine-legal. Their token triples are
+in~\eqref{eq:triples}.
+
+\subsection{Entering and leaving a periodic stretch}
+Put
+\[
+\begin{array}{@{}rl@{\qquad}rl@{}}
+ T'&=\texttt{000011000011011000011011}, &I&=\texttt{00001100001},\\
+ S&=\texttt{11000011011}, &S'&=\texttt{11},\\
+ J&=W[0:61],&P&=W[0:14].
+\end{array}
+\]
+Here $T'$ is a rotation of $T$ and $J$ ends in $M$. For a token
+part $U$ beginning and ending in $C^{16}$ consider
+\begin{equation}\label{eq:scheme}
+ (W^{n_1}J)^\alpha\ U\ S_* (T')^a I\
+ (WP)^u\left(\prod_{i=1}^{r}W^{m_i}P\right)W^\infty ,
+\end{equation}
+where $\alpha\in\{0,1\}$, $n_1\ge1$, $a,m_i\ge16$, $u,r\ge0$,
+and $S_*$ is $S$ or $S'$. We may delete $s$ initial bits.
+For $\alpha=1$ take $0\le s\le103$ with $104n_1+61-s\ge149$,
+and for $\alpha=0$ take $s=0$ or $1$. Before deletion start east
+if $\alpha=1$, north otherwise, so $U$ starts north. We give the
+exit data for a north-facing end of $U$. For another terminal
+heading rotate the entire outgoing path accordingly.
+
+The following table uses true displacements and inclusive read
+height ranges in these orientations, with compass directions
+$\mathrm N,\mathrm E,\mathrm S,\mathrm W$. The last four rows
+use $S$.
+\[
+\begin{array}{@{}lrrr@{}}
+ \text{Piece}&\text{Headings}&\text{Displacement}&
+        \text{Heights}\\\midrule
+ \text{Initial }W&\mathrm E,\mathrm E&(2,2)&[0,8]\\
+ J&\mathrm E,\mathrm N&(2,7)&[0,6]\\
+ S&\mathrm N,\mathrm W&(0,1)&[-1,1]\\
+ T'&\mathrm W,\mathrm W&(0,2)&[-2,2]\\
+ I&\mathrm W,\mathrm N&(1,0)&[-2,1]\\
+ \text{Later }W&\mathrm N,\mathrm N&(-2,2)&[-1,4]\\
+ P&\mathrm N,\mathrm N&(-1,3)&[0,2]
+\end{array}
+\]
+With $S'$ we obtain the following rotated exit.
+\[
+\begin{array}{@{}lrrrrr@{}}
+ \text{Piece}&S'&T'&I&W&P\\\midrule
+ \text{Displacement}&(-1,-1)&(-2,0)&(0,1)&(-2,-2)&(-3,-1)\\
+ \text{Outgoing heading}&\mathrm S&\mathrm S&\mathrm W&\mathrm W&\mathrm W
+\end{array}
+\]
+All sites in each of these pieces are within maximum distance
+8 of its own true initial site. Local physical replay and the
+nine-start test give
+\[
+\begin{array}{@{}ll@{}}
+ \text{Word}&\text{Bad starts, indexed from zero}\\\midrule
+ W^{16}JC^{16}&\text{none}\\
+ C^{16}S_*(T')^{16}I W^{16}&444\\
+ W^{16}P W^{16}&1670 .
+\end{array}
+\]
+Shorter initial stretches are suffixes of the first test.
+In the ordinary orientation, $WP$ advances by $(-3,5)$ without
+changing heading and reads heights $[-1,4]$. Nonadjacent copies
+are disjoint. For the short copies one can therefore check
+$(T')^{16}I(WP)^j W^{16}$ for $j=0,1,2,3$. Each is physical with
+$j$ bad starts. The same relative test works after a rotation.
+The ranges show that a contact across a periodic join is covered
+by the finite padding on its two sides, using westward progress
+for the rotated outgoing part.
+
+The final periodic word needs only finitely many black first
+requests. To see this, replay $W$ northward, let $X$ be its
+40 visited sites, $F$ its 13 black first sites, $O$ the black
+sites left there, and $v=(-2,2)$ its displacement. Check directly
+that
+\[
+               (O\mathbin{\triangle}(F+v))\cap (X+jv)
+                   =\varnothing \qquad(j=1,2,3).
+\]
+For larger $j$ this follows by height. Thus after one period,
+the resulting board from $F$ and the translated board $F+v$
+agree on all sites to be read. Iteration proves the assertion.
+Placing a finite physical prefix before the tail affects only
+finitely many first sites, provided the whole word passes the
+alternation test.
+
+\begin{lem}[Length accounting]\label{lem:account}
+Assume the token part in~\eqref{eq:scheme} obeys~\eqref{eq:triples},
+is physical, and that all additional contacts at the joins are
+covered by the above tests. Then the truncated word comes from
+a finite seed. Its bad-start count is $1+u+r$. Its finite lengths
+are the optional $104n_1+61-s$ when $\alpha=1$, followed by
+\[
+                  104m_i+14+7\ind_{\{u+i>1\}},
+                        \qquad 1\le i\le r .
+\]
+Its entry is
+\begin{align}
+ n={}&\alpha(104n_1+61)-s+|U|+|S_*|+24a+11\notag\\
+     &\quad+118u+\sum_{i=1}^{r}(104m_i+14)
+                    -7\ind_{\{u+r>0\}},\label{eq:account}
+\end{align}
+where absolute bars on words count bits.
+\end{lem}
+
+\begin{proof}
+For any five-token word obeying~\eqref{eq:triples}, direct
+comparison puts all matches starting in its first token between
+9 and 59. Thus there is no extra long match in the token interior.
+The cyclic scores on $T'$ have maximum 27. At the three joins,
+scanning the same finite tests at length 149 gives, respectively,
+the initial standard run ending with $J$, the new run starting
+immediately after $I$, and a run ending with $P$ followed by
+one beginning at the last seven bits of $P$. Indeed the first
+bit of $C$ disagrees with $W[61]$, the bit before $W$ after $I$
+disagrees with the final bit of $W$, and $P,W$ agree backwards
+for exactly seven bits. Successive bad starts in the short copies
+are 118 apart, leaving fewer than the 141 consecutive good starts
+needed for a standard 149-word. The short-copy tests cover the
+two ends. These observations prove the claimed list and the
+seven-bit adjustment to the final entry. The physical and finite
+seed statements follow from the replays and the first-read rule.
+\end{proof}

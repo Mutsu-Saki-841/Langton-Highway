@@ -1,0 +1,193 @@
+\section{Laying the old stripes from a finite seed}\label{p5:lk:plan}
+
+\subsection{Order and connecting words}
+
+Set $T_0=16+d$. The target stripes are traversed in the order
+\[
+ 0,1,\ldots,T_0-3,T_0-1,T_0-2.
+\]
+Whenever two consecutive target stripes in this sequence have the same direction, we insert an auxiliary stripe of the opposite direction between them. Expressed in terms of the original target-stripe indices, the set of indices after which an auxiliary stripe is inserted is
+\begin{align*}
+ I ={} & \{1,3,4,11+d,12+d\}\\
+ & \cup \{7+3j+p_j+i : 0\le j\le k,\ 0\le i\le h_j\}.
+\end{align*}
+There are $q+6$ insertions in all. We assign them the auxiliary stripes numbered $N-1,\ldots,T_0$ in decreasing order, with first rows $a_i=8+12i+20$ and without swapping flag parity. All $N$ stripes then alternate in sign chronologically, starting positive and ending negative.
+
+Take lower and upper baselines
+\[
+ l = -128-4d-4m,\qquad b = 128+24n.
+\]
+The endpoints of each stripe at these two baselines are determined by~\eqref{tu:lane}, except that the lower endpoint of the last stripe is replaced by
+\[
+ A = (-19+f,179+12d,3),
+\]
+which shares the same heading, row number, and residue $F\bmod 4$ as the baseline lower end of that stripe. Between its two ends, each stripe is traversed by an integral number of complete $W$-periods. For two consecutive trips numbered $i$ and $j$, let $s=s_i$ be the direction sign on leaving trip~$i$, and set
+\[
+ P = \sum_{j=0}^k j h_j,\qquad C_{ij} = 36+4|i-j|+e_{ij}.
+\]
+For upper arcs ($s=1$) we set $e_{ij}=0$. There are $a=N/2-1$ lower arcs; sort them by decreasing $|i-j|$, breaking ties chronologically. Perform Euclidean division $20P=aw+z$ ($0\le z<a$), and assign $e_{ij}=2(w+1)$ to the first $z$ lower arcs and $e_{ij}=2w$ to the remainder. Then
+\[
+ \sum e_{ij} = 40P,\qquad \max e_{ij} \le 4d+4m+2.
+\]
+The second inequality follows from $P\le kH$ and $20kH\le (10+2k+H)(2d+2m)$, which is verified directly by expanding the cases $k\le H$ and $k>H$.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth]{caproute.pdf}
+\caption{Stripe-laying order for the minimal composition $(0)$. The schematic turn lines omit the alternating one-cell steps. The auxiliary stripes on the right allow consecutive same-sign target stripes to be connected.}\label{p5:lk:route}
+\end{figure}
+
+To travel from $(F_i,D_i,2-s)$ to $(F_j,D_j,2+s)$, take the outer level $K=b+C_{ij}$ for an upper arc ($s=1$) and $K=l-C_{ij}$ for a lower arc ($s=-1$). First read $W[:11]$ to reach $(F_i+s,D_i+s,1+s)$. Then follow three monotone segments advancing $F$ to $K$, $D$ to $D_j+s$, and $F$ to $F_j$, respectively. At each step, the non-monotone coordinate is forced by horizontal/vertical alternation: specifically, at even $D$ the two coordinate increments have the same sign, while at odd $D$ they have opposite signs. Define the three segment lengths by
+\[
+ U = C_{ij}-1-s\rho_i,\qquad V = |a_i-a_j|-4\sigma,\qquad Y = C_{ij}-s\rho_j,\qquad \sigma = s\operatorname{sgn}(j-i).
+\]
+Then $U$ and $V$ are even, $Y$ is odd, and $V\ge 8$. Writing $\beta=(1-\sigma)/2$ for a single read bit, the words of the three segments are respectively
+\[
+ 1(10)^{(U-2)/2}1,\qquad \beta(01)^{(V-2)/2}0,\qquad \beta(10)^{(Y-1)/2},
+\]
+and the final pose is exactly the target pose $(F_j,D_j,2+s)$.
+
+\subsection{Why there is no extra interference}
+
+The first monotone segment alternates between rows $D_i+s$ and $D_i+2s$, while the third alternates between $D_j$ and $D_j+s$. The transverse segment stays on $K$ and one adjacent level. The two corners are checked directly from the formulas above, and all read sites across the three segments are pairwise distinct. Taking four standard periods before the start pose followed by the $11$-bit prefix, the first two sites of the first segment have prior read histories \texttt{010} and \texttt{0}, respectively, so they naturally read \texttt{11}; all remaining sites are fresh. Precisely, the preceding standard period reaches at most six levels beyond the baseline, the $11$-bit prefix uses only sites inside the stripe, and checking the first eleven sites along the first segment confirms that no other site was previously visited. The read sites of the third segment lie strictly outside the starting point of the next trip, and the next trip reads strictly inward. Both longitudinal columns stay within their respective $11$-row lanes.
+
+At each end, view every connector as an interval between the two stripe indices it joins. Intervals visiting auxiliary stripes are nested with increasing left endpoints and decreasing right endpoints, and each auxiliary stripe is used only once at a given end. Intervals joining directly adjacent target stripes cannot cross. The final interval that skips one stripe spans only the middle index involved in the last swap, and that index has no other connector at that end. Consequently, any two arcs at the same end are either disjoint or strictly nested. When nested, the outer arc has index span at least $2$ larger than the inner arc, and its added height $e_{ij}$ is at least as large, so the outer level differs by at least $8$ layers. Thus every transverse segment clears the two longitudinal columns of every inner arc, and the outer columns lie strictly outside the inner arc. Every transverse segment stays at least $39$ layers beyond the baseline, clearing the ends of all straight stripes, and the regions used at the two ends are disjoint.
+
+\subsection{Entry and exit}
+
+Place one initial black site at $(-22+f,176+12d)$. Starting from $A$, the next standard period visits row $176+12d$ only at phases $15$ and $29$, at $F=-22+f$ and $F=-24+f$, respectively, while every earlier full period visited that row higher by a positive multiple of $4$. Hence reading $W[:15]\texttt{1}$ carries the ant directly to $O$. The effect of this interruption on the residual colour of the last stripe is confined to $F\le -19+f$, whereas the return word uses only $F\ge -10+f$ on that stripe. All other stripes have ample end margin across $[-23+f,49+24n]$.
+
+After $n$ complete return laps followed by the first $751+146k+46H$ steps of one more lap, the ant reaches $(38+24n,0,0)$. The only other two visits to row $0$ during that lap occur $2$ and $4$ levels lower in $F$, and the previous lap lies $24$ levels lower overall. Setting $(38+24n,0)$ initially black changes the reading to \texttt{10}, bringing the ant to $(38+24n,-2,0)$. From that pose we place the $13$ first-visit black sites required to launch the standard tail. The permanent tail uses only rows $D\le -2$, which were never touched by any prior motion. The bit immediately before the diversion is $0$, disagreeing with $W[-3]=1$, while the last two bits match $W[-2:]$. Hence the earliest permanent entry phase is $102$.
+
+Collecting the $13$ first-visit black sites of each straight trip, the first-visit black sites required by each connector starting from $0$-based index $13$, the two diversion sites, and the $13$ tail sites yields the complete initial configuration. At $n=0$, split the set along $F=0$. The initial black sites at the lower end together with the entry diversion site stay fixed, whereas the sites at the upper end together with the exit sites translate by $(24n,0)$. Translating the initial pose to the origin and rotating counterclockwise by $90^\circ$ produces the two subsets $U_{\mathbf{h}}$ and $V_{\mathbf{h}}$ of Theorem~\ref{p5:lk:main}.
+
+\section{Eliminating the effect of the composition order}\label{p5:lk:elim}
+
+\subsection{Connector lengths and initial radius}
+
+Summing over chronologically consecutive pairs $(i,j)$, set
+\[
+ A_0 = 4k^2+8kH+2H^2+51k+35H+150,\qquad \varepsilon = q\bmod 2.
+\]
+Then
+\begin{align*}
+ \sum |j-i| &= A_0 - 4P, &
+ \sum |a_j-a_i| &= 12(A_0 - 4P) + 40(q+6),\\
+ \sum \sigma &= 2q-1, &
+ \sum s_i(\rho_i+\rho_j) &= 4+2\varepsilon.
+\end{align*}
+To verify the first identity, list $I$ in ascending order as $i_0,\ldots,i_{q+5}$. From the start index $0$ to the end index $T_0-2$, the total backward index travel is $1+\sum_{\ell}(N-2-\ell-i_\ell)$. Substituting
+\[
+ \sum_{i\in I} i = 31 + 2d + 7(q+1) + \frac{q(q+1)}{2} + k(k+1) + 2P
+\]
+and summing piece by piece from the definition yields the first formula. The second identity adds $20$ rows for each entry into and exit from an auxiliary stripe. The third identity subtracts twice the sign sum of index-decreasing arcs from $\sum s_i = 1$: the direction sum on $I$ before insertion is $q$, and there is one additional index-decreasing arc leaving a positive stripe at the end. In the fourth identity, all interior terms telescope, leaving only the first and last offsets.
+
+From the three segment lengths and the $11$-bit prefix, the length of one connector is
+\[
+ L_{ij} = 10 + 2C_{ij} + |a_i-a_j| - 4\sigma - s_i(\rho_i+\rho_j).
+\]
+Summing over all connectors, the term $-80P$ cancels exactly against $2\sum e_{ij}=80P$, giving total connector length
+\[
+ J = 82(N-1) + 20A_0 + 40(q+6) - 4(2q-1) - 4 - 2\varepsilon.
+\]
+Each connector contributes $L_{ij}/2 - 7 - \sigma$ new initial black sites, obtained by counting the ones in the three segments and subtracting the first two old sites. Letting $T$ be the length of an ordinary straight trip and $T'$ the length of the interrupted last trip, we obtain
+\begin{align*}
+ T &= 26(256+4d+4m+24n),\\
+ T' &= 26(148+10k+2H+24n+2\varepsilon),\\
+ M &= 13N + J/2 - 7(N-1) - (2q-1) + 15,\\
+ E &= (N-1)T + T' + J + 767 + 146k + 46H + pn.
+\end{align*}
+
+For the initial radius, we must check the outermost black site. Set $F_0=l+3$ and $D_0=15$; twice the $\ell_\infty$-radius equals the maximum of $|F-F_0|+|D-D_0|$ over all initial black sites. The outermost upper arc runs from stripe $N-1$ to stripe $2$, with $K=b+24+4N$ and starting row $D_i=23+12N$. At the end of its first segment, $(K,D_i+1)$ is read black; the preceding site is at $(K-1,D_i+2)$, after which the transverse segment moves toward smaller indices and the second column lies further inward. This arc attains the maximum value $b-l+16N+30$. Every other upper arc has outer level at least $4$ layers lower, and all stripes satisfy $D\le 26+12N$, so even allowing for the one-layer wobble of the transverse segment they cannot exceed this value. Straight-trip starting sites lie within a dozen layers of the baselines, and the entry and exit sites directly satisfy the bound. Any lower arc stays at distance at most $3+36+4(N-1)+\max e_{ij}+1$ from $F_0$, which is strictly smaller upon substituting the bound on $\max e_{ij}$. Hence
+\[
+ \mathcal{R} = 319 + 38k + 18H + 2m + 12n.
+\]
+
+\subsection{Counting formulas}
+
+We first record several short-window defect counts, and then give the general algorithm:
+\begin{align*}
+ N_5 &= J/2 - 11(N-1) + (2q-1) + 27 + 4k + H + (55+7k+H)n,\\
+ N_6 &= J - 21(N-1) + 3(2q-1) + 100 + 18k + 5H + (264+50k+10H)n,\\
+ N_{10} &= J + 259 + 59k + 15H + (1370+248k+65H)n.
+\end{align*}
+For $r\le 4$, we have $N_r=0$. For $5\le r\le 44$, let $D_r(w)$ denote the number of bad $r$-windows contained inside a finite word $w$, and set $a_5=1$, $a_r=2$ for $r\ge 6$. For each $\sigma\in\{-1,1\}$, form the short connector prototype $Q_\sigma$ by setting $(U,V,Y)=(8,8,7)$. The number of connectors of sign $\sigma$ is
+\[
+ c_\sigma = \tfrac{1}{2}\bigl(N-1 + \sigma(2q-1)\bigr).
+\]
+The total contribution of all connectors is
+\[
+ \sum_{\sigma=\pm 1} c_\sigma D_r(W Q_\sigma W)
+ + \frac{a_r}{2}\!\left(J - \sum_{\sigma=\pm 1} c_\sigma |Q_\sigma|\right).
+\]
+Indeed, each segment already retains an alternating string of length at least $6$, and no legal window can contain a full $6$-bit alternating string; lengthening a segment by $2$ bits adds exactly $2$ bad windows for $r\ge 6$, whereas for $r=5$ only \texttt{01010} among the two alternating patterns is forbidden, adding $1$ bad window. In particular, a single connector contributes $L_{ij}/2 - 11 + \sigma$ to $N_5$ and $L_{ij} - 21 + 3\sigma$ to $N_6$.
+
+The remaining contribution is
+\[
+ D_r\bigl(W\, W[:15]\texttt{1}\, C^n C[:751+146k+46H]\,\texttt{10}\, W\bigr),
+\]
+where \texttt{10} denotes two read bits. Every repeatable block has length exceeding $r$, so the left and right boundaries of each short block are counted independently. Adding one extra copy of $B_1$ or $G_1$ adds only the cyclic contribution of that word joined to itself. After removing these extra copies, adding one base $(B,G)$ block has a likewise fixed effect. The truncated final lap terminates inside $L$, so it contains one extra reverse pass. Thus, for each of $n=0$ and $n=1$, it suffices to evaluate the constant term and the two increments at $(k,H)=(0,0),(1,0),(0,1)$, and then extend linearly in $n$ with slope $\nu_r(C)$ per lap. This proves that every short-window count depends solely on $(k,H,n)$.
+
+For $r\ge 45$, we have
+\begin{equation}\label{p5:lk:long}
+ N_r = E - (T+15-r)_+ - (N-2)(T+17-r)_+ - (T'+18-r)_+.
+\end{equation}
+To verify this, scan all $45$-bit windows inside the two words $W^2 Q_\sigma W^2$: the preceding standard run extends $14$ bits to the right and the succeeding run extends $2$ bits to the left, with no other $45$-bit standard match. Lengthening the alternating segments does not affect these extensions. For the entry, return, and exit portions, checking the base words and all adjacent joins listed above shows that the last trip extends $15$ bits to the right, the permanent tail extends $2$ bits to the left, and every other standard match has length below $45$. Since $20$ bits determine the standard phase uniquely, these long matches coalesce into maximal standard segments of exact lengths
+\[
+ T+14,\qquad (N-2)\text{ segments of length }T+16,\qquad T'+17.
+\]
+Subtracting the good starting positions of each segment from $E$ yields~\eqref{p5:lk:long}. The minimum saturation length is $T+17$.
+
+Finally, both the entry time into $C$ and the length of the truncated lap are independent of the composition order. During the reverse pass, at the first block where two compositions have different multiplicities, one continues reading $B_1$ while the other begins $B_0$ or $L$. The former starts with \texttt{11}, whereas both of the latter start with \texttt{10}. Even when $n=0$, the truncated lap includes all reverse blocks. By determinism, the initial configurations are pairwise distinct. This completes the proof of Theorem~\ref{p5:lk:main}.
+
+\section{Examples with identical subword multiplicities}\label{p5:lk:subwords}
+
+\begin{cor}[Matching arbitrarily long $k$-abelian subword decks]\label{p5:lk:deck}
+Given positive integers $a$ and $t$, one can choose $2^t$ compositions in Theorem~\ref{p5:lk:main} such that, for every $n\ge 0$, every binary word of length at most $46a$ occurs the same number of times in all $2^t$ pre-entry reading words, where overlapping occurrences are counted separately.
+\end{cor}
+
+\begin{proof}
+Choose $t$ triples independently, each equal to either
+\[
+ (a, a+4, a) \qquad\text{or}\qquad (a+2, a, a+2),
+\]
+and append $6a$ at the end. Both triple choices have the same sum, the same position-weighted sum, and the same entrywise parities. Hence $k$, $H$, $P$, and the flag parities at every base point are fixed across all $2^t$ compositions. Let $r\le 46a$.
+
+Consider first the return phase. Each consecutive repetition block of $B_1$ or $G_1$ has length at least $r$. Adding one extra copy increases only the subword counts determined by the cyclic phases of that word, leaving all boundary-crossing subwords unchanged. This remains true even when $r$ exceeds the length of a single copy: one may retain a complete repeated prefix of length at least $r-1$, after which each additional copy contributes one full period of starting phases. Since the total number of added copies is fixed, the subword multiplicities of the return phase---including the truncated lap---are identical across all $2^t$ compositions.
+
+Consider next the stripe-laying phase. Every straight trip has length greater than $r$, so the two ends of every connector sit in standard contexts. Connectors joining directly adjacent target stripes correspond block by block, because every newly added positive stripe is bridged via an auxiliary stripe. The flag at the end of each block is determined by the parity of $h_j$, so the order and local parameters of direct connectors are unchanged. The added heights $e_{ij}$ of the lower arcs do not disturb this correspondence either: every arc going to an auxiliary stripe has index span greater than $2$, and as its target-stripe index increases, its auxiliary-stripe index decreases, so the span decreases strictly; the remaining arcs are ordered purely by spans $1$ and $2$ and chronological order.
+
+Only inside the first $t$ triples can the auxiliary arcs connecting consecutive positive target stripes change length. Each such position involves two arcs, both with $\sigma=1$. Beyond these arcs, the final block contains $6a+1$ same-direction insertions, so the auxiliary-stripe index and target-stripe index of every variable arc differ by at least $12a+1$. By the three-segment formulas, every segment of each variable arc has length at least $46a+2$. Consequently, the endpoint contexts of all three alternating strings are fixed, and no $r$-window can see both ends of any alternating string simultaneously. Each segment changes length only in multiples of $2$, and each $2$-bit extension adds exactly two alternating windows of opposite starting phase. Since the total connector length $J$ is fixed, both the number of variable connectors and their total length are fixed, so all subword multiplicities of length at most $r$ coincide. The incomplete contexts at the very start and end of the pre-entry word are identical for all compositions.
+\end{proof}
+
+\section{Exact padding of five-bit defects at the entrance}\label{p5:lk:pad}
+
+Set $k=0$ and let $S$ denote the resulting board in normalized coordinates. For any integer $\ell\ge 1$, replace $S$ by
+\[
+ S' = \{(x-\ell,y+\ell) : (x,y)\in S\} \cup \{(-j,j) : 0\le j<\ell\}.
+\]
+This prepends $(10)^\ell$ to the original reading word. In pre-rotation coordinates, it extends the lower end of the first trip downward by $2\ell$ layers; the added path uses only rows $14$ and $15$, which all other lower arcs avoid, so there is no interference. Mass, radius, and entry time increase by $\ell$, $\ell$, and $2\ell$, respectively. At $r=5$ this adds exactly $\ell-1$ bad starting positions, and for all $r\ge 6$,
+\[
+ N'_r = N_r + 2\ell - (T+17-r)_+ + (T+15-r)_+.
+\]
+Indeed, apart from the last two bits that extend into the first standard trip, every earlier starting position in the prefix becomes bad as soon as it sees six bits; the shorter alternating portion adjacent to the seam is checked directly on $(10)^3 W$.
+
+Given any sufficiently large integer $B$, set $H=\lfloor B^{1/3}\rfloor$ and perform Euclidean division
+\[
+ B - \bigl\{20H^2 + 429H + 2276 - (H\bmod 2)\bigr\} = n(55+H) + (\ell-1),\qquad 0\le \ell-1 < 55+H.
+\]
+Then $N'_5 = B$ exactly, with $n = B^{2/3} + O(B^{1/3})$. By~\eqref{p5:lk:long}, uniformly over all $r\ge 45$,
+\[
+ \frac{N'_r}{B} = 100 + 2\min\{r/B^{2/3},\, 624\} + O(B^{-1/3}).
+\]
+Indeed, $pn = 100B + O(B^{2/3})$, $N = 2B^{1/3} + O(1)$, and both types of straight trip have length $624B^{2/3} + O(B^{1/3})$. Replacing each trip's post-match contribution by $\min\{r,624B^{2/3}\}$ incurs a uniform error of $O(B^{1/3})$ per trip, while all connectors and end pieces sum to $O(B^{2/3})$. Compared with Theorem~\ref{tu:profile}, this construction uses a different separation scale, and each formula describes its own board family.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{equalcost.pdf}
+\caption{Long-window defect counts after entrance padding. The finite samples start at window length $45$, with window length scaled by $B^{2/3}$.}\label{p5:lk:limit}
+\end{figure}
+
+\section{Reproducible artifacts}\label{p5:lk:audit}
+
+In \code{research/advance/link/}, the script \code{twins.py} recovers the complete initial board and defect counts at any window length from the composition and $n$ alone. The verifier \code{mixed.py} checks the composition identities and row masks, and independently replays $85{,}997{,}187$ steps across $215$ actual boards. The script \code{attach.py} records the triple-composition verification and prepended bridge examples, and \code{price.py} generates the entrance-padded boards. These finite samples check the implementation and do not substitute for the general proofs above, which hold for all lap counts, multiplicities, and window lengths.
+
+An earlier construction used $5+4j$ stripes with per-lap displacement $(20+4j,0)$; Section~\ref{p5:add:quadratic} presents an explicit quadratic-growth formula from that family. The original notes \code{GROWING.md} and \code{CHECK.md} also recover $j$ and the lap count from an unlabelled initial set within that canonical coordinate family; the isoprofile examples of the present chapter make no claim that the true reading word can be recovered from defect counts.

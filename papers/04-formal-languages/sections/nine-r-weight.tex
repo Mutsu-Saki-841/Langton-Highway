@@ -1,0 +1,178 @@
+\section{Weighted counts and concentration}\label{sec:weight}
+
+\subsection{An estimate retaining both resource errors}
+Return to the probabilities $p,q$ of~\eqref{eq:lambda}. Write
+$W_{\xi,\zeta}(w)=\exp(\xi m+\zeta v)$ and put
+\[
+            \Delta_0=|m-m_0|+|v-v_0|,\qquad L=18n_B+28n_C .
+\]
+For a compatible trial,
+the probability of the particular array of all straight tokens is
+\[
+                      \mathcal P=\exp(\xi m_0+\zeta v_0)\lambda^{-L}.
+\]
+We claim that for some $\gamma_0>0$,
+\begin{equation}\label{eq:ratio}
+  \frac{W_{\xi,\zeta}(w)\exp(\gamma_0(\Delta_0+L_0))}{\mathcal P}
+            \le \lambda^n
+              \exp\big(C(K+1+b)+c_H H_*/2\big),
+\end{equation}
+where $c_H$ is from Lemma~\ref{lem:contact}.
+
+First take $\xi,\zeta\ge0$. The upper charges in
+Section~\ref{sec:charges} give
+\[
+  \xi(m-m_0)+\zeta(v-v_0)
+    \le (2\xi+8\zeta)n_T+22\zeta n_W+O_{\xi,\zeta}(K+1+b).
+\]
+Since both summands in~\eqref{eq:lambda} are positive,
+\[
+       \log\lambda>\frac{2\xi+10\zeta}{18}
+                 \ge\max\{(2\xi+8\zeta)/24,22\zeta/104\}.
+\]
+Thus the factor $\lambda^L$ leaves a strict exponential
+saving in $L_0$ relative to $\lambda^n$. By~\eqref{eq:resource},
+$\Delta_0\le C(K+1+b)+2L_0+C H_*$. Choose $\gamma_0$ small enough
+to absorb the $L_0$ term and use at most half the contact
+exponent. This proves~\eqref{eq:ratio}.
+
+At zero parameters $\log\lstar>0$. In a sufficiently small open
+neighbourhood of zero the probabilities are bounded away from
+zero and $\log\lambda>|\xi|+|\zeta|$ with a uniform gap. By
+shrinking this neighbourhood,~\eqref{eq:resource} also bounds
+the contact term in $\xi(m-m_0)+\zeta(v-v_0)$ by $c_H H_*/4$.
+Now use~\eqref{eq:resource} once more to take $\gamma_0>0$
+uniformly there. This proves the claim on the stated parameter
+set. Constants can be chosen uniformly on compact bounded
+ranges in the closed quadrant and on the chosen neighbourhood.
+
+For one record, and any further event $\mathcal B$ on its
+independent arrays, Cauchy--Schwarz and~\eqref{eq:H} give
+\begin{align}
+ \sum_{\mathcal A\cap\mathcal B}
+ W_{\xi,\zeta}(w)\exp(\gamma_0(\Delta_0+L_0))
+  &\le C_1 \lambda^n\exp(C(K+1+b))\,
+                           \Pr(\mathcal A\cap\mathcal B)^{1/2}.
+                                                    \label{eq:event}
+\end{align}
+We have allowed a factor of 104 in $C_1$ when counting entire
+readings. For the pre-entry problems the decomposition is applied
+to the first $n$ bits, which have internal cost at most $b$.
+
+By Lemma~\ref{lem:cost}, summing over all records with the
+indicated $K$ gives, for fixed $b$,
+\begin{equation}\label{eq:weightedK}
+ \sum_{w:\ K(w)=K} W_{\xi,\zeta}(w)\exp(\gamma_0(\Delta_0+L_0))
+ \le \lambda^n\exp\big(C_b(K+1)\log(n+1)-c_bK^4/n\big).
+\end{equation}
+Enlarge $C_b$ to cover $K\le C_0(1+b)$. Dependence on the
+parameters is implicit in this and subsequent estimates.
+Since $K^4/n=(K/a_n)^4F_n$ and $K\log n=(K/a_n)F_n$, the
+exponent is $O_b(F_n)$ at its maximum. Summing over at most
+$n+1$ possible values proves
+\begin{equation}\label{eq:weightedall}
+        \sum_{w\in\Reads_n} W_{\xi,\zeta}(w)\exp(\gamma_0(\Delta_0+L_0))
+                    \le\lambda^n\exp(C'_b F_n).
+\end{equation}
+
+\subsection{Lower estimate}
+Use Section~\ref{sec:steer} with the same $p,q$ and
+$j=4\lfloor\delta a_n/4\rfloor$. All contacts between different
+arms are local to the fixed buffers and bends. Thus
+\[
+                  m=m_0+O_b(j+1),\qquad v=v_0+O_b(j+1)
+\]
+when $m_0,v_0$ are computed directly on the straight tokens of
+this construction. The same estimates hold when only the free
+tokens are counted, since there are $O_b(j+1)$ other letters.
+It follows that
+\[
+             W_{\xi,\zeta}(w)\ge
+                 \lambda^n\exp(-C_b(j+1))
+                            p^{\#B_{\rm free}}q^{\#C_{\rm free}} .
+\]
+By~\eqref{eq:sumweight} the sum is at least
+$\lambda^n\exp(c_b F_n)$ for large $n$ and sufficiently small
+fixed $\delta>0$. The map to pre-entry words is injective, so
+the same proof works in all three conventions. This proves
+\eqref{eq:pressure}. The proof also gives this lower bound on
+the largest total weight at one profile, with a smaller positive
+constant. Indeed there are at most $(n+1)^{149}(n+149)^b$
+possible profiles. Store the short histogram and the $d\le b$
+long lengths from Section~\ref{sec:long}. Even in the pre-entry
+convention the union of these classes covers the entire ensemble.
+
+\subsection{Typical readings}
+Sample proportionally to $W_{\xi,\zeta}$. The estimates will
+also apply on any class having weight at least
+$\lambda^n\exp(c_1 F_n)$ for some fixed $c_1>0$. By
+\eqref{eq:weightedK} the total weight with $K$ above a sufficiently
+large multiple of $a_n$ or below a sufficiently small multiple
+is at most $\lambda^n\exp(c_1F_n/2)$. By~\eqref{eq:weightedall}
+the same holds for $\Delta_0+L_0$ above a sufficiently large multiple
+of $F_n$. Thus outside an exceptional probability
+$\exp(-c_2 F_n)$ we may use
+\[
+              K\asymp a_n,\qquad \Delta_0+L_0=O(F_n),
+                       \qquad n-L=O(F_n).
+\]
+The third conclusion uses $n-L-L_0=O(K+1+b)$.
+Since $14m_0+17v_0=11L$, this gives
+$14m+17v=11n+O(F_n)$. On the upper side~\eqref{eq:bound}
+in fact gives $14m+17v\le11n+O(a_n)$ in this range.
+
+For $K=O(a_n)$ there are at most $\exp(C_bF_n)$ records.
+At one record the total number $M_0$ of free straight tokens is
+fixed, counting all the original straight arrays. In independent
+trials their $B$ count has mean $pM_0$. The probability of
+a deviation by at least $t$ is bounded by $2\exp(-t^2/(2n))$.
+Indeed a centred indicator takes values in $[-1,1]$ and its
+exponential moment at $u$ is at most
+$\cosh u\le\exp(u^2/2)$ by convexity. Multiply the bounds for
+$M_0\le n$ indicators and optimize. Use this deviation as
+$\mathcal B$ in~\eqref{eq:event} with $t$ a sufficiently large
+multiple of $\sqrt{nF_n}$. Summing over the records yields
+another exceptional probability at most $\exp(-c_3 F_n)$.
+
+Consequently $n_B=pM_0+O(\sqrt{nF_n})$ and
+$L=28M_0-10n_B=\ell M_0+O(\sqrt{nF_n})$. This gives
+\begin{equation}\label{eq:means}
+           (m,v)=\frac{n}{\ell}(2p+5q,10p+14q)
+                                  +O(\sqrt{nF_n}).
+\end{equation}
+Taking zero parameters proves the remaining assertions of
+Theorem~\ref{thm:weight}. For comparison, differentiating
+\eqref{eq:lambda} shows that the two leading densities
+in~\eqref{eq:means} are precisely the two derivatives of
+$\log\lambda$.
+
+Recall from Section~\ref{sec:observables} and~\eqref{eq:observables} that $(h_9,h_{18}-h_{12}+h_{54})$ equals $(n_B,n_C)+O(1+b)$.
+
+\subsection{What a profile predicts}
+In an entire reading at profile $\pi$ use
+\[
+           B_\pi=h_9,\qquad C_\pi=h_{18}-h_{12}+h_{54},\qquad
+           \Delta(\pi,z)=|m-2B_\pi-5C_\pi|
+                           +|v-10B_\pi-14C_\pi|.
+\]
+By~\eqref{eq:observables} we have $\Delta\le \Delta_0+O(1+b)$.
+Write $\Amass_n^{\xi,\zeta}(\pi,z)$ for the sum of weights at
+the indicated data, with $\Amass_n^{0,0}=\Amass_n$.
+Then~\eqref{eq:weightedall} proves
+\begin{equation}\label{eq:delta}
+  \sum_{\pi,z}\Amass_n^{\xi,\zeta}(\pi,z)
+                      \exp(\gamma_0\Delta(\pi,z))
+                       \le\lambda^n\exp(C_b F_n).
+\end{equation}
+This gives the upper half of Theorem~\ref{thm:many}. A tuple with
+at least $\lambda^n e^{-t}$ total weight must have
+$\Delta\ll_b F_n+t$. Both $m,v$ have $O(n+1)$ possible values,
+and at one profile the bound on $\Delta$ reduces the number
+of pairs to $O_b(R_n(t)^2)$. Each signed extremum is $O(n+1)$
+since the first $n$ reads are within $n$ of the initial site
+and any further black first reads are within an absolute bounded
+distance of the entry point. For a projection simply retain in
+$\Delta$ the terms involving the required resources and sum
+over the omitted coordinates in~\eqref{eq:delta}. The radius
+alone has $O(n+1)$ possibilities. These bounds require no
+restrictions on the local histogram or the continuation.

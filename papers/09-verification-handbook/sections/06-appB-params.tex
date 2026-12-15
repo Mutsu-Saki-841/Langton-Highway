@@ -1,0 +1,45 @@
+\section{Appendix B: Short-window parameters for the unified extremum formula}\label{hb:appB}
+
+For every radius $R \ge 1{,}664$ in Paper~VII (Chapter~5 of~\cite{qunxingbook}), define $q = \lfloor (R - 164)/20 \rfloor$. Arranged in four three-column groups read top to bottom, Table~\ref{tab:hb-params} lists the exact parameters in the unified short-window formula
+\begin{equation}\label{eq:hb-short-law}
+ F_r(R) = I_9(r) + q g_r, \qquad 5 \le r \le 104 .
+\end{equation}
+At $r = 104$ the long-window formula of Paper~VII also applies, and the two formulas coincide identically. All entries are taken from \sourcepath{research/data/long-law.csv} using columns \code{r}, \code{N_j9_q0}, and \code{d_G}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Intercepts $I_9(r)$ and per-insertion increments $g_r$ for window lengths $5 \le r \le 104$ (Appendix~B of~\cite{qunxingbook}).}
+\label{tab:hb-params}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{\quad}rrr@{\quad}rrr@{\quad}rrr@{}}
+\toprule
+$r$&$I_9(r)$&$g_r$&$r$&$I_9(r)$&$g_r$&$r$&$I_9(r)$&$g_r$&$r$&$I_9(r)$&$g_r$\\
+\midrule
+5&3992&63&30&149035&2618&55&153016&2752&80&153307&2752\\
+6&16214&250&31&149497&2634&56&153033&2752&81&153314&2752\\
+7&31785&521&32&149944&2650&57&153050&2752&82&153321&2752\\
+8&51515&817&33&150379&2666&58&153067&2752&83&153328&2752\\
+9&68447&1096&34&150807&2682&59&153083&2752&84&153335&2752\\\addlinespace[2pt]
+10&81873&1324&35&151188&2698&60&153099&2752&85&153342&2752\\
+11&92863&1509&36&151457&2706&61&153114&2752&86&153349&2752\\
+12&102639&1685&37&151714&2714&62&153128&2752&87&153356&2752\\
+13&111378&1836&38&151946&2722&63&153141&2752&88&153363&2752\\
+14&118112&1962&39&152134&2729&64&153153&2752&89&153370&2752\\\addlinespace[2pt]
+15&123550&2066&40&152304&2735&65&153165&2752&90&153377&2752\\
+16&127731&2152&41&152432&2739&66&153177&2752&91&153384&2752\\
+17&130969&2218&42&152532&2743&67&153189&2752&92&153391&2752\\
+18&133837&2277&43&152595&2746&68&153201&2752&93&153398&2752\\
+19&136197&2319&44&152657&2749&69&153213&2752&94&153405&2752\\\addlinespace[2pt]
+20&138197&2359&45&152716&2752&70&153224&2752&95&153412&2752\\
+21&140015&2400&46&152758&2752&71&153235&2752&96&153419&2752\\
+22&141467&2434&47&152793&2752&72&153245&2752&97&153426&2752\\
+23&142777&2463&48&152825&2752&73&153254&2752&98&153433&2752\\
+24&143974&2491&49&152855&2752&74&153263&2752&99&153440&2752\\\addlinespace[2pt]
+25&145093&2517&50&152885&2752&75&153271&2752&100&153447&2752\\
+26&146098&2542&51&152915&2752&76&153279&2752&101&153453&2752\\
+27&146976&2566&52&152943&2752&77&153286&2752&102&153458&2752\\
+28&147789&2585&53&152968&2752&78&153293&2752&103&153463&2752\\
+29&148492&2602&54&152992&2752&79&153300&2752&104&153468&2752\\
+\bottomrule
+\end{tabular*}
+\end{table}

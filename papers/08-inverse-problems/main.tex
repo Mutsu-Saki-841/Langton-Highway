@@ -1,0 +1,119 @@
+% Paper VIII: Inverse Problems, Minimal Seeds and Periodic Cascades
+\newcommand{\PaperNumber}{PAPER VIII}
+\newcommand{\ShortTitle}{Inverse Problems and Minimal Seeds}
+\input{../common/monograph}
+\numberwithin{equation}{section}
+
+% Unified collision-free local macros for Parts I-VII
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\Cceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\down}{\mathord{-}}
+\newcommand{\ex}{\mu^{=}}
+\newcommand{\costset}{\mathcal{D}}
+\newcommand{\ehi}{\mathcal{E}}
+\newcommand{\conv}{\mathcal{C}}
+\newcommand{\codeword}{\texttt{01010}}
+\newcommand{\Cat}{\mathcal{C}}
+\newcommand{\inc}{\mathcal{A}}
+\newcommand{\tog}{\mathcal{T}}
+\newcommand{\lin}{\operatorname{lcm}}
+\newcommand{\dd}{\mathbin{\triangle}}
+\newcommand{\rep}[1]{\langle #1\rangle}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\asym}{\mathcal{L}}
+\newcommand{\cutword}{C}
+\newcommand{\cp}{\mathcal{C}}
+\newcommand{\gapset}{\mathcal{G}}
+\newcommand{\pool}{\mathcal{B}}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\Zp}{\mathbb{Z}_{\ge 0}}
+\newcommand{\am}[1]{A_{#1}}
+\newcommand{\capmu}{\widetilde{\mu}}
+\newcommand{\rate}{\mathcal{B}}
+
+\hypersetup{pdftitle={Mathematical Studies of Langton's Ant, Paper VIII: Inverse Problems, Minimal Seeds and Periodic Cascades}}
+
+\begin{document}
+\monographtitle{PAPER VIII}{Inverse Problems, Minimal Seeds\\and Periodic Cascades}{Chapters 20--26 (\code{book/src/few.tex}--\code{scale.tex}, \code{add20.tex}; prior drafts \code{few.tex}--\code{scale.tex})}{%
+We study inverse resource minimization for classical Langton's ant across unrestricted initial coordinates: given a window length $r\ge 5$ and a prescribed defect total $n\ge 0$ (or exact permanent entry time $e$), what is the minimum number of initially black cells needed to achieve it? First, a complete full-plane partition of all $1$- and $2$-cell seeds determines the exact threshold jumps for $N_r\ge n$ (at $4543, 56164, 146155$ for $r=10$), proves exact entry time $E=e$ always requires at most $13$ cells, and gives eventual word-count laws of least quasiperiods $208$ and $6240$. Second, we determine the exact minimum mass $\mu_r^{=}(n)$ for every $5\le r\le 10$ and every $n\ge 0$ (e.g., $N_{10}=1$ costs $13$ cells, yet all $n\ge 45$ cost at most~$3$). Third, we analyze three-cell seven-crossing synchronous cascades (primitive periods $1780, 1204, 3032, 5664$), proving unique shortest preparatory histories, forest decomposition, and $6$-/$12$-counter language recognition. Fourth, for readings with finite entry we prove that $N_r=n\iff E=n$ holds from the sharp width $h(n)=1+\operatorname{median}(n+8,58,n+12)$, and determine the minimum-mass equality threshold $Q(n)$, eventually affine on residue classes modulo $208$. Fifth, we prove that four black cells suffice for every $r\ge 5$ and $n\ge 137$ ($137$ sharp), resolving the exact minimum for all $n\le 381{,}968$, $5\le r\le 10$, or $r\ge 1{,}412$ (leaving at most one width per target, first $(463,381969)$, between $3$ and $4$ cells). Finally, we classify shortest test lists for all-width attainability ($50$ tests, max $\ge 95$ for $2$ cells; Pareto frontier $(3,13),(4,10),(5,9)$ for $1$ cell) and prove that widening the window can decrease the number of attainable two-cell totals arbitrarily sharply, governed by a period-$6240$ quasi-polynomial.}{Langton's ant, inverse problems, minimal seeds, three-cell cascades, entry-time recovery, certifying test lists, quasi-polynomials}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+
+\input{sections/00-intro}
+
+\part*{Part I. Full-Plane Partition of One and Two Black Cells (Chapter 20)}
+\addcontentsline{toc}{section}{Part I. Partition of One and Two Black Cells (Ch. 20)}
+\input{sections/01a-few-main}
+\input{sections/few-max}
+\input{sections/few-gap}
+\input{sections/few-cover}
+\input{sections/few-bounds}
+\input{sections/few-wave}
+\input{sections/few-clock}
+\input{sections/few-radius}
+\input{sections/few-audit}
+
+\part*{Part II. Exact Defect Totals at Short Windows $5\le r\le 10$ (Chapter 21)}
+\addcontentsline{toc}{section}{Part II. Exact Totals at Short Windows (Ch. 21)}
+\input{sections/02a-prices-main}
+\input{sections/prices-cert}
+\input{sections/prices-low}
+\input{sections/prices-wave}
+\input{sections/prices-compare}
+\input{sections/prices-audit}
+
+\part*{Part III. Three-Cell Synchronous Periodic Cascades (Chapter 22)}
+\addcontentsline{toc}{section}{Part III. Three-Cell Periodic Cascades (Ch. 22)}
+\input{sections/03-cascade-full}
+
+\part*{Part IV. Recovering Highway Entry Time from a Defect Count (Chapter 23)}
+\addcontentsline{toc}{section}{Part IV. Entry-Time Recovery (Ch. 23)}
+\renewcommand{\ex}{\mu}
+\input{sections/04a-diagonal-main}
+\input{sections/diagonal-splice}
+\input{sections/diagonal-pieces}
+\input{sections/diagonal-small}
+\input{sections/diagonal-finite}
+\input{sections/diagonal-audit}
+
+\part*{Part V. Arbitrary Window Lengths and the Four-Cell Upper Bound (Chapter 24)}
+\addcontentsline{toc}{section}{Part V. Four-Cell Universal Bound (Ch. 24)}
+\input{sections/05a-prescribe-main}
+\input{sections/prescribe-fold}
+\input{sections/prescribe-four}
+\input{sections/prescribe-pairs}
+\input{sections/prescribe-main}
+\input{sections/prescribe-extra}
+\input{sections/prescribe-two}
+\input{sections/prescribe-audit}
+
+\part*{Part VI. Shortest Test Lists for All-Width Attainability (Chapter 25)}
+\addcontentsline{toc}{section}{Part VI. Shortest Certifying Test Lists (Ch. 25)}
+\input{sections/06a-tests-main}
+\input{sections/tests-projection}
+\input{sections/tests-two}
+\input{sections/tests-one}
+\input{sections/tests-family}
+\input{sections/tests-boards}
+\input{sections/tests-audit}
+
+\part*{Part VII. Non-Monotonicity of Attainable Totals Across Window Widths (Chapter 26)}
+\addcontentsline{toc}{section}{Part VII. Window Width and Attainable Totals (Ch. 26)}
+\input{sections/07a-scale-main}
+\input{sections/scale-pieces}
+\input{sections/scale-sweep}
+\input{sections/scale-switches}
+\input{sections/scale-audit}
+
+\input{sections/99-boundaries}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

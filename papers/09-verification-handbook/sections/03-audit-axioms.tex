@@ -1,0 +1,177 @@
+\section{Proof dependencies, Lean~4 axiom audit, and audit revisions (Chapter~38)}\label{hb:audit}
+
+\subsection{From a single positive witness to complete classification}
+
+Consider the claim ``among all normalized shapes inside a $4\times 4$ box, exactly $18$ translation classes can make $N_5$ unbounded.'' Replaying each of the $18$ constructions once verifies only $18$ finite integers. Even stepping along each ray a thousand times leaves two logical gaps: first, why the $1{,}001$-st insertion preserves the exact same strip-crossing order; second, why no other shape starts growing at some unobserved far anchor. Closing the first gap requires the strip-splicing induction of Paper~VII (Chapter~3 of~\cite{qunxingbook}); closing the second requires an explicit coverage proof.
+
+For a shape not in the positive list, fix a window length $r$ first. Every placement that never contacts the blank trajectory shares the single blank reading word. Direct near positions and finite representatives preceding the induction basepoint each contribute a finite upper bound. Along each remaining ray, after removing positions within distance less than $r$ of the two ends, the content of an $r$-window depends only on the cycle word and phase in which it lies. If every newly inserted cycle is a repetition of standard phases, no defects arise in the interior, and defect-producing starting positions are confined near the fixed seams. Since there are only finitely many rays, taking the maximum over all bounds yields a finite bound for that fixed~$r$. Crucially, this bound is permitted to depend on~$r$. Reversing the quantifiers to demand a single bound uniform in~$r$ would exclude standard segments that lengthen indefinitely under translation while incurring only a bounded cost at every fixed window length~$r$.
+
+\subsubsection{What the three distinct enumerations actually count}
+
+The $67{,}766$ shapes in the census table of Paper~VII (Chapter~4 of~\cite{qunxingbook}) include the supplemental domains outside the $4\times 4$ box. Partitioning by whether the minimum initial black-cell height is strictly less than $256$, the exact number of finite placements that the primary C++ census must replay is
+\begin{equation}\label{eq:hb-census-sum}
+ 249{,}776{,}830 + 3{,}515 + 2{,}192{,}517 = 251{,}972{,}862 .
+\end{equation}
+The three summands are, in order, near placements, isolated ray positions prior to the induction basepoint, and the induction basepoints themselves. There are only $2{,}192{,}508$ geometric rays; splitting one ray (for \hx{4238}) into $10$ residue classes adds the $9$ extra basepoints ($2{,}192{,}508 + 9 = 2{,}192{,}517$). Inside the $4\times 4$ domain, the $17 + 10$ positive-gain branches belong to $17 + 1 = 18$ shapes.
+
+The independent Lean formalization of exclusion instead splits directly by anchor height $h(b) = -b_x - b_y$. It generates candidates by subtracting shape cells from the first $17{,}465$ cells read along the blank trajectory, retains all direct positions with $h(b) < 272$, and reduces all remaining positions along $v = (-2,-2)$ into the strip $272 \le h(b) < 276$. Because every cell read during the final full period of that prefix has height at least $284$, subtracting a cell of a normalized shape cannot lower the height, so all later first contacts are covered by that final period and its translates. This partition yields $255{,}403{,}993$ direct positions while preserving the exact same $2{,}192{,}508$ geometric rays. Because the two cutoff conventions place a finite prefix band on opposite sides of the boundary, subtracting the two direct-position counts does not measure an omission.
+
+\subsubsection{Covering verification versus extremal verification}
+
+A coverage proof permits the same placement to be described in more than one way, provided every description yields a valid bound. When counting ties at an extremum, however, each placement must be counted exactly once. Paper~VII (Chapter~7 of~\cite{qunxingbook}) pairs each normalized shape with its anchor as an ordered pair and checks equality conditions before taking unions. Recovering extremal placements also requires distinguishing exact budget exhaustion ($N_5 = B$) from inequality budgets ($N_5 \le B$). For $10$-bit windows, for instance, the permanent affine regime starts at $B = 280$ under exact budget and at $B = 281$ under inequality budget; checking equality of the two maxima at $B = 281$ alone does not establish their respective minimal thresholds.
+
+A second quantity prone to confusion is the earliest entry time~$E$. Locating a phase from which the reading word extends periodically forever certifies only an upper bound on~$E$. Establishing equality requires backtracking along that phase to the last mismatch; if no mismatch occurs, the trajectory is standard from step~$0$. Moreover, when computing $N_r$, a defective $r$-window may start strictly before~$E$ while ending after~$E$. Omitting such straddling windows simultaneously alters the defect count, the first saturation length, and the inverse-problem conditions.
+
+\subsection{Claims supported by the Lean~4 formalizations}
+
+Table~\ref{tab:hb-scope} lists the entry points of the supplemental formalization suites; every directory name is relative to \code{advance/} in the reproduction package. Every theorem carries its stated hypotheses---in particular, the normalization that the ant starts at the origin facing north cannot be dropped from uniqueness claims for optimal initial configurations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Entry points and scope of supplemental Lean~4 formalizations under \code{advance/} (Chapter~38, Table~\texttt{aud:scope}).}
+\label{tab:hb-scope}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Directory and declaration entry point & Verifiable conclusions\\
+\midrule
+\code{lean-exclusion} & Entry and $18$-class classification in \code{MainExclusion}\\
+\quad \code{MainConnected} & Exclusion of $4$-connected $\le 6$-cell shapes and $7$-cell minimality\\
+\quad \code{MainPlateau} & Finite support, $p<q$, $q\ge13$: $N_p=N_q=c<\infty$ implies $E=c$\\
+\code{lean-radius} & The two thresholds $864$ and $1{,}664$ in \code{MainRadius}\\
+\quad \code{MainRadiusPlus} & Complete $6..10$-bit tables and all winners under $5$-bit budgets\\
+\quad \code{MainJoint}, \code{MainJointBand} & Optimal joint-constraint error and endpoint equality conditions\\
+\code{lean}, \code{lean13} & Immediate recognition lengths for arbitrary colourings and finite support\\
+\code{lean-entry} & Backward deduction of latest entry time given a standard suffix\\
+\code{lean-nine} & $9$-bit attraction, exact latest entry, uniqueness, and $8$-bit delay family\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsubsection{Finite computations inside the exclusion proof}
+
+The primary exclusion over the three geometric shape domains is assembled from $67$ ray shards and $265$ near-placement shards, plus $20 + 38$ shards for the $4$-connected subdomain (which overlaps the full union). Assembly verifies each shard's position in the source list and checks that no trailing items remain unexamined. Inside each shard, the checker constructs an explicit board-level witness for every placement; exhausting the finite step budget or attempting to read outside the allocated bounding rectangle causes the check to fail.
+
+The full build record for \code{lean-exclusion} comprises $474$ modules ($64{,}508.21$ accumulated module seconds, excluding replay) and $109$ audited declarations. Taking transitive dependencies of each declaration and counting distinct computational declarations introduced via \code{native_decide} by source yields Table~\ref{tab:hb-native}. Here $334 = (67 + 1) + (265 + 1)$ includes one assembly declaration for each of the two shard groups, while the positive-branch proofs additionally invoke strip and orbit computations from the original \code{formal/} directory. Because different theorems share many underlying dependencies, summing down a column does not represent independent computations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Native computation (\code{native_decide}) dependencies of key declarations in \code{lean-exclusion} (Chapter~38, Table~\texttt{aud:native}).}
+\label{tab:hb-native}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Declaration & Supplemental & Base (\code{formal/}) & Conclusion or hypothesis\\
+\midrule
+\code{Coverage.exclusion} & 0 & 0 & Exclusion lemma conditional on full coverage\\
+\code{verified} & 334 & 0 & Concrete coverage for the full three-domain union\\
+\code{all_enter} & 334 & 15 & Every placement in the specified geometric domain enters\\
+\code{classification} & 334 & 16 & Completes classification together with unbounded positive families\\
+\code{six} & 22 & 0 & Exclusion of $4$-connected shapes with at most $6$ cells\\
+\code{connected_iff} & 63 & 0 & Classification of $4$-connected shapes with at most $7$ cells\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Even when the native computation count is zero, a theorem may still depend on Lean's three standard axioms: propositional extensionality (\code{propext}), classical choice (\code{Classical.choice}), and quotient soundness (\code{Quot.sound}). Whenever native computation declarations are present, one must additionally trust the Lean compiler and its native execution environment. Running \code{leanchecker --fresh} re-verifies proof terms from an empty environment, but it accepts already-elaborated native computation declarations; re-executing those finite computations requires rebuilding from source. Release checksums, axiom dependency reports, proof-term replay, and from-source rebuilds thus answer four distinct audit questions.
+
+\subsubsection{Lean source inventory and selected dependency audits}
+
+The source inventory contains $333$ tracked Lean files. Proofs can import several directories, and some checks generate many more modules. The first numeric column counts files by directory. The other columns summarize \emph{selected declarations} in overlapping builds and must not be added. A count of zero native dependencies applies only to the declarations identified in that row. The full names of the first two entry points are \sourcepath{Langton.Guard.minimalWindow} and \sourcepath{Langton.Thirteen.zeroThirteen}. Their reports appear in the nine-letter build alongside the claims proved in \code{MainNine}. See \sourcepath{papers/VERIFICATION.md} for the precise evidence paths.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Lean~4.30.0 source files by directory and selected proof dependencies.}
+\label{tab:hb-lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Suite & Files & Scope & Native dependencies & Entry point\\
+\midrule
+\code{lean/} (14-guard) & 8 & \code{minimalWindow} & 0 & \code{MainGuard.lean}\\
+\code{lean13/} (13-dichotomy) & 7 & \code{zeroThirteen} & 0 & \code{Main13.lean}\\
+\code{lean-entry/} (300-node trees) & 16 & Used by \code{exactMaximum} & 0 for that theorem & \code{THREE-TREES.md}\\
+\code{lean-nine/} (9-attraction) & 39 & \textbf{95 / 95} & \textbf{0} (\code{leanchecker --fresh}) & \code{kernel-check.txt}\\
+\code{formal/} (base splicing) & 34 & Selected constructions & Varies by theorem & \code{formal/Audit.lean}\\
+\code{lean-exclusion/} (3 domains) & 69 & \textbf{49 / 109} & \code{all_enter}: \textbf{349}; \code{classification}: \textbf{350} & \code{lean-exclusion/AUDIT.md}\\
+\code{lean-radius/} (+ subdirs) & 158 & \textbf{593 / 981} & \code{onset}/\code{joint}: \textbf{304}; thresholds: \textbf{305} & \code{FULL-AXIOMS.tsv}\\
+\code{prices/cross/} & 2 & Four families & \code{FourReplay.lean} tests & \code{FourFamilies.lean}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Specifically, in \code{lean-radius/}, the merged build generates and integrates $1{,}772$ source files (including $1{,}521$ large-computation shards): out of $981$ audited declarations, $593$ are purely kernel-checked and $388$ native-dependent declarations cite $1{,}589$ distinct native checks in total, while the individual main radius theorems \code{Radius.onset} and \code{Radius.joint} each depend on $304$ native checks and the threshold theorems \code{Radius.time_threshold} and \code{Radius.joint_threshold} each depend on $305$. In \code{lean-exclusion/}, the separate kernel-mode build audits $28$ declarations. In the full \code{AXIOMS.tsv} report, $49$ of $109$ declarations have no native dependencies. Among the remaining $60$, \code{all_enter} depends on $334 + 15 = 349$ native checks and \code{classification} depends on $334 + 16 = 350$.
+
+\subsubsection{Two proof routes for the nine-bit criterion}
+
+Paper~II (Chapter~9 of~\cite{qunxingbook}) begins from the finite $9$-legal transition graph and constructs a nonnegative integer potential over the entire board whose changes are charged to groups of visits. The estimate controls sums of changes, without requiring a strict drop at each individual step. The Lean formalization \code{lean-nine/} instead uses a smaller return-word classification: whenever a single lattice cell is visited multiple times within a local block, it is represented by one shared Boolean variable, each local replacement is bounded individually by an integer upper bound, and only afterward are the inequalities summed over the full board so that boundary terms cancel. Finite initial support makes the global sum finite in both finite-seed proofs. The extension to sparse infinite colourings requires its own truncation and density estimates.
+
+The backward-deduction component \code{lean-entry/} starts directly from an assumed standard suffix and inspects $104$ standard phases together with $300$ backward-search nodes; by itself it does not prove that a standard suffix exists. \code{MainNine} first proves that $9$-legality forces a standard suffix to appear, then connects to the backward deduction, and finally establishes the exact upper bounds for odd and even mass together with the unique maximizing initial configurations. Its $13$ main declarations depend solely on Lean's standard axioms. The packaged kernel check audits $95$ distinct declarations (all $95/95$ pure kernel; one shared lemma is printed in two places with identical dependencies), verified by cold-compiling all $72$ project modules and replaying \code{leanchecker --fresh -v MainNine}.
+
+The $16$-cell $8$-legal delay family achieves $E = 78 + 104n$; every member of the family has a finite entry time~$E$. This rules out bounding the entry time of an $8$-legal orbit solely in terms of initial mass. Taking a local limit of this family pushes the distant black cells off to infinity, so unboundedness of entry times along the family does not imply the existence of a finite initial board that never enters the highway.
+
+\subsection{Backward verification from witnesses to minima}
+
+\subsubsection{Separating upper and lower bounds for exact targets}
+
+Given a target pair $(r,n)$, starting from explicit black-cell coordinates one recovers the reading word step by step, identifies the earliest permanent tail, and counts defective $r$-windows starting strictly before~$E$. A successful replay proves the upper bound $\mu_r(n) \le |S|$. Proving that $|S|$ is the exact minimum requires ruling out the same total $n$ at every strictly smaller mass. Consequently, whenever a table asserts that two black cells cannot reach a target, it must invoke the full-plane two-cell partition rather than the absence of hits inside a bounded square.
+
+Two inputs from the exact-inversion theorem of Paper~VIII (Chapter~24 of~\cite{qunxingbook}) illustrate this distinction. At $(r,n) = (297, 381{,}637)$, ruling out all configurations of at most two black cells and exhibiting a three-cell board proves both bounds simultaneously, yielding $\mu_r(n) = 3$. At $(463, 381{,}969)$, the two-cell exclusion still holds, whereas the available witness uses four black cells. Table~\ref{tab:hb-aud-two} separates the constructive replay from the resulting logical conclusion; replay step counts follow the checker's $E + 104$ convention (entry plus one full standard period).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Upper bounds proved by direct witness replay at two target pairs $(r,n)$ (Chapter~38, Table~\texttt{aud:two}).}
+\label{tab:hb-aud-two}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$r$ & $n$ & Witness black cells & Replay steps ($E+104$) & Conclusion with exclusion\\
+\midrule
+297 & 381,637 & 3 & 541,665 & $\mu_r(n) = 3$\\
+463 & 381,969 & 4 & 711,826 & $3 \le \mu_r(n) \le 4$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Proving $U(n) \le 4$ permits choosing a board after observing the window length~$r$. It neither demands a single board working simultaneously for all~$r$, nor guarantees that the witness simultaneously minimizes radius, entry time, and mass. When a query requests an additional geometric guarantee, the program explicitly distinguishes that output from mass optimality. Using the second row of Table~\ref{tab:hb-aud-two} to estimate the frequency of targets that genuinely require four black cells would conflate an unresolved proof gap with a true lower bound.
+
+\subsubsection{Invariant outputs in reconstruction problems}
+
+For the finite rank classification in Paper~III (Chapter~27 of~\cite{qunxingbook}), the two independent programs use different prefix partitions. Cross-checking therefore groups outputs by initial mass and defect count, comparing in each group both the number of distinct reading words and the latest entry time among them, while also incorporating the first mass layer that attains zero defect cost. For window lengths $r = 5, 6, 7, 8$, there are respectively $183, 447, 581, 685$ groups. Because the number of intermediate search nodes depends on traversal order, intermediate node counts cannot replace these two invariant outputs.
+
+In the bridge-reconstruction analysis of Paper~V (Chapter~28 of~\cite{qunxingbook}), the two independent enumerations of inseparable bridges reach lengths $62$ and $66$ respectively and agree term by term on their shared interval $1..62$; a separate direct count up to length $50$ verifies the renewal identity. Cross-verification covers only the shared interval: terms $63$ through $66$ cannot be certified on the ground that ``both tables agree.'' The entropy bounds further require bridge concatenation and containment of the bounding languages.
+
+The twin-spectrum examples in Paper~V (Chapter~34 of~\cite{qunxingbook}) require two separate proofs: first that the two reading words actually differ, and second that their defect counts agree for every window length~$r \ge 5$. The first is verified directly at an explicit reading index; the second relies on a complete bijection between maximal standard-match segments and their endpoints. Agreement on finitely many initial window lengths cannot distinguish temporary coincidence from full-profile equality.
+
+\subsection{Sensitive endpoints and the seven internal audit revisions}
+
+During the December 2026 internal audit (\code{research/review/AUDIT.md} \S4 and Chapter~38 of~\cite{qunxingbook}), subtle endpoint conditions were sharpened and seven substantive technical revisions were applied without altering any main theorem bound.
+
+\paragraph{Fragment costs (Ch.~10 / Paper~II).}
+The per-fragment cost table for the fourth supporting line uses an upper bound on the opening fragment. For $T_0[78:]$, one has $K = 10$ and $N_{177} = 282$, whence
+\begin{equation}\label{eq:hb-frag}
+ X_{177} = 282 - 28 \cdot 10 = 2, \qquad F_b = 11 \cdot 2 - 2 \cdot 10 = 2 .
+\end{equation}
+Relaxing this fragment's bound to the looser value $13$ therefore cannot be written as an equality. When taking floors modulo~$K$, every opening fragment with $X_{176} > 0$ must be included in~$U$, including those with $F_a = 0$; the unmarked pre-turn cost column is restricted to $B_0$ and $B_1$, and predecessor hypotheses are completed. All $11$ existing certificate groups were re-verified row by row, preserving both the total cost upper bound and the parity information needed for rounding.
+
+\paragraph{Longest cyclic standard match in a period (Ch.~24 / Paper~VIII).}
+The two nonstandard blocks used in Paper~VIII (Chapter~24 of~\cite{qunxingbook}) have longest cyclic standard matches of lengths $44$ and $65$, respectively. Repeating the first block three times head-to-tail leaves its bi-infinite periodic extension unchanged and therefore does not turn length~$44$ into~$65$. The second block still requires checking up to length~$66$ before both blocks charge every starting position; at lengths $65$ and $66$, the combined increments remain $7{,}663$ and $7{,}664$. Output fields for default minimum queries are explicitly separated from the geometric \code{--certificate} mode.
+
+\paragraph{Projections and layer endpoints (Ch.~20 and Ch.~26 / Paper~VIII).}
+In Paper~VIII, Part~I (Chapter~20 of~\cite{qunxingbook}), the two-cell partition states basepoint certificates and radius bounds explicitly, sets the origin at the entry point $P_t$, takes one-period displacement $\delta$, and uses the projection $\delta\cdot(z - P_t)/2$. Since $\delta\cdot\delta = 8$, each full period advances the projection by~$+4$; prefix and successor revisit zones are checked separately. In Paper~VIII, Part~VII (Chapter~26 of~\cite{qunxingbook}), the right endpoint of a layer allows $n = (j+1)r$; writing the endpoint as $ar + \beta$ therefore requires strict positivity $\beta > 0$ to rule out $a = j + 1$. Moreover, adjacent-width covering in the large-parameter regime relies on
+\begin{equation}\label{eq:hb-adj}
+ g(r-1) \ge 2(r-1) + 79{,}244 > 2r + 69{,}010 ;
+\end{equation}
+the weaker constant $65{,}469$ from the same chapter is insufficient for the second comparison. All $2{,}359{,}806$ records were re-checked against archived hashes.
+
+\paragraph{Fixed point inside the convex hull (Ch.~29 / Paper~V).}
+Paper~V, Part~II (Chapter~29 of~\cite{qunxingbook}) uses the newly added first-visit black cell $(11,3)$ near the corner. This site differs by~$2$ in the second coordinate from the corner endpoint $(11,5)$. Verification must inspect the initial color read at $(11,3)$ itself (confirmed present among all $31$ added first-visit black cells in both prefix and suffix checks); merely verifying that it falls inside the path's bounding box does not establish membership in the convex hull of initial black cells.
+
+\paragraph{Cross-checks and old-wake search accounting (Ch.~27--28 and Ch.~35).}
+In addition to the four items above, the audit explicitly scoped the rank-classification group counts ($183, 447, 581, 685$ for $r = 5..8$) and the shared inseparable-bridge agreement range ($1..62$) in Papers~III and~V (Chapters~27--28), and separated the six old-wake enumerations of Paper~VI (Chapter~35) into three freshly recompiled and re-run verifications (\code{all18}, \code{legal5-18}, \code{all19}) and three archived-log runs (\code{all20}, \code{d9-21}, \code{legal5-21}).
+
+\subsection{Limits of finite exclusion}
+
+The two-ended wake argument in Paper~VI (Chapter~35 of~\cite{qunxingbook}) fixes the number of crossings first and then sends the inter-patch separation to infinity. Finding a distance lower bound for each fixed crossing count does not imply that any single fixed separation produces infinitely many crossings. The old-wake enumerations further assume specific motion directions, background shapes, periodicity, width bounds, and drawdown limits. Any search node reaching the guard depth without being classified must be tabulated in a dedicated unresolved column; the exclusion requires zeros in both the unresolved and the other-repeat columns for the listed inputs.
+
+Similarly, Paper~I (Chapter~36 of~\cite{qunxingbook}) bounds the continuous residence time inside a prescribed finite region. Enlarging the region indefinitely forces eventual escape from each box, but escape specifies neither the subsequent direction of travel nor the time of the last defective window. Between that unconditional escape theory and the $9$-bit attraction criterion of Paper~II, a general control of the entire future of an arbitrary finite initial configuration remains absent.

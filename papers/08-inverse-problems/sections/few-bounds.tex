@@ -1,0 +1,40 @@
+\section{Comparing all the profiles}\label{sec:bounds}
+Let a chart be one point, ray or quadrant in~\eqref{eq:counts}. Let $J$ be its set of finite matches meeting at least one expanding cut. For a match crossing both cuts, $J$ still contains its index just once. Write $p=|J|$ and $b=E-\sum_{i\in J}(L_i+1)$ at the base. For $r\ge20$ the maximum within this chart is
+\begin{equation}\label{eq:upper}
+ Y(r)=b+pr-\sum_{i\notin J}[L_i-r+1]_+ .
+\end{equation}
+The upper bound follows from~\eqref{eq:lift}, and every summand there is simultaneously saturated if every free parameter is at least $\lceil r/104\rceil$. Thus $Y$ is concave with integer knots $L_i+1$ for $i\notin J$. Shorter counts are independent of the parameters.
+
+\begin{lem}[Finite comparison]\label{l:comparison}
+For each mass, over all charts in~\eqref{eq:counts}, the functions~\eqref{eq:upper} and the shorter counts are bounded by the corresponding column in Table~\ref{tab:main}. The only charts touching these bounds at any $r\ge5$ are listed in Table~\ref{tab:touch}.
+\end{lem}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}crrrrl@{}}
+\toprule
+Chart&$E$&$p$&$b$&$\max_{i\notin J}L_i$&$\{L_i:i\in J\}$ as a list\\\midrule
+$A$&106258&0&106258&98&empty\\
+$B$&75309&2&69010&100&3105, 3192\\
+$C$&267793&0&267793&974&empty\\
+$D$&262459&3&250574&654&2465, 4665, 4752\\
+$F$&74145&5&62481&581&1324, 2048, 2414, 2708, 3165\\
+\bottomrule
+\end{tabular}
+\caption{Surviving charts, with the ray parameter set to zero. The cut heights for $B,D,F$ are $36,126,38$ respectively, all in $h=-x-y$.}\label{tab:touch}
+\end{table}
+
+\begin{proof}[Computer-assisted proof]
+The checker reconstructs the chronology and the chart bases as in Section~\ref{sec:cover}. It uses the following procedure for each. Record the longest legal suffix after each read. Up to length 20 use the suffix dictionary. Beyond length 20 the current phase is unique, so the length either increases by one or drops to at most 20. If an old length $L\ge20$ fails to extend, the corresponding maximal match ends immediately before the new letter. The first mark is at time zero. On appending letter $t\ge20$, emit a mark at $t-18$ exactly when the new suffix length is below 21. This criterion includes the case of an extension from 19 to 20.
+
+At a change of side on a cut, the intervening piece is a long crossing. Its containing match is exactly the match just ended. In fact a noninitial such run starting at $a$ follows a bad 21-start at $a-1$, with mark at $a+1$. The run's final good 20-start is at $t-20$ and the next mark is at $t-18$. Between the two marks there is no intervening bad 21-start. For an initial match the first mark is zero. Record one growing match on any side change, and record the change at \emph{each} cut separately for the entry series below. The checker also counts short failures by the suffix length. For length $r$ there are $r-1$ initial positions to discard before a whole window exists.
+
+Compare directly at $r=5,\ldots,19$. For $r\ge20$ restrict attention to each interval of the proposed answer separately. The proposed function is concave on that interval by~\eqref{eq:profile} or by linearity. Between consecutive knots of the candidate, its difference from the proposed function is convex. Test the two endpoints, including both sides of every discrete change of formula. On the last unbounded segment check the final slopes as well. If the simpler line $b+pr$ lies strictly below at the formula endpoints and has allowable slope, it gives a strict certificate throughout. In every other case test the actual knots. Equality is recorded at the endpoints tested. If every comparison there is strict, interior equality is impossible.
+
+The finite calculations give exactly the five rows of Table~\ref{tab:touch}. No tie is discarded in the independent check. The blank count is strictly below the mass-one bound throughout, and the mass-one bound is strictly below the mass-two bound. The replay and the two different representations of the state are specified in Section~\ref{sec:audit}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:max}]
+By Lemma~\ref{l:comparison} the table is an upper bound, with only five possible charts. For $A,C$ the profile is evaluated directly at each length until its plateau. For $B,D,F$ the last fixed knot occurs before each of their winning ranges. Equation~\eqref{eq:upper} gives the lines in Table~\ref{tab:main}. Within a ray every growing match gains $104n$. Equality thus holds precisely when $104n\ge r-1-\min_{i\in J}L_i$. The three minima are $3105,2465,1324$.
+
+For completeness the absence of earlier ties among these charts is a small separate comparison. At lengths $5,\ldots,19$ compare the direct counts. From length 20 through the last fixed knot in a mass group, merge the knot lists in~\eqref{eq:upper} and compare on the resulting affine intervals. The fixed point wins strictly in both groups through these knots. The complete integer lists are regenerated by \code{pair/make.py} and compared by \code{pair/verify.py}. Subsequently $106258=69010+2\cdot18624$, while the two intersections in the mass-two envelope occur at $5739+2/3$ and $94046+1/2$. The lengths 72, 99 and 975 follow from the largest finite matches at the blank, $A$ and $C$.
+\end{proof}
+

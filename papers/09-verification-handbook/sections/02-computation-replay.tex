@@ -1,0 +1,115 @@
+\section{Computational implementation and result verification (Chapter~37)}\label{hb:verification}
+
+\subsection{Inputs and outputs of the finite computation}
+
+The derivations in the preceding chapters of~\cite{qunxingbook} (Papers~II--VIII) reduce statements about infinite translation families to a finite collection of verifiable facts. Certifying those facts requires answering three distinct questions. First, does the candidate list contain every placement capable of altering the blank-board motion, or an inductive representative thereof? Second, is the finite trajectory computed for each representative accurate, and does the extracted data satisfy the hypotheses of the induction theorem? Third, do the bounds aggregated by the programs cover every competitor in the domain? This section documents the data-generation and verification pipeline along those three axes.
+
+\subsubsection{Independent enumeration of active placements}
+
+For every normalized shape $S$ in the three-domain union $\mathcal{S}$ of Paper~VII ($|\mathcal{S}| = 67{,}766$, corresponding to Chapter~4 of~\cite{qunxingbook}), the primary generator constructs active anchor coordinates directly by forming the difference set between cells read along the blank trajectory and the initial black cells of~$S$. The independent verification program instead fixes an anchor $b$ first and computes which cells of the bounding box are visited by the blank trajectory when the shape is anchored at~$b$, encoding them as an incidence bitmask $J_b$. If the bitmask of the shape is $m_S$, contact occurs if and only if the bitwise conjunction $m_S \,\&\, J_b$ is nonzero. Even if the same anchor $b$ is hit multiple times along the unperturbed blank trajectory, this construction assigns it weight exactly~$1$.
+
+The near-region condition also depends on the shape itself. Since $m(b) = h(b) - \max_{(x,y)\in S}(x+y)$, at a fixed anchor $b$ a shape satisfies the near-region condition if and only if it contains at least one cell with $x+y > h(b) - 256$. Collecting all such cells into a bitmask $K_b$, one counts shapes intersecting both $J_b$ and $K_b$ by inclusion--exclusion. Writing $\ind$ for the indicator function and $\&$ for bitwise conjunction, the contribution of a single shape $S$ at anchor $b$ equals
+\begin{equation}\label{eq:hb-inc-exc}
+ 1 - \ind_{m_S\,\&\,J_b=0}
+   - \ind_{m_S\,\&\,K_b=0}
+   + \ind_{m_S\,\&\,(J_b\cup K_b)=0},
+\end{equation}
+where each bitmask stands for its corresponding set of box cells. Counting remote rays requires only the transverse coordinate and parity. The two algorithms therefore produce identical near-placement counts and remote-ray counts, confirming the exact size of the search space without simulating a single perturbed initial board.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Independent verification of $4$-connected shapes via layer-by-layer edge growth (Chapter~37, Table~\texttt{check:poly}).}
+\label{tab:hb-poly}
+\begin{tabular}{rrrr}
+\toprule
+Black cells & Normalized shapes & Active near placements & Remote rays\\
+\midrule
+1 & 1 & 2,726 & 22\\
+2 & 2 & 5,846 & 48\\
+3 & 6 & 18,333 & 152\\
+4 & 19 & 60,375 & 506\\
+5 & 63 & 207,200 & 1,754\\
+6 & 216 & 732,754 & 6,260\\
+7 & 760 & 2,651,925 & 22,844\\
+\midrule
+Total & 1,067 & 3,679,159 & 31,586\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:hb-poly} isolates the $4$-connected (edge-adjacent) subdomain. When generating this family layer by layer according to the number of black cells, the checker appends one edge-adjacent cell to every shape in the previous layer, shifts the result to its normalized position, and deduplicates. Comparing the resulting set at each layer element by element against the bitmask-filtered list detects both duplicates and omissions that a simple comparison of total shape counts could miss. Because this $4$-connected subdomain overlaps several shape groups in the $67{,}766$-shape census table of Paper~VII (Chapter~4 of~\cite{qunxingbook}), its totals must not be added again to the grand union.
+
+\subsubsection{Trajectories and certificates of the primary census}
+
+The primary census engine \code{census.cpp} partitions the workload by shape. The near-region task for the $4\times 4$ box group is split into $16$ chunks, the other six geometric groups each form one near-region unit, and each of the seven groups has one remote-ray unit, yielding $29$ computational units in total. For every representative placement, the program records the alignment time $s$ at which the standard word is matched, the earliest permanent entry time $E$ obtained by backtracking, the one-period displacement, and the defect counts. Each remote certificate additionally stores the strip position, stride, crossing count, number of in-strip reads prior to entry, and per-insertion defect increments. The separate cycle utility \code{cycles.cpp} reconstructs the strip-crossing permutation, extracts every cycle word, and classifies them up to cyclic shift.
+
+To ensure that runtime resource limits are never mistaken for mathematical boundaries, the primary engine raises an error whenever a trajectory reads outside $[-1024, 1023]^2$, and raises an error whenever it fails to obtain a permanent-tail certificate within $600{,}000$ updates. The strip search imposes an analogous finite guard limit. Hitting any such limit can never be used to infer either eventual entry or non-entry. Across all $29$ units, the number of unresolved placements is zero. These memory and step bounds constrain only the finite representatives actually replayed; the placements and entry times derived inductively from them are subject to no such limits.
+
+The total aligned workload reported by the primary engine is
+\begin{equation}\label{eq:hb-workload}
+ \sum_{\text{representatives}} (s + 104) = 4{,}056{,}474{,}277{,}912 .
+\end{equation}
+Each summand includes one complete standard period after alignment, measured from $s$ rather than from $E$, and this total excludes the separate pass that reconstructs crossing tables. Accordingly, whenever computational workloads of different programs are compared, one must specify whether the shared blank-trajectory prefix is reused and whether crossing logs are rebuilt separately.
+
+\subsection{Second independent trajectory program and window recomputation}
+
+\subsubsection{Replay from first-contact snapshots}
+
+The independent verification engine \code{audit/check.cpp} implements trajectory updates, first-contact detection, permanent-tail certification, and crossing-log construction from scratch. Given an initial black set $S$, it locates the minimum first-visit time $\tau$ of the cells of $S$ along the unperturbed blank trajectory. Because none of those cells has been read prior to step~$\tau$, the board configuration at time~$\tau$ equals the symmetric difference of the blank-trajectory board at time~$\tau$ and the initial black set~$S$. The ant's state at time~$\tau$ and all preceding bits read can therefore be reused directly; restoring this snapshot and continuing from the first-contact read eliminates a large amount of redundant simulation.
+
+Both programs cover the exact same set of finite representatives ($251{,}972{,}862$ placements in total: $249{,}776{,}830$ near placements, $3{,}515$ pre-induction ray positions, and $2{,}192{,}517$ induction roots). After reusing the pre-contact reads, the second engine executes $1{,}727{,}756{,}947{,}188$ single-step updates. Every remote branch is checked line by line against its certificate, verifying ray coverage, residue classes, and the absence of omitted prefixes. Because the raw near-region archive stores per-shape summaries, the recomputation compares per-shape representative counts, cumulative step totals, extrema, and extremal anchor coordinates. It also verifies all $3{,}900$ entry-time maxima grouped by stride, increment, and radius, together with their witnesses. All $29$ units pass every check. For the second replay recorded in the original audit, the inputs were restored from the compressed archive into a fresh directory and replayed again: out of $23$ columns per unit, all $21$ columns other than thread count and wall-clock duration matched the prior record identically.
+
+The comparison granularities are deliberately distinct. Recomputing every near placement independently prevents inheriting trajectory bugs from the primary engine, yet equality of per-shape aggregates leaves open in pure logic the possibility of cancelling errors between distinct placements; a placement-by-placement file comparison for the near region would require storing per-placement output. For remote branches, by contrast, per-branch certificates are archived in full, permitting line-by-line reconstruction of every inductive family.
+
+\subsubsection{Cross-checks for short windows and extrema}
+
+The $4\times 4$ box subdomain comprises $210{,}200{,}761$ near placements, $2{,}939$ ray-prefix positions, and $1{,}832{,}969$ branch roots, totaling $212{,}036{,}669$ finite representatives. During recomputation, at every starting index the checker finds the longest prefix matching a factor of the standard word~$W$; within the range $5 \le r \le 10$, every window length strictly exceeding that longest match counts as a defect. A single difference-array update on a contiguous length interval followed by a prefix sum along~$r$ recovers all six defect counts simultaneously.
+
+Across all $57{,}856$ normalized shapes in the $4\times 4$ box, the checker compares the finite maxima and maximizing coordinates for all six lengths $5 \le r \le 10$, totaling $347{,}136$ shape--window pairs. It independently verifies the six increments of every positive-gain branch and recomputes competitor margins near the critical radii. For longer windows ($r > 10$), verification relies on the high-entry-time screening, finite match decomposition, and grouped upper bounds developed in Paper~VII (Chapter~5 of~\cite{qunxingbook}); short-window recomputation by itself does not substitute for the all-length proof.
+
+Coordinate and counting conventions are further cross-checked on three smaller published subdomains:
+\begin{itemize}
+\item \emph{$4$-connected three-cell shapes:} There are exactly $6$ oriented normalized shapes, $18{,}333$ near positions, and $152$ remote rays. Every ray has zero $10$-bit defect increment. Shape mask \hx{0031} at anchor $(11,-11)$ achieves $N_{10} = 50{,}522$, the global maximum on this domain.
+\item \emph{Arbitrarily translated $3\times 3$ box:} The global maximum of $N_{10}$ over all translations of shapes fitting inside a $3\times 3$ box is $124{,}042$, agreeing identically with Blaumueller~\cite{blaum}.
+\item \emph{Same-box $4\times 4$ constraint:} Restricting the initial ant position as well to lie inside the same $4\times 4$ box yields maximum entry time $E = 152{,}597$, attained by \hx{5E41} at $(-2,0)$, agreeing identically with oliverboersma~\cite{box}.
+\end{itemize}
+
+\subsection{Compressed single-placement queries}
+
+The exhaustive census serves to rule out all other shapes. When one only wishes to determine the defect counts produced by a single arbitrarily distant placement, one can reduce the target anchor backward along the highway displacement vector $v = (-2,-2)$ to the first remote representative in its residue class, perform a finite sparse-board replay on that representative, and---if the required strip has not yet appeared---step forward along the class until either a strip certificate is found or the target itself is reached. Inactive placements return the blank-board values immediately. For normalized masks in the three census domains, \code{tools/placement.py} performs this query without loading any census tables. If the search reaches its height guard without a cut, it reports no conclusion.
+
+Long windows pose a computational challenge because both the target radius and the window length $r$ can be simultaneously huge, making explicit generation of the pre-entry reading word scale linearly with displacement. Two compression stages remove this bottleneck.
+
+First, during each contiguous interior traversal of the strip, the program records the original log position together with the copy index. Whenever the same log position recurs with a different copy index, a full cycle has been completed. The program checks that the net change in copy index equals $+1$ or $-1$. If the minimum and maximum copy indices visited during that cycle are $l_0$ and $u_0$, and the available copies are indexed $0, \ldots, n$, then the ant can skip an additional $n - u_0$ cycles in the positive direction or $l_0$ cycles in the negative direction, resetting whenever an exterior excursion is entered. This represents the entire reading word as a concatenation of finitely many plain segments and repeated powers of cycle words.
+
+Second, the program uses the first $E+19$ readings. For each start $0\le i<E$, it maps the $20$-bit window at $i$ to its unique standard phase, leaving the entry empty for a nonstandard factor. The histogram $h_m$ counts maximal runs of $m$ valid, consecutively advancing phases among these $E$ starts. By the finite-match identity of Paper~VII (Chapter~5 of~\cite{qunxingbook}),
+\begin{equation}\label{eq:hb-match}
+ N_r = E - \sum_{m\ge 1} h_m (m - r + 20)_+, \qquad r \ge 20 .
+\end{equation}
+When concatenating two adjacent word segments, only the trailing valid-phase run of the left segment and the leading valid-phase run of the right segment can merge into a longer run; storing the boundary phases, boundary run lengths, and interior histogram therefore suffices for exact composition. To form $20$-bit windows across boundaries, each segment is augmented from right to left with its $19$-bit right context. Among multiple copies of the same cycle word, every copy except the rightmost shares the exact same $19$-bit right context, enabling exact merging by repeated squaring. This procedure preserves every window straddling a splice point while avoiding explicit expansion of long words in proportion to the target radius.
+
+\subsection{Scope and trust assumptions of the base formalization}
+
+The initial \code{formal} directory uses the standard library of Lean~4.30.0 and contains $34$ modules. Its core function is to bridge the finite data supplied by explicit certificates with inductive theorems valid for arbitrarily many strip insertions. Table~\ref{tab:hb-formal} lists representative source files by conclusion; all filenames are relative to the \code{formal/} directory of the reproduction package.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Base formalized results and representative Lean~4 modules in \code{formal/} (Chapter~37, Table~\texttt{check:lean}).}
+\label{tab:hb-formal}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Main conclusion & Representative source files\\
+\midrule
+Earliest entry time and minimal period of the blank trajectory & \code{BlankPeriod.lean}, \code{Blank.lean}\\
+Strip splicing and permanent continuation & \code{Pump.lean}, \code{WidePump.lean}\\
+Five-bit forbidden-word identity and all-length positive examples & \code{MotifFive.lean}, \code{Motif.lean}\\
+Seven-cell construction and the $17$ short branches & \code{Seven.lean}, \code{Short.lean}\\
+In-strip visits and frozen patterns & \code{ShortVisits.lean}, \code{ShortBands.lean}\\
+Long branch and its minimal stride & \code{Deep.lean}, \code{AffinePeriod.lean}\\
+Dependency manifest of main theorems & \code{Audit.lean}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:hb-formal} covers the seven-cell positive example and the remaining positive-gain branches. Under \code{advance/}, the companion repository maintains additional formalization suites: \code{lean-exclusion} certifies geometric domain coverage, negative exclusion, and $4$-connected seven-cell minimality, while \code{lean-radius} treats radius thresholds and joint budget extrema. Each suite records its own sharded build logs and axiom dependency reports. Because some closed finite computations use \code{native_decide}, those results also trust the Lean compiler and native runtime. The next section distinguishes the scope of these checks from the scope of the underlying source inventory.

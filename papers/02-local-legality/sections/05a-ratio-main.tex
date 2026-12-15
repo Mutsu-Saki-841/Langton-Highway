@@ -1,0 +1,181 @@
+\section{Exact two-window conversion for all pairs \texorpdfstring{$(k,r)$}{(k,r)}}\label{p2:ratio}
+
+When the $14$-window defect count is fixed, Theorem~\ref{t:sharp} provides sharp multipliers for every longer window length. When the denominator itself is a longer window, however, simply reusing the $14$-window bound loses substantially: for instance, from length~$21$ to length~$105$ the sharp multiplier is $97/13$, far below the $14$-window multiplier~$28$. At the opposite end the dependence on support is even more delicate: from length~$10$ to length~$12$, finite seeds admit the sharp multiplier~$16/5$, whereas arbitrary initial colourings admit no finite multiplier at all.
+
+For a complete one-sided infinite reading~$w$, recall $\FF_j$ (the set of length-$j$ cyclic factors of $W^\infty$) and
+\[
+ N_j = \#\{t\ge 0 : w[t:t+j]\notin\FF_j\},
+\]
+counting all starting positions with overlaps allowed. For integers $1\le k\le r$, we determine separately over arbitrary initial colourings and over finite initial black sets the smallest nonnegative real number $c(k,r)\in[0,\infty]$ such that
+\begin{equation}\label{car:eq}
+ N_r \le c(k,r) N_k
+\end{equation}
+holds universally (recording $+\infty$ when no finite multiplier exists; when $N_k=0$ we still require $N_r=0$, and when $N_k=\infty$ any positive multiplier holds in the extended sense). We say that $c(k,r)$ is \emph{attained} if there exists a physical reading with $0<N_k<\infty$ realizing equality in~\eqref{car:eq}.
+
+\subsection{Classification and attainment conditions}
+
+\begin{thm}[Short denominators]\label{car:small}
+If $r\le 4$, then $N_k=N_r=0$ identically and $c(k,r)=0$. If $r=k\ge 5$, then $c(k,r)=1$ and equality is attained. Suppose now that $1\le k\le 13$, $r>k$, and $r\ge 5$. Outside the three pairs listed below, no finite multiplier exists on either class of initial states:
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+(k,r) & \text{Arbitrary colourings} & \text{Finite seeds}\\
+\midrule
+(10,11) & 2       & 2\\
+(10,12) & +\infty & 16/5\\
+(11,12) & +\infty & 9/5\\
+\bottomrule
+\end{array}
+\]
+Among the finite entries in this table, the sole unattained value is $c(10,11)=2$ on finite seeds; in that case, for every integer $d\ge 1$, the maximum of $N_{11}$ subject to $N_{10}=d$ over finite seeds is exactly $2d-1$.
+\end{thm}
+
+When $k\ge 14$, both classes of initial states yield the same sharp multiplier. To each row $(a_i,b_i,c_i,G_i)$ of Table~\ref{car:rows} associate the sequence
+\begin{equation}\label{car:cost}
+ C^i_j =
+ \begin{cases}
+  a_i + b_i(j-14), & 14\le j\le 20,\\[2pt]
+  c_i + \displaystyle\sum_{g\in G_i}\min\{j-21,g\}, & j\ge 21,
+ \end{cases}
+\end{equation}
+counting multiplicities in $G_i$. Row~$13$ takes $G_{13}=\{\infty\}$, giving $C^{13}_j=j-8$ for all $j\ge 14$. The final column of Table~\ref{car:rows} displays a pair $(k,r)$ at which row~$i$ strictly beats all fourteen other rows.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The fifteen irreducible rows determining $c(k,r)$ for all $14\le k\le r$.}\label{car:rows}
+\begin{tabular}{@{}rrrrll@{}}
+\toprule
+$i$ & $a_i$ & $b_i$ & $c_i$ & Elements of $G_i$ & Exclusive winning $(k,r)$\\
+\midrule
+0  & 1  & 1 & 9  & $1,18$ & $(14,15)$\\
+1  & 2  & 1 & 9  & $38$ & $(15,55)$\\
+2  & 7  & 1 & 15 & $26,25$ & $(27,47)$\\
+3  & 11 & 1 & 21 & $8,14,14,9$ & $(19,26)$\\
+4  & 8  & 1 & 16 & $43,39$ & $(18,61)$\\
+5  & 12 & 1 & 20 & $42,42$ & $(41,63)$\\
+6  & 13 & 1 & 21 & $43,42$ & $(44,64)$\\
+7  & 7  & 1 & 15 & $72,24$ & $(16,88)$\\
+8  & 9  & 2 & 25 & $19,39,25,24$ & $(17,42)$\\
+9  & 10 & 2 & 24 & $58,53$ & $(25,75)$\\
+10 & 8  & 2 & 24 & $115,1,18,25$ & $(15,110)$\\
+11 & 17 & 3 & 40 & $46,39,45,1,46$ & $(35,67)$\\
+12 & 12 & 5 & 51 & $19,39,25,1,18,1,18,24,24$ & $(16,46)$\\
+13 & 6  & 1 & 13 & $\infty$ & $(15,137)$\\
+14 & 10 & 4 & 41 & $258,1,18,1,18,24,24$ & $(14,175)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thm}[Long denominators]\label{car:long}
+For all integers $14\le k\le r$, the sharp multiplier on both arbitrary colourings and finite seeds equals
+\begin{equation}\label{car:best}
+ \boxed{\displaystyle c(k,r) = \max_{0\le i\le 14}\frac{C^i_r}{C^i_k}.}
+\end{equation}
+Whenever row~$0$ alone attains the maximum, no trajectory with $0<N_k<\infty$ attains equality on either class of initial states; this occurs if and only if $k$ appears in the table below and $k<r\le L_k$, comprising exactly $277$ pairs:
+\[
+\begin{array}{c|rrrrrrrr}
+k   & 14  & 15 & 16 & 17 & 18 & 19 & 20 & 21\\\hline
+L_k & 173 & 53 & 45 & 41 & 35 & 25 & 23 & 22
+\end{array}
+\]
+Every other pair $(k,r)$ with $14\le k\le r$ is attained by a finite initial black set, including all ties between row~$0$ and another row.
+\end{thm}
+
+For example, at $k=14$, both $r=173$ and $r=174$ have sharp multiplier~$28$: row~$0$ yields $(9+1+18)/1=28$ at both lengths, whereas row~$14$ yields $279/10$ at $r=173$ and $280/10=28$ at $r=174$. Thus row~$0$ wins alone at $173$ (unattained) and ties at $174$ (attained). The last column of Table~\ref{car:rows} shows that none of the fifteen rows in~\eqref{car:best} is redundant.
+
+\begin{cor}[Last crossover window length]\label{car:limit}
+Let $R_k\ge k$ be the smallest integer such that
+\[
+ c(k,r) = \frac{r-8}{k-8}\qquad\text{for all } r\ge R_k.
+\]
+Its exact values are:
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+k   & 14  & 15  & 16  & 17  & 18  & 19  & 20  & 21  & 22  & 23 & 24 & 25\\\hline
+R_k & 179 & 137 & 118 & 108 & 109 & 110 & 111 & 105 & 100 & 96 & 92 & 82
+\end{array}
+\]
+\[
+\begin{array}{c|ccccccc}
+k   & 26\text{--}28 & 29\text{--}31 & 32\text{--}35 & 36\text{--}41 & 42\text{--}52 & 53\text{--}73 & \ge 74\\\hline
+R_k & 80 & 79 & 78 & 77 & 76 & 75 & k
+\end{array}
+\]
+In particular, $N_j/(j-8)$ is nonincreasing for $j\ge 74$, and the threshold $74$ is sharp.
+\end{cor}
+
+For fixed $k\ge 14$, if $N_k\le \beta R$ and $r=\lfloor\lambda R\rfloor$ with fixed $\beta\ge 0,\lambda>0$, then
+\[
+ N_r \le \frac{\beta\lambda}{k-8}R^2 + O(R).
+\]
+No initial-radius restriction is imposed here; under an additional radius restriction, pairwise optimality at each $(k,r)$ does not automatically imply sharpness of this quadratic coefficient.
+
+\subsection{Origin of the fifteen rows and lower bounds}\label{car:witness}
+
+\paragraph{Two concave intervals.}
+Call a starting index $t$ \emph{good} at length~$j$ if $w[t:t+j]\in\FF_j$, and \emph{bad} otherwise. For $14\le j\le 20$, a $j$-word is standard if and only if all its $14$-factors are standard (checked directly for lengths $14$ through $19$: extending by one bit with a standard final $14$-factor preserves standardness). For $j\ge 21$, the base length shifts to~$21$, because the $20$-bit overlap between adjacent $21$-windows fixes the standard phase uniquely. Because two exceptions occur at the step $20\to 21$ (Theorem~\ref{t:guard}), the two ranges $[14,20]$ and $[21,\infty)$ must be treated separately.
+
+On any initial colouring, if $k\ge 14$ and $N_k<\infty$, then $N_{14}\le N_k<\infty$. After the last bad $14$-start, every $93$-bit factor is $14$-legal; as verified in Theorem~\ref{t:guard}, all $202$ physical $14$-legal $93$-bit words start with a standard $21$-factor, so phases lock step by step into a permanent standard tail (and if $N_k=0$, the reading is standard from time~$0$).
+
+\begin{lem}[Runs of good starts]\label{car:runs}
+Suppose a reading has a standard tail, and take $(h,j)$ with either $h=14, 14\le j\le 20$ or $h=21, j\ge 21$. At length~$h$, count the length of the contiguous run of good starts immediately preceding each bad start, and collect all positive run lengths (with multiplicity) into a multiset~$G$, including a finite leading run containing start~$0$ but omitting the infinite terminal run. Then
+\begin{equation}\label{car:runformula}
+ N_j = N_h + \sum_{g\in G}\min\{j-h,g\}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Every bad $h$-start remains bad at length~$j$. Within a good run of length~$g$ immediately before a bad $h$-start, a position becomes bad at length~$j$ if and only if its distance to the first bad $h$-start on its right is at most $j-h$. Thus exactly the final $\min\{j-h,g\}$ positions of that run turn bad.
+\end{proof}
+
+Because each summand has nonincreasing increments, $N_j$ is discretely concave on $[14,20]$ and on $[21,\infty)$ separately. Counting around a periodic cycle containing a bad start by cutting at a bad start yields the identical formula; if all starts are good, both sides vanish.
+
+\paragraph{Certifying infinite continuation from a finite prefix.}
+For a prefix~$u$ and period~$Z$, trace $uZ^7$ cell by cell: the turning rules determine all visited sites, so alternation of consecutive reads at each site is equivalent to physical realizability, with first-visit colours defining the initial board. To certify that $uZ^\infty$ is physically realizable, each example in this chapter verifies:
+\begin{enumerate}
+\item $Z$ restores heading with nonzero displacement~$v$, and the projection $z\mapsto z\cdot v$ of all cells read in one period of~$Z$ has width strictly less than $6\|v\|^2$.
+\item Every cell read in the seventh copy of~$Z$ has strictly larger projection along~$v$ than every cell read in~$u$; for finite seeds, we additionally check that the seventh copy of~$Z$ reads no newly visited cell as black.
+\end{enumerate}
+From the seventh period onward, each period is disjoint from~$u$ and can share sites only with the six immediately preceding periods; because those sites and their visit order shift by~$v$ per period, alternation in period~$7$ propagates to all later periods by induction. For finite seeds, all new cells from period~$7$ onward can be left white, retaining only the black first reads of $uZ^6$; on arbitrary colourings, later first-visit colours may be prescribed freely. Below, when $Z=W_p$, $\|v\|^2=8$.
+
+\paragraph{Thirteen rows realized by fixed prefixes.}
+Rows $1$ through $12$ and row~$14$ are each realized simultaneously across all $j\ge 14$ by a fixed finite seed $uW_p^\infty$, listed bit-for-bit in \code{area/ratio/witnesses.txt} (row index, phase~$p$, binary prefix~$u$). For example, row~$1$ uses $p=16$ and
+\[
+ u = \texttt{01000011110100001011001111001100001100101101101},
+\]
+whose defect counts for $j=14,\ldots,20$ are $2,\ldots,8$, and which at $j=21$ has $9$ bad starts preceded by a single good run of length~$38$, giving $N_j=9+\min\{j-21,38\}$ for $j\ge 21$. For every witness we verify that the last bit of~$u$ disagrees with the predecessor of~$W_p$ (so $E=|u|$), tally the bad starts in $0\le t<|u|$ for $14\le j\le 21$ and the good-run multiset at $j=21$, and apply Lemma~\ref{car:runs} to match $(a_i,b_i,c_i,G_i)$ in Table~\ref{car:rows}. Table~\ref{car:prefix} records $|u|$, $p$, and the initial black population~$m$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Finite seeds realizing an entire row of Table~\ref{car:rows} simultaneously.}\label{car:prefix}
+\begin{tabular}{@{}r*{13}{r}@{}}
+\toprule
+Row $i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 14\\
+\midrule
+$|u|$ & 47 & 66 & 66 & 98 & 104 & 106 & 111 & 132 & 135 & 183 & 217 & 220 & 385\\
+$p$   & 16 & 99 & 102 & 100 & 103 & 102 & 103 & 103 & 21 & 99 & 21 & 16 & 16\\
+$m$   & 26 & 28 & 16 & 34 & 34 & 37 & 35 & 43 & 32 & 40 & 52 & 65 & 56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Two parametric rows.}
+For \textbf{row~$13$}, take $n\ge 3$ and
+\[
+ W^n\,W[0:14]\,W^\infty.
+\]
+Starting north, $W$ shifts by $(-2,2)$ with read footprint in $0\le y-x\le 10$, and the seam $W[0:14]$ shifts by $(-1,3)$ with footprint in $y-x\ge 0$; both restore heading. At $n=3$, the seven-period check verifies physicality; the last $7$ bits of the seam match $W$ while the bit before them mismatches, giving $E=319$, $N_j=j-8$ for $14\le j\le 20$, and at $j=21$ a leading good run of length~$306$ followed by $13$ bad starts. Increasing $n$, all periods before the last three lie in $y-x\le 4n-6$, while the seam and tail stay in $y-x\ge 4n$, preventing any interaction; hence the $W^\infty$ and $n=3$ checks cover all $n\ge 3$. The leading good run stretches to $104n-6$, giving
+\[
+ N_j = \min\{j-8,\ 104n+7\}\qquad(j\ge 14).
+\]
+Choosing $104n+15\ge r$ realizes row~$13$ simultaneously at $k$ and~$r$.
+
+For \textbf{row~$0$}, use Ke's axial word~\cite{mass,kesource}
+\[
+ U=\texttt{0010111100001001000011110100},\qquad U^n W_{23}^\infty\quad(n\ge 1).
+\]
+Starting north, $U$ shifts by $(0,-4)$ with read heights in $[-5,0]$, while $W_{23}$ shifts by $(-2,-2)$ with read heights $\le 0$; both restore heading. Only adjacent copies of~$U$ can overlap, and only the last copy of~$U$ can meet $W_{23}^\infty$, so checking $UU$ and $U W_{23}^\infty$ verifies finite-seed realizability for all $n\ge 1$. Counting cyclically on~$U$ gives $1,\ldots,7$ bad starts for $j=14,\ldots,20$, and at $j=21$ nine bad starts with two good runs of lengths $1$ and~$18$---exactly row~$0$. For fixed~$j$, at most $j-1$ windows among the first $28n$ starts straddle the end of $U^n$, so
+\[
+ N_j = n C^0_j + O_j(1)\qquad(j\ge 14).
+\]
+Letting $n\to\infty$ establishes the lower bound $C^0_r/C^0_k$; whether a single trajectory can attain equality is settled by the strict upper-bound check next.

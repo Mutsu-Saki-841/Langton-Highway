@@ -1,0 +1,175 @@
+\section{Transverse cuts and words of crossings}\label{sec:front-cuts}
+
+Mark in each epoch the row of its first reading, the row \emph{after}
+its final move, and the row of each reading charged in \(Z_B\).
+For a current epoch \(I_q\) let \(A_q\) be the set of marks in this and
+the preceding eight epochs for \(B=7\), or in this and the preceding 22
+epochs for \(B=8\). Use only available epochs. Each step crosses exactly
+one cut \(c\), the line separating rows \(c\) and \(c+1\), where
+\(c=\min(D_t,D_{t+1})\). Its crossing event is indexed by that step.
+We associate the \emph{landing} reading at time \(t+1\) with the event.
+
+\begin{lem}[Local classification]\label{lem:front-cuts}
+The following statements hold also in the last, possibly truncated epoch.
+\begin{enumerate}
+\item At \(B=7\), every \(D_t\) in \(I_q\) is at distance at most 160
+from \(A_q\).
+\item At \(B=8\), call \(c\) interior if its distance from \(A_q\)
+is at least 580. On a consecutive interval of interior cuts the
+crossing lists are all empty, or they are a restriction of one of four
+patterns of period eight in \(c\). Every cut is crossed at most 19 times
+in such a pattern. For any eight consecutive interior cuts in a nonempty
+pattern, their events have total signed \(D\)-increment \(+8\) or \(-8\).
+The first case gives 76 events, the second 40. Starting at the respective
+landings, the blocks of \(z_t\) of each length at most 38 are precisely
+all cyclic phases, with multiplicity, of \(P^*\) in the first case or
+one of \(Q_i^*\) in the second. All these readings are in \(I_q\).
+\end{enumerate}
+\end{lem}
+
+The rest of this section and Section~\ref{sec:front-product} prove the
+lemma. The essential point is that a word attached to one cut has to fit
+the words on \emph{both} adjacent cuts, through several successive epochs.
+The headings at any single crossing can be inferred from just the
+landing row and crossing direction.
+
+\subsection{Heights available far from marks}
+
+If the last record is odd take a stack of 9 or 23 epochs ending there
+for \(B=7\) or 8 respectively. If even, take 8 or 22 epochs. Both
+choices begin with an odd record. When the trajectory is shorter, pad
+on the left by empty epochs with the head on its initial side of the
+observed interval. The local array can start white in these padded
+epochs. Any initial black square in that region that matters to the
+subsequent motion would at its first visit create a mark.
+
+For \(B=7\) suppose some \(D_t\) violates the lemma. Centre the observed
+interval on the cut crossed by step \(t\), and extend it by 144 cuts on
+both sides. For \(B=8\) take any finite interval of interior cuts and
+extend on each side by 38 cuts for later recovery of time order and
+another 525 for the graph reductions. Observing a single cut requires
+at most five rows on either side, one row beyond for the entry step,
+and allowance for an adjacent move. The margins suffice since
+\[
+             1+144+7<160,\qquad 38+525+7<580 .
+\]
+Thus all involved local tests lie away from the marks. Within each epoch
+the starting and ending positions are outside the whole observed region.
+Call their sides \(s\) and \(t'\), common to all the cuts in the interval,
+numbering left (smaller \(D\)) by 0 and right by 1. The end side of
+one epoch is the start side of the next. This does not restrict the
+number of intermediate excursions out of the region.
+
+Use the local height \(g\) in Table~\ref{tab:front-g}, for current record
+\(q'\). The offset is even, hence \(g\equiv D\pmod2\). In each row a
+mask \(x\) uses bit \(\lfloor g/2\rfloor\) for the colour at height
+\(g\), unused bits zero. In the table the listed masks describe
+possible inputs, before enforcing continuity from earlier epochs.
+
+\begin{table}[htbp]\centering
+\caption{Local heights and masks. An even-mask constraint means the
+lowest bit is zero.}\label{tab:front-g}
+\begin{tabular}{@{}ccclll@{}}
+\toprule
+\(B\)&Record&\(g\)&Range&Masks&Even mask required\\
+\midrule
+7&Odd&\(F-q'+7\)&0 to 7&0 to 7&Never\\
+7&Even&\(F-q'+8\)&1 to 7&0 to 15&On even rows\\
+8&Odd&\(F-q'+9\)&1 to 9&0 to 15&On even rows\\
+8&Even&\(F-q'+10\)&2 to 9&0 to 31&On all rows\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an odd epoch the two highest levels may be initialized white. The
+highest has never been read. The next is the previous even record.
+Any arrival there during that record is from below, pointing north.
+White would immediately produce the next record at an adjacent row,
+a marked endpoint. Black would leave white, with a subsequent reading
+again producing such an endpoint. This reasoning works even when the
+previous epoch is outside the stack. An untouched square can be assigned
+white on first use since a black discovery would be marked. For an even
+epoch the formal top, \(g=8\) or \(10\), is entirely absent here. A
+first reading there is either a black discovery or a white reading
+immediately creating a record. Even the last move of a truncated prefix
+has a marked endpoint. The head at time zero is outside the test region.
+These observations and the drawdown allowance give exactly the ranges
+needed in the table.
+
+On passing from odd to even keep \(g\) unchanged and discard the old
+bottom. From even to odd discard the old bottom and reduce all remaining
+\(g\) by two. Project onto the valid mask positions of the new epoch,
+inserting fresh white at the top. In particular for \(B=8\) the latter
+map shifts one bit right and clears bit zero on even rows.
+
+\subsection{A single cut}
+
+Record in chronological order the landing heights \(g\) of all crossings
+of cut \(c\) within the epoch. This finite word, possibly empty, is the
+\emph{crossing word}. Its directions alternate from side \(s\), and
+its length parity determines \(t'\). Figure~\ref{fig:front-cuts} shows
+that a short spatial period can have fairly long crossing words.
+
+\fig{front-cuts}{An outward sweep and its crossing words, with cut 0
+at the entering side. Each digit records one landing height, including
+the first landing at the red arrow. The eight lists contain 76 events.
+The time order across different lists is recovered from the intervening
+row colours.}{fig:front-cuts}
+
+We generate a superset of the possible words. On either side retain
+five consecutive rows for odd records and four for even records. Start
+with all allowed input arrays on each side and the head outside on
+side \(s\). Keep a set of possible arrays per side. On the active side,
+walk deterministically on each array from the specified landing, or
+try all entries from the outer edge when starting outside. An incoming
+step must have both endpoints in the available range. Continue as follows.
+
+\begin{enumerate}
+\item Drop any branch leaving the available height range.
+\item On an exit through the outer edge, add the resulting array to
+an exterior queue on this side. From each distinct such array allow
+every re-entry through the same edge. Reaching the exterior also allows
+the present crossing word to end.
+\item On crossing \(c\), put the array just left in the list for the
+landing \(g\). After closing the exterior queue, branch on each \(g\)
+with a nonempty list. Append \(g\) to the word, replace the set on the
+side just left by its list, and activate the other side with its former
+set and the specified landing.
+\end{enumerate}
+
+Include the empty word for either starting side. Every real crossing
+sequence is kept by induction. A given side does not change until the
+head returns to it. Replacing compatible pairs of arrays by separate
+sets on the two sides can only enlarge the possibilities.
+
+For \(B=8\) there is a reduction here analogous to the bottom union.
+The top \(g=9\) must reflect with white. The bottom must reflect with
+white at \(g=1\) and black at \(g=2\). Each extreme square is unusable
+after a successful reflection. Initially allowing all these squares
+to reflect is safe. Among equal interior arrays it suffices to keep
+the inclusion-minimal sets of unusable extreme squares. A successful
+path with more unavailable squares never uses the extra available ones.
+This reduction is only for generating words. The comparison of adjacent
+cuts below uses actual colours at both extremes.
+
+\subsection{The row between two cuts}\label{sec:front-pairing}
+
+A vertex of the one-epoch graph records \(c\bmod2,s,t'\) and the
+crossing word. A directed edge is from the smaller cut to the larger
+one. Require opposite parities and matching \(s,t'\). To try an edge,
+take one allowed starting mask on the shared row \(D=c+1\). Place cursors
+at the beginning of both words and put the head on side \(s\).
+
+Take the next digit of the word on the current side as an arrival on
+the row. Its direction and row parity specify the incoming heading.
+Read the indicated square, flip its bit and turn. The move specifies
+the side of exit and the required next digit on that side, which must
+be consumed as well. After this exit, the next arrival, if any, has to
+come from that same side. This remains true if the exit used the
+same word as the arrival. Accept only when both words are exhausted
+and the final side is \(t'\). Label the edge by the initial mask and
+the final mask projected to the next epoch. Trying every allowed
+initial mask gives all the required edges. Prefix trees may perform
+these tests for many pairs of words at once. This procedure both
+checks compatibility and identifies the successor crossing of each
+arrival, a fact needed after stacking the epochs.

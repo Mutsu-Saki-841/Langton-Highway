@@ -1,0 +1,443 @@
+\newpage
+\sect{Per-window optimal errors for the joint uniform approximation (\code{addD.tex})}\label{p7:addD-sec}
+
+Section~\ref{sharp-errors} established global uniform constants valid across
+all budgets $B$, radii $R$, and window lengths $r\ge 5$. Fixing the window
+length $r$ first reveals very different behaviour on the two sides of the
+approximation: the worst-case upper excess switches only twice between two
+isolated placements, whereas the worst-case lower deficit obeys an exact
+quasi-periodic law with period $1152$ and gain $448$ over a wide interval before
+breaking down at $r=397612$.
+
+Throughout this section we remain in the $4\times 4$ square class and let
+$B,R$ range independently over $\NN$. Using $J_r(B,R)$ and $F=\max(S,L,O)$ from
+Sections~\ref{two}--\ref{sharp-errors}, define for every integer $r\ge 5$
+\[
+ D^+(r)=\max_{B,R\in\NN}\{J_r(B,R)-F\},\qquad
+ D^-(r)=\max_{B,R\in\NN}\{F-J_r(B,R)\}.
+\]
+We determine exact formulas for $D^+(r)$ and $D^-(r)$ and all parameters
+attaining them.
+
+\sub{Two switches in the upper error}
+
+\begin{prop}[Per-window upper error]\label{p7:add-over}
+Choose the placement $Z$ from Table~\ref{tab:p7-upper-table} according to $r$,
+and set $f=N_5(Z)$ and $\rho=\rho(Z)$. Then
+\[
+ D^+(r)=N_r(Z)-\frac{g_r\rho}{20}-4\min(r,52\rho).
+\]
+Equality holds precisely when $B\ge f$ and $R=\rho$, and $Z$ is the unique
+placement attaining $J_r(B,R)$ there.
+\end{prop}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Placements maximizing the upper excess $J_r(B,R)-F$ at each window length $r\ge 5$.}\label{tab:p7-upper-table}
+\begin{tabular}{rlrrrr}
+\toprule
+Window length $r$ & Mask & Anchor & $f$ & $\rho$ & $E$\\
+\midrule
+$5\le r\le 16$ & \hx{0CA3} & $(20,-5)$ & 8630 & 20 & 300655\\
+$17\le r\le 3291$ & \hx{B2F3} & $(-92,-75)$ & 8605 & 92 & 320197\\
+$r\ge 3292$ & \hx{0CA3} & $(20,-5)$ & 8630 & 20 & 300655\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+At the parameters $(f,\rho)$ of both rows, we have $g_r>10\nu_r$ and
+$g_r\rho/20>2\min(r,52\rho)$ (checked directly for $r\le 44$, and using
+$g_r=2752$ thereafter), so $F=L=g_r\rho/20+4\min(r,52\rho)$. The upper-error
+proof of Theorem~\ref{error} already eliminates every competitor except these
+two placements for $r\ge 45$. Comparing all retained records for short windows
+shows that at $r=16$ the excesses of \hx{0CA3} and \hx{B2F3} are $257700$ and
+$257680.8$, whereas at $r=17$ they become $263625$ and $263687.2$. Near the
+second switch, the excess of \hx{0CA3} is already constant at $293743$, while
+for $2240\le r\le 3921$ the excess of \hx{B2F3} equals $303616.8-3r$, switching
+order between $r=3291$ and $r=3292$. Checking the remaining breakpoints and the
+final constant region of both curves confirms all three intervals in
+Table~\ref{tab:p7-upper-table}.
+
+At every $r\ge 5$, the retained record attaining $D^+(r)$ is unique. For
+$R=\rho$ and every $B\ge f$, both rows have $a=\rho/2$, $b_*=\rho/20$ and
+$p_B=6$. Thus $F$ is unchanged and the winning placement remains feasible.
+Increasing $R$ by $1$ strictly increases $L$ at the winning budget, while
+increasing $B$ never decreases $L$. Any hidden tie discarded during domination
+reduction would yield at least as large an excess when evaluated at its own
+cost and radius, forcing its radius to equal $\rho$ and its cost to be at least
+$f$. The direct replay of all $206$ active anchors on the perimeters $\rho=20$
+and $\rho=92$ in the proof of Theorem~\ref{error} leaves only the single listed
+placement on each perimeter.
+\end{proof}
+
+\sub{Piecewise formula for the lower error}
+Recall $C_r=N_r(X_{285})-285\nu_r$ from Theorem~\ref{X}. To state the
+long-window formulas, define
+\[
+\begin{aligned}
+ D_0(r)&=\max\{14489,\; 10903+\min(r,20592)\},\\
+ H_k&=6912k-158072,\qquad h=\frac{6r+307150}{6912},\\
+ U(r)&=\max_{k\in\{\lfloor h\rfloor,\lfloor h\rfloor+1\}}
+  \left\{2752\left(k+\frac{11}{63}\right)+4r-\max(H_k,149078+6r)\right\}.
+\end{aligned}
+\]
+Here $H_k$ is the entry time of a placement on long residue $j=4$ (distinct
+from the budget onset function $H(B)$ of Section~\ref{p7:add6-sec}).
+
+\begin{thm}[Per-window maximum loss]\label{p7:add-under}
+For every integer $r\ge 5$, the exact lower error $D^-(r)$ is given by
+Table~\ref{tab:p7-lower-table}, where $V(r)$ is evaluated by the rule of at
+most $24$ comparisons specified below.
+\end{thm}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact maximum overshoot $D^-(r)=\max_{B,R}(F-J_r(B,R))$. All intervals are inclusive.}\label{tab:p7-lower-table}
+\begin{tabular}{rl}
+\toprule
+Window length $r$ & $D^-(r)$\\
+\midrule
+$5$ & $35$\\
+$6$ to $103$ & $r-C_r$\\
+$104$ to $149195$ & $D_0(r)$\\
+$149196$ to $397611$ & $\max\{31495,U(r)\}$\\
+$397612$ to $449461$ & $V(r)$\\
+$449462$ onward & $1114952/7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $r=20592$, $D_0(r)$ reaches its plateau $31495$. Between $20592$ and
+$152315$, the true loss strictly exceeds $31495$ only on three intervals:
+\[
+ [149196,149377],\qquad [150236,150753],\qquad [151276,152129].
+\]
+On $152316\le r\le 397611$ we have $D^-(r)=U(r)$, and whenever both $r$ and
+$r+1152$ lie in this interval,
+\[
+ D^-(r+1152)=D^-(r)+448.
+\]
+This does not imply monotonicity in $r$: for instance,
+$D^-(397611)=7982636/63$, whereas at $r=397612$ the value drops to $126708$
+and comparing only the two terms of $U(r)$ no longer suffices.
+
+\lead{Evaluation rule with at most 24 comparisons}
+The following rule applies uniformly to all $104\le r<449462$. Set
+\[
+\begin{aligned}
+ \mathcal D_*&=\{-15,-13,-11,-9,-7,-5,-3,-1,1,3,4\},\\
+ (t_1,\ldots,t_6)&=(1888,3079,3793,4950,4952,6416).
+\end{aligned}
+\]
+For each $d\in\mathcal D_*$, put $z=\min(d/20,11/63)$ and
+$a_d=\lfloor r/1040-z\rfloor$. Keep those $k\in\{a_d,a_d+1\}$ satisfying
+$k\ge 162$; for $d=4$ only, also include $\max(162,\lfloor h\rfloor)$ and
+$\max(162,\lfloor h\rfloor+1)$. For every retained pair $(d,k)$ compute
+\[
+\begin{aligned}
+ s_i&=t_i-7280+104\lfloor d/2\rfloor,\qquad b_*=k+z,\\
+ Y_d(k)&=149078+\sum_{i=1}^{6}\min(r,1040k+s_i),\\
+ G_d(k)&=2752b_*+4\min(r,1040b_*)-\max\{H_k,Y_d(k)\}.
+\end{aligned}
+\]
+Define $V(r)$ as the maximum of $D_0(r)$ and all computed values $G_d(k)$.
+Whenever $V(r)>D_0(r)$, any attaining pair $(d,k)$ yields an exact witness
+\begin{equation}\label{p7:add-pair}
+ (B,R)=(63k+\lceil 63z\rceil,\; 20k+d).
+\end{equation}
+For example, at $r=397612$, taking $k=383$ and $d=-15$ gives
+$(B,R)=(24082,7645)$ with $J_r=2515404$ and $D^-(397612)=126708$. Multiplying
+all formulas by $1260$ converts every rational comparison into exact integer
+arithmetic.
+
+\sub{Proof of Theorem~\ref{p7:add-under}: reduction from the three-term approximation}
+Since $F=\max(S,L,O)$, we bound the maximum of $S-J_r$, $L-J_r$, and $O-J_r$
+separately. Set $v=\lceil a\rceil$ and $u=\lceil 63b_*\rceil$. Whenever the
+corresponding integer is positive, the two tighter constraint pairs
+\[
+ (v,2v-1),\qquad \bigl(u,\;\lfloor 20(u-1)/63\rfloor+1\bigr)
+\]
+are coordinatewise at most $(B,R)$: the first uses $2a\in\ZZ$, and the second
+uses $R>20(u-1)/63$. Hence any placement feasible under these tighter
+constraints is feasible under $(B,R)$. To upper-bound the loss, we may also
+replace $a$ and $b_*$ in $S$ and $L$ by $v$ and $u/63$.
+
+\lead{1. Windows shorter than one period ($5\le r\le 103$)}
+In the reduced joint candidate table of Section~\ref{two}, a record of cost $f$
+and radius $\rho$ becomes feasible under the two tightened constraint pairs
+starting from
+\[
+ \max\{f,\lceil(\rho+1)/2\rceil\}\qquad\text{and}\qquad
+ \max\{f,1+\lceil 63(\rho-1)/20\rceil\}
+\]
+respectively. Sorting candidates by this activation threshold and taking
+prefix maxima shows, with $D$ denoting the target loss in
+Table~\ref{tab:p7-lower-table}, that the attained score is at least
+$\nu_r v+r-D$ for $1\le v\le 224$ and at least $g_r u/63+4r-D$ for
+$1\le u\le 2531$ (extended to $1\le u\le 4054$ when $r=5$). For the ordinary
+term we have directly $O\le 6r\le D$.
+
+For $v\ge 225$, $X_v$ satisfies the first tightened constraint pair: at $r=5$
+it attains $v$, and for $6\le r\le 103$ Theorem~\ref{X} gives
+$N_r(X_v)=\nu_r v+C_r=\nu_r v+r-(r-C_r)$. For $u\ge 2532$, take long residue
+$j=4$ at index $q=\lfloor(u-2532)/63\rfloor$. For $6\le r\le 103$, writing
+$I_4(r)$ for its root count, direct check against the cycle table yields
+\[
+ \frac{2594}{63}g_r+4r-I_4(r)<r-C_r.
+\]
+Since $b_*-q\le 2594/63$, the long term obeys the required bound. At $r=5$,
+all ten long residues are feasible from $u=3992$ onward. Taking index
+$\lfloor(u-f_j)/63\rfloor$ on residue $j$ (using the shifted certificate root
+for $j=7$) and checking $63$ consecutive integers $u$ shows that
+$20+\min_j((u-f_j)\bmod 63)$ has maximum $35$, attained at
+$u\equiv 53\pmod{63}$. Direct joint query at $(12653,4017)$ gives $J_5=12638$
+and $F=12673$, attaining $35$. For $6\le r\le 103$, taking $R=2B$ with $B$
+sufficiently large makes $X_B$ optimal and $F=S$, attaining the exact loss
+$r-C_r$.
+
+\lead{2. Two fundamental lower bounds for long windows ($r\ge 104$)}
+Fix $r\ge 104$. Taking $R=2B$ with $B$ sufficiently large yields loss $14489$
+by Theorem~\ref{tworays}. Taking $(B,R)=(198,396)$, Theorem~\ref{p7:add-onset}
+gives $E\le 12065$, while \hx{1413} at $(0,16)$ already attains
+$N_{104}=12065$; hence
+\[
+ S-J_r=116\cdot 198+\min(r,104\cdot 198)-12065=10903+\min(r,20592).
+\]
+Thus $D^-(r)\ge D_0(r)$. Conversely, we verify $S-J_r\le D_0(r)$ in four
+ranges of $v$:
+\begin{enumerate}
+\item $1\le v\le 198$. Under $(v,2v-1)$, each $v$ admits a placement with
+$N_{104}\ge 116v-10903$. Monotonicity in $r$ and $104v\le 20592$ give
+$S-J_r\le D_0(r)$.
+\item $199\le v\le 231$. Each $v$ admits a $1$-cycle ordinary root of cost at
+most $v$, radius at most $150$, initial growing match length plus one at least
+$6390$, and $N_{104}-104\ge 116v-14489$. Inserting to the largest index allowed
+by radius $2v-1$ pushes the growing match length plus one to at least
+$104v-1514$. Up to that length, each increment in $r$ adds at least one defect;
+beyond it, the loss is at most $14489+1514<D_0(104v-1514)$.
+\item $232\le v\le 332$. Use $X_v$ up to $r_0=104v-23164$. For $r>r_0$, use
+the $2$-cycle root \hx{45B2} at $(-139,-122)$ shifted by $v-70$ insertions,
+scoring at least $12240+2\min(r,104v-1300)$. Before saturation of the second
+minimum, the loss is at most $12v+10924\le D_0(r_0)$; after saturation, it is
+at most $12v-9640<0$.
+\item $v\ge 333$. Again use $X_v$ up to $r_0$; beyond $r_0$, use the $3$-cycle
+root \hx{B14E} at $(-140,-122)$ shifted by $v-71$ insertions, scoring at least
+$17525+3\min(r,104v-1175)$. Before saturation the loss is at most
+$28803-92v<0$, and after saturation it remains negative.
+\end{enumerate}
+
+For the ordinary term $O=pT$ with $p=p_B>0$, take the minimum-cost witness of
+group $p$ (\hx{0001}, \hx{EF6C}, \hx{B14E}, \hx{AD17}, \hx{D9CE}, \hx{597F})
+with root onset $e$ and radius $\rho$. If $R\ge\rho$, its farthest feasible
+index yields score at least $pT+e-52p(\rho+1)-1>pT$ (direct substitution of
+the growing lengths). If $R<\rho$, then $R\le 146$. Whenever $b_*=R/20$ or
+$r\le 1040b_*$, we have $2752b_*\ge 2T$ and hence $L\ge O$; in the remaining
+case $L=6912B/63$, and substituting the six minimum costs $m_p$ from
+Table~\ref{tab:p7-ordinary} verifies $L>52p\cdot 146\ge O$. Thus any overshoot
+above $D_0(r)$ can arise only from the long term $L$.
+
+\lead{3. Excluding small long-branch parameters}
+If $u\le 132$, then $L\le 6912\cdot 132/63<14489$. On $133\le u\le 2531$, we
+partition into $16$ contiguous intervals (the \code{COVER} table of
+\code{lower_profile.py}) with right endpoints
+\[
+\begin{aligned}
+ &202,260,332,436,541,712,914,1142,\\
+ &1357,1557,1771,1965,2128,2293,2394,2531.
+\end{aligned}
+\]
+Each interval specifies a placement verified feasible under the second
+tightened constraint pair at the left endpoint and satisfying at the right
+endpoint $u_1$
+\[
+ N_r\ge \frac{2752u_1}{63}+4\min\!\left(r,\frac{1040u_1}{63}\right)-D_0(r).
+\]
+Extending the match formula to real $r\ge 104$, the left-hand side is concave,
+while the right-hand side is affine on each piece separated by
+$104,3586,20592,1040u_1/63$ and constant on the last piece; hence checking
+those four breakpoints (plus monotonicity on the final ray) suffices.
+
+For $u\ge 2532$, again use long residue $j=4$ at $q=\lfloor(u-2532)/63\rfloor$.
+Write $\tau=1040b_*$ and $w=\min(r,\tau)$. Its four growing match lengths plus
+one are $1040q$ plus $5646,6406,6422,6982$. Up to the first breakpoint, the
+loss is at most $2752\cdot 2594/63-99864<14489$. Between the first and last
+breakpoints, the long term has slope $4$, so the loss is nondecreasing and at
+the last breakpoint is at most
+\[
+ \frac{2752\cdot 2594}{63}-125320+4\cdot 6982<D_0(5646).
+\]
+Hence strictly exceeding $D_0(r)$ requires
+\begin{equation}\label{p7:add-needed}
+ r>1040q+6982,\qquad w>\tau-35840,
+\end{equation}
+where the second inequality uses $1040(b_*-q)-6982<35840$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Five-cycle ordinary witnesses covering $2532\le u\le 3822$.}\label{tab:p7-five}
+\begin{tabular}{rlrr}
+\toprule
+$u$ & Mask & Root anchor & Intercept $c$\\
+\midrule
+$2532$ to $2802$ & \hx{D62C} & $(-142,-121)$ & $91816$\\
+$2803$ to $3329$ & \hx{257F} & $(-140,-122)$ & $107643$\\
+$3330$ to $3822$ & \hx{8B2F} & $(-142,-123)$ & $129328$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Advancing each $5$-cycle witness of Table~\ref{tab:p7-five} to its farthest
+feasible index passes all fixed breakpoints under \eqref{p7:add-needed} and
+keeps all moving breakpoints at least $\tau-5500$, giving
+$J_r\ge c+5\min(w,\tau-5500)$. Expanding both cases of the minimum bounds the
+loss by
+\[
+ \frac{1712u}{63}+35840-c<D_0(1040q+6982),
+\]
+verified for each integer $u$ in the three ranges. If $u\ge 3823$ while
+$b_*\le 162$, then \eqref{p7:add-needed} forces $r>20592$; using the $6$-cycle
+witness $Y$ gives $149078+6r$ when $w\le\tau-5444$ and at least $130164+6w$
+otherwise, bounding the loss in the two cases by
+\[
+ 672\cdot 162-149078+2\cdot 35840\qquad\text{and}\qquad
+ 672\cdot 162-130164+2\cdot 5444,
+\]
+both strictly below $31495$. Thus any improvement over $D_0(r)$ requires
+$b_*>162$.
+
+\lead{4. Why eleven offsets suffice}
+Fix $b_*>162$ and tighten $(B,R)$ to $(\lceil 63b_*\rceil,\lceil 20b_*\rceil)$
+(at least one coordinate is already an integer prior to rounding); this leaves
+$L$ unchanged and cannot increase $J_r$. Put $k=q+41$, so that
+\[
+ k\ge 162,\qquad -\frac{52}{63}<b_*-k\le\frac{11}{63},\qquad
+ R=20k+d,\quad -16\le d\le 4.
+\]
+Under \eqref{p7:add-needed}, long residue $j=4$ has saturated at score
+$125320+6912q=H_k$. Since $B\le 63k+11$, every other long residue has entry
+time at most $6912B/63-1117665/7<H_k$, and every short branch has entry time at
+most $49799+110(20k+4)<H_k$. Here $B\ge 8717$ and $R\ge 1664$, so by
+Theorem~\ref{p7:jo-menu} (Section~\ref{corner}) the only remaining competitor
+is the $6$-cycle endpoint $Y$ at index $10k-70+\lfloor d/2\rfloor$, whose
+score is $Y_d(k)$. Therefore $J_r=\max(H_k,Y_d(k))$. Even when
+$r\le 1040q+6982$, subtracting $H_k$ cannot exceed $D_0(r)$, so retaining that
+expression is safe.
+
+Holding $k$ and $d$ fixed and increasing $b_*$ to $k+\min(d/20,11/63)$ can only
+increase $L$ while keeping both $H_k$ and $Y_d(k)$ fixed. For every even
+$d\ne 4$, $d$ and $d+1$ share the same $Y_d(k)$ while $d+1$ allows a larger
+$b_*$. Dropping those even offsets leaves precisely the eleven offsets in
+$\mathcal D_*$ and yields the witness formula \eqref{p7:add-pair}.
+
+\lead{5. Why each offset needs only adjacent integers}
+When $Y_d(k)=149078+6r$, replacing $b_*$ by $k+11/63$ and $w$ by $r$ upper-bounds
+the loss by the maximized expression in $U(r)$. As a function of $k$, that
+expression increases up to $h$ and decreases beyond $h$, so it suffices to test
+$\max(162,\lfloor h\rfloor)$ and $\max(162,\lfloor h\rfloor+1)$. For
+$r\le 449461$, we have $1040(h-1)>r$, so these two $d=4$ evaluations have
+$w=r$, and even if $Y_4(k)<149078+6r$ they only overestimate the loss.
+
+Now suppose $Y_d(k)<149078+6r$. Fix $d\in\mathcal D_*$ and set
+\[
+ \Delta=1040b_*-r,\qquad e_i=1040z-s_i,\qquad A=\max_{1\le i\le 6} e_i.
+\]
+Here $\Delta<A$. Direct expansion gives
+\[
+ L-Y_d(k)=Q(\Delta)=\frac{42}{65}(r+\Delta)-149078
+  +\sum_{i=1}^{6}\max(\Delta,e_i)-4(\Delta)_+.
+\]
+Checking each of the eleven offsets confirms $e_i>0$, $\sum_i e_i\le 18914$,
+and $(172/65)A<\sum_i e_i-672$. Hence $Q(\Delta)$ is strictly increasing on
+$(-\infty,0]$, convex on $[0,A]$, and satisfies $Q(A)<Q(-1040)$. In particular,
+\begin{equation}\label{p7:add-bound}
+ Q(\Delta)\le Q(0)\le\frac{42}{65}r-130164.
+\end{equation}
+Meanwhile $L-H_k$ is constant for $\Delta\le 0$ and nonincreasing for
+$\Delta\ge 0$. For $\min(L-H_k,Q(\Delta))$ on $\Delta\le 0$, only the
+rightmost integer $k=a_d$ can maximize it. At $k=a_d+1$ ($\Delta\in(0,1040]$),
+if the minimum is already $L-H_k$, no larger $k$ can improve it; if the minimum
+is $Q(\Delta)$, convexity on $[0,A]$ bounds all larger $k$ by the endpoints
+$a_d+1$ and $A$, while $Q(A)<Q(-1040)$ is already dominated by $k=a_d$ (whether
+$a_d$ is capped by $Q$ or by $L-H_k$, since $L-H_k$ is nonincreasing). If
+$a_d<162$, then $r<1040(162+11/63)$ and \eqref{p7:add-bound} already lies below
+$D_0(r)$. Altogether at most $11\cdot 2+2=24$ comparisons suffice.
+
+\lead{6. Endpoints of the periodic interval}
+By \eqref{p7:add-needed}, any gain over $D_0(r)$ requires
+$r>1040\cdot 162-35840=132640$. Up to $r=397611$, we have
+$1040(h-1)-r\ge 5184$, so both $d=4$ candidates around $h$, whenever $k\ge 162$,
+already lie on the $6$-cycle plateau $149078+6r$. Increasing $r$ by $1152$
+increases $h$ by $1$ and $U(r)$ by $448$, whereas the right-hand side of
+\eqref{p7:add-bound} increases by $42\cdot 1152/65>448$. Checking
+$U(r)\ge 42r/65-130164$ across the $1152$ lengths ending at $r=397593$ therefore
+propagates the inequality backward to every earlier length. The remaining $18$
+lengths through $397611$ are checked directly by the $24$-comparison rule, and
+$r=397612$ is the first length where another offset beats $U(r)$. Checking one
+full period before $149196$, the transition band $[149196,152315]$, and one
+full period after it propagates via the same shift to produce the exact three
+elevated intervals listed above (whenever $U(r)>31495$ in this range, both
+required integers around $h$ satisfy $k\ge 162$). Beyond $397611$, $V(r)$
+applies until the global uniform lower bound is attained at $r=449462$. This
+completes the proof of Theorem~\ref{p7:add-under}.
+
+\sub{All parameters attaining the uniform maximum loss}
+
+\begin{prop}[All parameters attaining $F-J_r=1114952/7$]\label{p7:add-equality}
+We have $F-J_r(B,R)=1114952/7$ if and only if there exists an integer
+$K\ge 432$ such that
+\[
+ B=63K+11,\qquad R\ge 20K+4,\qquad r\ge 1040K+182,
+\]
+and, setting $n=\lfloor(R-140)/2\rfloor$, $m=\lfloor(R-141)/2\rfloor$, and
+$(t_1,\ldots,t_6)=(1888,\allowbreak 3079,\allowbreak 3793,\allowbreak 4950,\allowbreak 4952,\allowbreak 6416)$, both inequalities
+\[
+\begin{aligned}
+ Y&=149078+\sum_{i=1}^{6}\min(r,104n+t_i)\le H_K,\\
+ P&=\min(49799+220m,\; 43393+116m+r)\le H_K
+\end{aligned}
+\]
+hold. Under these conditions, $J_r(B,R)=H_K$, attained by long residue $j=4$ at
+index $q=K-41$. If $Y=H_K$, then \hx{597F} at index $n$ ties for the maximum;
+if $P=H_K$, then \hx{6E3E} at index $m$ ties for the maximum. These two ties
+cannot occur simultaneously.
+\end{prop}
+\begin{proof}
+In the long-branch estimate of Theorem~\ref{error}, equality forces
+$b_*-q=2594/63$ and $r\ge 1040b_*$ (if $r<1040b_*$, all four growing
+breakpoints lie strictly below $1040b_*$, making the subtraction bound strict).
+Thus $63b_*$ is an integer congruent to $11\pmod{63}$, ruling out $b_*=R/20$.
+Setting $K=q+41$ yields $B=63K+11$, $R\ge 20K+4$, and $r\ge 1040K+182$, with
+$K\ge 41$ initially.
+
+At the minimal radius $R=20K+4$, if $41\le K\le 60$ then the $5$-cycle branch
+\hx{D9CE} at index $10K-71$ has already saturated and scores
+$88399+520(10K-71)>H_K$. If $K\ge 61$, the $6$-cycle branch \hx{597F} at index
+$10K-68$ has already saturated and scores $6240K+131724$, which strictly
+exceeds $H_K$ whenever $672K<289796$, forcing $K\ge 432$.
+
+For $K\ge 432$ we have $B\ge 27227$ and $R\ge 8644$, so Theorem~\ref{p7:jo-menu}
+applies. Every other long residue has upper bound strictly below $H_K$. The
+$6$-cycle endpoint scores $Y$. Every short root has radius at least $141$,
+entry time at most $49799$, and entry time minus growing match length minus one
+at most $43393$, with both maxima attained uniquely by \hx{6E3E}. Its true
+maximal feasible index is $\min(m,B-976)$; if the budget binds first, both
+lines evaluated at $B-976$ already strictly exceed $H_K$. Hence equality holds
+precisely when $Y\le H_K$ and $P\le H_K$. At the minimal radius $R=20K+4$ both
+inequalities hold strictly; setting $K=432$ yields the common witness
+$(B,R)=(27227,8644)$ for all $r\ge 449462$.
+
+Finally, $149078+6r\not\equiv H_K\pmod 6$, so $Y=H_K$ implies $r>104n+1888$:
+the $6$-cycle endpoint has not yet reached its plateau, so only index $n$ can
+tie. Moreover, $Y\ge 149078+6(104n+1888)>49799+220m\ge P$, proving that $Y=H_K$
+and $P=H_K$ cannot hold simultaneously.
+\end{proof}
+
+Both single-tie cases occur: at $(27857,8868,460012)$, long residue $j=4$ and
+\hx{597F} tie at $2897032$; at $(28991,43235,478603)$, long residue $j=4$ and
+\hx{6E3E} tie at $3021448$. Replacing $J_r$ by the entry-time objective
+$J_\infty$ (letting $r\to\infty$ inside each minimum) yields optimal upper and
+lower errors $293743$ and $1114952/7$ respectively. All assertions in this
+section are independently verified by \sourcepath{advance/remainder/check_remainder.py}
+and \sourcepath{advance/remainder/lower_profile.py} (including \code{--at 397612} for
+the first break of the $1152$-period law).

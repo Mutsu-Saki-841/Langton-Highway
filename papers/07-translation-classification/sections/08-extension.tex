@@ -1,0 +1,331 @@
+\newpage
+\sect{What changes outside the square?}\label{union}
+Let $+$ refer to the full union in Theorem~\ref{main}, and $\square$ to
+the square. The 9,910 additional shapes contribute 39,576,069 direct
+placements, 576 preliminary points and 359,548 ordinary rays. None
+contributes a positive ray. For these shapes the numbers of ordinary
+roots with $p=1,\ldots,5$ are $339419,18607,1447,73,2$.
+The additional masks below use the indicated row stride.
+
+\fig{invisible}{11}{Changing one bit in two horizontal patches of stride 12.
+At left, turning a black cell white raises $N_{10}$. At right, a white
+cell turned black is never read. Pale orange marks white at the changed site.}
+
+Under either cost convention the maxima at cost eight change as follows.
+\tab{lrrrrr}{
+Length&6&7&8&9&10\\\midrule
+Square &77&171&298&416&519\\
+Full horizontal bar at $(3,-2)$&85&173&387&517&606\\
+Union, attained by \hx{0EFF} at $(3,-2)$&86&176&387&518&610}
+
+Over these five lengths the maximum changes at 365 exact pairs $(b,r)$
+and 441 ceiling pairs $(B,r)$. All permanent thresholds in
+Section~\ref{exact} survive. The margins over the additional points are
+at least $26,43,198,136,388$, respectively, from the relevant thresholds
+onward. For a ceiling, compare each added point of cost $f$ at the
+larger of $f$ and the threshold. For exact costs omit the earlier points.
+
+\sub{The entire cost surface}
+For $r\ge6$ and no radius limit, $M^+_r(B)-M^\square_r(B)$ is positive for
+some length at exactly 655 budgets. Its 8,164 affine pieces on the integers
+are in \texttt{extension/data/surface/difference.csv}. The only budgets with
+unbounded difference are 225 and 226. Their eventual differences are
+$r-858$ from 1376 and $r-962$ from 1273. The first two-cycle price drops
+from 227 to 225 by the vertical \hx{0B3F} at $(-139,-131)$. Outside these
+two budgets the largest gain is 3159, attained at $(2377,43423)$.
+
+For (10) and Theorem~\ref{planes} nothing changes. In
+Theorem~\ref{bound} only $\Gamma_8,\Gamma_9$ change, to 225 and 230.
+The witnesses are \hx{0EEB} and \hx{0EFF} at $(3,-2)$ with stride 12.
+The new two-cycle line has intercept $-14589$, still below the envelope
+of slopes zero and three. The short support check adds 15 improvements
+at costs through three, all redundant by the same plane test.
+
+\newpage
+\sect{A longer observation can lose information}\label{all-observe}
+For a catalogue $\mathcal A$ let $h_{\mathcal A}(r)$ be the least cost
+threshold above which, including the threshold, the triple
+$(N_5,N_r,E)$ identifies the whole placement. The initial heading is fixed.
+
+\begin{thm}\label{observe}
+The rows below give every change in $h_{\mathcal A}$ for $r\ge6$.
+An entry applies until the next change in the same catalogue.
+\end{thm}
+\tab{lrrrrrrrr}{
+First $r$&6&6521&299815&299816&392346&442162&937172&1125650\\\midrule
+$h_\square$&3796&3797&4002&3797&4002&4481&5298&6623\\
+$h_+$&5110&&&&&&5298&6623}
+
+\begin{proof}
+At cost 5109 the two patches on the right of Figure~\ref{fig:p7-auto-invisible} are anchored at
+$(-72,-34)$. The site $(-65,-34)$ is absent from the path up to step
+187093 and from every forward translate of the next block by $(-2,-2)$.
+The common readings have $E=187089$, $N_6=20145$ and $N_{10}=100385$.
+The analogous obstruction for the square is Figure~\ref{fig:p7-auto-four}.
+
+There are 7,944 isolated points and 177 ordinary roots of cost at least
+3795 in the union. Only the 27 positive families can contribute further
+points. As in Section~\ref{inverse}, intersect onset progressions at equal
+cost through 8630. Above that the distinct positive onset intercepts and
+the long--short separation suffice. No two ordinary progressions meet.
+The 20 intersecting pairs therefore give 20 actual pairs of placements.
+We replay the fixed points and roots without pruning for maximization.
+
+At each intersection compare the two resulting counts through 103 and
+on every linear interval of (5) thereafter. Test isolated integer zeros
+as well as entire intervals of equality. Above cost 5109 only the
+following three pairs survive, and each ties from the indicated length
+onward.
+\tab{rrllr}{
+Cost&Onset&Ordinary&Short&First tie\\\midrule
+5297&1125503&\hx{FF86}&\hx{1CE8}&937172\\
+5297&1127687&\hx{FF86}&\hx{453A}&939356\\
+6622&1361055&\hx{9387}&\hx{E8C1}&1125650}
+The last cost of any tie plus one gives the table.
+\end{proof}
+
+The single-length exception for the square has a simple explanation.
+At cost 4001 compare \hx{E256} at $(-6690,-6671)$ with \hx{1437} at
+$(-7565,-7539)$. Both have onset 841471. At the three successive lengths
+centred at 299815 the first scores $748938,748940,748942$ and the second
+$748939,748940,748941$. The slopes two and one meet at a single integer.
+The next equality starts at saturation, at 392346.
+
+\newpage
+\sect{Recovery without the onset}\label{scalar}
+For what lengths does $(N_5,N_r)$ determine one placement or one
+complete half-ray of placements with fixed mask and step $(-2,-2)$?
+This allows a half-ray only when the entire inverse image is that ray.
+
+\begin{thm}\label{p7:jo-scalar}
+In the union, uniformly at all costs $b\ge5110$, exactly 779,548 lengths
+$r\ge6$ work. The largest is 937171. The first failures are $11,239,488,
+497,571,596,607$. For example $N_5=5710,N_{239}=205513$ fits both
+\hx{1DB3} at $(-106,-77)$ and \hx{FF77} at $(-90,-72)$.
+\end{thm}
+
+\fig{loss}{12}{Fraction of failing lengths in groups of 20,000 consecutive
+integers, intersected with $[6,937171]$. At larger lengths two distinct
+masks of cost 5297 are permanently indistinguishable.}
+
+\begin{proof}
+The short--short ties are $11$ and $104b-47114$, by the same intercept
+test as in Section~\ref{inject}. For $b\ge5110$ the long onset is below
+every short count at 104. Direct grouping covers $6\le r<20$.
+There are just 19 ordinary roots in this cost range, at distinct prices.
+Extend (11) backwards as far as consecutive preceding points reproduce its
+full multiset of matches from length 20. At most one further predecessor
+can join each resulting half-ray. At fixed $r$ the score strictly increases
+until its plateau. A predecessor may attach only if its score equals
+the plateau and the initial point already attains it.
+
+Compare stationary pairs by integer zeros as before. To test a stationary
+score $D$ against an ordinary root write $Q-D=a+sr$ on a linear interval.
+Test the plateau by $a+sr=0$. For a positive deficit with $j$ nonzero
+terms put $A_j=\sum_{i\le j}a_i$. The equation is
+\[
+ (j-s)r-104jn=a+A_j,\qquad
+ a_j<r-104n\le a_{j+1},\quad n\ge0,\qquad a_{p+1}=\infty .
+\]
+Eliminating $n$ leaves a single residue class on an interval.
+The file \texttt{extension/loss.py} gives 12 stationary failures and
+616 records involving a moving point, before removing overlaps. Together
+with the short ties these exclude 157,618 of the 937,166 candidate lengths.
+\end{proof}
+
+\newpage
+\sect{When the square alone suffices}\label{transfer}
+Call a pair $(B_0,R_0)$ sufficient if at \emph{every} $B\ge B_0,R\ge R_0$
+the square and the union give the same answer. For exact pricing replace
+$B$ by $b$. Agreement includes feasibility and, unless stated otherwise,
+the entire set of optimizers. The objectives include the onset.
+
+\begin{thm}[Exact range of preserved extrema]\label{transfer-thm}
+Considering simultaneously all window lengths $r\ge6$ and the entry time $E$,
+the coordinatewise minimal sufficient pairs $(B_0,R_0)$ (respectively
+$(b_0,R_0)$) such that for every $B\ge B_0$ (respectively $b\ge b_0$) and every
+$R\ge R_0$ the square and the union agree on feasibility, the maximum value,
+and the complete set of optimizers are
+\[
+\begin{array}{ll}
+ N_5\le B &(2702,8179),\ (8087,1504),\ (8315,75),\ (8630,11),\\
+ N_5=b &(5732,14699),\ (8256,0).
+\end{array}
+\]
+The minimal pairs are completely unchanged if agreement is required only for
+feasibility and the maximum.
+\end{thm}
+
+\fig{transfer}{13}{The shaded upper quadrants give uniform agreement.
+The axes order critical integers with unequal spacing. Red points lie one
+integer below neighbouring thresholds in both coordinates.}
+
+\sub{Necessity under a ceiling}
+The table gives the obstructions just outside the asserted quadrants.
+An asterisk means that the assertion persists for arbitrarily large
+values of that constraint. The last column specifies mask and row stride
+of an added winner.
+\tab{rrr rrl}{
+$B$&$R$&$r$&Square&Union&Winner\\\midrule
+2701&$8179^*$&51654&350481&350483&\hx{096A}, 6\\
+8086&8178&6&32237&32238&\hx{0FC2}, 2\\
+8314&1503&6&32714&32880&\hx{06D9}, 12\\
+8629&74&19&261546&261574&\hx{0FC2}, 2\\
+$10^{10}\,{}^*$&10&6&25631&25902&\hx{09B7}, 2}
+
+The first line already attains both unconstrained-radius values. The last
+has no active price constraint, as is immediate from the root costs
+and the radius bound on every positive index. For the middle three
+compare (11) and the short tables on both domains. With no radius limit
+and $B=2701$, the first discrepancy occurs precisely at $r=51654$.
+It equals $4r-206614$ through 51752, then 397 forever. The ordinary
+\hx{096A} line $92213+5r$ eventually beats $91816+5r$ in the square.
+This explains why short tests give an earlier apparent cutoff.
+
+\newpage
+\sect{A proof over the four infinite quadrants}\label{transfer-proof}
+Work with the additional records alone, reduced by Lemma~\ref{dominance}.
+Beating each retained value strictly excludes all hidden ties. Inactive
+placements read the blank word, already realized in the square at
+$(-8,-7)$. The square witnesses below also beat the blank word strictly.
+
+\sub{Lengths 6 through 19}
+Compare each short record at the smallest constraints allowing it in
+the given quadrant. Use the feasible members of the following list,
+in addition to the last feasible points of \hx{453A}, \hx{6E3E} and long
+residue nine.
+\[
+ (\hx{387F},-11,0),\quad(\hx{0CA3},20,-5),\quad
+ (\hx{C473},-75,-55),\quad(\hx{6F7C},-80,-63).
+\]
+In quadrant order the minimum margins are $6,84,375,1571$.
+
+\sub{Lengths from 20 on}
+Put $T=\min(r,52R)$. For an extra record of intercept $c$ and root onset
+$e$, $N_r\le\max(c,e-52p\rho)+pT$. The six intercept bounds for
+$p=0,\ldots,5$ are $292744,209974,164066,206407,160866,92213$.
+
+For the first quadrant let $b=\min(4302,\max(2702,f))$ for each extra
+price $f$. Then $X_b$ fits. Its $N_{20}$ exceeds $e$ by at least 149010,
+enough through 103 as every moving length exceeds 103. From 104 to
+$100000$ we have $T=r$. The square has the two lines
+$116b-14489+r$ and $103122+5r$, the latter on \hx{D3A8} at
+$(-146,-118)+nv$. For $p<5$ compare at their crossing by
+\[
+ (5-p)(116b-14489-103122)-4(c-103122)\ge43636.
+\]
+For $r>100000$, the latter endpoint gives at least $89194+5T$, sufficient
+for $p<5$. Against the two $p=5$ records use the prefix comparison of
+Lemma~\ref{dominance} from 104, with $a_i=3509,4550,4550,5205,6478$.
+Both roots fit and the lower intercept margin is strict.
+
+In the second quadrant, long residue nine at index 65 scores 291532 at
+20 and 296015 at 21. All extras score at most 267937 at 20. For $p=0$
+in the third quadrant use \hx{C473} up to radius 79 and \hx{6F7C}
+thereafter. In the fourth use \hx{387F} up to 19 and \hx{0CA3} thereafter.
+Checking each competitor's knots and final constant gives respective
+minimum margins of at least $2476,2965,26283,7$.
+
+For $p>0$, in the last three quadrants a fitting root requires $R\ge137$.
+Through 103 its score is at most $e\le223043$. Thereafter the chosen
+square score is at least 291053, enough for $T\le25415$. For larger $T$
+the six-cycle endpoint gives $130164+6T$ or more. Taking $r$ large for
+fixed $B,R$ includes the onset.
+
+\newpage
+\sect{Exact pricing and the shortest window}\label{transfer-exact}
+\sub{Exact costs}
+Above 5731 every additional point is isolated, with cost at most 8255
+and onset at most 292744. At $5732\le b\le8255$ take the point of cost
+$b$ on \hx{6E3E}. Its radius is $141+2(b-976)\le14699$. Already at the
+lowest cost its counts exceed every additional maximum at lengths
+6 through 11 and its $N_{12}$ exceeds 292744. At 8255 and radius 14698
+the square is infeasible while the union admits \hx{06D9}. Finally the
+extra \hx{1F84} of stride five at $(-142,-122)+nv$ costs 5731 and has
+onset $216478+104n$. At length two million and every radius at least
+40000 its plateau is 2209974. The square has maximum 1223167.
+This completes the proof of Theorem~\ref{transfer-thm}.
+
+\sub{Including length five}
+At exact prices the value quadrants stay the same. To preserve all winners
+one must have $b_0\ge8256$. For ceilings the minimal value quadrants are
+\[
+ (2702,14699),\ (8265,1974),\ (8269,1948),\
+ (8276,1524),\ (8315,75),\ (8630,11).
+\]
+For all winners replace only the first pair by $(8256,14701)$.
+Indeed the first pair uses \hx{6E3E} up to cost 8255, or 8256 to avoid
+a tie. At the next three corners a long point fits at the indicated
+cost. The last two short comparisons already work at five.
+At $(8264,14698),(8268,1973),(8275,1947),(8314,1523)$ the square prices
+are $8254,8253,8253,8213$, all beaten by \hx{06D9}. At $(8264,14700)$
+the extra point ties and it remains a winner at cost ceiling 8255 for
+all sufficiently large radii.
+
+\sub{Consequences for the uniform estimates}
+The 28-endpoint rules of Section~\ref{corner} retain their sharp
+quadrants. Their positive domains lie in the agreement regions and
+every square counterexample persists. With $m_2$ changed to 225 in
+(12), both sharp error bounds in Section~\ref{sharp-errors} and their
+extremizers persist. The new upper excess is at most 292744 on extra
+records, and increasing $p_B$ never increases the excess of a square
+record. For the lower bound use the new root of radius 139 at prices
+225 and 226. Nothing changes near the equality cases.
+
+In these comparisons the program \texttt{extension/corners.py} checks
+the stated inequalities using the two separate menus. For exact costs
+the reduction is repeated within each bin, so it cannot remove a
+candidate in favour of a cheaper placement.
+
+\newpage
+\sect{Simultaneous winners after enlargement}\label{union-tests}
+There are 3,244 infinite cost fibres in the union, again with least cost
+199 and greatest cost 8011. Every finite fibre above cost 198 still has
+$X_b$ as its unique common winner for all $r\ge6$. No ceiling from 199
+onwards admits one. The low successes are now
+\[
+\begin{array}{ll}
+\text{exact}&14,18,36,52,64,67,70,76,87,97,99,109,116,140,173,193,\\
+\text{ceiling}&14,18,19,87,140.
+\end{array}
+\]
+
+\begin{thm}\label{p7:jo-fivetests}
+For the union a list of lengths tests all exact costs, in the sense of
+Theorem~\ref{basis}, exactly when it contains $6,7,8$, some $s\ge1279366$
+and meets both $[10,18]$ and $[10,17]\cup[29,37]$. Hence with fixed $s$
+there are eight minimum lists, each of size five.
+\end{thm}
+\begin{proof}
+The first finite fibre above cost 198 still occurs at 2309. On all
+these finite fibres there are 2,288 extra isolated points. Even the
+weakest short values exceed their counts at lengths 6 through 11 by
+at least
+\[
+ 3830,\quad10644,\quad14574,\quad25221,\quad35752,\quad47160 .
+\]
+The short values at length 12 exceed their onsets by at least 18607.
+The six exceptional high infinite costs in Section~\ref{million} are
+unchanged. For $199\le b\le5947$ the earlier proof applies since extra
+isolated onsets are at most 292744 and the ordinary rays remain subject
+to the same step bound. Through the respective last exceptional costs
+the full exact tie lists contain no ordinary ray maximizing any length
+from 6 to 10. The program \texttt{extension/costs.py} checks this on the
+added points. Beyond the thresholds $X_b$ alone wins each such test.
+
+Below 199 there are 57,299,435 placements. The 207 onset maximizers over
+the exact bins give all possible common winners. At each cost compare
+their profiles to the upper envelope until joint saturation, no later
+than 592. The five inclusion-minimal nonempty loss sets are
+$\{6\},\{7\},\{8\},[10,18]$ and $[10,17]\cup[29,37]$ at costs
+$25,33,0,137,56$ respectively. None of these costs has a common winner.
+The new obstruction at 33 is \hx{0EEB} at $(3,-2)$ of stride 12.
+Cost 7172 still requires the final length. A minimum list therefore
+chooses one member of $[10,17]$ to meet both interval conditions.
+\end{proof}
+
+In particular the larger catalogue needs one fewer test. Some low-cost
+placements that previously lost only at intermediate lengths now fail
+one of the three shortest mandatory tests, or have lost their onset
+record. The total number of tests is governed by the remaining sets
+of losses.

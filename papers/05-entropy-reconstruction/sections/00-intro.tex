@@ -1,0 +1,13 @@
+\section*{Editorial Overview and Series Placement}
+\addcontentsline{toc}{section}{Editorial Overview and Series Placement}
+
+Parts~I--III count the readings left indistinguishable by specified observations. Parts~IV and~V construct examples by separating two patches and rearranging stripes left by earlier passages. The material draws on Chapters~28--29 and~32--34 of~\cite{qunxingbook}, including the companion drafts \code{reconstruct.tex}, \code{sparse.tex}, \code{front-count.tex} and \code{turns.tex}. Throughout this overview the size of a class counts distinct readings with the same data. All asymptotic estimates below for the logarithm of that size use natural logarithms.
+
+\lead{Structure of the paper}
+\begin{itemize}
+\item \textbf{Part~I (Chapter~28).} Both physical words and exact-entry readings have logarithmic counts $n\log\mu+O(\sqrt n)$. For $1\le k=o(n)$ the largest class with the prescribed statistics satisfies $\log L(n,k)\sim\min\{n\log\mu,(n/k)\log n\}$.
+\item \textbf{Part~II (Chapter~29).} For six-legal starts with $m=e^{d/(d+1)+o(1)}$, fixed integer $d\ge1$ and $1\le k\le e^{1/2+o(1)}$, we obtain $\log\Ma(e,m,k)\sim\min\{m\log(e/m),(e/k)\log e\}$. At $e=10^6$, $m=1000$, $k=2048$ more than $2.11\cdot10^{231}$ seeds share the prescribed observations.
+\item \textbf{Part~III (Chapter~32).} For $b\to\infty$ with $b=o(e)$, $\log K(e,b)\sim b\log(e/b)$. When we also prescribe the word counts through $1\le k=o(e)$, the logarithm of the largest class with a common hull and phase has order $\min\{b\log(e/b),(e/k)\log e\}$. Theorem~\ref{thm:front-reveal} gives bounds on the leading constant. Theorem~\ref{thm:front-compact} treats small radii at fixed deck length 68.
+\item \textbf{Part~IV (Chapter~33).} At prescribed cost $N_5=b$ the two-patch construction exceeds the $4\times4$ bounds $7b+33$ and $47b+258$ for $N_6$ and $N_{10}$, respectively, for all sufficiently large $b$.
+\item \textbf{Part~V (Chapter~34).} All $\binom{k+H}{k}$ weak compositions in Theorem~\ref{p5:lk:main} share the mass, radius, entry time, phase and complete defect profile. For arbitrary positive integers $a,t$, Corollary~\ref{p5:lk:deck} selects $2^t$ compositions with matching word counts through length $46a$. A separate family has linear mass and five-letter cost with $N_{520m+7042}=E=2080m^2+31748m+36007$.
+\end{itemize}

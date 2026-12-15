@@ -1,0 +1,85 @@
+\section{An exact count at every length}\label{sec:numerators}
+
+We count two additional types of records. Let $o_k(n)$ count minimal nonphysical $k$-legal words of length $n\ge k$ (both proper end deletions are physical). Let $r_k(n)$ count physical $k$-legal words that first return to the initial site at the final reading. In the first case a shortest conflicting pair must occupy both endpoints, with no intermediate visit there. Thus the two tests differ only in the color of the final reading, together with the legality test. Both are covered by the preceding analysis. For the obstruction series below set the terms before $k$ to zero.
+
+\subsection{A denominator and a bound on the numerator}
+
+Set $D_j=1-z^j$. For $k=10,11,12$ a common denominator for all three ordinary generating functions is
+\begin{equation}\label{eq:denom}
+ Q(z)=D_{24} D_{104} D_{28} D_{56}^2 .
+\end{equation}
+Indeed, subdivide each template according to the order of its endpoints, and fix each gap either to an individual value below its threshold or to the entire remaining ray. The latter gives one geometric series with exponent $24,104,28$ or $56$. The case of two independent $56$ factors requires two folds and so excludes both earlier cycles. For the prescribed leading copies at a connector, if $e=1$ then $p=h$ is fixed and $q<p$. If $e=0$ the extra condition $p\ge h$ concerns only bounded values or holds throughout a ray. A full path has exactly one parse. Conversely, changing a saturated gap preserves the graph path outside repeated subpaths, the required endpoint order and all physical tests. Thus only disjoint series are being added. A path of length below the graph threshold contributes a polynomial.
+
+For a quantitative bound let $L$ bound the number of letters outside the free complete simple turns and complete $A$ copies, counting each fold as 102 letters. Let $M$ bound the error width before the extra four units in Lemma~\ref{l:gap}. Put
+\[
+ d_\delta=\max\{12,\lfloor(M+4)/\delta\rfloor+2\}.
+\]
+These thresholds give the strict inequality used in that lemma. A contribution with at most $t$ gaps of type $T$, and sum of the other length weights at most $v$, has numerator degree over $Q$ at most
+\begin{equation}\label{eq:cut}
+ L+24t\,d_2+v\,d_4+268 .
+\end{equation}
+The last term bounds the cost of changing to the common denominator. We round up throughout. An incomplete $H$ path here means one leaving or stopping before its first zero phase.
+
+\begin{table}[htbp]
+\centering
+\caption{Finite bounds for the proof of the degree cutoff. Row names give the cyclic components encountered, allowing a missing earlier cycle in the indicated rows.}\label{tab:cut}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+case&$L$&$M$&$t$&$v$&bound\\\midrule
+$T$ or $W$ or both, no $H$&587&88&1&104&4607\\
+$H$ alone&760&78&0&140&4108\\
+$T,H$ incomplete&496&67&1&0&1652\\
+$T,H$ through zero&484&86&1&84&3896\\
+$W,H$ with optional $T$, incomplete&582&54&1&104&3258\\
+$W,H$ with optional $T$, through zero&600&54&1&188&4620\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here are details of the finite bounds, allowing checks without any empirical estimate on the stabilization length. The span used for an ordinary part is the larger of its $x+y$ and $x-y$ ranges including both end positions. This bounds the range of every signed diagonal after rotation. Concatenating parts adds their span bounds. Inserting a free turn with its net displacement erased adds at most its span, since its initial error is shared with the adjacent parts.
+
+\begin{enumerate}
+\item Starting with the first 149 letters, enumerate paths to the first cyclic vertex through only acyclic vertices. The pairs (maximum length, maximum span) for $T,W,H$ are $(195,20),(316,28),(331,38)$. After the last cyclic vertex, the respective bounds are $(177,24),(128,17),(41,9)$. Without a cyclic vertex the maximum total length is 355. The connectors $T\to W$ have bounds $(138,13)$. The two simple circles and their residual arcs have span at most 6 and 13. For instance, the first table row uses $195+23+138+103+128=587$ and $20+6+6+13+13+13+17=88$.
+\item If $H$ comes first, the prefix through its first phase zero has bounds $(415,40)$, also bounding every prefix of that part. After the last zero phase, without completing another return, the bounds are $(141,18)$. The core of $A$'s and at most two $B$'s has error width at most 20 in the north-facing $A$ frame using $x-y$. With the $A$ displacements erased, it suffices to inspect $A,B,BA,BB,BBA$. The range is $[-15,5]$. Thus $L\le415+204+141$ and $M\le40+20+18$. If no zero phase is reached, the residual acyclic tail of at most 41 letters also fits these bounds.
+\item From a $T$ exit straight to the first zero phase the bounds are $(237,26)$, with a possible final acyclic part $(41,9)$ if that phase is missed. If reached, the reduced connector $m$ has bounds $(23,10)$, and either forward diagonal in the $A$ frame gives core width at most 26. There is at most one fold. These sums give the two $T,H$ rows.
+\item All four $W\to H$ connections have one common source vertex. Rotate to face north at that vertex. Erase the complete simple turns as above, including the sites of a possible turn. The 956 prefixes via $W$ alone and 156 via $T,W$ have residual lengths at most 331 and 355. Their $x+y$ ranges relative to the exit are contained in $[-27,5]$ and $[-29,5]$, respectively. These lists are generated from the first cyclic vertex, the unique residual arc to the chosen exit, and, if needed, each connector to $W$ and its residual arc. A connector followed by an incomplete $H$ path has bounds $(227,20)$, so $M\le34+20$.
+\item When the phase is reached from $W$, $m=\texttt{11}$ moves to $(-1,-1)$ facing south. The core now uses $-x-y$ in the $A$ frame. Its error range lies in $[-19,7]$ relative to its start. The following suffix begins with error $-2$ or $-14$ in the exit frame, according as the one possible $B$ is absent or present. Its span is at most 18. Thus all errors, including the earlier prefix, lie in $[-32,16]$. We retain the looser width 54, and $L\le355+2+102+141$.
+\end{enumerate}
+
+These checks are in \code{extent.py}. The twelve-letter graph is a subgraph with the same three cyclic vertex sets. It can also be treated as the ten-letter parse with an extra legality test. A comparison of the cyclic dictionaries shows that ten-letter legality implies eleven-letter legality and conversely on lengths at least eleven. Hence only the short-input convention can separate their physical counts.
+
+\subsection{Recovering the three series}
+
+The degree bound is below 4700. Enumerate directly through length 4700 for $k=10,12$. Start once at each distinct legal $k$-word and construct its path. At a first visit branch on both colors, at a repeat on the unique physical one, and omit illegal last blocks. A record that returns for the first time at its last position is counted in $r_k$. At that step also test the other bit for legality. If legal it gives exactly one minimal obstruction. For lengths below $k$ enumerate all physical records for the physical and return series. Over lengths $k$ through 4700 the physical counts sum to $43\,856\,689\,940$ and $41\,161\,485\,591$, respectively.
+
+Multiply the three series by $Q$ and retain coefficients through the stopping bound. The physical numerators have degrees 502 and 499. In particular no finite extrapolation assumption enters the conclusion. For a rational series $P/Q$ with $Q$ as above, polynomial division leaves a proper fraction whose coefficients are quasipolynomial from index zero, by partial fractions at roots of unity. The polynomial part has degree $\deg P-\deg Q$, so the first permanent index is $\deg P-\deg Q+1$. A quasipolynomial on the nonnegative integers is uniquely determined by any of its tails.
+
+Both physical series have the same surviving pole orders. In the following table an order is the multiplicity of the pole at any primitive root of the indicated degree.
+\[
+\begin{array}{@{}cl@{}}
+\toprule
+\text{order}&\text{primitive degrees}\\\midrule
+4&1,4\\
+3&2,7,8,14,28\\
+2&56\\
+1&3,6,12,13,24,26,52,104\\\bottomrule
+\end{array}
+\]
+Integer cyclotomic division gives the table. The least period is the least common multiple of the displayed degrees. For the leading coefficient, $P$ is divisible by $1-z^4$ and the four sums
+\[
+ -\frac1{56}\sum_{i\equiv j\bmod4}i[z^i]P
+ \qquad (j=0,1,2,3)
+\]
+are $1756,1755,1754,1755$. Indeed these are the residue weights of $P/D_{56}$ at fourth roots by differentiation. The four remaining factors have leading denominators $24,104,28,56$ there in the local variable $1-z/\zeta$. Summing the four contributions gives the coefficient in Theorem~\ref{t:series}. As a separate check, splitting at a long $A$ arm gives left endpoint counts $(39,40,39,38)$ and right endpoint counts $(11,11,11,12)$ by length modulo four. Their circular convolution gives the same four integers.
+
+For $o_k,r_k$ the numerator over $Q$ is divisible by $D_{24}D_{104}D_{28}$. Removing those factors gives denominator $D_{56}^2$. In particular, for $k=10,11$ from $n=190$ and for $k=12$ from $n=194$,
+\[
+ o_k(n+56)-o_k(n)=
+ \begin{cases}
+ 2&n\equiv25\pmod{56},\\
+ 5&n\equiv29\pmod{56},\\
+ 1&n\equiv37\pmod{56},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+For all three tests from $n=178$, $r_k(n+56)-r_k(n)$ is 6 in residue 29 and zero otherwise. The numerators over $D_{56}^2$ have respective degrees 301, 305 for the obstruction counts and 289 for both return counts. These give the stated sharp starting indices. The least quasipolynomial period is 56 in each case.

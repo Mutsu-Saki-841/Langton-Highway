@@ -1,0 +1,83 @@
+\section{From placements to finite unions of progressions}\label{s:pieces}
+We first state the precise input from the physical computation. Subsequent cardinalities count unions, so a placement need not be uniquely specified by its price.
+
+\subsection{Prices of moving placements}
+Delete any initially black site never visited. The classification in~\cite{few,prescribe} supplies the following numbers of charts. A chart has zero, one or two free nonnegative integer coordinates.
+\[
+\begin{array}{@{}lrrr@{}}
+\toprule
+\text{visited black sites}&\text{point}&\text{ray}&\text{quadrant}\\\midrule
+1&2036&22&0\\
+2&2274567&82675&506\\\bottomrule
+\end{array}
+\]
+The blank board is included separately. The physical input can be reconstructed from two implementations in the supplementary files. In each chart a unit change of one coordinate translates some black sites by a diagonal vector with components of magnitude two. This inserts entire 104-letter periods into specified stretches of the reading.
+
+To see how these data determine the count, note that all 104 cyclic factors of length 20 in $W$ are distinct. A good start of width at least 20 has a unique phase, and hence a unique maximal extension along that phase. Each finite maximal match of length $L$ accounts for $(L+1-r)_+$ good starts before entry, with $t_+=\max(t,0)$. The permanent match starts at $E$. Consequently
+\[
+ N_r=E-\sum_L(L+1-r)_+,\qquad r\ge20.
+\]
+All initial $L+1$ are at most 9849. Write $e$ for the entry time at the chart origin. Group the initial lengths plus one of growing matches into lists $X,Y,C$ according as they increase by $104u,104v,104(u+v)$. Entry increases by the sum of the length increments. At $r\ge9849$ this gives
+\begin{equation}\label{s:cap}
+\begin{split}
+ N_r(u,v)=e&+\sum_{x\in X}\min(104u,r-x)+\sum_{y\in Y}\min(104v,r-y)\\
+ &+\sum_{c\in C}\min(104(u+v),r-c).
+\end{split}
+\end{equation}
+The sets of indices in these sums retain multiplicity. Put $k=|X|,\ l=|Y|,\ t=|C|,\ h=k+l+t$. Among the moving charts, $k\ge1$, $h\le5$ and $t\le1$. Here is the census for two sites alone, given as counts by type.
+\[
+\begin{array}{@{}lrrrrr@{}}
+\toprule
+(k,0,0),\quad k&1&2&3&4&5\\
+\text{charts}&76535&5482&636&21&1\\\midrule
+(k,l,0)&(1,1)&(2,1)&(1,2)&(2,2)&\\
+\text{charts}&448&21&6&1&\\\midrule
+(k,l,1)&(1,0)&(1,1)&(2,1)&&\\
+\text{charts}&16&13&1&&\\\bottomrule
+\end{array}
+\]
+There are also 21 one-site rays with $k=1$ and one with $k=2$. All chart origins have $e\le267793$. When there is motion, $e>h(104+\max(X\cup Y\cup C))$. If $C=\{c\}$ then $c>208+\max(X\cup Y)$.
+
+\subsection{Progressions at a fixed width}
+Write $r=104Q+s$, $0\le s<104$. We give the construction for $Q\ge3000$ and postpone the smaller widths. For one nonempty list $X$ put
+\[
+ U=\left\lfloor\frac{r-\max X}{104}\right\rfloor,\qquad
+ U'=\left\lceil\frac{r-\min X}{104}\right\rceil.
+\]
+The corresponding sum in~\eqref{s:cap} has values $104ki$ for $0\le i\le U$, followed by the individual values at $U+1,\ldots,U'$. All later values coincide with the last one. We call the initial interval of parameters free. Use $V,V'$ for the second axis.
+
+For independent axes the sum of the two free parts fills an entire progression with step $104\gcd(k,l)$. Indeed, two nonzero multiplicities are equal or one is 1 and the other is 2. Consecutive intervals of sums overlap or touch in the latter case, as the free axis of multiplicity 1 has at least two values. Combinations with one or two individual values are immediate.
+
+For the 30 charts with $C=\{c\}$, put $w=\lceil(r-c)/104\rceil$. Then $2\le w<U$ and $w<V$ when $l>0$. Below the joint cap, $u+v<w$, both separate axes are free. The possible increments divided by 104 are
+\[
+\begin{array}{@{}cl@{}}
+(k,l)&\text{values}\\\midrule
+(1,0)&[0,2(w-1)]\\
+(1,1)&2[0,w-1]\\
+(2,1)&\{0\}\cup[2,3(w-1)] .
+\end{array}
+\]
+Intervals here are integer intervals. At a fixed level $u+v=d$ the three ranges are $[d,2d]$, $\{2d\}$ and $[2d,3d]$, which proves the list.
+
+From level $w$ onward add the fixed contribution $r-c$. Any clipped separate axis puts us in this case. When both axes are free, the remaining values in units of 104 are $[0,U]$, $[w,U+V]$ and $[w,2U+V]$ respectively. For the first list an unused $v$ can be increased at will. For the third, at each $u$ the interval is $[2u+\max(0,w-u),2u+V]$. These intervals overlap or touch since $V>w$.
+
+\begin{lem}[Endpoint form]\label{s:form}
+For $Q\ge3000$ and each $s$ the answer on each chart is a union of progressions
+\begin{equation}\label{s:ap}
+ [104aQ+b,\ 104dQ+f]\quad\text{with step }104p,\qquad
+ 0\le a\le d\le5,\quad 1\le p\le5 .
+\end{equation}
+The endpoints are included. One has $p\mid d-a$ and $104p\mid f-b$. Both endpoints are of the form $jr+\beta$ with the indicated slope $j$ and $0<\beta<267794$. When $a>0$ one has $p\le2$. If $a\le4\le d$ and $p=2$, then $a$ is even.
+\end{lem}
+
+\begin{proof}
+Each of $U,U',V,V',w$ equals $Q$ plus a constant at fixed $s$. The preceding lists give~\eqref{s:ap}, using step 104 for a singleton. Its end difference is divisible by $104p$ at every $Q$, which gives both divisibilities. Each unit of slope costs at most $\max(X\cup Y\cup C)+104$ in the offset, even when rounding down to $104(w-1)$. Thus every moving chart gives $\beta\ge e-h(\max(X\cup Y\cup C)+104)>0$. Fixed origins have $e>0$ by direct check. Two-site charts with only one growing term give offsets $e$ and $e-x$. For the grouped charts, the program checks both strict offset bounds at all 104 residues $s$, including the exceptional start $e+208$ of type $(2,1,1)$. These are tests of constants, independent of $Q$. The positive starting slopes come from at least one clipped term. Any other free axis then has multiplicity at most two. A positive odd starting slope with step 208 is possible only on a progression ending below slope four, by the type list and the two joint cases with both axes present. Fixed origins may be taken as singletons.
+\end{proof}
+
+\lead{A lost target}
+Consider the chart with initial sites $(-110,-87)$ and $(-22,-168)$. Translate both by $(-2u,-2u)$ and the second by a further $(2v,-2v)$. Here
+\[
+ e=83231,\qquad X=(4831),\qquad Y=(3801,3926),\qquad C=\varnothing.
+\]
+For $r=312150$, $u=1849$, $v=2965$, the two clipped terms and one free term give $N_r=892100$ at $E=892247$. The sites are $(-3808,-3785),(2210,-9796)$. At width $312151$ no pair of sites gives $892100$. Section~\ref{s:masks} identifies the residue test excluding all pairs. Three sites $(-3410,3307),(-3379,3327),(-63,-40)$ attain the target at the new width.
+

@@ -1,0 +1,79 @@
+\section{Interior residue classes and the exact count}\label{s:masks}
+For $j=0,\ldots,4$ consider the interval
+\begin{equation}\label{s:interior}
+ jr+267794\le n\le(j+1)r .
+\end{equation}
+By Lemma~\ref{s:form}, a progression may contribute there precisely when $a\le j<d$. Its only remaining test is $n\equiv104aQ+b\bmod104p$. When $a=0$ this is independent of $Q$. When $a>0$, only the parity of $Q$ can matter. This gives finite sets of residues
+\[
+ \rate_{m,j}(i)\subseteq\ZZ/6240\ZZ,\qquad i=r\bmod208,
+\]
+by taking the union of the passing residues, since $6240=104\operatorname{lcm}(1,2,3,4,5)$. In~\eqref{s:interior}, $n\in A_m(r)$ if and only if $n\bmod6240\in\rate_{m,j}(i)$.
+
+\begin{table}[htbp]\centering\small
+\caption{Interior patterns. The ranges are the extreme cardinalities of sets of target residues. The last row gives the least period in the width for the two-site pattern in each interval.}\label{s:layers}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$j$&0&1&2&3&4\\\midrule
+one site or less &1260&30&0&0&0\\
+two sites or less &6240&6240&5745--6149&567--687&12\\
+distinct sets at two &1&1&208&104&1\\
+least width period at two &1&1&208&104&1\\\bottomrule
+\end{tabular}
+\end{table}
+
+The calculation in \code{scale_masks.py} does not use the eventual count table. For a single axis it enters the residue of $e$ modulo $104k$ in the first $k$ intervals. For both axes, the free parts give residues with the steps proved above. Each clipped individual value is added to the offset for the still free axis. At $j=4$ the only surviving progression is the free part of the five-growth chart, giving $n\equiv74145\bmod520$. In the example at the end of Section~\ref{s:pieces}, $892100\bmod6240=6020$ lies in $\rate_{2,2}(150)$ but not $\rate_{2,2}(151)$. Both widths meet~\eqref{s:interior}.
+
+\fig{scale-classes}{Three target classes in the interiors of intervals 2 and 3. Each color is the minimum cost there, using~\cite{prescribe} for the three-site upper bound. Read each row cyclically.}{s:pattern}
+
+For any two distinct width residues $i,i'$, both directed differences between the tuples of two-site sets have total size at least eight. This finite comparison uses the 21,528 unordered pairs of residues. For consecutive residues the sums of sizes of the losses lie in $[345,681]$ and the gains in $[365,645]$. Consequently even a change with very small \emph{net} effect can replace many targets. For fixed integer shift $h$ with $208\nmid h$, the symmetric difference $A_2(r+h)\mathbin{\triangle} A_2(r)$ has size $\Theta(r)$. For $208\mid h$ it has bounded size. Indeed, for each $j$ the interiors share $r-O_h(1)$ integers, hence each residue in a directed difference contributes $r/6240+O_h(1)$. The excluded strips have bounded total length.
+
+\subsection{Counting even in the boundary strips}
+The leading slopes alone do not give the first tie or even the direction of change when consecutive slopes agree. We include a finite exact count of the boundaries.
+
+\lead{Two initial ranges}
+For one site, among $0\le n<106259$ there are 19,346 possible targets at every $r\ge312000$. They are the finite origin entries, the blank entry, and the points of the 22 free rays below the indicated bound, with repeats removed. No growing term can clip at a price this small. Starting at 106259 only moving charts can contribute.
+
+At two sites, 596 values in $0\le n\le954$ occur, excluding 954. Every moving entry is at least 1267. Moreover,
+\begin{equation}\label{s:low}
+ [955,2r+65469]\subseteq A_2(r)\qquad(r\ge312000).
+\end{equation}
+First check the origin entries through 11807. In every class modulo 104 there is a one-growth chart with $e\le11808$ and $e-\max X\ge0$, covering the next range through 170459. In every class modulo 208 there is a two-growth single-axis chart with $e\le170459$ and $e-2\max X\ge65469$. For those charts all numbers in that class between $e$ and $2r+e-2\max X$ occur. This proves~\eqref{s:low}. Above it the one-growth contributions vanish, since $r+226098<2r+65469$. There are 6,647 relevant moving charts left, including the two-growth one-site chart.
+
+\lead{One sorted list per residue}
+Fix $s$ and $z=n\bmod104$. Put $n=104y+z$. Discard progressions with a different residue modulo 104. A progression in~\eqref{s:ap} gives a half-open interval in $y$,
+\[
+ \left[aQ+\frac{b-z}{104},\,dQ+\frac{f-z}{104}+1\right),
+ \qquad y\equiv aQ+\frac{b-z}{104}\pmod p.
+\]
+Mark both endpoints. Also mark the beginning of the portion not yet counted and the divisions after $r,2r,\ldots,6r$ that occur in it. Each marked coordinate is affine in $Q$. Sort by slope and then by constant term. At $Q=3000$ all successive differences are nonnegative, and differences between successive markers of unequal slopes are at least 60. These checks are made on every list. The ordering and the lower bounds now persist.
+
+For $Q=3000+w+60q$ at fixed $0\le w<60$, each active congruence has a fixed mask of residues modulo 60. At a start add the congruence and at an end remove it. Keep multiplicities so that repeated intervals do not cause premature deletion. Let $M$ be the union on $[u,v)$. With $J(t)=|M|\lfloor t/60\rfloor+\#\{i\in M:i<t\bmod60\}$, the contribution is $J(v)-J(u)$. If $u,v$ have slopes $a,d$ in $Q$, the increment when $q$ increases by one is $(d-a)|M|$. This proves the exact affine law on each class.
+
+To find $g(r)$, test the first missing bit in each interval beginning at a marker of slope two after~\eqref{s:low}. If present, its offset from the marker is at most 59. An interval between parallel markers has fixed length. Between different slopes the length stays at least 60. A valid candidate of slope two exists for every width class and precedes $3r$. Later intervals starting at a larger slope cannot overtake it. This proves that $g(r)-2r$ is obtained by a finite residue lookup.
+
+\fig{scale-gap}{One least period of the first missing target after subtracting $2r$. The marked points give both extreme values.}{s:firstgap}
+
+\subsection{Sharpness and consecutive differences}
+\begin{proof}[Proof of Theorems~\ref{s:turn} and~\ref{s:card}]
+For $0\le i<6240$, write $r_i=312000+i$. The file \code{scale.txt.gz} gives the counts at $r_i$ and their increments under $r\mapsto r+6240$, separately for each $(jr,(j+1)r]$, $0\le j\le5$. The last component permits overshoot beyond $5r$. Denote the sums by $B_{m,i}$ and $D_{m,i}$. We have proved
+\[
+ a_m(r_i+6240q)=B_{m,i}+D_{m,i}q,\qquad q\ge0.
+\]
+To obtain the least period compare the pairs $(D_{m,i},6240B_{m,i}-r_iD_{m,i})$ cyclically, testing all divisors of 6240. Any eventual residue formula has the same two coefficients on an infinite intersection of classes. Hence any other period also preserves this pair sequence and its greatest common divisor with 6240 is a period. For the gap shift only the constant sequence is needed.
+
+The sums $D_{m,i}$ agree with the sums of the interior populations from Table~\ref{s:layers}. For $m=1$ this is 1290. For $m=2$ the minimum and maximum are 18864 and 19328. The checks of the earliest valid widths use the separate bit computations of Section~\ref{s:audit}. The last disagreements with backward extrapolation are
+\[
+\begin{array}{@{}lrrr@{}}
+\toprule
+ \text{quantity}&r&\text{actual}&\text{extrapolated}\\\midrule
+ a_1&96246&21276&21277\\
+ a_2&217973&758454&758453\\
+ g&142319&369041&368417\\
+ g-2r\ \text{versus its interval}&82067&86443&86321\ \text{(upper end)}\\
+\bottomrule
+\end{array}
+\]
+These tests cover every intervening integer up to the proved range. The individual interval counts have later starting points than the sums, since errors can cancel.
+
+For a consecutive pair write $a_2(r+1)-a_2(r)=b_i+d_i q$ at $r=r_i+6240q$, increasing $q$ at the wrap when forming the difference. At $i=150$ one obtains $(-11755,-267)$ and at $i=97$ the pair $(12265,275)$. Only $i\equiv30,191\bmod208$ have $d_i=0$. There $b_i$ is respectively positive and negative at each lift. In every other class the last possible exception to the sign of $d_i$ is $q=\lfloor-b_i/d_i\rfloor$ if nonnegative. Taking the maximum of the associated widths gives $r=1322826$, where $b_i=-1449$, $d_i=9$, $q=161$. Direct cardinalities there and at the next width agree. Counting the final signs gives 100 decreases and 108 increases. The divisor test gives least period 208. The full residue comparisons are in \code{scale_check.py}.
+\end{proof}

@@ -52,9 +52,9 @@ $$
  S(N,H)\le 2+2A\sum_{i=0}^{H-2}P_{\min(i+1,H-1-i)}. \tag{1}
 $$
 In particular
-$$
+```math
  \boxed{\displaystyle S(N,H)=O_H\!\left(N^{\,1+\lfloor(H+2)/4\rfloor}\right).}
-$$
+```
 The degrees for heights $4,5,6,7,8,9,10,11$ are $2,2,3,3,3,3,4,4$. Indeed
 $$
  P_j=\sum_{d=0}^{\lfloor(j-1)/2\rfloor}\binom{j-d}{d+1}D^d\qquad(j\ge1),
@@ -75,7 +75,7 @@ $$
 $$
 The parity $\kappa$ is constant since both location parity and arrival axis alternate. In particular **products at successive visits to a site alternate**, and the sum of $g$ over all reads of any one site in a time interval has magnitude at most one. This is the only dynamical constraint used. It persists when reflecting a coordinate, or when reversing the path and negating the corresponding signs to reverse the steps.
 
-A horizontal pair is a horizontal edge together with the two reads at its endpoints, the first entered vertically, the second left vertically. Write $u,v\in\{+1,-1\}$ for the entering and leaving vertical signs and $h$ for the signed horizontal step. Its two products are $uh,hv$. Call it a through pair if $u=v$.
+A horizontal pair is a horizontal edge together with the two reads at its endpoints, the first entered vertically, the second left vertically. Write $`u,v\in\{+1,-1\}`$ for the entering and leaving vertical signs and $h$ for the signed horizontal step. Its two products are $uh,hv$. Call it a through pair if $u=v$.
 
 ## 2. The two-row return
 
@@ -122,10 +122,10 @@ $$
  |M_y|\le\sum_{x=0}^{N-1}|2x-(N-1)|=\lfloor N^2/2\rfloor.
 $$
 For $i=y-1,y$ let $D_i^{(y)}$ count the vertical edges at level $i$ incident at a paired read in row $y$. All the interior edges have such an incidence. The initial and final vertical edges can be missing on one side, so $0\le D_i-D_i^{(y)}\le2$. The exact row identity is
-$$
+```math
  M_y=D_y^{(y)}-D_{y-1}^{(y)}
      +4\sum_{\substack{\text{through pairs}\\\text{in row }y}} u h (z-c). \tag{4}
-$$
+```
 For a horizontal pair from $x$ to $x+h$ its contribution is $2h((x-c)u+(x+h-c)v)$. If $u=-v$ this is $-2$ for a reflection from below and $+2$ for a reflection from above, as counted by the difference of the corresponding edge incidences. A through pair has one incident edge on each side, and contributes $4uh(z-c)$ with $z=x+h/2$.
 
 Matched terms have nonpositive sum by (3). Each unmatched term has magnitude at most $4(N-2)/2=D$. Thus
@@ -142,11 +142,11 @@ $$
  W=w(0)=w(N-1).
 $$
 Write $J_i$ and $J_i^{(y)}$ for $D_i$ and $D_i^{(y)}$ weighted by $w$ at the crossing column. Put $L_y=\sum f(x)g$ over the paired reads of row $y$. The analogue of (4) is
-$$
+```math
  (a+1)L_y=(a-1)(J_y^{(y)}-J_{y-1}^{(y)})+
  4a\sum_{\text{through in }y} uh\,F(p),\qquad
  F(p)=a^{p-c}-a^{c-p-1}, \tag{6}
-$$
+```
 where $p=\min(x,x+h)$ is the smaller column of a horizontal pair. For the term $a^{x-c}$ alone use
 $$
  (a+1)(a^{p+1-c}-a^{p-c})=(a-1)(a^{p+1-c}+a^{p-c}),\qquad

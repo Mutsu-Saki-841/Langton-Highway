@@ -1,0 +1,48 @@
+\section{If the boards must be prepared in advance}\label{a:two}
+Another order of quantifiers has an elementary answer. Given $n$, prepare a collection of initial boards. Only afterwards is $r\ge5$ announced. It suffices that one of the boards give $N_r=n$. Count each board's black cells separately.
+
+\begin{thm}[A choice of two boards]\label{a:boards}
+The minimum collection size is one for $n=0,1$ and two for every $n\ge2$. The respective least masses in the one-board cases are 11 and 14. For $n\ge2$ write $k=\lfloor(n-1)/2\rfloor$. Among collections of size two the least total mass and the least maximum mass are
+\[
+ \mu_5(n)+14+k,\qquad 14+k,
+\]
+and both are attained together. The board responsible for widths from six on is unique at minimum mass in the fixed initial frame.
+\end{thm}
+
+\begin{proof}
+Of all binary words of length five, the only physical one absent from $W^\infty$ is \texttt{01010}. The other four absent words return to their initial site after four moves and demand the same bit twice. Two occurrences of \texttt{01010} cannot start at adjacent indices. Each produces a bad six-letter start at that index and, except at time zero, at the preceding index. These pairs are disjoint. Consequently
+\[
+ N_6\ge2N_5-1.
+\]
+As $N_r$ is nondecreasing in $r$, for $n\ge2$ a board giving $N_5=n$ cannot serve any other width. In a two-board collection the second one must satisfy $N_6=E=n$, which also suffices. The limit of $N_r$ is $E$ by \eqref{a:profile}.
+
+\lead{A forced alternating prefix}
+A reading with $N_6=E=n$ has every one of its first $n$ six-letter starts bad. This property can be studied by extending backwards from the permanent tail. The complete list of physically possible bad six-letter blocks is
+\[
+\begin{array}{cccc}
+ \texttt{001010}&\texttt{010011}&\texttt{010100}&\texttt{010101}\\
+ \texttt{101001}&\texttt{101010}&\texttt{110111}&\texttt{111011}.
+\end{array}
+\]
+Enumerate the 104 phases and all binary prefixes of length up to five. Require every prefix start to give a listed block. Test the proposed reading through five right periods for repeated colors and check \eqref{a:permanent}. The numbers of surviving words at $n=1,\ldots,5$ are $5,6,3,5,2$. At $n=5$ the only choices both begin with \texttt{01010}, followed by phase 24 or 102. This finite test is conclusive because every survivor also has a positive infinite certificate. The exact mass and phase lists are in \code{prescribe/two-seeds.txt}.
+
+In front of \texttt{01010} either bit can be placed subject to the block list. In front of \texttt{10101} only 0 is permitted. In front of \texttt{00101} neither bit is possible. It follows that for $n\ge5$ the options at either phase are
+\[
+ \texttt{0}^{\,2-(n\bmod2)}(\texttt{10})^k
+ \quad\text{and, only for even }n,\quad
+ (\texttt{10})^{k+1}.
+\]
+
+\lead{Infinite realization}
+Face north at the cut and set its position to $(0,0)$. In reverse order the successive sites in the alternating prefix are
+\[
+ (0,-1),\ (1,-1),\ (1,-2),\ (2,-2),\ (2,-3),\ldots .
+\]
+The optional first-bit change alters only the incoming heading there. In the coordinate $y-x$ the sites have values $-1,-2,-3,\ldots$. Both tail phases drift by $(-2,2)$. In their first periods the minimum of $y-x$ is respectively $-1,0$, and neither uses $(0,-1)$. All preceding sites are therefore distinct and disjoint from the entire future. The first-black costs of the two tails are 15 and 14. The prefix adds $k$ or $k+1$ black sites. For $n=1,\ldots,4$ the same first option at phase 102 is the unique minimum by the direct check. Its least mass is always $14+k$.
+
+For $n=1$, imposing $N_5=E=1$ leaves the phases 24 and 102 after the initial 0, so that one board costs at least 14 and suffices at that cost. For $n=0$ all that is required is entry at zero, with least mass 11 at phases 4 and 37. For $n\ge2$ the five-letter inverse result in~\cite{prices} gives $\mu_5(n)\le3$. Choosing its optimum and the phase-102 board attains both bounds.
+\end{proof}
+
+\fig{chooseboard}{A minimum collection for $n=24$. A single site at $(2,2)$ attains the five-letter price. The 25-site seed gives 24 bad starts at every greater width. The red dot marks the origin.}{a:boardsfig}
+
+The theorem trades mass for a bound on the number of boards. For example, a target of one million needs just two preselected boards, but one of them has at least 500,013 black cells. If the width is known before the board is made, four always suffice. The file \code{two_seeds.py} encodes the long board as a fixed set of 14 sites and an arithmetic progression of $k$ sites, without having to expand that progression.

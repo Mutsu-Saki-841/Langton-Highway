@@ -1,0 +1,163 @@
+\section{Local charges and a sharp deterministic bound}\label{sec:charges}
+
+\subsection{How much can one token add?}
+Write $n_A,n_B,n_C,n_D$ for the token counts of the decomposition
+of the first $n$ letters. Write $n_T,n_W$ for the full period
+counts in the periodic runs. As before, $K=n_A+2n_D$.
+
+An upper charge for a block can be computed by keeping only part
+of its preceding history. In the block count each distinct site
+on its first visit there unless the retained history already saw it.
+Charge one unit of area and, if this first read is black, one
+unit of mass. Restoring all earlier visits can only remove charges.
+For a token in an $H$ run keep its immediate predecessor. For
+$T,W$ keep one and two preceding periods respectively.
+The following table gives the charges once this history exists.
+The last column uses the charges for the indicated block alone.
+\[
+\begin{array}{@{}lrrrr@{}}
+ \text{Block}&\text{Bits}&m&v&14m+17v-11\,\text{bits}\\ \midrule
+ A&15&0&6&-63\\
+ B&18&2&10&0\\
+ C&28&5&14&0\\
+ D&46&13&24&84\\
+ T&24&2&8&-100\\
+ W&104&0&22&-770
+\end{array}
+\]
+To verify the four token rows, compute the first-read counts for
+each allowed pair and subtract those for its first token alone.
+There are twelve pairs, all except $AC,AD,DA,DD$. The result
+depends only on the second token. In the periodic cases the
+starting heights advance by $-2,2$, and the relative read ranges
+are $[-3,0]$, $[-1,4]$ for $T,W$ respectively. Thus the chosen
+preceding periods already contain all possible contacts within the
+run. For an isolated $B,C$ string, non-neighbours are disjoint,
+so every charge after the first is exact.
+
+Exceptional letters, initial blocks and, where appropriate, the
+black first reads of the entire tail, have cost $O(1+b)$. We obtain
+\begin{equation}\label{eq:bound}
+ 14m+17v\le 11n+84n_D-63n_A-100n_T-770n_W+O(1+b).
+\end{equation}
+By Theorem~\ref{thm:geometry} this gives the claimed upper
+estimate. The same argument from the individual columns gives
+\[
+ m\le 5n/28+O(\sqrt n+1+b),\qquad
+ v\le 5n/9+O(\sqrt n+1+b).
+\]
+
+\subsection{The limiting segment}
+We fix a convention for applying Lemma~\ref{lem:account} to a
+finite token path $U$. In the finite language we use a nine-legal
+example and no exterior pieces. For the two entry ensembles take
+\begin{equation}\label{eq:ends}
+       (W^{16}J)^\alpha\ U\ S(T')^{16}I
+                   (WP)^{b-1-u}(W^{16}P)^u W^\infty,\qquad
+             \alpha=\ind_{\{d=b\}},\quad u=d-\alpha .
+\end{equation}
+The entry, before deleting zero or one initial bit, is $|U|+c_{b,d}$
+where
+\begin{equation}\label{eq:exterior}
+ c_{b,d}=1725\alpha+406+118(b-1)+1560u-7\ind_{\{b>1\}} .
+\end{equation}
+Take $c_{b,d}=0$ for the no-exterior convention. We always check
+that any contacts with these pieces are the tested ones.
+
+Start and finish $U$ with $C^{16}$ and between these buffers put
+an arbitrary complete $B,C$ string of the required bit length.
+Vertical progress and the join tests suffice. Delete the initial
+bit when needed to give the free string an even target. At any
+large even length, nonnegative token counts $r,s$ with
+$18r+28s$ equal to that length can be taken within bounded
+distance of any target on the real segment of solutions.
+Indeed integer solutions have step $(14,-9)$ since
+$\gcd(18,28)=2$. This also covers either pure endpoint.
+The limiting resource ratios therefore include the indicated
+segment. Every point strictly below it satisfying the separate
+upper bounds is dominated by a point on it. This proves the
+claim about maximal limiting pairs.
+
+For later use, a full straight word with independent probabilities
+$p,q$ in~\eqref{eq:lambda} has probability
+\[
+             \exp\big(\xi(2r+5s)+\zeta(10r+14s)\big)
+                            \lambda^{-18r-28s}.
+\]
+The probability $u_l$ of hitting bit length $l$ in successive
+tokens satisfies $u_0=1$, $u_l=0$ for $l<0$ and
+\[
+                        u_l=p u_{l-18}+q u_{l-28}\quad (l>0).
+\]
+From 224 through 250 all fourteen even indices have positive
+probability by the recurrence. Their minimum propagates as
+a lower bound to every larger even index by convexity.
+In particular the unweighted number of complete straight words
+of large even length $l$ is between $c\lstar^l$ and $\lstar^l$.
+
+\subsection{The square-root excess}
+The positive term in~\eqref{eq:bound} can be collected at order
+$\sqrt n$ many reversals. We give the required part of the
+construction of~\cite{nineprofiles}, with a direct northbound
+exit. Take $h=2\lfloor\delta\sqrt n\rfloor$ for a sufficiently
+small fixed $\delta>0$. Use the initial token anchor as origin,
+north as initial heading and the coordinates
+\[
+                 u_0=x,\qquad v_0=(y-3x)/4.
+\]
+In this frame north-facing $B,C$ give the two positive unit
+steps. South-facing ones give the two negative steps. Each $D$
+reverses the heading and has displacement $(-4,3)$ if entering
+north, $(4,-3)$ otherwise.
+
+Write $a_i=256(17+i)$ and $\epsilon_i=(-1)^{i+1}$.
+Begin with $C^{a_1}$ and use a $D$ at $(0,a_1)$.
+For $2\le i\le h$ put the $i$th $D$ at
+$(\epsilon_i a_i,\epsilon_i a_i)$. After the $i$th $D$ for
+$i<h$ the string reaching the next one is
+\[
+             B^{a_{i+1}+a_i\ind_{\{i>1\}}-4}
+                              C^{a_i+a_{i+1}+3}.
+\]
+After the last $D$ take $B^{a_h+X-4}$ with $X=16a_h$. Its
+Cartesian endpoint is $(X,3X-4a_h-12)$, facing north.
+
+\fig{nine-reversals}{Reversals and the deterministic frontier.
+In the oblique frame the $B$ legs are horizontal and the $C$
+legs vertical. The last $B$ leg can be prolonged until a
+northbound exit clears all former heights. Each isolated $D$
+contributes 84 to the weighted excess over the limiting segment.}
+{fig:reversals}
+
+For separation, replace the shifted horizontal legs by the
+corresponding ideal ones starting at the prescribed reversal
+points. Their changes in position are bounded by four in maximum
+norm. Each horizontal or vertical leg after the first in its
+direction extends a previous extreme by at least 256. Hence
+nonincident sides have clearance at least 256. The transformation
+to $(u_0,v_0)$ has maximum-norm operator norm one, so all
+displacements of the reads from their assigned ideal sides are
+less than 32 by Section~\ref{sec:ports}. Interactions of incident
+sides are covered by $C^{128}D B^{128}$ and the ordinary straight
+tests. The optional initial $W^{16}J$ lies within 64 of the
+origin and has only the tested initial contacts. Outside the
+final $B$ leg, all earlier heights in the Cartesian plane have
+absolute value at most $7a_h+32$. Thus a further straight
+northbound string and the usual exterior in~\eqref{eq:ends}
+are safe.
+
+The length used so far is $O(h^2+h+1)$. Choose $\delta$ small
+and finish $U$ by $C^c B^j C^{16}$. Allow a one-bit initial
+deletion for parity, choose $16\le j\le29$ by the remaining
+congruence modulo 28 and let $c$ fill the remaining length.
+Then $c$ is positive and grows linearly. The triples satisfy
+\eqref{eq:triples} and the entry and costs follow from
+Lemma~\ref{lem:account}.
+
+A final finite check gives the exact charges near the reversals.
+After $C^{128}$ the word $D B^{128}$ adds
+$(13+2\cdot128,24+10\cdot128)$ to $(m,v)$. This reaches the
+sum of its upper charges. All other straight charges away from
+the exterior are exact by the separation just proved.
+Consequently $14m+17v=11n+84h+O_b(1)$ in each ensemble.
+This completes Theorem~\ref{thm:upper}.

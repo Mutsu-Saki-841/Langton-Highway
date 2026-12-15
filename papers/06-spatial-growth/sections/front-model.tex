@@ -1,0 +1,105 @@
+% Convention used in both diagonal papers.
+\subsection{A fixed reference word and a moving record}\label{sec:front-model}
+
+The head starts at the origin facing north. At time \(t\) it sees a bit \(w_t\)
+at its current square, turns right on white (\(0\)) or left on black (\(1\)),
+flips that bit and moves one unit. Positions with subscript \(t\) are taken
+just before the reading. A finite initial black set is a \emph{seed}. Its mass
+\(b\) is its cardinality and its radius \(\rho\) is its greatest distance from
+the origin in the maximum norm, with \(\rho=0\) for the empty set. We call a
+seed \emph{fully visited} if each of its black squares is read at some time.
+All logarithms are natural.
+
+Concatenate the following two lines to obtain the reference word \(W\).
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\code{1011000011011000011000011010000101111000010010000111}\\
+\code{1010000100001111010000101100111100110000110010110110}
+\end{tabular}
+\end{center}
+For \(r\ge1\) let \(\FF_r\) be the set of length-\(r\) words starting at the
+104 phases of \(W^\infty\). A \emph{defect} of length \(r\) is a start \(t\)
+with \(w_{[t,t+r)}\notin\FF_r\). Count these starts on the whole trajectory
+by \(N_r\), possibly infinite. The sequence \((N_r)_{r\ge1}\) is its
+\emph{defect profile}. Put
+\[
+ E=\min\{t\ge0:\ w_{[t,\infty)}\text{ agrees with a phase of }W^\infty\},
+ \qquad \min\varnothing=\infty .
+\]
+In particular \(N_r\le E\). If \(E<\infty\), every start before \(E\)
+eventually fails as \(r\) increases, since there are only 104 phases.
+Thus \(N_r=E\) for all sufficiently large \(r\). Comparing the cyclic
+factors of length 20 shows that the 104 phases are distinct. At length
+five the absent words are
+\(\code{00000},\code{01010},\code{01110},\code{10001},\code{11111}\).
+In each except \(\code{01010}\), the three middle turns return the head
+to its first square on the fifth reading with the wrong required colour.
+
+Choose oriented axes \(x,y\) by rotating the coordinate system by a
+multiple of a quarter-turn, and use
+\[
+ F=x+y,\qquad D=x-y .
+\]
+We allow constant offsets preserving \(F\equiv D\pmod2\). Calibrate them so
+that vertical headings occur at even \(D\), horizontal ones at odd \(D\).
+Both parity and axis change on each move, so this convention persists.
+In the order north, east, south, west, the increments \((\Delta D,\Delta F)\)
+are \((-1,1),(1,1),(1,-1),(-1,-1)\). We use \(F\) as height, and call
+each line of fixed \(D\) a row. The inverse map on differences gives
+\(2\|\delta(x,y)\|_\infty=|\delta D|+|\delta F|\).
+
+Write \(H_t=\max_{s\le t}F_s\), \(\ell_t=H_t-F_t\). For the square
+\(p_t\) read at time \(t\), define
+\[
+ J_B(T)=\#\{0\le t<T:\ell_t>B\},\quad
+ M(T)=\#\{0\le t<T:w_t=1,\ p_t\notin\{p_s:s<t\}\}.
+\]
+Thus \(M(T)\) counts newly discovered black squares. It is at most \(b\)
+for a seed, regardless of whether it is fully visited.
+The strict inequality in \(J_B\) matters. A drawdown of eight contributes
+to \(J_7\) and is free for \(J_8\).
+
+\subsection{Two elementary checks on words}\label{sec:front-check}
+
+A proposed reading word, starting pose and list of read squares can be
+checked without guessing the initial configuration. At each bit, record the
+current square and bit, update the heading and move. At each square the
+subsequence of recorded bits must alternate. This condition is sufficient.
+Assign the first required bit there and leave all unused squares white.
+It applies to an infinite word as well. The proof is induction on time.
+For a finite piece the colour left at a square is the complement of its
+last bit. Consequently two consecutive consistent pieces fit together
+exactly when the first output colours and second input colours agree on
+their common squares. When several pieces meet one must use the \emph{last}
+earlier visit to each square.
+
+For clarity, every small word check below can use the following recurrence.
+Number headings \(0,1,2,3\) clockwise from north. Given a bit \(u\), append
+\(u\) to the log at \((D,F)\) and set
+\[
+ h\gets h+1-2u\pmod4,\qquad
+ (D,F)\gets(D,F)+((-1,1),(1,1),(1,-1),(-1,-1))_h .
+\]
+For a cyclic count of length \(r\) in a word \(U\), form each of the
+\(|U|\) strings \(U_{(j+i)\bmod |U|}\) for \(0\le i<r\), one string per
+start \(j\), and compare with the analogous list for \(W\).
+Write \(d_r(U)\) for the number of failures.
+
+\begin{lem}\label{lem:front-lag}
+On any trajectory with \(E<\infty\), a black reading at a time
+\(t\ge E+116\) is a revisit. In particular a fully visited seed is
+determined by the set of its first black visits among times \(0,\ldots,E+115\),
+where a first black visit means the first reading of a square and requires
+that reading to be black.
+\end{lem}
+\begin{proof}
+Run the recurrence on \(WWW\) from \((1,3)\) facing east. For each index
+\(208\le j<312\) with bit one, compare its position with those at
+\(j-i\), \(1\le i\le116\). Every such comparison list contains a match.
+This finite test covers every phase, and an arbitrary incoming heading
+only rotates the path determined by the preceding 116 bits. To recover
+the seed from the stated times, keep a table of visited squares with
+their current colours. At an unlisted square use black exactly at a
+specified time, then proceed by the rule. This determines the positions
+of all initially black squares since each is eventually visited.
+\end{proof}

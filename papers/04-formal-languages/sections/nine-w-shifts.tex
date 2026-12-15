@@ -1,0 +1,192 @@
+\section{Two-sided paths and their stationary law}\label{sec:shifts}
+
+Let $Y$ be the set of bi-infinite concatenations of $B,C$,
+with arbitrary choice of origin. In a sequence of $X_H$ the
+tokenization is intrinsic, since markers occur in both directions
+and occur precisely as token endings. In $Y$ the gaps between
+markers are 18 and 28. In the repetition of $T$ there are no markers,
+and in the repetition of $W$ their cyclic gaps are $28,15,61$.
+In particular the pure $B,C$ repetitions belong to $H$ by
+Lemma~\ref{lem:graph} and the straight-token test of
+Section~\ref{sec:ports}. Every finite $B,C$ string can be extended
+at each end by constant $C$ tails. Its graph walk then goes from
+$H$ to $H$, so stays in that component. Hence $Y\subset X_H$.
+This reasoning also places any physical nine-legal sequence with
+two such tails in $X_H$.
+
+\subsection{At most two turns}
+Throughout a sequence of $X_H$ the anchor path is simple by
+Section~\ref{sec:within}. The number $K=\#A+2\#D$ is finite by
+Theorem~\ref{thm:geometry}. Thus the two ends use only $B,C$.
+Rotate the incoming nominal heading to north and measure tangent
+angles counterclockwise from east. Put $\theta=\arctan(1/3)$.
+Cut the two ends in straight tokens at the first encounters with
+a large circle, enclosing all turns. Avoid vertices at the cuts.
+The initial tangent has angle $\alpha\in[\pi/2-\theta,\pi/2]$.
+The terminal angle, lifted as in Section~\ref{sec:bearing}, lies in
+$\pi/2+K\pi/2+[-\theta,0]$. Each of the two endpoint bearings
+changes by less than $\pi$ in absolute value, by the open
+half-planes at the two ends. The total turning is therefore
+less than $2\pi$ in absolute value, giving $K\le4$.
+
+Write $\phi$ for the argument of the chord from first to last
+cut point, and $\beta$ for a representative of the terminal
+tangent angle. The simple-arc formula expresses total turning as
+the sum of the principal rotations from $\alpha$ to $\phi$ and
+from $\phi$ to $\beta$. These are principal since the bearings
+lie in the endpoint half-planes.
+
+If $K=3$, the outgoing nominal heading is east. For large radius
+$R$ the chord points strictly northeast. Relative to the centre,
+the initial point has horizontal coordinate at most $O(1)$ and
+vertical coordinate at most $-3R/\sqrt{10}+O(1)$. The last point
+has horizontal coordinate at least $3R/\sqrt{10}-O(1)$ and
+vertical coordinate at least $-R/\sqrt{10}-O(1)$. These inequalities
+follow by adding vectors in the two end cones of width $\theta$.
+Now $0<\phi<\pi/2$ and $\beta$ may be taken in $[-\theta,0]$.
+Both principal rotations are ordinary differences. Their sum
+$\beta-\alpha$ contradicts the lift $\beta-\alpha+2\pi$.
+
+If $K=4$, both nominal headings are north. The chord has positive
+vertical component, so $0<\phi<\pi$. Take
+$\beta\in[\pi/2-\theta,\pi/2]$. Both ordinary differences are
+again principal and give the same contradiction. This proves
+$K\le2$. A left-infinite $C$ run followed by $D$ or $CAABB$
+and then a right-infinite $B$ run realizes equality. The two
+rays separate away from the fold and the local contacts were
+tested in Section~\ref{sec:ports}.
+
+\subsection{Counting factors}
+Let $r_j$ count complete concatenations of $B,C$ of total bit
+length $j$. Put $r_0=1$ and $r_j=0$ for $j<0$. Then
+\begin{equation}\label{eq:renewal}
+          r_j=r_{j-18}+r_{j-28}\quad(j>0),\qquad
+           1.031119645691<\lambda<1.031119645692.
+\end{equation}
+The bracket follows by testing $x^{28}-x^{10}-1$ at the two
+rational endpoints. Normalizing the recurrence by $\lambda^j$
+gives a convex combination, so $r_j\le\lambda^j$. There is a
+matching lower bound $r_j\gg\lambda^j$ for all sufficiently large
+even $j$. Start the induction with 14 successive even indices
+from 224 to 250, positive by direct use of the recurrence.
+Appending one bit of a following $C$ handles odd lengths for
+factors. Incomplete end tokens cost only a bounded factor.
+
+There are at most two exceptional tokens $A,D$ in any $X_H$
+factor, including possible end truncations. Their positions cost
+$O(n^2)$ choices and the intervening straight strings have at
+most $\lambda$ raised to their bit length many choices, up to
+bounded end data. For a matching lower bound put $G=BBBCAB$,
+a 115-bit left turn, and take the piece
+\begin{equation}\label{eq:two}
+                 U C^{16}G C^{16}V C^{16}G C^{16}Z
+\end{equation}
+with constant $C$ tails at both ends. For even $n$ choose the
+two even lengths of $U,Z$ independently in $[n/20,n/10]$ and
+assign the remaining length to $V$. Use arbitrary complete
+$B,C$ words in all three.
+
+The incoming arm goes north, the middle west, the final south.
+The middle part $V$ travels at least $|V|/7$ to the west, while
+$U$ moves at most $|U|/18$ to the east and the final arm can only
+move farther west. Thus the first and last arms are separated.
+At the first corner, outside the last 16 copies of $C$, the
+incoming arm lies at least 64 lower in anchor height. The
+middle arm has nondecreasing height. At the second corner, the
+middle arm outside its final buffer is at least 64 farther east
+and the last arm has nonincreasing horizontal coordinate.
+The read radii of 6 and 18 show that the local corner checks
+suffice. Thus the whole path with tails is physical and nine-legal
+and lies in $X_H$. From the fixed initial boundary the code is
+prefix-free, and the two $A$ tokens locate the bends. There
+are $\gg n^2\lambda^n$ distinct words. Appending one bit of
+the final $C$ tail handles odd $n$.
+
+For general $X_b$, Theorem~\ref{thm:geometry} allows only
+$O(1+b)$ turns globally. Specify the finitely many cut points,
+periodic stretches and remaining exceptional bits and apply
+\eqref{eq:renewal} to each straight piece. This gives the
+polynomial-times-exponential upper bound in Theorem~\ref{thm:shifts}.
+The lower bound already follows from $X_H$. In particular the
+topological entropy, the limit of $n^{-1}\log|\Lang_n|$, is
+$\log\lambda$ in each case.
+
+\subsection{Invariant probability and periodic points}
+Write $\Orb_T,\Orb_W$ for the two periodic orbits. Every invariant
+probability on $X_b$ is supported on the disjoint union
+\[
+                            Y\cup\Orb_T\cup\Orb_W .
+\]
+Indeed a finite pattern absent from this union must meet an end
+of a straight or periodic piece, a turn or an exceptional bit.
+Its number of occurrences anywhere in one sequence is bounded
+in terms of $b$ and the pattern length. Averaging over arbitrarily
+many shifts gives it probability zero. A countable union of
+the excluded cylinders covers the complement since the indicated
+union is closed. On $X_H$ only $Y$ remains.
+
+Use a graph with one hub, an 18-edge loop spelling $B$ and a
+28-edge loop spelling $C$, otherwise disjoint. It has 45 vertices.
+The edge labels give a bijection of two-sided edge paths onto $Y$.
+Indeed the markers are exactly the token endings and a radius
+of 35 bits suffices to determine both boundaries of the current
+token and its offset. Thus even periodic repetitions do not
+identify different edge paths. Entropy rates of edge and bit
+processes agree since the inverse requires only bounded end data.
+
+\fig{nine-renewal}{The two directed loops behind the stationary
+law. A marker occupies the last eight edges of either loop. The
+offset of a uniformly sampled bit weights each loop by its length.
+Both loops have even length, giving two interchanged phase classes.}
+{fig:renewal}
+
+We give the elementary form of the maximal-entropy calculation
+for this graph, in the setting of Parry's construction~\cite{parry}.
+Let $a$ be the conditional probability of the short loop at the
+hub and $v$ the probability of being at the hub. Stationarity
+assigns probability $va$ to each short-loop edge and $v(1-a)$
+to each long-loop edge. Thus $v=1/(18a+28(1-a))$.
+The entropy rate is at most $v H(a)$, where
+$H(a)=-a\log a-(1-a)\log(1-a)$ with continuous endpoint values.
+In fact the rate is the decreasing limit of one-step entropies
+conditional on longer pasts, by the chain rule and stationarity.
+The current vertex is known from the preceding edge. Only the
+hub offers a choice and concavity gives the bound. Equality
+requires probabilities $a,1-a$ after every finite positive-probability
+past ending at the hub, by strict concavity. It is also sufficient.
+
+Put $p_*=\lambda^{-18}$, $q_*=\lambda^{-28}$. We have
+\[
+         vH(a)=\log\lambda-v\left(
+           a\log\frac{a}{p_*}+(1-a)\log\frac{1-a}{q_*}\right).
+\]
+The bracket is nonnegative by the logarithm inequality and
+vanishes exactly at $a=p_*$. The stationary Markov law with
+these edge weights and transitions exists and its finite path
+probabilities are determined uniquely. Denote its binary image by
+$\bern$. Its period is $\gcd(18,28)=2$. The two cyclic classes
+each have mass $1/2$ and are interchanged by the shift, so they
+give a single invariant law. The two isolated periodic orbits in
+the displayed union have zero entropy. For a mixture, block
+entropy differs from the average of its three component entropies
+by at most the entropy of the component indicator. Dividing by
+block length proves uniqueness on every $X_b$ and completes
+Theorem~\ref{thm:shifts}.
+
+For completeness let $\mathsf s$ denote the shift map. Any periodic
+point belongs to the same union by applying the support statement
+to its orbit measure. The number fixed by $\mathsf s^n$ on $X_b$,
+including smaller periods, is
+\begin{equation}\label{eq:periodic}
+          24\ind_{24\mid n}+104\ind_{104\mid n}
+                     +18r_{n-18}+28r_{n-28}.
+\end{equation}
+The last two terms alone give the count on $X_H$. Choose the loop
+containing the marked time, its edge offset, and all intervening
+complete loops before its return. The unique decoding precludes
+overcounting. By logarithmic differentiation of the recurrence
+series the formal dynamical zeta function on $X_b$ is
+\[
+   \exp\left(\sum_{n\ge1}\#\operatorname{Fix}(\mathsf s^n)\frac{z^n}{n}\right)
+      =\frac{1}{(1-z^{24})(1-z^{104})(1-z^{18}-z^{28})}.
+\]

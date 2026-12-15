@@ -1,0 +1,86 @@
+\section{Appendix A: Independent five-bit verification and replay examples}\label{hb:appA}
+
+\subsection{Word-by-word verification script}
+
+The Python script below uses only the standard library. For each binary word it simulates the ant's turns step by step, records the last color read upon leaving each lattice cell, and tests consecutive-visit color alternation directly according to the physical realizability lemma of Paper~VII (Chapter~2 of~\cite{qunxingbook}). Two concatenated copies of the standard period-$104$ word $W$ suffice to cover every window length tested here. The script loads no stored forbidden-word table.
+
+\begingroup\small\linespread{1.03}\selectfont
+\begin{verbatim}
+from itertools import product
+W = ("1011000011011000011000011010000101111000010010000111"
+     "1010000100001111010000101100111100110000110010110110")
+step = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+
+def physical(word):
+    x = y = d = 0
+    last = {}
+    for bit in word:
+        if last.get((x, y)) == bit:
+            return False
+        last[x, y] = bit
+        d = (d + 1 - 2 * int(bit)) % 4
+        dx, dy = step[d]
+        x, y = x + dx, y + dy
+    return True
+
+for r in range(1, 11):
+    F = {(W + W)[i:i+r] for i in range(104)}
+    P = {''.join(w) for w in product('01', repeat=r)
+         if physical(w)}
+    assert F <= P
+    if r <= 4:
+        assert P == F
+    if r == 5:
+        assert P - F == {'01010'}
+    print(r, len(P), len(F), len(P - F))
+\end{verbatim}
+\endgroup
+
+The four output columns give, in order, the window length $r$, the number of physically feasible words $|P|$, the number of standard factors $|F|$, and the number of physically feasible defective words $|P \setminus F|$. Line~5 prints \code{5 28 27 1} (uniquely \key) and line~10 prints \code{10 448 84 364}. This check inspects only finite words; passing from finite words to the classification of infinite translation families further requires the cycle-increment theorem (Paper~VII, Chapter~3 of~\cite{qunxingbook}) and the geometric coverage proof (Paper~VII, Chapter~4 of~\cite{qunxingbook}).
+
+\subsection{Recomputation of the seven-cell construction and unified threshold}\label{hb:appA-seven}
+
+The commands below run from the \code{research/} directory of the companion repository using Python~3.10 or newer. The first two commands require only the standalone file \code{output/seven.py}; the last two reconstruct the long branch on a sparse board and replay the critical placement against the stored upper-bound tables.
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python output/seven.py 0
+python output/seven.py 1
+python tools/placement.py 4238 -1664 -1635 --length 6 104 85501 85502
+python tools/sharp.py --at 1664 6 --replay
+\end{verbatim}
+\endgroup
+
+\begin{table}[htbp]
+\centering\small
+\caption{Single-point replay values for the seven-cell construction and near the critical radius $R=1{,}664$ (Appendix~A).}
+\label{tab:hb-seven}
+\begin{tabular}{llrrrr}
+\toprule
+Shape & Anchor & $E$ & $N_5$ & $N_6$ & $N_{10}$\\
+\midrule
+\hx{1176} & $(-42,-15)$ & 22,875 & 466 & 2,021 & 10,308\\
+\hx{1176} & $(-44,-17)$ & 23,095 & 467 & 2,028 & 10,355\\
+\hx{B2F3} & $(-92,-75)$ & 320,197 & 8,605 & 34,715 & 173,750\\
+\hx{4238} & $(-1644,-1615)$ & 692,076 & 8,654 & 34,714 & 179,849\\
+\hx{4238} & $(-1664,-1635)$ & 698,988 & 8,717 & 34,964 & 181,173\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To recompute the six-bit counts for the seven-cell shape \hx{1176}, invoke the third command format with the corresponding mask and coordinates from Table~\ref{tab:hb-seven} while retaining \code{--length 6}. The differences between the last two rows are identically $(6{,}912, 63, 250, 1{,}324)$. At radius $R = 1{,}663$, the last row is not yet admissible: although the penultimate row already dominates in entry time~$E$, its six-bit defect count ($34{,}714$) falls short of the third row ($34{,}715$) by~$1$. Increasing the radius by~$1$ to $R = 1{,}664$ brings the last row into range, where it surpasses the third row in six-bit defects by $249$.
+
+For the last row one additionally obtains $N_{104} = 359{,}868$. By the longest-match formula of Paper~VII (Chapter~5 of~\cite{qunxingbook}), the longest finite standard match has length $1040 \times 75 + 7{,}501 = 85{,}501$. At that length exactly one starting position forms a standard window, giving $N_{85501} = 698{,}987$; increasing the window length by one immediately saturates the count to $N_{85502} = 698{,}988$. These two values provide a direct check that the right endpoint of the maximal match is counted accurately.
+
+\subsection{From single-point checks to the full enumeration}
+
+Running the first command below from \code{research/} checks the archived summaries, geometric counts, positive branches, and extremal inequalities. The second command is intended for a freshly unpacked directory and restores all sharded input units.
+
+\begingroup\small\linespread{1.12}\selectfont
+\begin{verbatim}
+python tools/reproduce.py
+python tools/units.py --restore tmp
+\end{verbatim}
+\endgroup
+
+After restoring the unit files, one may follow \code{audit/README.md} to execute the second trajectory program and replay all placements independently. To regenerate every representative from scratch, unpack into a separate clean directory and follow \code{REPRODUCE.md} to compile and run the primary census engine.

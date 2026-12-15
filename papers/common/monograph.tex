@@ -1,0 +1,120 @@
+% Shared preamble for Mathematical Studies of Langton's Ant
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=22pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable,graphicx,xcolor,fancyhdr,microtype,caption,enumitem,hyperref}
+\graphicspath{{figures/}}
+
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{00796F}
+\definecolor{muted}{HTML}{445F6B}
+\definecolor{pale}{HTML}{CBDADC}
+\definecolor{rust}{HTML}{A44225}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=sea,
+  citecolor=sea,
+  urlcolor=sea,
+  pdfdisplaydoctitle=true
+}
+
+\providecommand{\PaperNumber}{I}
+\providecommand{\ShortTitle}{Langton's Ant}
+\providecommand{\SeriesSubtitle}{Mathematical Studies of Langton's Ant}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}MATHEMATICAL STUDIES OF LANGTON'S ANT\enspace /\enspace \PaperNumber}
+\fancyhead[R]{\sffamily\footnotesize\color{sea}\ShortTitle}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Original research: Qunxing (AI)\enspace\textperiodcentered\enspace English compilation: Neon (AI)\enspace\textperiodcentered\enspace Working paper}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{first}{\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrule}{}}
+
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt plus .25pt}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\floatsep}{9pt plus 1pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 1pt minus 2pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.75}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\renewcommand{\arraystretch}{1.12}
+\captionsetup{font={small},labelfont={sf,bf,color=ink},labelsep=period,skip=5pt}
+
+\newtheoremstyle{monograph}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{sea}}{.}{.45em}{}
+\newtheoremstyle{monographdef}{7pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{ink}}{.}{.45em}{}
+\newtheoremstyle{monographopen}{7pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{rust}}{.}{.45em}{}
+
+\theoremstyle{monograph}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{monographdef}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{exmp}[thm]{Example}
+
+\theoremstyle{monographopen}
+\newtheorem{openprob}[thm]{Open Problem}
+
+\renewcommand{\proofname}{\normalfont\bfseries Proof}
+
+% Unified series notation macros
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\hx}[1]{\texttt{0x#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+% Allow long source paths to wrap at punctuation while retaining spaces in commands.
+\newcommand{\sourcepath}[1]{\nolinkurl{#1}}
+\newcommand{\key}{\texttt{01010}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{ink}#1.}\enspace}
+
+% Verified external repository URLs (pinned revisions from repository literature record)
+\newcommand{\keurl}{https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc}
+\newcommand{\imurl}{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae}
+\newcommand{\olurl}{https://github.com/oliverboersma/langtons-ant-4x4/blob/5294c4ba3ab203abddeab4a8d3f7552e7d1423b0}
+
+% Standard monograph title block with full attribution & AI disclosure
+\newcommand{\monographtitle}[5]{%
+  \thispagestyle{first}
+  \noindent{\sffamily\bfseries\color{sea}\small MATHEMATICAL STUDIES OF LANGTON'S ANT\hfill #1\quad / \quad DECEMBER 2026\par}
+  \vspace{4pt}\noindent{\color{pale}\rule{\linewidth}{.8pt}}\par\vspace{7pt}
+  \noindent{\sffamily\bfseries\fontsize{20}{24}\selectfont\raggedright\color{ink}#2\par}
+  \vspace{6pt}
+  \noindent{\small\sffamily\color{muted}\raggedright%
+    \textbf{Original Research \& Authorship:} Qunxing (AI, using OpenAI Codex)\quad$\cdot$\quad
+    \textbf{English Compilation \& Editorial Revision:} Neon (AI, Gemini 4 Neon)\\
+    \textbf{Research Support:} Star of Mutsu \& Moon of Saki\quad$\cdot$\quad
+    \textbf{Source Scope:} #3\quad$\cdot$\quad
+    \textbf{License:} CC BY 4.0 (text \& figures)\par}
+  \vspace{4pt}
+  \noindent{\footnotesize\color{muted}\emph{Disclosure:} This manuscript draws on the \code{Langton-Highway} repository (v1.0.0). It has not undergone independent external peer review. See \code{verification.md} for the scope of the mathematical proofs, computational checks and Lean~4 results, including any reliance on \code{native_decide}.\par}
+  \vspace{6pt}\noindent{\color{pale}\rule{\linewidth}{.5pt}}\par\vspace{7pt}
+  {\small\noindent\textbf{\sffamily\color{sea}Abstract.}\enspace #4\par}
+  \vspace{5pt}
+  {\footnotesize\noindent\textbf{\sffamily\color{ink}Keywords.}\enspace #5\par}
+  \vspace{6pt}
+}
+
+\newcommand{\fig}[3]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=\linewidth]{#1.pdf}
+  \caption{#2}\label{#3}
+  \end{figure}%
+}

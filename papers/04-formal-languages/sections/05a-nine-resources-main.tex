@@ -1,0 +1,196 @@
+\section{What the reading and its profile determine}
+
+
+
+\subsection{Mass, area and the three counting conventions}
+For a fixed pose the sites first read black form the unique
+minimal seed of a physical reading. Each such site has prescribed
+initial colour, and removing any unvisited black cells changes
+no read. Distinct entire readings require distinct minimal seeds
+by determinism.
+
+Fix a nonnegative integer budget $b$. At a given $n$, use any of
+the following ensembles $\Reads_n$.
+\begin{enumerate}
+\item The length-$n$ words of $\Adm_b$, all physical finite words
+with at most $b$ bad starts counted internally.
+\item The length-$n$ words of $\Ent_{b,d}$. These are the
+pre-entry words $w[0:n]$ of entire readings from finite seeds
+with $E=n$, $N_9=b$ and $d$ finite runs of consecutive standard
+149-window starts. Here $b\ge1$ and $0\le d\le b$. A pre-entry
+word is counted once, regardless of the number of continuations.
+\item The entire readings in item 2, including the continuation
+as part of the data. These are in bijection with their minimal
+seeds.
+\end{enumerate}
+We justify $d\le b$ in Section~\ref{sec:long}. There is one
+infinite run of standard starts, and a finite run of $s$ starts
+covers $s+148$ letters. Its length will mean that number of letters.
+
+In each case $v$ counts distinct sites read in the first $n$
+letters. We call it the \emph{area}. The \emph{mass} $m$ counts
+sites first read black in the object being counted, hence in the
+first $n$ letters for items 1 and 2 and over all time for item 3.
+The difference between the two mass conventions on an entire
+reading is bounded absolutely. After alignment and a bounded
+number of full periods the standard tail has no new black first
+reads even on its own, by Section~\ref{sec:ports}.
+
+\begin{thm}[Upper boundary]\label{thm:upper}
+For each ensemble at fixed budget,
+\[
+             \max_{w\in\Reads_n}(14m+17v)=11n+\Theta_b(\sqrt n).
+\]
+For limiting pairs $(m/n,v/n)$ the set of maximal points in
+coordinatewise order is the segment from $(1/9,5/9)$ to
+$(5/28,1/2)$. The deterministic upper estimate with error
+$O(\sqrt n+1+b)$ holds also for growing $b$.
+\end{thm}
+
+\subsection{Weighted counts and exact resource levels}
+For real parameters $\xi,\zeta$ let $\lambda=\lambda(\xi,\zeta)$
+be the unique positive root
+\begin{equation}\label{eq:lambda}
+          e^{2\xi+10\zeta}\lambda^{-18}
+                     + e^{5\xi+14\zeta}\lambda^{-28}=1 .
+\end{equation}
+Use $p,q$ for the first and second terms and put $\ell=18p+28q$.
+At zero parameters write $\lstar,p_*,q_*,\ell_*$ for these
+quantities. We use the scales
+\[
+              a_n=(n\log n)^{1/3},\qquad
+              F_n=a_n\log n,\qquad
+              R_n(t)=\min\{n,F_n+t\}.
+\]
+
+\begin{thm}[Weighted counts]\label{thm:weight}
+There is an open neighbourhood of $(0,0)$ such that in its
+union with the closed nonnegative quadrant, for each fixed
+$(\xi,\zeta)$ and fixed $b$,
+\begin{equation}\label{eq:pressure}
+ \log\sum_{w\in\Reads_n}\exp(\xi m(w)+\zeta v(w))
+                  =n\log\lambda(\xi,\zeta)+\Theta_{b,\xi,\zeta}(F_n).
+\end{equation}
+In a uniform sample from any of the three ensembles, with
+probability at least $1-\exp(-c_b F_n)$,
+\begin{equation}\label{eq:typical}
+ \begin{gathered}
+ \frac{m}{n}=\frac{2p_*+5q_*}{\ell_*}
+            +O_b(\sqrt{F_n/n}),\qquad
+ \frac{v}{n}=\frac{10p_*+14q_*}{\ell_*}
+            +O_b(\sqrt{F_n/n}),\\
+               14m+17v=11n+O_b(F_n).
+ \end{gathered}
+\end{equation}
+These probability estimates also hold when sampling uniformly
+within any largest class with a single complete profile in
+items 2 and 3. Under sampling proportionally to the weights,
+the same estimates hold with $p,q,\ell$ and constants depending
+on the parameters, also within a class of largest weight.
+\end{thm}
+
+The two typical values are about $0.14712099$ and $0.52590036$.
+For an individual resource $J_0=m$ or $v$ use the corresponding
+typical value $\typ$ and set
+\[
+ (\alpha_B,\alpha_C)=
+ \begin{cases}(2,5)&J_0=m,\\(10,14)&J_0=v,\end{cases}
+ \qquad \rho_{\rm top}=\max\{\alpha_B/18,\alpha_C/28\}.
+\]
+Define $H(x)=-x\log x-(1-x)\log(1-x)$.
+\begin{thm}[An exact integer level]\label{thm:level}
+There is $\epsilon>0$ such that for $\rho=j_0/n$ in any compact
+subinterval $I_0$ of $(\typ-\epsilon,\rho_{\rm top})$, with
+$j_0$ an integer, the following holds. Define $p_\rho$ by
+\[
+ \rho=\frac{\alpha_Bp_\rho+\alpha_C(1-p_\rho)}
+                   {18p_\rho+28(1-p_\rho)},\qquad 0<p_\rho<1 .
+\]
+Then
+\begin{equation}\label{eq:level}
+ \log\#\{w\in\Reads_n:J_0(w)=j_0\}
+    = n\,\frac{H(p_\rho)}{18p_\rho+28(1-p_\rho)}
+                    +\Theta_{b,I_0}(F_n).
+\end{equation}
+For $\rho\ge\typ$
+in this range the same estimate holds with $J_0\ge j_0$.
+\end{thm}
+
+\subsection{The number of large classes inside one profile}
+For the rest of this section take entire readings as in item 3.
+Keep $b\ge1$ and $d$ fixed throughout. Write
+\[
+                         z=(m,v,x_-,x_+,y_-,y_+)
+\]
+where the last four coordinates are the signed extrema of the
+minimal seed. Give the empty seed four zero coordinates if it
+occurs. Its maximum-norm radius is the largest absolute coordinate
+among these four. For a profile $\pi$ and tuple $z$ write
+$\Amass_n(\pi,z)$ for the number of distinct minimal seeds with
+these data at the prescribed $n,b,d$.
+
+\begin{thm}[Large classes]\label{thm:many}
+Uniformly for all real $t\ge0$,
+\begin{equation}\label{eq:many}
+  \max_\pi\#\{z:\Amass_n(\pi,z)\ge \lstar^n e^{-t}\}
+                           \asymp_b n^4R_n(t)^2.
+\end{equation}
+When keeping just $i$ of the first two and $j$ of the last four
+coordinates, count all realizations of the retained tuple.
+The order becomes $R_n(t)^i n^j$. For the triple of mass, area
+and radius it is $nR_n(t)^2$.
+
+All these conclusions hold with $\lstar^n\exp(c_b F_n-t)$
+as threshold for a sufficiently small $c_b>0$. They also hold
+for the weighted sum of the realizations of each tuple, giving
+each reading weight $\exp(\xi m+\zeta v)$ and replacing $\lstar$
+by $\lambda(\xi,\zeta)$, for the parameters of
+Theorem~\ref{thm:weight}. Constants may then depend on the parameters.
+
+In all lower bounds the readings can share a single standard
+continuation from $n$ and the same multiset of length-$r$ words
+starting before $n$, for any fixed $r\ge1$. The constants and
+the lower cutoff on $n$ can then depend on $r$.
+\end{thm}
+
+Thus the order at threshold $\lstar^n$ is
+$n^{14/3}(\log n)^{8/3}$. Without a lower threshold on positive
+multiplicities, a single profile can admit order $n^6$ different
+tuples. For each $\epsilon>0$ one can even require at least
+$\exp((\log\lstar-\epsilon)n)$ realizations of each. We give a
+separate direct construction of this last assertion with six
+integer parameters before proving the uniform estimate.
+
+Every asymptotic statement is for all sufficiently large integers
+$n$. The constants can be taken uniform over $0\le d\le b$ for
+fixed $b$. The profile in a maximum may vary with $n,t$ and the
+chosen parameters. In item 2 the class of a profile consists of
+the pre-entry words with \emph{some} continuation that gives this
+profile. Several classes could contain the same word.
+
+\lead{Related work}
+Gajardo studied the symbolic projection of ant paths
+\cite{gajardo}. Ke used physical factor graphs and net black
+population change to study the effects of local
+constraints~\cite{mass}. His analysis at nine already uses the
+164283 graph edges in Section~\ref{sec:graph}. He also studied
+the inverse problem with seed size fixed and the number of
+ten-letter failures prescribed~\cite{count}. Here $m$ counts
+initial black sites required by a reading, while $v$ measures
+the visited set. Both vary among readings with the same
+defect profile.
+
+\lead{Proof structure}
+The decomposition, geometric estimates and local joins in
+Sections~\ref{sec:graph}--\ref{sec:ports} are shared with
+\cite{nineprofiles,ninewords}. The estimates on simultaneous
+walks and the widening spiral in Sections~\ref{sec:walks}
+and~\ref{sec:steer} are also used in~\cite{ninewords}.
+We include those arguments for independent verification.
+Here we need additional control of paths that come close
+without crossing. We prove an exponential moment bound on
+their contacts and construct two ways to use contacts to save
+different combinations of mass and area. Four movable bends
+then supply the four extremal coordinates. No general convergence
+assumption on the ant is used.
+

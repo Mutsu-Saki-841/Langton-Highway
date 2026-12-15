@@ -1,0 +1,105 @@
+\sect{Which way does each cycle wind?}\label{tree}
+The excursion permutation has a restriction imposed by time alone. This removes
+a possible ambiguity in the span $D$ in Section~\ref{simultaneous}. A rotation
+preserves $d_r(C)$ but can change $D$.
+
+\begin{thm}[Ordered crossings]\label{tree-thm}
+Let $L_i,R_i$ be the increasing arrival times across the lower and upper cuts,
+$1\le i\le q$. The cycles of $\pi$ are precisely the maximal runs of like sign
+of $R_i-L_i$. Each has odd size and winds once in that sign. Its length in
+reads is $\sum_{i\in C}(-1)^{i-1}(R_i-L_i)$.
+If the first departure follows the least entry ordinal in $C$, its span is
+the height of a rooted ordered tree. Starting elsewhere gives $D$ or $D+1$.
+\end{thm}
+
+\begin{proof}
+Merge the two lists and replace times by sides. After an exit the next entry
+must use the same side. The record is $L\,c_1c_1\cdots c_{q-1}c_{q-1}\,c_q$.
+Split where the running excess of $L$ over $R$ returns to zero. Each piece
+uses the same ordinal interval on both cuts and consists of complete excursions.
+The sign of the excess inside a piece is the common sign of $R_i-L_i$.
+At a split the repeated letter switches this sign. In a piece name the earlier
+side $A$ and the later one $B$. The piece is $A\,\mathrm{double}(P)\,B$, where
+$P$ is a Dyck word with $m$ up and $m$ down steps. There are $2m+1$ ordinals.
+The length formula follows by subtracting entry times from exit times.
+
+Process a root and its descendants in queue order. In $P$ an $A$ appends a
+child of the current vertex to the queue, and a $B$ finishes that vertex.
+Append one final $B$ to finish the last one. The prefix condition ensures
+the queue is never empty too early. Number the vertices $0,\ldots,m$ in
+queue order and restart the ordinal count within this piece.
+Vertex $j$ begins at $B_{2j}$, except for the root at $A_1$.
+Each child $k$ contributes an exit at $A_{2k}$ and a return at $A_{2k+1}$.
+The vertex ends at $B_{2j+1}$. These are exactly the doubled letters above.
+
+In the lifted permutation, put $\sigma=1$ if $A=L$ and $-1$ otherwise.
+The exit at $A_{2k}$ continues at $B_{2k}$ displaced by $-\sigma$.
+The child's exit at $B_{2k+1}$ returns to its parent at $A_{2k+1}$.
+Thus the lifted walk visits each subtree completely before resuming its parent.
+It uses all the excursions in one cycle, finally going from $B_1$ to $A_1$
+with shift $\sigma$. The offset at depth $h$ is $-\sigma h$. After multiplication
+by $\sigma$ the offsets lie in $[-D,0]$. A nontrivial rotation adds 1 to the
+wrapped prefix, up to translation. The maximum becomes 1 and the minimum
+is $-D$ or $1-D$, as claimed.
+\end{proof}
+
+\fig{ordertree}{7}{Time order creates vertices in queue order. Following a
+crossing into the next copy traverses the subtree first. The example has span two.}
+
+\newpage
+\sect{All lengths on a single branch}\label{profile}
+The following reduction makes it possible to optimize over an unbounded set
+of translations at all lengths. The run lengths in Section~\ref{simultaneous}
+are counted with both end letters included.
+
+\sub{Fixed gaps}
+Translate the offsets of a cycle into $[0,D]$, writing them as $t_i$. In $M>D$
+copies a turn based at $z$ keeps exactly the events with $0\le z+t_i<M$.
+Turns $0\le z\le M-1-D$ form one consecutive block. The two partial lists
+are determined by $z$ at the left and $M-1-z$ at the right, independently
+of $M$. The edges between these pieces are fixed by the crossing ordinal,
+including the edges to the exterior logs. Consequently contracting each
+complete block leaves a fixed ordered list. One insertion adds a full cyclic
+word to each block. This argument also applies to cycles after onset, whose
+insertions do not affect the infinite reading.
+
+\sub{Ordinary branches}
+Let $n$ count insertions, $e=E(0)$ and $p$ be the number of standard cycles
+before onset. The other standard cycles, if any, lie after onset.
+\begin{prop}\label{ordinary}
+On each of the $1\,832\,942$ ordinary square branches there is a multiset
+of fixed finite match lengths $K$ and exactly $p$ growing lengths
+$\ell_1,\ldots,\ell_p$ at the root, with $1\le p\le6$ and $\ell_i\ge671$.
+For every $n\ge0$, $E=e+104pn$, and at $r\ge20$
+\[
+ N_r(n)=e+104pn-\sum_{t\in K}(t+1-r)_+
+                  -\sum_{i=1}^p(\ell_i+104n+1-r)_+ .                      \tag{5}
+\]
+For $r\le672$ the count is constant in $n$. For every fixed length it is
+nondecreasing and reaches a plateau. The bound 672 cannot be increased.
+\end{prop}
+
+\begin{proof}
+Here is one finite test for (5). A phase of $W$ advances four height units
+in a full period along the strip, possibly after reversing the height axis.
+Unit winding implies that this drift has absolute value four.
+At each of the 208 longitudinal phase and heading pairs the range in one
+turn, excluding the repeated start, is at most 13. Hence in $M=n+1$ copies
+there are complete standard turns well inside the array for $n\ge4$,
+with the following sharper justification for the starting index.
+By Theorem~\ref{tree-thm} the first entry of the canonical turn is a record
+of longitudinal height. The four possible phases are $45,46,55,56$, with
+falls $6,7,8,9$ respectively (the preceding 104 heights suffice to test a
+record). Thus $D\le3$. At $n=4$ at least two whole turns remain. Insert a
+turn between two such turns. Every affected match of length at least 20
+is the unique one through that seam. Its boundary mismatches are preserved.
+Any finite match containing several seams would grow once per seam.
+
+The replay compares the ordered finite match lists at $n=0,\ldots,5$ and
+the counts for lengths 5 through 19. It finds exactly $p$ distinct entries
+gaining 104 at each insertion, with every other length fixed. Thus no two
+pre-onset seams share a match. Induction proves (5). The shortest initial
+growing length, 671, gives the first possible change at $r=673$. The
+independent cut test in the supplement verifies that minimum directly.
+\end{proof}
+

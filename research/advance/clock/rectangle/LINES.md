@@ -4,11 +4,11 @@
 
 ## 1. Statement
 
-Keep the hypotheses, notation and spin convention of [EVEN.md](EVEN.md). For a positive coordinate direction $e$ put $I(p,e,d)=\{p,p+e,\ldots,p+(d-1)e\}$ and $r_I=\prod_{q\in I}r_q$. Fix any odd integer $L\ge3$. Add to the clock (1) of that note
-$$
+Keep the hypotheses, notation and spin convention of [EVEN.md](EVEN.md). For a positive coordinate direction $e$ put $`I(p,e,d)=\{p,p+e,\ldots,p+(d-1)e\}`$ and $r_I=\prod_{q\in I}r_q$. Fix any odd integer $L\ge3$. Add to the clock (1) of that note
+```math
  \frac12\sum_{p,e,d} C_{e,d}(p)\big(r_{I(p,e,d)}-r^0_{I(p,e,d)}\big),
  \qquad e\in\{e_1,e_2\},\quad d=3,5,\ldots,L .
-$$
+```
 The functions $F,C_{e,d}$ are arbitrary fixed real fields. In particular they need not have a common sign, profile or translation law. As before the clock must gain at least one at each step for every finite-support board and every initial site and heading compatible with a chosen $\kappa$ class. The correction is uniformly bounded at each fixed ant position, without a growth condition as that position varies.
 
 **Theorem.** For every $u,v>0$,
@@ -31,20 +31,20 @@ Compare with the law obtained by simultaneous negation **inside the inner rectan
 ## 2. A local experiment
 
 For a path with distinct read sites $T$, set $r_p=g_p$ on $T$. Use any law on the remaining spins in the finitely many interactions meeting $T$ that is symmetric under simultaneous negation. The other sites can be white. Every even term again has zero expected change by [EVEN.md](EVEN.md), §2. Write $C_I$ for the coefficient with positive-axis anchoring. The path estimate for bounded endpoints is now
-$$
+```math
  |T|+\sum_{p\in T}g_pF(p)+
  \sum_{|I\cap T|\ {\rm odd}} C_I
        \bigg(\prod_{p\in I\cap T}g_p\bigg)\mathbb E\, r_{I\setminus T}
  \ \le\ C_{\rm end}. \tag{2}
-$$
+```
 Indeed the spin product changes sign exactly for the indicated intervals. Reversing the path if necessary preserves every $g_p$ and switches $\kappa$ as in [FIELD.md](FIELD.md), §1. We may specify free spins on any additional finite set needed for an experiment.
 
 Independent uniform free spins retain just the fully visited intervals. We also use the following modification. On a block of $d-1$ consecutive free sites take uniformly random spins conditional on a random prescribed product of mean $\tau\in[-1,1]$. All proper nonempty subproducts have expectation zero. This law is invariant under simultaneous negation since $d-1$ is even. Use independent laws on disjoint blocks, and independent uniform spins elsewhere.
 
 Suppose the block is immediately after two consecutive visited sites, with the preceding site free, and there is a free gap of at least $L$ after the block. Assume no other block is within $L$ on that line. Then, relative to independent spins, the only new term on the line is
-$$
+```math
  \tau g_p C_I,\qquad I=\{p\}\cup\text{block}, \tag{3}
-$$
+```
 where $p$ is the second visited site. Indeed a contributing interval must contain the full block and an odd number of the two preceding sites, with no other free spin. A perpendicular line sees at most one block spin and its marginal is unbiased. The same reasoning works with negated coordinate directions.
 
 In one experiment a horizontal and a vertical block may cross at one free site. Their desired line marginals can still be realized jointly. Sample the common sign uniformly, sample the two product signs independently with the prescribed means, then sample the remaining spins independently between blocks, uniformly subject to each product. The law is invariant under simultaneous negation and each individual row or column has the claimed marginal, including at the crossing. This uses the restriction to axial intervals for odd terms.
@@ -74,11 +74,11 @@ $$
 $$
 
 **Experiment for the linear coefficients.** Choose the tile alternatives to maximize the linear score alone, with independent uniform free spins. By the two reflected stencils of [EVEN.md](EVEN.md), §§3–4, the translations give at least $|G(p)|$ per interior site above the fixed average. The signed linear baseline has zero sum per period, again by glide reflection. Add the extra translated copy as before, discarding its gains. All fully visited interval terms of these actual paths are bounded in absolute value by a constant times $\sum_{p\in O}\sum_{e,d}|C_{e,d}(p)|$. The length terms suffice to pay one unit per interior site since each tile contributes at least one read in every translation. Thus, increasing $A,B$ as necessary,
-$$
+```math
  \sum_{p\in I}(1+|G(p)|)\le A+B M_*(O\setminus I)
                +B\sum_{p\in I}\sum_{e,d}|C_{e,d}(p)|.
-$$
-Combining with (4) gives $M_*(I)\le A'+B'M_*(O\setminus I)$.
+```
+Combining with (4) gives $`M_*(I)\le A'+B'M_*(O\setminus I)`$.
 
 Here is the placement count explicitly. Take an integer $Q>32DB'+1$, and for each $0\le j<Q$ use the four placements
 $$
@@ -105,9 +105,9 @@ $$
 where $\xi=\ell\nabla\nu$ is the continuous angular vector field of that note. At the central direction $a>1$, $b\ge1$ and $(a-1)(b-1)(a+b+3)<4$. Shrink the neighborhood so $ab>1$ throughout its closure. Let $C^P_{i,d}(z)$ denote the coefficient of the interval starting at $z$ along $Pe_i$. This notation includes the fixed reanchoring shift $(d-1)Pe_i$ when $Pe_i$ points in a negative coordinate direction. Translating the local start by $P(m,n)$ gives multiplier $a^m b^n$ under the normalized angular average, in all orientations.
 
 Use the simple cores, two arms of $K$ pairs and bounded-endpoint completions of [FIELD.md](FIELD.md), §5, and [EVEN.md](EVEN.md), §5. Let $Y_K(z)$ be the signed score in (2) on the truncated path starting the core at $z$, omitting the length. Use either independent uniform free spins or the blocks below adjacent to the core. For sufficiently large $K$ the completions do not meet the chosen blocks. The positive-part bound (12) of [FIELD.md](FIELD.md) continues to hold for nonnegative continuous $\phi$ supported in the neighborhood:
-$$
+```math
  \limsup_j\langle\phi (Y_K)_+\rangle_j\le C_\phi e^{-cK}. \tag{5}
-$$
+```
 Indeed any changed interval term on completion contains an extra read, so its anchor lies within $L$ of an extra site. The distance and norm-drop estimates (11) there hold with changed additive constants. There are only finitely many types and each change is bounded by twice the absolute coefficient. The same summation over displacements gives (5), uniformly over allowed choices of the block means.
 
 ## 5. Cancelling the cubic terms at the two peaks
@@ -133,9 +133,9 @@ $$
  H=\frac{a-1}{a^2b},\qquad V=\frac{b-1}{ab^2}.
 $$
 Take $\tau_h=H,\ \tau_v=V$ as continuous functions of the direction of the core start. At the central direction $0\le H,V\le1/4$ and on a sufficiently small neighborhood $|H|,|V|<1/2$. The choices can be extended arbitrarily outside that neighborhood. The translation formula of §4 now cancels the signed mean of the entire cubic contribution up to $o(1)$, since $z+PB$ has multiplier $t^k$. Thus for fixed $K$
-$$
+```math
  \langle\phi Y_K\rangle_j=\langle\phi\,\omega B_{k,K} F\rangle_j+o(1), \tag{6}
-$$
+```
 where the linear symbol $B_{k,K}$ converges uniformly on the neighborhood to
 $$
  B_k=\frac{b+1+(a+1)t^k}{ab-1}

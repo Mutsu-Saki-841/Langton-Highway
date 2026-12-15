@@ -1,0 +1,89 @@
+\section{Appendix E: Three worked examples checkable directly from the board}\label{hb:appE}
+
+The three worked examples below answer three frequently confused questions. How many actual simulation steps does a single compression cut eliminate? Has a very large entry time truly been walked step by step from the stated initial board? And when does one extra defect inside a periodic return loop become visible on the full board? All paths below are relative to the \code{research/} root directory. Change into the directory specified in each subsection before running its commands, keep Python assertions enabled, and use an independent working copy whenever commands write output files.
+
+\subsection{One cut and six finite crossings}
+
+Using the $4\times 4$ bit-ordering convention of Paper~VII (Chapter~2 of~\cite{qunxingbook}), take shape mask \hx{597F}, keep its relative cell positions across the four columns and four rows, and place its bottom-left anchor at
+\begin{equation}\label{eq:hb-ex1-anchor}
+ (-140 - 2n,\ -123 - 2n).
+\end{equation}
+This initial configuration consists of $11$ black cells. Enter \code{advance/normal/}, run \code{python -B check.py}, and compare sample~$6$ and sample~$7$ against \code{check.txt}:
+\[
+\begin{array}{@{}rrrrr@{}}\toprule
+ n & E & N_5 & \text{Cuts} & \text{Finite crossings}\\\midrule
+ 0 & 174{,}156 & 3{,}823 & 0 & 0\\
+ 400 & 423{,}756 & 3{,}823 & 1 & 6\\\bottomrule
+\end{array}
+\]
+In the second instance, the compression algorithm of Paper~III (Chapter~15 of~\cite{qunxingbook}) needs to process only a single cut, yet six distinct finite standard-match segments cross it. Each segment lengthens by $400 \cdot 104 = 41{,}600$ steps, and their sum $6 \cdot 41{,}600 = 249{,}600$ accounts identically for the difference $423{,}756 - 174{,}156$ in entry time. Because all inserted steps are standard highway motion, the five-bit defect count $N_5 = 3{,}823$ does not change. The script replays both raw boards cell by cell and independently verifies the compressed counts using the per-index longest-match lengths.
+
+The final test in the same script checks a huge-integer input at $n = 10^{100}$, reading from the compression algorithm
+\begin{equation}\label{eq:hb-ex1-huge}
+ E = 174{,}156 + 624n, \quad N_5 = 3{,}823, \quad
+ N_{21} = 135{,}660, \quad N_{10^{120}} = E .
+\end{equation}
+The script also decrements the $21$-window budget by~$1$ and confirms that the decision procedure returns infeasible. For such an astronomically large parameter, the computation relies on the crossing certificate and does not step through $624 \cdot 10^{100}$ individual moves.
+
+\subsection{2.82 billion steps between two separating patches}
+
+In \code{advance/link/}, \code{sevenfold.py} defaults to the \code{ten} construction. Taking $k = 107$ and $n = 17{,}533$, generate the normalized black-cell coordinates together with the formula-predicted five-, six-, and ten-bit counts via:
+\begin{quote}\small
+\code{python -B sevenfold.py 107 17533 5 6 10 --save cells.txt}
+\end{quote}
+Pass the coordinate file directly to the standalone verifier \code{replay.cpp}, which receives only the black cells, the candidate entry time, and two optional expected defect counts. Using any C++17 compiler (naming the executable \code{replay.exe} on Windows):
+\begin{quote}\small
+\code{c++ -std=c++17 -O3 replay.cpp -o replay}\\
+\code{./replay cells.txt 2818378893 3117504 23944153}
+\end{quote}
+The step-by-step replay record archived in \code{result17533.txt} confirms:
+\begin{equation}\label{eq:hb-ex2-vals}
+\begin{aligned}
+ |S| &= 280{,}621, & E &= 2{,}818{,}378{,}893,\\
+ N_5 &= 3{,}117{,}504, & N_6 &= 23{,}944{,}153,\\
+ N_{10} &= 146{,}522{,}881, & N_{10} - 47N_5 &= 193 .
+\end{aligned}
+\end{equation}
+The program actually executes $2{,}818{,}378{,}997$ moves---advancing to the candidate entry time and then completing one full period-$104$ standard cycle. That cycle begins at standard phase~$102$ with displacement $(-2,-2)$, while the immediately preceding bit disagrees with $W_{101}$. Inside the allocated rectangle, the verifier performs $2{,}697$ color comparisons along the periodic shift of the future footprint; beyond the rectangle in the same direction, both aligned boards are completely white. Induction therefore certifies a permanent tail, and the mismatch at step $E - 1$ certifies minimality of~$E$.
+
+Long windows admit an independent cross-check. Among finite maximal standard matches of length at least~$45$, length $10{,}950{,}073$ occurs once, $10{,}958{,}390$ occurs once, and $10{,}958{,}392$ occurs $234$ times. Consequently, for all $r \ge 45$,
+\begin{equation}\label{eq:hb-ex2-long}
+\begin{aligned}
+ N_r = E &- (10{,}950{,}074 - r)_+ - (10{,}958{,}391 - r)_+\\
+         &- 234 (10{,}958{,}393 - r)_+ .
+\end{aligned}
+\end{equation}
+Evaluating at $r = 45$ gives $232{,}217{,}086$, matching the step-by-step counter identically. A single numerical tuple can obscure how this example differs from the rigid-shape problem: here increasing $n$ changes the distance between the two black patches, so their union does not remain within any single rigid translation class.
+
+To check only the archived coordinate digests, run \code{python -B verify.py --hashes}, which reconstructs all four large boards and verifies the hashes of their sorted coordinates. To replay all four initial configurations directly, run \code{python -B verify.py --direct --replay ./replay}, comparing every output line by line against its archived record.
+
+\subsection{One extra six-bit defect inside a return cycle}
+
+This example tracks the defects generated as the ant completes one cycle along an old highway stripe. To verify it, run:
+\begin{verbatim}
+cd advance/five-other/narrow/cycles
+python -B seven.py
+\end{verbatim}
+Locate the row $k = 122$ in both the program output and the archive \code{seven-check.txt}: the five-bit and six-bit counts are $909$ and $6{,}364$, respectively.
+
+Set $h_0 = \cdots = h_k = 0$ in the return-cycle lemma of Paper~V (Chapter~34 of~\cite{qunxingbook}). One lap decomposes into five short word types,
+\begin{equation}\label{eq:hb-ex3-cycle}
+ C_k = R_1 B^{k+1} L G^{k+1} R_2 .
+\end{equation}
+From the block table in Paper~V (Chapter~34 of~\cite{qunxingbook}), $B$ and $G$ together have length $388$ bits, and each additional $(B,G)$ pair increases the cycle's five- and six-bit counts by $7$ and $50$, respectively. Because the per-block counts include windows straddling the seams,
+\begin{equation}\label{eq:hb-ex3-diff}
+ \nu_6(C_k) - 7\nu_5(C_k) = (264 + 50k) - 7(55 + 7k) = k - 121 .
+\end{equation}
+\[
+\begin{array}{@{}rrrrr@{}}\toprule
+ k & |C_k| & \nu_5 & \nu_6 & \nu_6 - 7\nu_5\\\midrule
+ 120 & 49{,}072 & 895 & 6{,}264 & -1\\
+ 121 & 49{,}460 & 902 & 6{,}314 & 0\\
+ 122 & 49{,}848 & 909 & 6{,}364 & 1\\\bottomrule
+\end{array}
+\]
+Thus $6{,}364 = 7 \cdot 909 + 1$ genuinely occurs in this cycle family, and $k = 122$ is the exact first parameter at which $\nu_6$ strictly exceeds $7\nu_5$. This $+1$ is the excess gained per added complete return cycle; accounting for initial stripe laying, entry, and the truncated final lap introduces an additive constant. For \code{sevenfold.py} from the previous subsection, passing \code{--seven} selects this family. Subtracting the program's exact full-board formulas for $N_6$ and $7N_5$ yields
+\begin{equation}\label{eq:hb-ex3-global}
+ N_6 - 7N_5 = -200k^2 - 3{,}244k - 11{,}314 + 5(k \bmod 2) + (k - 121)n .
+\end{equation}
+Running \code{python -B sevenfold.py 122 0 5 6 --seven} gives an initial difference of $-3{,}383{,}882$ at $n = 0$, increasing by~$+1$ for every additional lap. Finite-segment replay certifies the single extra defect per cycle; fixing $k = 122$ and letting $n \to \infty$ then yields an unbounded global difference $N_6 - 7N_5 \to +\infty$ via the stripe-laying and seam-gluing proofs.

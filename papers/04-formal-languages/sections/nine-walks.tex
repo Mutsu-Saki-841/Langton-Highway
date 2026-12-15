@@ -1,0 +1,181 @@
+\section{The cost of simultaneous straight paths}\label{sec:walks}
+
+The turning bound alone controls how many straight pieces are
+possible. For a sharp word count we also need the loss of choices
+caused by intersections. We measure this loss using independent
+$B,C$ arrays. The probabilities $p,q>0$ with $p+q=1$ can be chosen
+arbitrarily in this section. Constants are uniform when both
+probabilities are bounded away from zero.
+
+Fix a deterministic convention for the cuts of
+Lemma~\ref{lem:runs} on a finite physical word of length $n\ge1$.
+Record the cuts, interval types, periodic phases, exceptional
+bits and ordered turns. A \emph{straight arm} is a maximal
+consecutive string of $B,C$ in a token run. Record both its
+number of tokens and its bit length. Given this record the remaining
+choices form arrays of $B,C$ of prescribed token counts.
+Give their individual letters independent probabilities $p,q$.
+A trial is compatible if it reconstructs a physical word with
+the given record, including any further fields specified below.
+The probability space is never conditioned on the recorded
+bit lengths, poses or compatibility.
+
+\begin{lem}[Crowding estimate]\label{lem:cost}
+Let $b$ bound the number of bad starts. At fixed $n,K$ the words
+can be covered by at most
+\[
+                        (n+1)^{C(K+1+b)}
+\]
+records such that, for $K>C_0(1+b)$, compatibility at each
+record has probability at most
+\begin{equation}\label{eq:loss}
+                         \exp(-cK^4/n).
+\end{equation}
+Here $C,C_0$ are absolute and $c>0$ can depend on the lower bound
+on $p,q$. Refining the records by extra cuts and coordinates
+only restricts compatibility, as long as the same independent
+token arrays are used.
+\end{lem}
+
+\subsection{A square with many straight starts}
+Use the residual simple arc from Section~\ref{sec:mesh}. For
+$C_0$ large enough its signed turning is at least a positive
+constant times $K$ by~\eqref{eq:turning}. One endpoint $O$ must
+therefore have net bearing of this order. We first isolate the
+whole straight edges responsible for this bearing.
+
+Each erased loop breaks the ordered edge list at most twice.
+The residual arc thus has $O(1+b)$ contiguous portions of the
+original path, allowing partial edges at the ends. Charge a
+bounded angle to each partial edge and each added connector.
+Merge the surviving $T,W$ portions into $O(1+b)$ straight segments.
+For the remaining whole $A,D$ edges the sum of absolute bearing
+bounds is $O(\sqrt K)$. Indeed the starts are distinct points on
+a fixed mesh and each edge contributes at most a constant times
+$(1+\|z-O\|_\infty)^{-1}$ for start $z$. Sum by unit shells
+through $\sqrt K$ and use at most $K$ edges outside. The same
+individual estimate holds for the whole $B,C$ edges. Where
+two straight pieces share an endpoint at a newly created cut,
+omit an incident straight edge. This costs $O(1+b)$ further terms.
+Straight arms in the original uncut token path were separated
+by turns. The remaining pieces have disjoint paths, including
+their endpoints, and their straight starts satisfy
+\begin{equation}\label{eq:radial}
+                      \sum_z\frac{1}{1+\|z-O\|_\infty}\gg K .
+\end{equation}
+
+For fixed $b$ one could also select a single token run with
+$\gg_b K$ turns and use its simple interior. The loop erasures
+above give an absolute constant without dividing by the number
+of runs.
+
+Write $L(r)$ for the number of these starts in the closed square
+of maximum-norm radius $r$ about $O$. There exists a dyadic
+integer radius $1\le r\ll n/K$ such that
+\begin{equation}\label{eq:dyadic}
+                         \frac{L(r)^3}{r^4}\gg\frac{K^4}{n}.
+\end{equation}
+Take the first dyadic $R\ge C_1 n/K$ for large $C_1$.
+The tail of~\eqref{eq:radial} outside $R$ is at most $n/R$.
+If $J$ is the maximum left side of~\eqref{eq:dyadic} through
+radius $R$, the sum inside is at most
+\[
+              2\sum_{r=1,2,4,\ldots,R}\frac{L(r)}{r}
+                       \ll J^{1/3}R^{1/3}.
+\]
+This proves~\eqref{eq:dyadic} without a logarithmic loss.
+
+\subsection{A common time coordinate}
+On each remaining straight piece, the starts in this square form
+an interval since both Cartesian coordinates are monotone.
+Their endpoints are within $r+4$ of the centre. Reverse the order
+and directions on southward and westward pieces so that every
+piece faces north or east. All token anchors lie on
+$(1/2,1/2)+\ZZ^2$. Take $(1/2,1/2)$ as the common origin for
+the following integer coordinates.
+\[
+\begin{array}{@{}lcccc@{}}
+ \text{Direction}&u&z&\Delta(u,z)\text{ on }B&
+                         \Delta(u,z)\text{ on }C\\ \midrule
+ \text{North}&x+y&x&(4,1)&(4,0)\\
+ \text{East}&x-y&-y&(4,1)&(4,0)
+\end{array}
+\]
+Group pieces by orientation and the residue of $u$ modulo four.
+One of the eight classes contains at least $L(r)/8$ edges.
+Use the integer time $(u-\text{residue})/4$ in this class.
+The total time span is $O(r)$ and all transverse positions $z$
+lie in an interval of $H_0=O(r)$ consecutive sites. At every
+common integer time the walkers have distinct positions, since
+$(u,z)$ determines the Cartesian vertex. Reversing a prescribed
+array in the independent trials preserves its product law.
+
+\fig{nine-clocks}{A common time coordinate for northward straight
+paths. One token always advances the diagonal coordinate by four.
+In the transformed picture a $B$ moves one row up and a $C$ stays
+on its row. Walkers with different initial times can be inserted
+and removed at prescribed sites.}{fig:clocks}
+
+\subsection{A product of matrices of minors}
+Consider independent walks with prescribed start and finish times
+and positions on $H_0$ consecutive sites. At one step a walk stays
+with probability $q$ or increments its position by one with
+probability $p$. If $m_t$ walks take the step from $t$ to $t+1$,
+the probability of hitting all prescribed finishes, remaining
+inside and having distinct positions at all common times is at most
+\begin{equation}\label{eq:walkmatrix}
+                  \exp\left(-cH_0^{-2}\sum_t m_t^3\right).
+\end{equation}
+
+Here is a direct proof using the determinant principle for
+disjoint paths~\cite{lindstrom,gv}. The single-step matrix is
+$P_{ij}=q\ind_{j=i}+p\ind_{j=i+1}$, killing missing mass at the
+right boundary. On sorted $m$-subsets the entries of the
+simultaneous transition are its $m$-rowed minors, since only
+the order-preserving matching can be nonzero in the determinant.
+At an ending time remove the prescribed site, killing the state
+if the site is absent. At a starting time insert the prescribed
+site, killing the state if already occupied. Each operation is
+a partial permutation of subset bases of norm at most one.
+One may remove before inserting and ignore label checks on removal
+for an upper bound. Every valid labelled assignment contributes
+its probability to the resulting product from the empty state back
+to the empty state. The sequence of subset states determines that
+assignment because labels enter at known sites and preserve order
+during each step.
+
+The operator norm on Euclidean space of the matrix of minors is
+the product of the $m$ largest singular values of $P$.
+Indeed taking minors respects products by Cauchy--Binet, preserves
+orthogonality and on a diagonal matrix produces the $m$-fold
+products. Apply a singular value decomposition. In quadratic-form
+order $PP^\top$ is bounded by the tridiagonal matrix with diagonal
+$p^2+q^2$ and neighbouring entries $pq$, increasing only the last
+diagonal term. Its sine eigenvectors with entries
+$\sin(\pi i j/(H_0+1))$ give, for the decreasing singular values,
+\[
+     \sigma_j(P)^2\le 1-2pq\big(1-\cos(\pi j/(H_0+1))\big)
+                    \le 1-\frac{4pq j^2}{(H_0+1)^2}.
+\]
+Use $1-\cos t\ge 2t^2/\pi^2$ on $[0,\pi]$ for the second inequality.
+The product through $m$ is at most $\exp(-cm^3/H_0^2)$.
+Multiplying norms gives~\eqref{eq:walkmatrix}, with no loss at
+times having no active walkers. An impossible demand for more
+than $H_0$ walkers has probability zero.
+
+\subsection{Completing the record}
+For the class selected above, $\sum_t m_t\ge L(r)/8$ in $O(r)$
+time steps. Convexity and~\eqref{eq:dyadic} show that the loss
+in the exponent in~\eqref{eq:walkmatrix} is at least
+\[
+                       c L(r)^3/r^4\ge c' K^4/n .
+\]
+Add to the record the $O(1+b)$ cuts made in loop erasure, any
+partial edge endpoints, the chosen endpoint and square, and the
+orientation, residue, subinterval and two endpoint positions
+for the selected pieces. The total record has $O(K+1+b)$ integers
+or fixed-alphabet symbols of magnitude $O(n+1)$, using the fixed
+mesh for coordinates. Compatible assignments obey the event
+in~\eqref{eq:walkmatrix} on disjoint subarrays whose indices
+are now fixed. Dropping the other constraints only enlarges the
+event. This proves Lemma~\ref{lem:cost}.

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-labelledby="title desc">
+  <title id="title">Two legal eight-bit windows in an illegal nine-bit word</title>
+  <desc id="desc">00110110 occurs only at phase 6 of W, and 01101101 only at phase 97. The full word 001101101 is absent.</desc>
+  <rect width="900" height="238" rx="11" fill="#f8f8f3"/>
+  <path d="M28 148H872" stroke="#cad7d4"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle">
+    <g>
+      <text x="66" y="53" font-size="21" fill="#085b59">8 bits</text>
+      <rect x="117" y="24" width="46" height="44" rx="5" fill="#d9eeeb"/>
+      <text x="140" y="55" font-size="26" fill="#085b59">0</text>
+      <rect x="171" y="24" width="46" height="44" rx="5" fill="#d9eeeb"/>
+      <text x="194" y="55" font-size="26" fill="#085b59">0</text>
+      <rect x="225" y="24" width="46" height="44" rx="5" fill="#096862"/>
+      <text x="248" y="55" font-size="26" fill="#ffffff">1</text>
+      <rect x="279" y="24" width="46" height="44" rx="5" fill="#096862"/>
+      <text x="302" y="55" font-size="26" fill="#ffffff">1</text>
+      <rect x="333" y="24" width="46" height="44" rx="5" fill="#d9eeeb"/>
+      <text x="356" y="55" font-size="26" fill="#085b59">0</text>
+      <rect x="387" y="24" width="46" height="44" rx="5" fill="#096862"/>
+      <text x="410" y="55" font-size="26" fill="#ffffff">1</text>
+      <rect x="441" y="24" width="46" height="44" rx="5" fill="#096862"/>
+      <text x="464" y="55" font-size="26" fill="#ffffff">1</text>
+      <rect x="495" y="24" width="46" height="44" rx="5" fill="#d9eeeb"/>
+      <text x="518" y="55" font-size="26" fill="#085b59">0</text>
+      <text x="735" y="53" font-size="22" fill="#085b59">W[6] ... W[13]</text>
+      <path d="M832 46l7 7 14-16" fill="none" stroke="#085b59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <text x="66" y="113" font-size="21" fill="#085b59">8 bits</text>
+      <rect x="171" y="84" width="46" height="44" rx="5" fill="#d9eeeb"/>
+      <text x="194" y="115" font-size="26" fill="#085b59">0</text>
+      <rect x="225" y="84" width="46" height="44" rx="5" fill="#096862"/>
+      <text x="248" y="115" font-size="26" fill="#ffffff">1</text>
+      <rect x="279" y="84" width="46" height="44" rx="5" fill="#096862"/>
+      <text x="302" y="115" font-size="26" fill="#ffffff">1</text>
+      <rect x="333" y="84" width="46" height="44" rx="5" fill="#d9eeeb"/>
+      <text x="356" y="115" font-size="26" fill="#085b59">0</text>
+      <rect x="387" y="84" width="46" height="44" rx="5" fill="#096862"/>
+      <text x="410" y="115" font-size="26" fill="#ffffff">1</text>
+      <rect x="441" y="84" width="46" height="44" rx="5" fill="#096862"/>
+      <text x="464" y="115" font-size="26" fill="#ffffff">1</text>
+      <rect x="495" y="84" width="46" height="44" rx="5" fill="#d9eeeb"/>
+      <text x="518" y="115" font-size="26" fill="#085b59">0</text>
+      <rect x="549" y="84" width="46" height="44" rx="5" fill="#096862"/>
+      <text x="572" y="115" font-size="26" fill="#ffffff">1</text>
+      <text x="735" y="113" font-size="22" fill="#085b59">W[97] ... W[0]</text>
+      <path d="M832 106l7 7 14-16" fill="none" stroke="#085b59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <text x="66" y="198" font-size="21" fill="#973a1c">9 bits</text>
+      <rect x="117" y="169" width="46" height="44" rx="5" fill="#ffdfba"/>
+      <text x="140" y="200" font-size="26" fill="#973a1c">0</text>
+      <rect x="171" y="169" width="46" height="44" rx="5" fill="#ffdfba"/>
+      <text x="194" y="200" font-size="26" fill="#973a1c">0</text>
+      <rect x="225" y="169" width="46" height="44" rx="5" fill="#9c381c"/>
+      <text x="248" y="200" font-size="26" fill="#ffffff">1</text>
+      <rect x="279" y="169" width="46" height="44" rx="5" fill="#9c381c"/>
+      <text x="302" y="200" font-size="26" fill="#ffffff">1</text>
+      <rect x="333" y="169" width="46" height="44" rx="5" fill="#ffdfba"/>
+      <text x="356" y="200" font-size="26" fill="#973a1c">0</text>
+      <rect x="387" y="169" width="46" height="44" rx="5" fill="#9c381c"/>
+      <text x="410" y="200" font-size="26" fill="#ffffff">1</text>
+      <rect x="441" y="169" width="46" height="44" rx="5" fill="#9c381c"/>
+      <text x="464" y="200" font-size="26" fill="#ffffff">1</text>
+      <rect x="495" y="169" width="46" height="44" rx="5" fill="#ffdfba"/>
+      <text x="518" y="200" font-size="26" fill="#973a1c">0</text>
+      <rect x="549" y="169" width="46" height="44" rx="5" fill="#9c381c"/>
+      <text x="572" y="200" font-size="26" fill="#ffffff">1</text>
+      <text x="735" y="198" font-size="22" fill="#973a1c">No match</text>
+      <path d="M835 183l16 16m-16 0l16-16" stroke="#973a1c" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

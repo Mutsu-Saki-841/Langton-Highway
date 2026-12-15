@@ -1,0 +1,107 @@
+\newpage
+\sect{The two best uniform constants}\label{sharp-errors}
+Call the three terms inside the maximum in (12) $S,L,O$, in that order,
+and put $F=\max(S,L,O)$. We keep the integer constraints, with no lower
+cutoff on $B$ or $R$.
+
+\begin{thm}\label{error}
+For every $r\ge5$ the sharp uniform estimate is
+\[
+ \boxed{\qquad F-\frac{1114952}{7}\le J_r(B,R)\le F+\frac{1500919}{5}.\qquad}
+\]
+Upper equality holds precisely at $B\ge8605$, $R=92$, $100\le r\le242$.
+The sole winner is \hx{B2F3} at $(-92,-75)$. The first lower equality in
+coordinatewise order occurs at $(B,R,r)=(27227,8644,449462)$, with
+$J_r=2827912$. For the onset the same lower constant works sharply and
+the optimal upper constant is $293743$.
+\end{thm}
+
+\sub{Two finite placements control the upper error}
+Since $F$ is nondecreasing in the two constraints, compare each candidate
+at its own cost $f$ and radius $\rho$. By (6) the excess of a positive ray
+is at most the root count for $r\le104$ and at most the root onset
+thereafter. Indeed $a$ or $b_*$ pays for at least the index of that point,
+including the truncated growing terms. For ordinary rays use the root
+through 44. For $r\ge45$ an ordinary record with intercept $c$ in (11)
+has excess at most $\max(c,e-52p\rho)$. Use $N_r\le c+pr$ for $r\le52R$
+and $N_r\le e+52p(R-\rho)$ otherwise, and subtract $O$.
+
+The calculation in \texttt{remainder/check\_remainder.py} takes a retained
+record attaining $J_r$ at each length and gives the following list.
+The maximum excess equals $N_r(Z)-d_r(G)\rho/20-4\min(r,52\rho)$.
+\tab{llrrr}{
+Lengths&Placement $Z$&$f$&$\rho$&$E$\\\midrule
+$5$--$16$ and $3292$ onwards&\hx{0CA3} at $(20,-5)$&8630&20&300655\\
+$17$--$3291$&\hx{B2F3} at $(-92,-75)$&8605&92&320197}
+
+For $r\ge45$ the excluded positive, ordinary and remaining isolated
+bounds are respectively $180588$, $285055$ and $293340$. The first
+placement has excess at least $293743$ throughout. On the second the
+five largest finite matching lengths plus one are $3921,2240,951,242,100$.
+Hence $N_r-4r$ peaks on $[100,242]$ in this range, at $312843$ by (5).
+Subtract $2752\cdot92/20$ to get $1500919/5$. Over $2240\le r\le3921$ its excess is
+$303616.8-3r$, giving the last switch. Both excesses are constant from
+4784 on. The finite comparison through 44 uses the exact cyclic counts.
+
+For either winner $R=\rho$ is forced since increasing $R$ strictly
+increases the long term at the winning constraints. A hidden tie would
+also attain the best excess at its own radius and cost, hence must have
+that radius and cost at least 8605. The per-mask maxima leave just these
+two masks. Replaying the 206 active anchors on the two perimeters gives
+one qualifying placement on each.
+
+\newpage
+\sect{Where the approximation is too large}\label{lower-error}
+The short and ordinary terms overshoot $J_r$ by at most $62700$ and
+$6\cdot52\cdot148+1$ respectively. For the first use a short index
+within 285 of $a$. For the second take an ordinary root of cost $m_{p_B}$
+and radius at most 147 whenever feasible. Otherwise the corresponding
+term itself satisfies the bound. See \texttt{strips/JOINT.md} for the roots.
+
+\sub{The long term}
+Set $u=\lceil63b_*\rceil\le B$. Below 522 bound $L$ by $6912\cdot521/63$.
+For $522\le u<2532$ and $r\ge104$, the four-cycle ray \hx{AD17} of cost
+522 is feasible at $n=\lfloor(R-142)/2\rfloor$. Its onset at the root is
+47118 and all four initial lengths plus one are below $52\cdot143$.
+Thus (6) gives $J_r\ge4\min(r,1040b_*)+17374$.
+For $u\ge2532$ use long residue four at $q=\lfloor(u-2532)/63\rfloor$.
+Its cost is $2532+63q$, radius $154+20q$, and onset $125320+6912q$.
+Every growing length plus one is at most $1040q+6982<1040b_*$. For
+$r\ge104$, since $L=6912b_*-4(1040b_*-r)_+$, this gives
+\[
+ L-J_r\le6912(b_*-q)-125320\le6912\cdot2594/63-125320=1114952/7.
+\]
+The first inequality is strict for $r<1040b_*$. For $r<104$ subtracting
+only the cyclic contributions bounds the loss by $2752\cdot2594/63+412$,
+also covering the smaller budgets.
+
+\sub{All cases of lower equality}
+The two equalities force $b_*-q=2594/63$ and $r\ge1040b_*$. In particular
+$b_*\ne R/20$. We obtain the following exact test. Choose $K\ge432$ and put
+\[
+ B=63K+11,\quad R\ge20K+4,\quad r\ge1040K+182,\quad H=6912K-158072.
+\]
+Write $n=\lfloor(R-140)/2\rfloor$, $m=\lfloor(R-141)/2\rfloor$,
+$I=\{1888,3079,3793,4950,4952,6416\}$. Require both
+\[
+ 149078+\sum_{t\in I}\min(r,104n+t)\le H,\quad
+ \min(49799+220m,43393+116m+r)\le H.
+\]
+Then $J_r=H$ on long residue four at $q=K-41$. Equality in either test
+adds the corresponding \hx{597F} or \hx{6E3E} endpoint.
+
+Indeed $K\ge41$ by construction. At minimum radius the five-cycle
+\hx{D9CE} beats $H$ up to $K=60$, then \hx{597F} gives $6240K+131724$
+and excludes $K\le431$. Above that, Section~\ref{corner} applies. Other
+long residues lose by their onset intercepts. The second test uses both
+sharp short intercepts. If the budget binds on \hx{6E3E}, its two lines
+already exceed $H$. Both tests pass strictly at the minimum radius.
+The two extra ties cannot occur together. For instance,
+at $(27857,8868,460012)$ the ordinary endpoint ties at $2897032$.
+At $(28991,43235,478603)$ the short endpoint ties at $3021448$.
+
+Writing $\Delta(r)=\max_{B,R}(F-J_r)$, we have
+$\Delta(r+1152)=\Delta(r)+448$ whenever both lengths lie in
+$[152316,397611]$. This follows by comparing the two integers adjacent
+to $(6r+307150)/6912$ in the budget parameter $K$. The full interval
+reduction, the other lengths and the tie details are in \texttt{remainder/REMAINDER.md} and \texttt{LOWER.md}.

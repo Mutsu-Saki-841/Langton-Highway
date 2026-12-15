@@ -156,12 +156,12 @@ each arm, or the whole arm when shorter.
 
 Let $H_*$ count pairs of tokens on distinct arms, outside the buffers,
 whose read footprints meet. Put $L_0=24 n_T+104 n_W$. Then
-\[
+```math
  \begin{split}
    |m-(2n_B+5n_C)|&\le C(K+1+b)+L_0+C H_*,\\
-   |v-(10n_B+14n_C)|&\le C(K+1+b)+L_0+C H_* .                       \tag{6}
- \end{split}
-\]
+   |v-(10n_B+14n_C)|&\le C(K+1+b)+L_0+C H_* .
+ \end{split} \tag{6}
+```
 Indeed, first sum the counts for the separate retained interiors.
 On each straight interior the counts differ from the linear rule by
 a bounded end error. A site visited on $r\ge1$ interiors can cause

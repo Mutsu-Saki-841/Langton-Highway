@@ -1,0 +1,176 @@
+\section{Clock classes and verification}\label{ee:depend}
+
+\subsection{What changes for nonlinear clocks}
+
+To distinguish the extensions, fix a checkerboard class $\kappa$
+and use the spins
+$r_p=(-1)^{\kappa+p_x+p_y}\sigma_p$,
+where $\sigma_p$ is $1$ on white and $-1$ on black.
+A read negates one spin. On a finite set of sites every real
+function of the colours is a linear combination of products
+$r_A=\prod_{p\in A}r_p$. Subtracting its value on the
+all-white board makes a locally finite sum well defined on
+finite-support boards. We collect like products and anchor each
+shape at one designated site. In the notation of
+Theorem~\ref{ee:optimal}, the linear part is
+$\tfrac12\sum_p F(p)(r_p-r_p^0)$, with $r^0$ the all-white
+spin field. For any additional odd shape $A$ use the same
+normalisation, with a coefficient $C_A(p)$ for its translate
+at $p$. All these fields are fixed across rectangle sizes.
+
+The proofs in Sections~\ref{ee:even}--\ref{ee:cross} use the
+unit gain on every initial board of finite support at every
+compatible starting pose, and the bound on $J$ at each fixed
+site. They permit arbitrary even interactions on finite sets,
+with each site in only finitely many sets. The restriction to
+uniformly bounded diameters of even interactions enters the
+deduction about the \emph{range} on initial boards supported
+inside $D_R$. For the coefficient estimates no such diameter
+bound is required. Here is the common conclusion.
+
+\begin{thm}[Odd coefficients with spatially varying weights]\label{ee:odd}
+Fix a checkerboard class $\kappa$ and $u,v>0$, and let $D_R$ and $\Lambda(u,v)$ be as in Theorem~\ref{ee:optimal}. Consider a fixed clock (independent of~$R$) obtained by adding to the linear field $\tfrac12\sum_p F(p)(r_p-r_p^0)$ arbitrary locally finite even-order spin interactions (each site belonging to only finitely many interaction sets), a finite family of anchored odd-order spin shapes $A$ ($|A|\ge 3$ odd) with spatially varying coefficients $\tfrac12\sum_{p,A}C_A(p)(r_{p+A}-r_{p+A}^0)$, and a correction~$J$. Suppose the clock has unit gain at every step on every finite-support initial board from every starting pose compatible with~$\kappa$, and that at each fixed site~$p$ the correction satisfies a bound $|J|\le C_p<\infty$ uniform over all visits, headings, boards, and histories. Then
+\[
+ \liminf_{R\to\infty}\frac{1}{R}\log\sum_{p\in D_R}\Bigl(1+|F(p)|+\sum_A |C_A(p)|\Bigr)
+ \ \ge\ \Lambda(u,v)
+\]
+holds in each of the following cases separately:
+\begin{enumerate}
+\item Only even interactions have been added (no nonlinear odd shapes~$A$).
+\item The additional odd shapes~$A$ consist of any triples on unit squares together with consecutive odd-length intervals of uniformly bounded length on horizontal and vertical lines.
+\item On one chosen coordinate axis, arbitrary odd subsets of uniformly bounded span are permitted (including subsets with gaps), while on the perpendicular axis consecutive odd-length intervals of uniformly bounded length are permitted.
+\end{enumerate}
+If, in addition, the even interactions have uniformly bounded diameters, then the same lower rate $\Lambda(u,v)$ holds for the clock range over initial colourings supported in $D_R$ at a fixed central pose. In each case, the linear clock of Theorem~\ref{ee:optimal} attains this rate.
+\end{thm}
+
+Case 2 includes arbitrary functions on each unit square.
+Case 3 includes arbitrary functions on all translates of a
+fixed finite window on the chosen axis. The proof of case 1 in
+Section~\ref{ee:even} uses paths with distinct read sites and
+averages over the still free spins. Section~\ref{ee:lines}
+adds consecutive intervals. Sections~\ref{ee:plaquette} and
+\ref{ee:triples} treat the four possible missing corners of
+a unit square and all connected triples, respectively.
+Section~\ref{ee:mixed} combines those tests with the longer
+intervals to prove case 2. Section~\ref{ee:rows} uses a transport
+identity for arbitrary row windows. Section~\ref{ee:cross}
+adds the perpendicular consecutive products to prove case 3.
+The latter proof also uses the arm geometry in
+Section~\ref{ee:plaquette}. We do not take the union of the
+two odd shape classes in cases 2 and 3.
+
+\lead{A different hypothesis for two unrestricted axes}
+Section~\ref{ee:rigid} allows arbitrary bounded-span row and
+column products simultaneously, including gaps on both axes,
+but imposes a common geometric spatial profile. For one or a
+sum of the four weights $r^{\pm x\pm y}$, with constant
+coefficients for each shape and orientation, monotonicity
+alone forces all nonlinear odd coefficients to vanish when
+$(1+\sqrt3)/2<r\le\alpha$. Throughout the same open interval
+below $\alpha$ there is no uniform positive gain in this class.
+This rigidity statement does not apply to independently chosen
+spatial profiles on the two axes.
+
+\subsection{How to check the computations}
+
+Use Python 3.10 or newer with assertions enabled.
+The checkers use the standard library. All paths below are
+relative to the supplied \code{advance} directory. The only
+external data for the two upper-bound certificates are the 29
+direction words printed in Section~\ref{ee:square:s1} and the
+file of Laurent numerators and index lists for
+Section~\ref{ee:curve:s3}. Both certificates can be replayed
+without a numerical optimiser.
+
+\lead{Square}
+In \code{clock} run
+{\small\begin{verbatim}
+python -B verify.py
+python -B audit/replay.py
+\end{verbatim}}
+Both read \code{blocked.txt}. The first builds the difference
+labels. The second checks turns using determinants of consecutive
+step vectors, projects a single failure automaton for the union
+of the two signed lists onto the two original automata, and uses
+integer triples for elements of $\mathbb Q(\sqrt{17})$.
+The union has 38 distinct forbidden factors. The check also
+recomputes the 3,180 correction states and the finite corner
+maxima. The corner searches branch only on first visits and
+stop only at exit.
+
+\lead{Critical product curve}
+In \code{clock/rectangle} run
+{\small\begin{verbatim}
+python -B critical.py
+python -B critical_audit.py
+\end{verbatim}}
+The first script constructs the labels and checks the
+inequalities. The option \code{--export} emits the canonical
+JSON data. The second script reads the supplied
+\code{critical.json}. It constructs a nondeterministic recogniser
+for the union of the literal and variable-length forbidden
+patterns, takes its reachable subsets and verifies the supplied
+rows. Its independent rank test takes the closure under
+equal-sign steps after each sign change. The successive numbers
+of reachable state-label pairs after 0 through 14 changes are
+\[
+ 1469,\ 1014,\ 721,\ 483,\ 278,\ 213,\ 105,\ 74,\ 50,\ 38,\
+ 18,\ 12,\ 10,\ 5,\ 0 .
+\]
+Both scripts give the following SHA-256 digest for the compact
+JSON bytes, excluding surrounding whitespace.
+{\small\begin{verbatim}
+ca2e1b26b88e85287f32a76f998947dc374ab4e662d8690fade10d6ecebcf4be
+\end{verbatim}}
+
+\lead{What requires only the displayed arguments}
+The fixed-height recurrence and the two diagonal proofs in
+Sections~\ref{ee:hand} and~\ref{ee:sharp} admit direct verification
+without the preceding certificates. The eleven short run
+patterns in Section~\ref{ee:sharp} can each be checked by
+tracing at most eighteen signs. In \code{compact-eight},
+\code{python -B clock_check.py} and
+\code{python -B clock_sharp.py} provide supplementary checks.
+In particular the finite random samples of the latter are not
+used to infer an inequality for arbitrary lengths.
+
+\lead{Obstructions and algebra}
+The tests in \code{clock/rectangle} can all be replayed and
+compared with the supplied output files there by running
+the following Python code in that directory.
+{\small\begin{verbatim}
+from pathlib import Path
+import subprocess, sys
+for script in sorted(Path(".").glob("*.py")):
+    name = script.stem.replace("_", "-") + ".txt"
+    expected = Path(name).read_text(encoding="utf-8")
+    out = subprocess.check_output([sys.executable, "-B", str(script)],
+                                  text=True)
+    if out.strip() != expected.strip():
+        raise ValueError(script)
+    print(script, "PASS")
+\end{verbatim}}
+Here \code{check.py} concerns the two-row calculation.
+\code{profile_check.py}, \code{field_check.py} and
+\code{even_check.py} verify the discrete data for the scalar
+and plane arguments, including the finite path identities.
+The remaining checkers are named after the corresponding
+interaction class. Some finite experiments check selected
+widths or spans. The general width and span assertions use the
+proofs below, independently of any extrapolation from examples.
+
+For the polynomial comparisons, the direct expansion tests in
+Sections~\ref{ee:triples} and~\ref{ee:mixed} have independent
+implementations in \code{clock/nonlinear-review}. Run
+{\small\begin{verbatim}
+python -B audit.py
+python -B mixed.py
+\end{verbatim}}
+These verify the rational-function identities after clearing
+denominators and the signs of the integer coefficients in both
+regions. The last polynomial has degrees $(7,7)$ with 112 and
+176 nonzero coefficients in the two substitutions, all positive.
+They also check the unit-square cancellations on the finite
+periodic tile. The estimates for completed paths and the order
+of the two limits are separate analytic steps.
+

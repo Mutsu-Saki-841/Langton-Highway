@@ -1,0 +1,39 @@
+\section{What overlapping observations see}\label{sp:order}
+
+Suppose that variable marks are confined to specified subintervals of arms. Each subinterval starts and ends with at least $k$ ordinary letters, has fixed length in slots and a fixed number of marks, and has fixed lengths before its first and after its last mark. A gap is the number of ordinary slots between consecutive marks. The subintervals may be separated by other, entirely fixed, parts of the trajectory.
+
+\begin{lem}[Counting consecutive gaps]\label{sp:deck}
+Let $d\ge1$. Suppose no interval of $k$ letters can meet $d+2$ variable marks. The complete deck through $k$ is then determined by the fixed data and the histograms of tuples of one to $d$ consecutive gaps, aggregated over the variable subintervals, with tuples confined to one subinterval.
+\end{lem}
+
+\begin{proof}
+A mark is the entire copy of $J$. Windows meeting none are counted from the lengths of ordinary runs and the fixed parts, using the one-gap histogram. Fix a length $j\le k$ and consider a window that meets some marks. The marks it meets are consecutive. For each nonempty sublist $[p,q]$ of these marks, let $H(p,q)$ be the unit vector for the word in the same window when the sublist and its intervening gaps are retained and the context on both sides is continued with ordinary copies of $W$. Align these copies at the two ends of the sublist. Put $H=0$ on empty lists. Sum
+\[
+ H(p,q)-H(p+1,q)-H(p,q-1)+H(p+1,q-1)
+\]
+over all such sublists. The sum telescopes to the unit vector for the actual window. Its full list sees precisely the indicated exterior context.
+
+Now sum in the opposite order. For a specified sublist take all relative starts at which a window meets its first and last marks. This is exactly the requirement for the sublist to occur in the sum. There is room on both sides by the guard condition. Every vector in the summand depends only on that relative start and the intervening gaps. There are at most $d$ of them. The multiplicity of a singleton is known as well. This proves the claim, including overlaps.
+\end{proof}
+
+Equations~\eqref{sp:length} and~\eqref{sp:formula} show that the same data also fix the entire defect profile. We give an example where the two facts are useful together.
+
+\begin{prop}[A finite class]\label{sp:million}
+There are more than $2.11\cdot10^{231}$ distinct least seeds at $e=10^6$, $m=1000$ with common observations~\eqref{sp:obs} for $k=2048$. They have radius $1545$ in the maximum norm. Their defect counts at lengths 5 through 10 are
+\[
+ (0,0,972,1944,2721,3498).
+\]
+\end{prop}
+\begin{proof}
+Take 24 arms, $n_i=27+32i+\ind_{i\ge2}$. The first 14 have no marks. On the remaining ten take successively
+\[
+ q=10,22,23,24,25,26,27,28,29,29
+\]
+marks. Put the first in slot 20. Use as ordinary gaps any permutation of $10,11,\ldots,q+8$. Each final ordinary length is at least 25. The two totals are $N=9502$ and $t=243$. The formulas above give the numerical parameters.
+
+A window reaching three marks meets portions of the first and last, two gaps of distinct lengths and the entire middle mark. It needs at least $2+104(10+11)+136=2322$ letters. Lemma~\ref{sp:deck} therefore applies with $d=1$. To verify the hull condition also on the outer arms, take the convex hull of the 757 fixed black sites and adjoin \emph{every} possible mark site of slot index $20$ through $n_i-21$. Before and after, the same 16 vertices are obtained. This small calculation is specified by the pose rule in Section~\ref{sp:geometry} and the monotone chain construction in \code{sparse.py}. Its extreme coordinates are $-1468,1545$ in $x$ and $-1541,1344$ in $y$. Finally the positions are recoverable from the initial set, so the number exhibited is $\prod_q(q-1)!$, taking the repeated value twice.
+\end{proof}
+
+\fig{million}{Two members of Proposition~\ref{sp:million} in diagonal coordinates $(u,v)$. Dots give actual black sites. The lines connect successive turn positions. The two panels differ in the orders of the ten lists of gaps.}{sp:example}
+\fig{gaporders}{Two changes can be visible at once. The shortest three-mark span in the example has 2322 letters, since the gaps on an arm are distinct. A one-gap histogram suffices for the 2048-letter counts.}{sp:window}
+

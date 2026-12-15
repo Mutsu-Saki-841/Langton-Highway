@@ -1,0 +1,130 @@
+\section{Visit-order fold scans for the twelve-window upper bounds}\label{car:folds}
+
+\begin{prop}\label{car:three}
+Every physically realizable infinite reading that eventually enters a standard tail satisfies
+\begin{equation}\label{car:two}
+ 5N_{12} \le 16N_{10},\qquad 5N_{12} \le 9N_{11}.
+\end{equation}
+\end{prop}
+
+The proof again uses edge-by-edge summation (Lemma~\ref{car:labels}). The principal obstacle is excluding multi-arm folded trajectories built from variable-length blocks whose relative arm alignments can drift, preventing the synchronized shortening of Table~\ref{car:shrink}. Instead we grow the arms outward from each fold, using exact lower bounds on all future read heights to decide when low-row history can safely be discarded.
+
+\subsection{Composition of the forbidden rules}
+
+We use two batches of literal impossible words totalling $83+93=176$ strings (each replayed to a same-colour consecutive revisit), together with two batches of fold rules totalling $19+55=74$ rules. Using the blocks~\eqref{car:blocks}, let
+\[
+ L\in\{B,C\}^*,\qquad R\in\{B,C,T'\}^*,\qquad S\in\{C,T'\}^*,
+\]
+allowing empty concatenations, and write $|L|_B$ for the count of $B$-blocks in a chosen factorization. (It suffices to reject every permitted concatenation; unique factorization is not required.) The two rule classes are
+\begin{align}
+ & X\,L\,Y\,R\,Z,\qquad Y\in\{D,AA\}, \label{car:twoform}\\
+ & MD\,L\,D\,R\,DB\,S\,Z,\qquad |L|_B\ge 1,\quad |R|_B=4. \label{car:threeform}
+\end{align}
+Class~\eqref{car:twoform} comprises $67$ two-arm rules, each specifying endpoint words $X,Z$, middle turn~$Y$, and $B$-count constraints on $L$ and~$R$ (a nonnegative integer means exact count, $-1$ unconstrained, $-2$ at least one: adding $B$ decrements a positive count, turns $-2$ into $-1$, leaves $-1$ unchanged, and is forbidden at~$0$; an arm may terminate only at $0$ or~$-1$). Class~\eqref{car:threeform} comprises $7$ three-arm rules differing only in the terminal word~$Z$, with $DB$ acting as a fixed connector.
+
+For any chronologically contiguous segment, store only the earliest and latest read colour at each visited cell. Prepending a bit at the earlier end requires opposition to the earliest colour and replaces it; appending at the later end requires opposition to the latest colour and replaces it; unvisited cells set both equal to the read bit. To prepend a whole block, deduce its unique start heading from the target end heading and the block's net turn, then register its visits in reverse chronological order.
+
+\subsection{Two-arm height-ordered growth}
+
+Normalize the start of~$Y$ to the origin facing south; both choices of~$Y$ finish facing north. Prepend $L$ backward from the start of~$Y$, and append $R$ forward from the end of~$Y$. Call the waiting endpoint of each arm its \emph{anchor}. Measured along each arm's actual direction of growth, the displacements of $B,C,T'$ are
+\[
+ (1,3),\qquad (0,4),\qquad (0,2),
+\]
+respectively (the left arm uses only $B,C$). Every block preserves its arm's heading and strictly increases the anchor height; endpoint words $X,Z$ may have arbitrary displacements and are applied once at arm completion.
+
+For each unfinished arm, compute the minimum vertical offset $\delta_i$ of any cell read by any remaining allowed block or endpoint word relative to its anchor height~$y_i$. Every future read on that arm lies at height $\ge y_i+\delta_i$. Taking $f=\min_i(y_i+\delta_i)$, discard all cells strictly below~$f$, translate vertically so $f=0$, and translate horizontally so the first unfinished anchor sits at $x=0$. The remaining relative coordinates, completion flags, $B$-count remainders, and earliest/latest colours form a finite state.
+
+At each step expand the arm with lowest lower bound (breaking ties in favour of the left arm) over all permitted continuation blocks and endpoint words. For any physically realizable candidate concatenation, the chosen arm has a definite next block or endpoint and the assembled piece is always a contiguous subword, so it cannot be rejected prematurely. Thus any physical realization would produce a completion transition in the state closure. Running all $67$ two-arm rules to closure generates $7{,}131$ states in total (at most $993$ for any single rule), with zero completion transitions.
+
+\subsection{Joining condition for the third arm}
+
+In~\eqref{car:threeform}, place the central~$D$ at the origin facing south; it ends at $(3,5)$ facing north. Anchor~$P$ prepends $L$ (ending with $MD$) backward from the origin, and anchor~$Q$ appends $R$ forward from $(3,5)$; all visits of the central $D$ and arms $P,Q$ are stored in Table~1. Because $R$ contains exactly four copies of~$B$, its endpoint necessarily has $x$-coordinate $3+4=7$. The connector $DB$ starts facing north, displaces by $(-4,-8)$, and ends facing south; every block in~$S$ starts south and leaves $x$ unchanged.
+
+Hence $Z$ must begin at $(3,s)$ facing south for some unknown integer~$s$. Given~$s$, record~$Z$ in Table~2 and prepend~$S$ backward from $(3,s)$, producing a third anchor $(3,H)$ starting at $H=s$ and rising by $2$ or $4$ per block. Joining the two tables requires
+\begin{equation}\label{car:meet}
+ Q_x = 7,\qquad Q_y - 8 = H.
+\end{equation}
+Shared cells between Table~1 and Table~2 cannot be tested for alternation before joining, because the uninserted connector or intervening blocks may revisit them in between. At the moment of joining, first append $DB$ forward onto Table~1, then check at every shared cell that Table~1's latest colour opposes Table~2's earliest colour, merging them by keeping Table~1's earliest and Table~2's latest colours (leaving non-shared cells intact). If arm~$P$ is still unfinished, continue prepending onto the merged table.
+
+\subsection{Safe pruning of low rows}
+
+Before the connector is inserted, the active arm height floors are
+\begin{equation}\label{car:levels}
+ P_y,\qquad Q_y-8,\qquad H,
+\end{equation}
+omitting $P_y$ once arm~$P$ finishes and omitting $H$ while arm~$3$ has not started. Let $f$ be the minimum active floor (initially~$-3$). Block-by-block replay confirms that all reads on arm~$P$ (including $MD$) stay $\ge P_y$, all reads on arm~$Q$ and $DB$ stay $\ge Q_y-8$, and all backward reads on arm~$3$ stay $\ge H$. Once $Z$ has been registered, no subsequent operation can visit any cell below~$f$.
+
+Therefore, immediately before deleting cells below~$f$, we may already perform the join-alternation check on all shared cells below~$f$; if they pass, those rows can be permanently forgotten, shifting both tables and all anchors vertically by~$-f$ (keeping a shared $x$-coordinate before joining, and re-centering $P$ to $x=0$ after joining if only $P$ remains). While arm~$3$ is still waiting to start, extra rows are preserved for~$Z$ as specified below.
+
+Always advance the arm achieving the minimum floor, breaking ties in the fixed order $P,Q,H$. Whenever it is $Q$'s turn with all four $B$-blocks spent and $Q_y-8=H$, attempt the join in addition to any continuations. On any physically realizable concatenation, $Q_y-8$ and $H$ reach the same final height and strictly increase at every step, so neither can be finished while strictly below the other, and once they coincide and one is finished, so is the other; after any tied $P$-step finishes, the join is attempted. Thus the fixed tie-breaking order misses no feasible concatenation.
+
+\subsection{Handling arbitrary starting height \texorpdfstring{$s$}{s}}
+
+\paragraph{Case $s\ge -3$.}
+Hold arm~$3$ dormant initially. Before each step advancing the lowest active arm, branch on activating arm~$3$ at each of the four heights
+\[
+ s \in \{f,\ f+1,\ f+2,\ f+3\},
+\]
+while also keeping the branch that stays dormant. While dormant, the active floors $P_y$ and $Q_y-8$ start $3$ units apart; since the lower arm rises by at most~$4$ per step, their gap never exceeds~$4$, so even when arm~$P$ finishes, the minimum floor jumps by at most~$4$ (and likewise when only $Q$ remains). Since ultimately $Q_y-8\ge s$, one of the four choices captures $s$ before $f$ passes it. Writing $\delta\le 0$ for the minimum vertical offset of~$Z$ relative to its start facing south, prune only rows strictly below $f+\delta$ while dormant, restoring the ordinary floor~$f$ once~$Z$ is placed.
+
+\paragraph{Case $s<-3$.}
+At the join, $H=Q_y-8\ge 5+4\cdot 3-8=9$, so arm~$3$ must have a first step that reaches or crosses height~$-3$. Before that crossing, compute the closure of Table~2 alone: shift the current anchor to the origin, keep only rows at relative height $\ge 0$, initialize by replaying~$Z$ and truncating, and repeatedly prepend $C$ or~$T'$, shifting down by its height gain~$d$ and re-truncating to $\ge 0$.
+
+At each block addition, \emph{prior to truncation}, also branch on that block being the first to cross~$-3$: place the old anchor at $(3,a)$ for every integer
+\[
+ -3-d \le a < -3,
+\]
+retain all Table~2 entries at absolute height $\ge -3$, and enter the main three-arm scan with $H=a+d$ alongside the initial $P$ and~$Q$. Every previously discarded cell lies strictly below~$-3$, unreachable by the central~$D$, any Table~1 read, $DB$, or any subsequent backward read on Table~2. Thus arbitrarily negative~$s$ are covered exhaustively.
+
+Running the low-start closure and main three-arm scan for all $7$ choices of~$Z$ produces
+\[
+ 2766,\quad 3223,\quad 3318,\quad 2220,\quad 3821,\quad 1945,\quad 1895
+\]
+states respectively ($19{,}188$ states total), with zero branches both joining the tables and completing arm~$P$. No a priori bound on block counts or coordinates is assumed.
+
+\subsection{Short-window reverse graph and summation}
+
+Armed with the $176$ literal forbidden words and $74$ fold rules, construct the short-window reverse graph. For the literal forbidden words, combine all their proper suffixes with all standard factors of length $\le 12$ and retain the longest matching prefix of the known future; if the leading $j\le 12$ bits are standard, the stored prefix has length $\ge j$, so bad indicators $b_{10},b_{11},b_{12}$ are recovered exactly.
+
+Match the fold rules right-to-left: at every step initiate every~$Z$; for three-arm rules follow $Z$ backward by $\{C,T'\}^*$ and $DB$ into the right arm; for two-arm rules enter the right arm directly; match $R$ under its $B$-count remainder, cross~$Y$, match~$L$, and reject upon completing~$X$. Store the bitset of all active unfinished literals and permitted transitions, updating bit-by-bit and taking unions upon completing any block.
+
+Starting from the $104$ stabilized standard-phase roots, the reachable reverse graph has $68{,}137$ vertices and $124{,}889$ directed edges. Assigning vertex weights
+\[
+ 5b_{12}(v)-16b_{10}(v),\qquad 5b_{12}(v)-9b_{11}(v)
+\]
+and verifying~\eqref{car:inequalities} yields valid integer potentials with minima $-86$ and $-51$, respectively. Every physical reading with a standard tail corresponds to a finite walk from a standard root, so summing edge inequalities proves Proposition~\ref{car:three} and, together with the attaining witnesses of Subsection~\ref{car:short}, completes Theorem~\ref{car:small}.
+
+(To prove $5N_{12}\le 9N_{11}$ alone, just the first batch of $83$ literal forbidden words and $19$ two-arm rules suffices: their two-arm closures total $583$ states, at most $45$ per rule, and the resulting reverse graph has $9{,}048$ vertices and $16{,}378$ edges with minimum potential~$-39$.)
+
+\subsection{Certificate inputs and independent cross-checks}\label{car:audit}
+
+All finite computations for Chapter~11 reside in \sourcepath{research/advance/area/ratio/} and use only the Python~3.10+ standard library with assertions enabled. Table~\ref{car:auditlist} lists the self-contained verification scripts; each rebuilds its graphs and potentials from the raw word lists and fold rules.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Reproducible verification commands for the two-window conversion theorems.}\label{car:auditlist}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command & Verified claims\\
+\midrule
+\code{python -B verify.py}       & 15 rows, permanent continuation, 2 fold families, 951 label checks\\
+\code{python -B short.py}        & Short counterexamples, attaining seeds, 2 infinite colourings\\
+\code{python -B folds.py}        & Standalone two-arm proof of $5N_{12}\le 9N_{11}$\\
+\code{python -B three.py}        & Two-arm and three-arm scans, both $12$-window upper bounds\\
+\code{python -B audit/fold.py}   & Independent fold audit with reverse-step replay and wider bounds\\
+\code{python -B audit/graph.py}  & Stepwise NFA equivalence, quotient-graph potentials, 2 finite seeds\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For long windows, run \code{ratio.py} with \code{forbidden.txt} and \code{witnesses.txt}. For each short window $k=10,11$, read the two corresponding files, \texttt{finite}$k$\texttt{-bad.txt} and \texttt{finite}$k$\texttt{-folds.txt}.
+
+\paragraph{Independent geometric audit.}
+\code{audit/fold.py} generates prepended block trajectories by stepping backward one cell along the heading and undoing each turn, breaks two-arm ties right-first, keeps one extra row on truncation, lowers the three-arm low-start line to~$-5$ (initializing $-5,-4$), and branches dormant activation over $f$ through $f+4$. It visits $9{,}715$ two-arm and $42{,}636$ three-arm states, again with zero completions.
+
+\paragraph{Independent graph and witness audit.}
+\code{audit/graph.py} tracks active literal prefixes and successor choices directly, checks bit-by-bit equivalence of every rejection decision against the bitset representation, collapses equivalent states to a quotient graph of $68{,}115$ vertices and $124{,}847$ edges, and runs shortest paths on negated weights from the standard roots: all distances are nonnegative with maxima $86$ and~$51$, verifying~\eqref{car:two} via triangle inequalities. For the $36$-cell and $78$-cell attaining seeds, forward simulation checks heading restoration and the one-period shift test
+\[
+ \bigl(J_0\mathbin{\triangle}(J_1-v)\bigr)\cap\bigcup_{n\ge 0}(S+nv)=\varnothing
+\]
+directly from period~$1$ onward, confirming continuation independently of the seven-period projection criterion. Finally, \code{python -B ratio.py k r --sites} (or \code{--arbitrary}, plus \code{--repeat}) queries the explicit classification and emits an attaining or approaching board.

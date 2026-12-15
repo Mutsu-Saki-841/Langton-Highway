@@ -1,0 +1,137 @@
+\section{The first standard interval and the upper bounds}
+
+A large chronological first length $\ell$ matters only in the
+top stratum $d=b$. There the total budget has already been
+allocated to gaps after long intervals. This leaves an initial
+path with boundedly many straight pieces.
+
+\begin{lem}[Initial straight pieces]\label{lem:stem}
+For $d=b\ge1$, with $\ell$ the chronological first length and
+$L$ the least of the lengths,
+\begin{align}
+ K&\ll b+\min\{\sqrt n,n/\ell\},\label{eq:stem}\\
+ K&\ll\min\{\sqrt n,n/L\}\qquad (b\le\sqrt n).\label{eq:stem2}
+\end{align}
+\end{lem}
+
+\begin{proof}
+Take the polygonal path of Section~\ref{sec:mesh} through the
+entry, including $10(n+1)$ full standard periods after phase
+alignment, ending on a standard anchor. Its length and number
+of elementary edges are $O(n+1)$. Its terminal point is at distance
+$\gg n$ from every part before the final straight ray, since a
+standard period advances by $(-2,2)$ in its initial frame and the
+true path up to entry has at most $n$ unit steps. Erase loops
+as before. The net bearing at the terminal point is $O(1)$ by
+the length bound on the earlier part and straightness of the
+surviving end. The shell estimate at the initial endpoint $P$
+gives $K\ll b+\sqrt n$.
+
+For bounded $\ell$ this suffices. Otherwise, by Section~\ref{sec:long},
+an initial portion of the original path includes
+$\ell/104-O(1)$ consecutive standard periods and consists of an
+absolute bounded number of straight segments after merging
+collinear pieces. Choose a vertex $Q$ of that portion at distance
+$D\gg\ell$ from $P$, using the farther end of the long segment.
+Call the original path up to $Q$ the stem.
+
+The surviving stem has bounded variation of bearing about $P$.
+Its edges are portions of boundedly many original segments, in
+order. Compare the remainder of the residual arc with the
+\emph{original} stem, even if the stem was erased in full. There
+are $O(1+b)$ incident pairs of elementary edges between them.
+Indeed each incidence is at a mesh vertex or a shared elementary
+edge. Except for a possible joint at $Q$, its vertex was visited
+repeatedly in the original path. Each vertex accounts for only
+boundedly many such pairs since the residual arc is simple and the
+stem has boundedly many straight segments. Apply~\eqref{eq:excess}.
+
+Consider the excursions of the remaining arc inside radius $D/2$
+about $P$ that reach radius $D/4$. Their number is $O(1+n/D)$ by
+length. Outside these excursions the variation is $O(n/D)$.
+On one excursion the absolute net bearing about $Q$ is at most
+$\pi$. Use the rectangle comparison of Section~\ref{sec:bearing}
+to replace $Q$ by $P$. Each of the two endpoint bearings along
+the stem costs $O(1)$, and all crossings together cost $O(1+b)$
+by the incidence bound. For contacts, truncate an arbitrarily
+small initial portion at $P$ if necessary and perturb the excursion
+vertices and endpoints into general position. There are finitely
+many edge pairs, so an originally disjoint closed pair need acquire
+no intersection. Radius boundaries can be chosen off the vertices.
+The estimates pass to the limit. This also handles an excursion
+already in progress when the surviving stem ends.
+
+We have obtained $|\kappa|\ll 1+b+n/\ell$, which proves
+\eqref{eq:stem}. Finally $\ell\ge L$ and $b(L-148)\le n$. When
+$b\le\sqrt n$ they imply $b\ll\min\{\sqrt n,n/L\}$,
+giving~\eqref{eq:stem2}.
+\end{proof}
+
+\fig{nine-stem}{Left, a comparison of endpoint bearings on one
+excursion, with the stem retained as a reference. Right, the
+factor $\min\{\sqrt n,n/l\}^6$ in the count at a prescribed
+least length, divided by $n^3$, on logarithmic axes. This is the
+analytic bound up to constants, without any fit to sample data.}{fig:stem}
+
+\subsection{Counting an unordered list}
+For $j$ long lengths subtract 148 from each, sort, and add
+$0,1,\ldots,j-1$ respectively. Their sum is at most $n+\binom j2$,
+and the results are distinct. All $j!$ permutations fit into
+the ordered nonnegative lists of that weight or less. The
+transformation is invertible after sorting. For $0\le j\le\sqrt n$
+the number of length lists is thus at most
+\begin{equation}\label{eq:lists}
+                  \frac1{j!}\binom{n+\binom j2+j}{j}
+                         \le\frac{(2n)^j}{(j!)^2}
+\end{equation}
+for large $n$. This also bounds the remaining possibilities when
+some additional lengths are already fixed.
+
+\subsection{Counting the remaining coordinates}\label{sec:decode-upper}
+The length list determines every $h_j$ with $j\ge149$. With the
+nine counts fixed, the error $\eta$ in~\eqref{eq:histmatrix} costs
+at most $(C(1+b))^{149}$ choices. The number of axial laps is then
+forced by the sum $n$ since the axial row sums to 24. At zero
+budget there is no $H$ run, as the entire graph walk must reach
+$W$. This gives the bounded count asserted in the introduction.
+
+For $0\le d<b\le\sqrt n$, the first three pattern counts have
+$O(n)$ choices each, and the last six have $O(\sqrt n)$ each by
+Theorem~\ref{thm:geometry}. Apply it with the tail extended a
+bounded number of periods, or directly use the same path through
+entry. Consequently
+\begin{equation}\label{eq:subupper}
+              P_{9,b,d}(n)\le
+              (C(1+b))^{149}\frac{C^{d+1} n^{d+6}}{(d!)^2}.
+\end{equation}
+For $d=b$, fix one least length $l$, apply~\eqref{eq:lists}
+with $j=b-1$, and use~\eqref{eq:stem2} for each of the six turn
+counts. This proves the upper estimate in~\eqref{eq:l}. Since
+\[
+     \sum_{l=149}^{n+148}\min\{\sqrt n,n/l\}^6\asymp n^{7/2}
+\]
+by splitting at $\sqrt n$, we obtain
+\begin{equation}\label{eq:upper}
+                   P_{9,b,b}(n)\le
+                \frac{\exp(Cb)n^{b+11/2}}{((b-1)!)^2}.
+\end{equation}
+The sum of the smaller strata obeys the same upper bound.
+Indeed $n^d/(d!)^2$ is nondecreasing through $\lfloor\sqrt n\rfloor$
+and the $d=b-1$ bound already saves a factor $\sqrt n$ in the
+power of $n$. Factors polynomial in $1+b$ are absorbed in $\exp(Cb)$.
+
+\lead{Conditioning on $\turn,\sigma$}
+Now fix $b$. If $\turn\le k$ and $\sigma\le t$, with $k,t\ge1$,
+then $K=O_b(k)$ and the axial count has $O_b(t)$ choices.
+Specify that count and leave $\#C$ until last. The sum constraint
+fixes it since its row sums to 28. For $d<b$ this yields
+$O_b(n^{d+2}tk^6)$ profiles. For $d=b$ and $L=l$ it yields
+the upper estimate in~\eqref{eq:triple}. Summing it over $l$, using
+\[
+            \sum_{l=149}^{n+148}\min\{k,n/l\}^6\ll n k^5
+                    \qquad (1\le k\le\sqrt n),
+\]
+gives $O_b(n^{b+2}t k^5)$. Dividing by the totals established
+below gives the upper half of~\eqref{eq:joint}. With the turn
+restriction omitted, use the same bounds at $k=\sqrt n$ and
+increase the implicit constants by~\eqref{eq:K}.

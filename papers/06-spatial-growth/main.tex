@@ -1,0 +1,57 @@
+% Paper VI: Spatial Growth, Diagonal Drawdowns and Limiting Laws
+\newcommand{\PaperNumber}{PAPER VI}
+\newcommand{\ShortTitle}{Spatial Growth and Diagonal Drawdowns}
+\input{../common/monograph}
+\numberwithin{equation}{section}
+
+% Local helper macros from front.tex (Chapter 31)
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\dropword}[1]{\widehat{N}_{#1}}
+
+\hypersetup{pdftitle={Mathematical Studies of Langton's Ant, Paper VI: Spatial Growth, Diagonal Drawdowns and Limiting Laws}}
+
+\begin{document}
+\monographtitle{PAPER VI}{Spatial Growth, Diagonal Drawdowns\\and Limiting Laws}{Chapters 30, 31, and 35 (\code{book/src/area.tex}, \code{front.tex}, \code{wakes.tex}, \code{add35.tex}; prior draft \code{front.tex})}{%
+We study the spatial geometry, diagonal drawdown phase transitions, and old-wake constraints of classical Langton's ant. First, we prove the sharp local visit packing bound $T_Q\le \frac{13}{3}|Q^{+7}|+130935(N_{21}+1)$ over arbitrary initial colourings, construct an $8$-legal square-sweeping family attaining the leading coefficient $13/3$, and for finite initial support sharpen bounding-box growth at $T\le E$ to $15(d_T-d_0)\le 7N_{21}(T)+148$. Second, charging one unit per read more than $B$ levels behind the running diagonal maximum and one unit per initially black square discovered yields a sharp three-regime phase transition on arbitrary initial colourings: elapsed time is linear in the charge for $B=7$, quadratic for $B=8$ (attained on fully visited finite seeds), and unbounded even at bounded charge for $B=9$. At $B=8$, sublinear charge forces a unique limiting law of all finite reading blocks with a uniform estimate across all defect lengths; adjoining the drawdown to each bit yields a simplex of limiting laws whose every nonempty compact connected subset occurs as the full accumulation set of a single infinite colouring. Third, we prove a two-sided local limit trichotomy on rigid translation rays, exclude nonstandard heading-restoring periodic tails with upward drift and zero transverse drift on disjoint standard-stripe wakes through $H+B\le 20$ (and $H+B\le 21$ under $5$-legality), and study translations of one fixed finite shape whose complete readings are fixed-block concatenations with all repetition counts diverging. For bounded $N_8$ and unbounded $N_9$, the primitive root $C$ of the first cyclically $9$-defective repeated block is cyclically $8$-legal and satisfies $|C|\ge 186$, $H+B\ge 32$, and $(H,B)\ne(22,10)$ (with $|C|\ge 236$ on white input).}{Langton's ant, area packing, diagonal drawdowns, limiting laws, ergodic accumulation sets, old-wake exclusions}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+
+\input{sections/00-intro}
+
+\part*{Part I. Local Visit Packing and Pre-Entry Box Growth (Chapter 30)}
+\addcontentsline{toc}{section}{Part I. Local Visit Packing and Pre-Entry Box Growth (Ch. 30)}
+\input{sections/01a-area-pack}
+\input{sections/01b-area-growth-square}
+
+\part*{Part II. Diagonal Drawdowns, Transverse Sweeps, and Limiting Laws (Chapter 31)}
+\addcontentsline{toc}{section}{Part II. Diagonal Drawdowns and Limiting Laws (Ch. 31)}
+\input{sections/front-model}
+\input{sections/02a-front-main}
+\input{sections/front-height}
+\input{sections/front-vertical}
+\input{sections/front-localtime}
+\input{sections/front-cuts}
+\input{sections/front-product}
+\input{sections/front-sum}
+\input{sections/front-pass}
+\input{sections/front-limits}
+\input{sections/front-wakes}
+\input{sections/front-audit}
+
+\part*{Part III. Two-Sided Ray Limits and Old-Wake Exclusions (Chapter 35)}
+\addcontentsline{toc}{section}{Part III. Two-Sided Ray Limits and Old-Wake Exclusions (Ch. 35)}
+\input{sections/03a-wakes-cross-narrow}
+\input{sections/03b-wakes-record}
+\input{sections/03c-add35-firstexception}
+
+\input{sections/99-boundaries}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

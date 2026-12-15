@@ -1,0 +1,181 @@
+\section{What changes between seven and nine levels?}\label{sec:front-intro}
+
+In the familiar 104-step highway the head advances four diagonal levels
+in one period, but spends part of that period nine levels below its running
+record. How long can the excursion below the record be kept shallower?
+Placing extra black squares or allowing occasional deep returns can
+prolong the motion. Counting both costs makes the question meaningful even
+on an infinite initial pattern.
+
+The two traces in Figure~\ref{fig:front-records} suggest a difficulty with
+counting records alone. A head can spend a long time moving across the
+direction of advance. We will prove that the allowance of eight levels
+admits two specific long transverse motions. In any prefix on which both
+costs are small, their total signed displacements must almost cancel.
+That forces definite frequencies for all short readings, including ones
+absent from the 104-step highway.
+
+\fig{front-records}{Height and running record in two physical paths.
+The first trace starts in an established highway, retaining its record.
+The second shows one outward and return pass of width two from
+Section~\ref{sec:front-pass}. Red marks indicate readings at the largest
+drawdown in the respective trace.}{fig:front-records}
+
+
+\subsection{The time and frequency bounds}
+
+For a positive length \(r\), let \(N_r(T)\) count defects with the entire
+window in \([0,T)\), and let \(\dropword r(T)\) count defects starting in
+\([0,T)\), with the true continuation used beyond \(T\). Thus
+\(N_r(T)=\dropword r((T-r+1)_+)\), where \(x_+=\max(x,0)\).
+Use the additive charge
+\[
+                  Z_B(T)=J_B(T)+M(T).
+\]
+A reading can incur both costs. The following bounds hold for every
+\(T\ge0\) and every choice of directed diagonal, including on infinite
+initial colourings.
+
+\begin{thm}[Time at bounded cost]\label{thm:front-time}
+The elapsed time obeys
+\begin{align}
+ T&\le 1\,866\,610\,368+1\,935\,627\,125\, Z_7(T),
+       \label{eq:front-seven}\\
+ T&\le 47\,220\,942\,(Z_8(T)+3)^2 . \label{eq:front-eight}
+\end{align}
+The powers one and two are sharp. No bound by a function of \(Z_9(T)\)
+alone is possible, even for a fixed finite seed.
+\end{thm}
+
+To state the frequency law define two cyclic words
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\(P\)&\code{0100001111010111100001000010100001111010000100001111010000100001111011001101}\\
+\(Q\)&\code{1001000011110100001000011110100001010010}.
+\end{tabular}
+\end{center}
+Their lengths are 76 and 40. Set
+\(\theta_r=(d_r(P)+d_r(Q))/116\). In particular
+\[
+ \theta_5=1/29,\qquad \theta_6=11/116,\qquad
+ \theta_{37}=115/116,\qquad \theta_r=1\quad (r\ge38).
+\]
+
+\begin{thm}[All lengths at once]\label{thm:front-law}
+Put \(Z=Z_8(T)\). Then
+\[
+ \sup_{r\ge1}\max\big\{
+ |\dropword r(T)-\theta_r T|,\ 
+ |N_r(T)-\theta_r(T-r+1)_+|
+ \big\}
+ \ \le\ 274\cdot 10^9(1+Z).
+\]
+For \(T=E<\infty\) the first count is exactly \(N_r\). In particular
+\begin{equation}\label{eq:front-29}
+                   T\le29N_5(T)+8\cdot10^{12}(1+Z).
+\end{equation}
+The factor 29 cannot be reduced even if the constant multiplying \(1+Z\)
+is allowed to be arbitrarily large and \(M(T)\) is replaced by seed mass.
+\end{thm}
+
+We give a more detailed statement that distinguishes the ways in which
+the head runs back across the diagonal. For \(z_t=(w_t,\ell_t)\) let
+\(\mu_{T,k}\) be the law of \(z_{[t,t+k)}\) for a uniform start \(0\le t<T\),
+where \(T>0\). For a periodic labelled word \(U\) let \(\nu(U)\) be the
+corresponding sequence of laws for all \(k\), using a uniform cyclic phase.
+Use the distance
+\[
+ \mathrm d(\mu,\nu)=\sum_{k\ge1}2^{-k}\|\mu_k-\nu_k\|_{\TV},
+ \qquad \|\alpha-\beta\|_{\TV}=\sup_A|\alpha(A)-\beta(A)|.
+\]
+Run \(P\) from \((D,F)=(1,3)\) facing east and label each reading by
+\(9-F\). Call the result \(P^*\). Run \(Q\) from \((8,8)\) facing north and
+use \(13+i-F\) for \(Q_i^*\), \(i=0,1,2\). Define
+\[
+ V_i=\frac{76\nu(P^*)+40\nu(Q_i^*)}{116},\qquad
+ \Delta=\operatorname{conv}\{V_0,V_1,V_2\}.
+\]
+
+\begin{thm}[The joint law]\label{thm:front-simplex}
+For every \(T>0\) there is one probability vector \(\lambda\) on
+\(\{0,1,2\}\) such that, simultaneously for \(k\ge1\),
+\begin{equation}\label{eq:front-tv}
+ T\left\|\mu_{T,k}-\sum_{i=0}^2\lambda_i(V_i)_k\right\|_{\TV}
+ \le\big(274\cdot10^9+29\,701\,940(k-38)_+\big)(1+Z_8(T)).
+\end{equation}
+On any trajectory with \(Z_8(T)=o(T)\), the set of accumulation points
+of \(\mu_T\) is a nonempty compact connected subset of \(\Delta\).
+Conversely every such subset occurs on a single initial colouring with
+\(J_8(T)=0\) for all \(T\) and \(M(T)=\Theta(\sqrt T)\). Each individual
+law in \(\Delta\) is also a limit at times \(E\) for a sequence of fully
+visited finite seeds.
+\end{thm}
+
+In projection to the bits alone, the triangle collapses to the unique law
+\((76\nu(P)+40\nu(Q))/116\). The two words contain 34 and 16 ones, so the
+black reading frequency tends to \(25/58\), and the net growth of the black
+set per step to \(4/29\), counting changes only on visited squares. In
+projection to the one-time drawdown histogram the triangle remains
+nondegenerate. Indeed \(116V_i\) has histogram equal to the first row
+below plus the second shifted \(i\) places to the right and padded by zeros.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Drawdown&0&1&2&3&4&5&6&7&8\\
+\midrule
+\(P^*\)&3&10&12&9&7&6&13&13&3\\
+\(Q_0^*\)&3&9&9&6&5&5&3&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently if \(Z_8(T)=o(T)\), then
+\[
+ \frac3{116}\ \le\ \liminf_T J_7(T)/T
+ \ \le\ \limsup_T J_7(T)/T\ \le\ \frac6{116}.
+\]
+Every nonempty closed subinterval is possible as the accumulation set of
+these ratios. A closed line segment in \(\Delta\) suffices to realize it.
+We make no assertion that a fixed finite seed has sublinear \(Z_8\).
+
+\fig{front-triangle}{Coordinates of a limiting law using the frequencies
+\(h_0,h_8\) of drawdowns zero and eight, and its complete one-time
+histograms at the three vertices. The vertices differ only in the record
+height during return sweeps.}{fig:front-triangle}
+
+\subsection{Context and proof plan}
+
+The classical ant can encode Boolean circuits \cite{gmg}.
+The present question concerns the geometry of a single trajectory when its
+head stays near a moving record. Ke \cite{mass} studies short factors
+of the 104-step reference word and constraints in terms of initial mass
+and defects. Work in the \emph{langton-two-black} repository
+\cite{speed,cfstrip} treats positive upper escape speed,
+diagonal strips, cuts with recorded crossings and record deficits.
+The distinction important here is between confinement to a fixed strip
+and confinement to the last few levels below a changing maximum. A wide
+round trip can take place at essentially one record. We count its cost
+even when the record increment during the trip is zero. Our universal
+estimates do not assume eventual translation, positive speed or avoidance
+of any factor. No prior classification of the possible highways is needed.
+
+Sections~\ref{sec:front-height} and \ref{sec:front-vertical} control the
+number of record heights and the span of the rows. The first bound
+involves two finite searches, one preventing a crossing of a fresh
+group of rows and the other retiring a repeatedly visited extreme row.
+Section~\ref{sec:front-localtime} bounds the time spent at one record
+by the number of available squares. This proves \eqref{eq:front-eight}.
+For \eqref{eq:front-seven} one needs a local width estimate. Sections
+\ref{sec:front-cuts} and \ref{sec:front-product} analyze words of
+crossings of transverse cuts. They give that estimate at seven levels,
+and at eight levels they recover exactly the four labelled motions
+\(P^*,Q_0^*,Q_1^*,Q_2^*\) away from exceptional rows.
+Section~\ref{sec:front-sum} sums the errors. The constructions in
+Sections~\ref{sec:front-pass}--\ref{sec:front-limits} verify sharpness
+and realize the limit sets using only short word checks.
+
+The upper bounds are computer-assisted. We give the state transitions,
+truncation margins, numerical checks and a reproduction guide. The
+enumerations are ordinary programs, without a proof-assistant verification.
+The sharpness assertions concern the powers, the factor 29 and the limit
+sets. We have made no attempt to minimize the large error constants.
+

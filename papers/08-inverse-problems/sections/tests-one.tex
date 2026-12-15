@@ -1,0 +1,141 @@
+\newpage
+\section{One cell. Why three tests work}\label{et:one-sec}
+
+Write $A(r)=A_1(r)$, including the empty initial board.
+The intersections at all consecutive widths from 5 through
+$q=5,6,7,8,9$ have sizes $569,251,58,11,0$. Thus $\mathcal U_1$
+is empty and any valid list has maximum at least 9.
+
+\lead{Two tests always leave possibilities}
+Use the one-cell columns clipped at 7501 in Section~\ref{et:project}.
+Check all distinct pairs in $[5,106]$ and also the pair represented
+by $(106,106)$, since distinct large widths can have the same
+clipped column. Every intersection contains at least six totals
+except for the following two.
+\[
+\begin{array}{@{}cl@{}}
+\toprule
+(i,j)&A(i)\cap A(j)\\
+\midrule
+(5,50)&\{310,406,442,566,945\}\\
+(5,96)&\{310,406,442,481,945\}\\
+\bottomrule
+\end{array}
+\]
+Both contain width 5, so their entries are exact. For all other pairs
+the clipped intersection is a lower bound. Checking triples through
+13, quadruples through 10 and quintuples through 9 gives all
+undominated pairs of size and maximum. Larger sizes cannot improve
+on $(5,9)$.
+\[
+\begin{array}{@{}rcl@{}}
+\toprule
+\text{size}&\text{maximum}&\text{all lists at this pair}\\
+\midrule
+3&13&(5,11,13)\\
+4&10&(5,7,9,10),\quad (5,8,9,10)\\
+5& 9&(5,6,7,8,9)\\
+\bottomrule
+\end{array}
+\]
+
+\subsection{Two small widths are necessary}
+For lists not containing 5 we cannot impose the same total bound
+as in the two-cell proof. A small common set nevertheless controls
+the beginning of every list. In the clipped table,
+\begin{equation}\label{et:core}
+ K=[0,7501]\cap\bigcap_{r\ge46}A(r)
+ \quad\text{has size 67 and meets every }A(i).
+\end{equation}
+A list having at most one member below 46 therefore has a common
+total in $K$. Every valid list begins with $5\le i<j\le45$.
+
+For sharper limits compute the \emph{full} columns through 106 by
+\eqref{et:profile} and the short-width data at the 2,059 bases
+(including the blank). Indeed all growing lengths exceed 106.
+Intersecting the full columns from 41 to 106, then checking persistence
+in the clipped table, gives
+\[
+                    \bigcap_{r\ge41}A(r)=\{760,1384,1557,3135\}.
+\]
+In particular $i\le40$. A pair $i<j$ can start a valid list precisely
+when $5\le i\le40$ and $j\le q_i$, where the rows below give successive
+values in order.
+\[
+\begin{array}{@{}crrrrrrrrrrrr@{}}
+\toprule
+ i&\multicolumn{12}{c@{}}{q_i\ \text{in increasing order of }i}\\
+\midrule
+ 5\text{--}16 &41&40&41&40&40&40&41&40&41&41&41&40\\
+17\text{--}28 &41&41&41&44&41&41&41&41&41&40&41&41\\
+29\text{--}40 &41&40&41&43&41&40&45&41&41&44&41&41\\
+\bottomrule
+\end{array}
+\]
+For each $i$, the clipped table supplies a member of $A(i)$ surviving
+every width from $q_i+1$ onward. Conversely the full columns give
+$A(i)\cap\bigcap_{r=q_i}^{106} A(r)=\varnothing$. Appending all widths
+from $j+1$ through 106 thus works whenever $j\le q_i$. Such an
+extension can contain redundant tests. At the three coordinatewise
+maximal pairs, minimal extensions are
+\[
+       (35,45,46,55),\qquad (38,44,45,72),\qquad (40,41,42,66).
+\]
+
+\subsection{Inverting one-cell rays}
+For each $n$ we require the complete set $P_n=\{r\ge5:n\in A(r)\}$.
+Point charts contribute individual widths and a final interval
+for $n=E$, obtained by~\eqref{et:profile} until all finite matches
+are shorter than $r$. On a ray the nongrowing matches have length
+at most 106. Put $a_i=\ell_i+1$ for the growing matches in increasing
+order and let their number be $d$. For $r\ge107$ we have
+\begin{equation}\label{et:ray}
+ N_r(u)=C+\sum_{i=1}^d\min(r,a_i+104u),\qquad
+ C=E-\sum_i a_i,\quad u\in\ZZ_{\ge0}.
+\end{equation}
+There are 21 rays with $d=1$ and one with $d=2$,
+$E=75\,309$, $(a_1,a_2)=(3106,3193)$. There are three cases.
+\begin{enumerate}
+\item If all minima take $r$, we need $r=(n-C)/d$ integral and at
+least 107. These conditions suffice by choosing $u$ large.
+\item If all take their other argument, solve $n=E+104du$. A
+nonnegative integral $u$ gives every $r\ge a_d+104u$.
+\item In the mixed case $d=2$. Set $r=a_1+104u+z$ with
+$0\le z\le87$. Then $n-C-2a_1=208u+z$, so Euclidean division gives
+the only candidate. Check the quotient is nonnegative and the
+remainder at most 87.
+\end{enumerate}
+Removing duplicates and adjoining the short widths gives $P_n$ as
+finitely many points and an optional integer tail $[t_n,\infty)$.
+Absorb consecutive preceding points to make $t_n$ as small as possible,
+and use $t_n=\infty$ for an absent tail.
+
+\subsection{All shortest triples}
+The 820 pairs $5\le i<j\le45$ give 13,307 distinct totals in the
+union of their intersections $A(i)\cap A(j)$. A third width works
+exactly when it belongs to
+\begin{equation}\label{et:three}
+                  [j+1,\infty)\ \setminus\
+                  \bigcup_{n\in A(i)\cap A(j)}P_n .
+\end{equation}
+This expression gives maximal integer intervals directly. For $(5,7)$
+the full answer is
+\[
+ \{50,60,66,88\}\cup[72,73]\cup[78,80]\cup[85,86]
+                      \cup[91,93]\cup[96,97].
+\]
+For $(7,28)$ it includes every width from 4121 on but neither 4119
+nor 4120. Figure~\ref{et:triplefig} records which pairs admit any
+completion. In all, 89 pairs contribute 558 intervals, 28 of them
+unbounded. The full endpoints are in \code{one-triples.txt}.
+There are 2,596 triples with maximum at most 125 and
+\[
+             M_{1,3}(R)=114\,549+28(R-4120)\qquad(R\ge4120).
+\]
+Already the 42 compulsory widths in~\eqref{et:forced} contain 458
+of the triples.
+
+\fig{tests-triples}{Initial pairs of shortest one-cell lists.
+Each coloured mark allows at least one third width. Rings allow
+every sufficiently large third width. No pair in an omitted row or
+column admits a completion.}{et:triplefig}

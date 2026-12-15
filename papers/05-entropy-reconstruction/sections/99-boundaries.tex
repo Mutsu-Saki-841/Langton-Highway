@@ -1,0 +1,11 @@
+\section{Open problems and evidence boundaries}\label{p5:boundaries}
+
+\begin{openprob}[Exact value and nature of the growth constant $\mu$]
+Part~I proves that the physical language and exact-entry traces share the same computable exponential growth constant $\mu\in(1.625,1.656636]$. Narrowing these rigorous bounds and determining whether $\mu$ is algebraic or admits a finite-state transfer characterization remains open.
+\end{openprob}
+
+\lead{Unique reconstruction at linear deck lengths}
+Theorem~\ref{t:all} gives the exact threshold $\lfloor n/2\rfloor+1$ for every $n\ge7$ with the data in~\eqref{eq:data}. For the separate exact-mass problem of Part~III, the upper and lower constants in~\eqref{eq:front-universal} need not coincide. Determining the optimal constant in that estimate remains open.
+
+\lead{Evidence tiers and audit notes}
+All theorems in this paper rest on ordinary mathematical proofs (Tier~T4) together with exact Python and C++17 replay/enumeration certificates (Tier~T3) in \sourcepath{research/advance/reconstruction/} and \code{research/advance/link/}. As recorded in \code{research/review/AUDIT.md} \S4: (i) the inseparable bridge cross-check covers the shared range $1..62$ (Audit Revision~\#5); and (ii) the fixed first-visit black site in the convex-hull argument of Part~II is $(11,3)$, two units from the corner $(11,5)$ (Audit Revision~\#6).

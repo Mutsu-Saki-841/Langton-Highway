@@ -1,0 +1,60 @@
+\section{The two counting questions}
+
+On the square lattice start at the origin facing north. Read the bit at the current site, turn right on zero or left on one, flip the bit and step one unit forward. A seed consists of finitely many initial ones. All other sites start at zero. Infinite tapes of arbitrary support are allowed when testing a finite word. Necessarily and sufficiently the readings at successive visits to each site alternate. Indeed, the bit sequence determines the path, and the first reads specify exactly the required initial colors on all visited sites. Any finite physical word thus has a finite seed.
+
+Let $A_n$ count physical binary words of length $n$. Each factor of a physical word is physical, using translation and rotation. Consequently the limit $h=\lim n^{-1}\log A_n$ exists by subadditivity. Write $\mu=\exp h$. Logs are natural unless noted. The ant need not return to any particular region. We compare this language to words with a prescribed eventual behavior.
+
+Use the standard period $W$ below, indexed from zero and printed in two lines.
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+Write $W_a$ for the cyclic shift starting at $a$, and $\FF_j$ for the length-$j$ factors of $W^\infty$. The 104 factors of length 20 are different, a check by comparison. For an infinite reading $w$ put
+\[
+ E=\min\{i\ge0:w[i:]=W_a^\infty\text{ for some }a\},\qquad
+ N_j=\#\{i\ge0:w[i:i+j]\notin\FF_j\}.
+\]
+Intervals are half-open. $E$ may be infinite. Count infinite words with exact finite $E=n$ from finite seeds by $C_n$. The unique phase at $n$ is denoted by $a$. For these words the smallest seed by inclusion consists of exactly the sites of first black reads. Its cardinality and maximum $\ell^\infty$ distance to the origin are denoted by $M$ and $R$. They are minimal among seeds for the reading.
+
+\begin{thm}\label{t:free}
+The constant $\mu$ is computable and satisfies
+\[
+ 1.625<\mu\le 1.656636,\qquad
+ \log A_n=hn+O(\sqrt n),\qquad \log C_n=hn+O(\sqrt n).
+\]
+For any $b(n)\to\infty$ the restriction $M\le0.49n$, $R\le b(n)\sqrt n$ still gives $\log C_n=hn+o(n)$. For $R=o(\sqrt n)$ there can be at most $\exp(o(n))$ different readings.
+\end{thm}
+
+\lead{The information available}
+Fix the whole tuple
+\begin{equation}\label{eq:data}
+ (E,a,M,R,(N_j)_{j\ge1})
+\end{equation}
+and also the counts of occurrences in $u=w[0:n]$ of every binary word of length $1,\ldots,k$. These occurrences are wholly inside $u$ and may overlap. Denote the latter vector by $\mathcal D_k(u)$, empty for $k=0$. Two equal vectors express $k$-abelian equivalence. Let $L(n,k)$ be the largest possible number of distinct infinite readings with these same data and $E=n$. Equivalently, it counts different pre-entry words in a largest class. Dormant black cells cannot contribute to this multiplicity.
+
+\begin{thm}\label{t:all}
+With the data above the following hold.
+\begin{enumerate}
+\item $\log L(n,0)=hn+O(\sqrt n)$. For every positive integer sequence $k=o(n)$,
+\begin{equation}\label{eq:log}
+ \log L(n,k)\sim\min\{hn,(n/k)\log n\}.
+\end{equation}
+For $k=O(\log n)$ the equivalent in~\eqref{eq:log} holds even with $M\le0.49n$ and $R\le b(n)\sqrt n$ for any $b(n)\to\infty$.
+\item For fixed real $c\ge2$ and $k=n/c+O(1)$,
+\[
+ L(n,k)=\Theta(n^{\lceil c\rceil-2}).
+\]
+The implicit constants can depend on $c$ and the bound for the additive error.
+\item The least $k\ge0$ for which $L(n,k)=1$ equals $\lfloor n/2\rfloor+1$ for every $n\ge7$. For $n=0,\ldots,6$ the respective answers are $0,0,0,0,0,2,3$.
+\end{enumerate}
+\end{thm}
+
+Equal $\mathcal D_k$ also determines equal counts of every word of length at most $k$ starting before entry, including those crossing entry, when the phase is fixed. In fact the final $k-1$ symbols of $u$ are given by the vector when $1\le k\le n$. For each $(k-1)$-word subtract the counts of its two right extensions from its count. This identifies the suffix. Left extensions recover the prefix. If $k>n$, the whole word is known.
+
+\lead{Related results}
+Gajardo introduced the symbolic projection of the ant and established positive entropy in a family including the square lattice~\cite{gajardo}. We apply the unfolding idea of Hammersley and Welsh~\cite{hw}. Here paths revisit sites, so modifying a turn at a cut requires a proof about the old and new colors. Our argument concerns physical observations, including those with an exact finite entry. No assumption that every finite seed enters is needed.
+
+For unrestricted finite words the uniqueness bound at length $2k-1$ is classical~\cite[Lemma 2.4]{cfkab}. The sizes of $k$-abelian classes have been studied in particular by Karhum\"aki et al.~\cite{cfcard}. The issue here is which ambiguities persist under physical realizability and all of~\eqref{eq:data}, as the size of a counted factor varies with the length. The proofs below include the constructions as well as the upper bounds.
+

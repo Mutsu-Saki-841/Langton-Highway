@@ -1,0 +1,71 @@
+\section{How many reads fit into a unit area?}\label{p6:area}
+
+{\small\raggedright Chapter~30 of~\cite{qunxingbook} is the source for this part. Under \sourcepath{book/src/}, see \code{area.tex}, \code{area-square.tex}, and \code{area-growth.tex}. The checks are in \sourcepath{research/advance/area/}.\par}
+
+Over any finite time interval, write $N_k$ for the number of bad $k$-bit windows contained completely within the interval, and write $T_Q$ for the number of steps at which the ant reads a site in a finite lattice set $Q\subset\ZZ^2$. Write $Q^{+a}=\{z\in\ZZ^2 : \exists q\in Q,\ \|z-q\|_\infty\le a\}$ for the closed $\ell_\infty$-neighbourhood of radius $a$ around $Q$. Here the initial colouring may be infinite.
+
+\begin{thm}[Local visit packing bound]\label{p6:ar:pack}
+Over every finite time interval,
+\begin{equation}\label{p6:ar:bound}
+ T_Q \le \frac{13}{3}|Q^{+7}| + 130935(N_{21}+1).
+\end{equation}
+The same bound holds over the entire infinite trajectory. The area coefficient $13/3$ cannot be reduced, even upon restricting to finite initial black sets, square boxes $Q=Q_L=[-L,L]^2\cap\ZZ^2$, $N_8=0$, $N_{21}=O(L)$, and counting only visits carrying a bad $\lfloor\lambda L\rfloor$-bit window for any fixed $\lambda>0$. No claim of optimality is made for the additive constant $130935$.
+\end{thm}
+
+For the square $Q_L$ we have $|Q_L^{+7}|=(2L+15)^2$, so whenever $N_{21}=O(L)$, the box receives at most $(52/3)L^2+O(L)$ reads. For finite initial configurations, nine-bit linear control (Paper~II) allows replacing this hypothesis by $m+N_9=O(L)$. The upper bound does not require the initial support to lie inside $Q$; conversely, even if the initial support lies inside $Q$, the ant may still wander outside $Q$, and~\eqref{p6:ar:bound} places no constraint on visits outside $Q$.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{square-area.pdf}
+\caption{Left: a $24$-site rectangle inside a standard highway interior; circles marked~$0$ indicate sites on the artificially adjoined line. Right: the $t=2$ square-sweeping construction attaining the leading coefficient $13/3$, showing the pre-entry visited set in actual coordinates.}\label{p6:ar:fig}
+\end{figure}
+
+\subsection{Interior of a standard periodic run}
+
+Introduce diagonal coordinates $d=x+y$ and $f=y-x$, so lattice sites satisfy $d\equiv f\pmod 2$. Starting north and reading one period $W$ restores the heading, translates $(d,f)$ by $(0,4)$, and reads only sites in $-7\le d\le 3$, $0\le f\le 10$. Consider an occurrence of $W^n$ inside the reading word. In the local frame aligned with its starting position and heading, write $\ell=f$ for the longitudinal coordinate and $d$ for the transverse coordinate.
+
+On every cross-section $7\le\ell\le 4n-1$, every lattice site on the $11$ lines $-7\le d\le 3$ is read during $W^n$, and is first read white during this run. The total number of reads on each cross-section and the transverse coordinates $d$ left black at the end of the run are given by the table below:
+\[
+\begin{array}{@{}crl@{}}\toprule
+\ell\bmod 4 & \text{Total reads} & \text{Coordinates } d \text{ left black}\\\midrule
+0 & 25 & -6,0,2\\
+1 & 32 & -7,3\\
+2 & 27 & -2\\
+3 & 20 & -7,-5,-3,-1,1,3\\\bottomrule
+\end{array}
+\]
+Every cross-section retains at least one black site after $W^n$ finishes, and every lattice site on the two outermost lines $d=-7$ and $d=3$ in that cross-section is left black. To verify this table, group each visit at step~$i$ within one period having $f=4a+b$ ($0\le b<4$) into class $(d,b)$ with relative time $i-104a$. Sorting each of the $22$ classes confirms that every class starts with a white read and alternates colours thereafter. Earlier periods reach at most $\ell=6$, and later periods begin at $\ell=4n$, so the interior cross-section table is exact.
+
+\subsection{Adjoining one line on the same side}
+
+Return now to fixed absolute coordinates $(d,f)$. If the displacement of $W^n$ runs along $f$, call $d$ the transverse axis and $f$ the longitudinal axis; if it runs along $d$, swap the roles of the two axes. The $11$ actual lines of the strip occupy a transverse interval $[a,a+10]$, which we uniformly enlarge to $[a,a+11]$ by adding one line on the increasing side of the absolute coordinate, regardless of the direction of motion. Write the absolute longitudinal coordinate as $b+\varepsilon\ell$ with $\varepsilon=\pm 1$. For each $5\le i < n-5$, take the four consecutive absolute longitudinal levels
+\[
+ \begin{cases}
+ [b+4i,\, b+4i+3], & \varepsilon = 1,\\
+ [b-4i-4,\, b-4i-1], & \varepsilon = -1,
+ \end{cases}
+\]
+and take the Cartesian product with the enlarged transverse interval $[a,a+11]$ to form a rectangle. By the parity condition $d\equiv f\pmod 2$, each rectangle contains exactly $24$ lattice sites and holds $25+32+27+20=104$ reads of $W^n$ on the original $11$ lines. Its longitudinal span lies inside $20\le\ell\le 4n-20$, so shifting by at most $11$ longitudinal units still remains inside the verified interior $7\le\ell\le 4n-1$. Since $x=(d-f)/2$ and $y=(d+f)/2$, the $\ell_\infty$-diameter of a rectangle in the original $(x,y)$-plane is at most~$7$.
+
+For every rectangle, the smaller $d$-endpoint is odd and the smaller $f$-endpoint is even. Indeed, when the ant faces north or south, $d$ and $f$ are both even at the start pose, whereas when it faces east or west, both are odd; a quarter turn swaps the two axes and may flip a sign. The local transverse endpoints $-7$ and $3$ are both odd, while the chosen lower longitudinal endpoint has the same parity as $b$. Checking each of the four headings confirms the parity claim. Consequently, along either absolute axis, if the projections of two rectangles intersect, they share at least two consecutive integer values.
+
+\subsection{Charging repeated coverage}
+
+Partition the time interval into pairwise disjoint runs of the form $W^n$ and the remaining steps. For each run $W^n$, mark all reads occurring on the original $11$ lines inside its rectangles. Call every unmarked read an \emph{exceptional read}. As time advances, maintain a collection of pairwise disjoint active rectangles. Outside the standard runs, whenever an exceptional read occurs, discard the active rectangle containing that site (if one exists). When processing a full standard run $W^n$, first discard every active old rectangle containing any exceptional read of this run, and then insert all new rectangles of this run at once.
+
+Our induction invariant requires that all active rectangles are pairwise disjoint and that every surviving active rectangle still carries, on its original $11$ lines, the exact colours left behind by the standard run that created it. Suppose for contradiction that a surviving old rectangle intersects a new rectangle.
+
+\paragraph{Parallel case.}
+The two enlarged transverse intervals both have length $12$ and the same endpoint parity. Hence one of the two outermost lines of the old rectangle's actual $11$ lines must lie inside the new rectangle's actual $11$ lines. Choosing a common longitudinal coordinate of matching parity yields a lattice site left black by the old run that must be first read white by the new run, a contradiction.
+
+\paragraph{Perpendicular case.}
+The old longitudinal interval intersects the enlarged new transverse interval. Since their intersection contains at least two consecutive integers and only one line was adjoined, at least one integer in the intersection lies in the actual $11$-line transverse interval of the new run. Choose a lattice site on that cross-section left black by the old run. Because the old enlarged transverse interval has $12$ values and intersects the new longitudinal interval, the new longitudinal coordinate of this black site lies within distance $11$ of the new longitudinal interval, hence still inside the verified interior of the new run. The new run must first read it white, again a contradiction. Note that this uses an entire cross-section of the old rectangle; the contradiction holds even if the chosen black site lies outside the new rectangle itself.
+
+Thus every old rectangle that survives both discard steps has none of its sites read during the new run. The new rectangles are pairwise disjoint, preserving the invariant. Let $Z$ be the total number of exceptional reads. Among all rectangles ever intersecting $Q$, at most $Z$ are discarded during the entire interval, while all surviving rectangles intersecting $Q$ lie inside $Q^{+7}$ and are pairwise disjoint of size $24$. Therefore
+\[
+ T_Q \le 104\!\left(Z + \frac{|Q^{+7}|}{24}\right) + Z.
+\]
+Deleting the last bit of every bad $21$-bit window splits the time interval into at most $N_{21}+1$ pieces. Each piece of length at least $21$ has a unique standard phase determined by $20$-bit overlaps. Trimming at most $103$ bits from each end leaves a complete run $W^n$ (or, if no full period remains, an entire piece of length at most $206$). Each retained run $W^n$ has at most $10$ boundary periods of reads outside its rectangles. Hence
+\[
+ Z \le N_{21} + (206+1040)(N_{21}+1) \le 1247(N_{21}+1).
+\]
+Substituting into the inequality for $T_Q$ establishes~\eqref{p6:ar:bound}. Applying~\eqref{p6:ar:bound} to increasing finite prefixes extends the upper bound to the entire infinite trajectory. The sharpness of the coefficient $13/3$ is proved in Section~\ref{p6:ar:sweep}.

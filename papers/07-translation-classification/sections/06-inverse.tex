@@ -1,0 +1,167 @@
+\newpage
+\sect{What can the observations recover?}\label{inverse}
+Until Section~\ref{larger} we restrict to nonempty shapes fitting in a
+$4\times4$ square, with unrestricted anchor. Write $F_b$ for the placements
+of exact cost $N_5=b$. An ordinary ray
+contributes infinitely many points at its own cost. An isolated placement
+contributes one. A positive ray with cost $f+an$ contributes one precisely
+when $b\ge f$ and $a\mid b-f$. Inactive placements have cost 199, already
+represented by ordinary rays. This proves a counting rule for the fibres.
+Exactly 3,158 are infinite, from the first at 199 to the last at 8011,
+with gaps. Above 8630 only positive rays remain. The count is then
+\[
+ |F_b|=17+\mathbf1_{\{b\bmod63\in\{0,12,16,23,26,33,36,37,38,54\}\}} .
+\]
+
+\begin{thm}[Recovery from a few observables]\label{recover}
+If $N_5=b\ge3796$, then $(N_5,N_6,E)$ uniquely determines the normalized shape
+and absolute anchor. The complete window-defect spectrum $\{N_r\}_{r\ge1}$ and
+the complete infinite read word $(b_t)_{t\ge0}$ each have the same property.
+The minimal permanent threshold for all three statements is $3796$.
+
+In the same cost range $b\ge3796$, the pair $(N_5,N_{18})$ uniquely determines
+the normalized shape, and the set of placements realizing any attainable
+observation is either a single placement or an entire half-ray
+\[
+ \{(m,(x_0-2n,y_0-2n)) : n\in\NN\}
+\]
+for a fixed mask $m$. Here $18$ is the shortest additional window length with
+this property on $b\ge3796$.
+\end{thm}
+
+\fig{four}{10}{Four different initial patches at cost 3795 give identical
+readings. The two optional black sites are never visited. Their presence
+can change the anchor of the tight box.}
+
+\begin{proof}
+First consider the four-placement counterexample at $b=3795$ in Figure~\ref{fig:p7-auto-four}.
+The four shared black cells are $(-61,-37)$, $(-63,-35)$, $(-61,-35)$, and
+$(-61,-34)$, and the two optional black cells are $(-64,-37)$ and $(-64,-36)$.
+Omitting both gives \hx{4504} at $(-63,-37)$, whereas the other three subsets
+give \hx{8A09}, \hx{8A18}, and \hx{8A19} at $(-64,-37)$. Direct replay through
+$139\,916$ steps gives $E=139\,812$ and
+\[
+ (N_5,N_6,N_7,N_8,N_9,N_{10})=(3795,15252,29552,47722,63421,75761).
+\]
+Neither optional cell is read before step $139\,916$, and neither lies on any
+nonnegative translate by $(-2,2)$ of the read set of the first permanent block.
+By periodic continuation they are never visited, so all four placements produce
+the exact same infinite read word. This establishes the necessity of the
+threshold $3796$ for all three recovery statements.
+
+To test sufficiency, include the boundary cost $3795$. At $b\ge3795$ the catalogue outside the positive-increment
+rays consists of $6{,}415$ isolated placements and $139$ ordinary branches,
+recorded in \texttt{budget/data/high.csv}. For every cost and type, we verify
+pairwise distinctness of the listed entries, replay the actual trajectories of
+the isolated placements, and verify the legality of every ordinary branch
+certificate, then check multiplicity alignment term by term against the
+complete cost-frequency table. Because every listed entry belongs to the
+corresponding finite set and the counts agree identically, the high-cost
+catalogue is complete. At each cost $b$, the eligible points on positive-increment
+rays are adjoined according to the divisibility rule $b\ge f_i$ and
+$d_i\mid b-f_i$.
+
+At a fixed cost $b$, each isolated placement and each eligible positive-ray
+point has a definite entry time, whereas each ordinary branch gives an
+arithmetic progression $e+dn$ with $d=104p>0$. Two such progressions intersect
+if and only if $\gcd(d_1,d_2)\mid(e_1-e_2)$; no two distinct ordinary branches
+of the same cost pass this divisibility test. Comparing a single point against
+a progression also checks that the point value is at least the initial term $e$
+and satisfies the congruence modulo $d$. Across all $b\ge3795$, this produces
+exactly $16$ pairs of distinct placements (across $8$ costs) sharing the same
+cost and entry time. Six of them are the pairwise combinations of the four
+placements in Figure~\ref{fig:p7-auto-four} at $b=3795$; each of the remaining ten pairs is
+distinguished by every $N_r$ with $6\le r\le10$, and in particular by $N_6$.
+For $b>8630$, ties are ruled out by the short-branch intercept comparison and
+the long-branch upper bound in Theorem~\ref{p7:jo-pair} below. Thus
+$(N_5,N_6,E)$ uniquely determines the placement for all $b\ge3796$. Moreover,
+for any single placement, $N_r=E$ once $r$ is sufficiently large (specifically
+$r\ge E+104$, as noted in Section~\ref{joint}). Hence the complete window-defect
+spectrum $\{N_r\}_{r\ge1}$ recovers $E$ as well as $N_5$ and $N_6$, and the
+complete infinite read word $(b_t)_{t\ge0}$ determines every count $N_r$; both
+therefore also uniquely determine the placement for $b\ge3796$, with sharp
+threshold $3796$.
+
+Next, for $3795\le b\le8630$, group the records (including all eligible
+positive-ray points of exact cost $b$) by $N_{18}$, keeping a single root for
+each ordinary branch since $N_{18}$ is constant along an ordinary branch by Proposition~\ref{ordinary}.
+For $b\ge3796$, every group containing an ordinary root consists of a unique
+ordinary root $(m,(x,y))$ together with the consecutive preceding points
+\[
+ (m,(x+2i,y+2i)),\qquad 1\le i\le j,
+\]
+with $3\le j\le40$; these $139$ groups absorb $3{,}063$ preliminary points
+altogether, and every other group is a singleton. For $b>8630$, the eligible
+positive-ray points have pairwise distinct values of $N_{18}$. Hence each
+non-singleton fibre is the complete half-ray starting at $(x_0,y_0)=(x+2j,y+2j)$
+with step $(-2,-2)$ (the arithmetic progression for $E$ applies from the
+certified root $(x,y)$ onward, while preliminary points are checked
+individually).
+
+To verify minimality of length $18$, test each length $r$ from $6$ to $17$:
+at $r=11$, \hx{1CE8} and \hx{1CFB} tie for all sufficiently large costs; at
+the remaining eleven lengths, the least permanent cost from which $(N_5,N_r)$
+determines the shape is
+\[
+\begin{array}{c|rrrrrrrrrrr}
+r & 6 & 7 & 8 & 9 & 10 & 12 & 13 & 14 & 15 & 16 & 17\\ \hline
+b & 4296 & 4195 & 4149 & 4003 & 4345 & 4184 & 4759 & 3837 & 4152 & 4707 & 4374
+\end{array}
+\]
+every one of which exceeds $3796$ (witness pairs of distinct shapes at $b-1$
+are listed in \texttt{budget/data/lane-laws.csv} and \texttt{budget/HIGH.md}).
+\end{proof}
+
+\newpage
+\sect{When two arbitrary lengths suffice}\label{inject}
+\begin{thm}\label{p7:jo-pair}
+For $N_5=b\ge8012$, any two distinct additional lengths $r,s\ge6$
+determine the full placement. This threshold is sharp even for an
+arbitrarily large predetermined finite set of additional lengths.
+At a single length $r\ge6$ the only possible ties are
+\[
+\begin{array}{ccl}
+ 11&\hx{1CE8},\hx{1CFB}&58b-7596,\\
+ 104b-47114&\hx{1176},\hx{EFFC}&220b-79645.
+\end{array}
+\]
+The last column is the common count. At each such length only the displayed
+pair ties.
+\end{thm}
+\begin{proof}
+In this range include all 17 short points, at most one long point and
+one isolated point only at the costs $8110,8147,8315,8605,8630$.
+For $6\le r\le104$ sort the short intercepts
+$N_r(i,0)-d_r(V)f_i$. The only tie is at 11. The long term is strictly
+below the short terms by $d_r(G)<63d_r(V)$ and the base intercept gaps
+of at least 4811. The five isolated points are checked individually.
+
+For $r\ge104$ subtract $220b$ from all short values and put $u=r-104b$.
+The 17 functions become
+\[
+ \min\{e_i-220f_i,\ u+e_i-L_i-1-116f_i\}.
+\]
+Sort their constant and linear parts and test the integer crossing of
+each pair between its two corners. There is just the second tie in the
+statement. The upper bound on the long onset in Theorem~\ref{X} lies
+below every short value already at $r=104$ throughout this cost range.
+The extra cases and the one possible long--isolated comparison at cost
+8605 are checked on the same integer intervals. These tests are listed
+in \texttt{budget/INVERSE.md}. The two ties have different lengths.
+At 8011 one ordinary ray remains. By (6) it eventually stabilizes
+simultaneously on any given finite list, proving sharpness.
+\end{proof}
+
+\sub{One example and a distinction between constraints}
+The pair $(N_5,N_{18})=(8011,255374)$ determines \hx{8FB5} and the anchors
+$(-127,-104)+n(-2,-2)$ for $n\ge0$. Adding $E=303350$ selects $(-143,-120)$.
+The start of a half-ray need not be the root of its original cut certificate.
+The earlier points are looked up separately.
+
+At exact cost $b\ge8012$ the unique first and second at every length
+$r\ge6$ are \hx{453A} and \hx{1437}. Under $N_5\le B$ with $B\ge199$
+an ordinary ray is always affordable. No single point can maximize at
+all lengths, since its $N_r$ is bounded by its onset and the available
+plateaux diverge. Yet any fixed finite test set eventually picks $X_B$
+at every tested length $r\ge6$.
+

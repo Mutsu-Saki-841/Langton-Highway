@@ -1,0 +1,190 @@
+\section{All long-window upper bounds on a single reverse graph and short-window counterexamples}\label{car:graph}
+
+For all upper bounds at $k\ge 14$ it suffices to consider readings with a standard tail. Starting from the standard tail, prepend one bit at a time back to time~$0$. Keeping extra paths in a directed graph is harmless, provided every deleted edge is proved physically impossible. We first justify two infinite families of forbidden folds.
+
+\subsection{Synchronized fold shortening}
+
+Besides the $162$ literal physically impossible words in \code{forbidden.txt} (each checked cell by cell), we exclude two regular fold families of the form
+\begin{equation}\label{car:family}
+ X\,V^n\,Y\,V^m\,Z,\qquad n,m\ge 0,
+\end{equation}
+where $V=\texttt{1100001001000011110100001011}$. In \code{FOLDS} of \code{verify.py}, each family specifies a list of prefixes~$X$, a middle turn~$Y$, and a list of suffixes~$Z$, giving $1\cdot 2=2$ and $2\cdot 3=6$ combinations ($8$ total).
+
+Normalize the pose immediately after~$X$ to the origin facing west. Each outgoing copy of~$V$ shifts east by~$4$ with heading preserved; the middle turn~$Y$ switches heading from west to east with displacement $(-\tau,1)$, where $\tau=11$ and $\tau=3$ for the two families; each returning copy of~$V$ shifts west by~$4$. Putting $a=4n$ and $b=a-\tau-4m$, direct replay yields the horizontal read footprints:
+\[
+\begin{array}{l@{\qquad}l}
+\toprule
+\text{Piece} & x\text{-range}\\
+\midrule
+X & [-7,7]\\
+\text{Outgoing } j\text{-th } V\ (0\le j<n) & [4j,4j+5]\\
+Y & [a-12,a+2]\\
+\text{Returning } j\text{-th } V\ (0\le j<m) & [a-\tau-4j-5,a-\tau-4j]\\
+Z & [b-7,b+7]\\
+\bottomrule
+\end{array}
+\]
+
+Whenever a word in~\eqref{car:family} is physically realizable, the shortened word in Table~\ref{car:shrink} is also physically realizable: under the stated correspondence, the entire chronological colour sequence read at $(x,y)$ in the shortened word coincides identically with the colour sequence read at $(x',y)$ in the original word. Alternation depends only on each cell's own sequence, not on relative positions across cells.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Origin of each cell's chronological reading sequence under fold shortening.}\label{car:shrink}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Condition & New $(n,m)$ & Region taking $x'=x$ & Remaining region\\
+\midrule
+$n,m\ge 12$   & $(n-1,m-1)$ & $x\le a-24$ & $x'=x+4$\\
+$n\ge m+12$   & $(n-1,m)$   & $x\le 12$   & $x'=x+4$\\
+$m\ge n+12$   & $(n,m-1)$   & $x>-20$     & $x'=x-4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In row~$1$, to the left of the cut $x\le a-24$, the final outgoing~$V$, first returning~$V$, and both old and new middle turns~$Y$ all lie strictly farther right, so all visits agree at $x'=x$; to the right of the cut, in the original word $X$, $Z$, the first outgoing~$V$, and the last returning~$V$ lie strictly farther left, so shifting by $x'=x+4$ matches all visits in chronological order. In row~$2$, to the left of $x\le 12$ no visit comes from the last outgoing~$V$, $Y$, any returning~$V$, or~$Z$; to the right, neither $X$ nor the first outgoing~$V$ contributes, so $x'=x+4$ matches all visits. In row~$3$, to the right of $x>-20$ neither the last returning~$V$ nor~$Z$ contributes; to the left, $X$, all outgoing~$V$, $Y$, and the first returning~$V$ lie strictly farther right, so $x'=x-4$ matches all visits.
+
+Suppose a physically realizable word in~\eqref{car:family} existed, and choose one minimizing $n+m$. None of the three shortenings can apply, so $\min(n,m)<12$ and $|n-m|<12$, hence $0\le n,m\le 22$. The verifier replays all $8\cdot 24^2=4{,}608$ words in the slightly larger box $0\le n,m\le 23$; every single one violates alternation. Thus~\eqref{car:family} is impossible for all $n,m\ge 0$.
+
+\subsection{Vertex records and integer potentials}
+
+Each reverse-graph vertex stores three pieces of state, each updatable from the previous state and one newly prepended bit:
+\begin{enumerate}
+\item \textbf{Prefix and local lattice constraint:} the leading $180$ bits of the known future, truncated earlier immediately after the third bad $14$-window ends. Prepending one bit preserves existing bad $14$-windows and can add at most one earlier one, so re-truncation requires no discarded letters. Normalizing the current future's start to the origin facing north, the newly prepended step reads $(0,-1)$; if the stored future visits $(0,-1)$, the new bit must oppose that first visit's colour, otherwise both bits are branched.
+\item \textbf{Literal forbidden words:} the longest prefix of the known future appearing among the proper suffixes of the $162$ words in \code{forbidden.txt} (including the empty word). After prepending a bit, reject if any listed word is completed; otherwise shorten from the right until back in the table. Because the table is suffix-closed, no newly completed forbidden word is ever missed.
+\item \textbf{Two fold families:} match right-to-left step by step. Start a fresh suffix~$Z$ at every step; after completing~$Z$, loop zero or more times on~$V$ or switch to~$Y$; after~$Y$, loop on~$V$ or enter a matching prefix~$X$, rejecting upon completing~$X$. Store the finite set of active partial matches (remaining literal, family index, stage).
+\end{enumerate}
+
+For each of the $104$ standard phases, initialize memories~(2) and~(3) from empty history and iterate prepending full standard periods backward until one full period leaves them invariant (checked individually for every phase). Together with the $180$-bit standard prefix, this yields $104$ standard roots. Closing under both bit prepends yields $79{,}540$ vertices and $116{,}338$ directed edges.
+
+Let $d(v)\in\{13,14,\ldots,180\}$ be the longest standard prefix length at vertex~$v$ (capped at~$180$, and set to~$13$ when the first $14$ bits are nonstandard). Truncated prefixes already contain a bad $14$-factor, so no longer standard prefix is lost. For $14\le j\le 180$, the indicator $[d(v)<j]$ equals $1$ if and only if the new start at~$v$ is bad at length~$j$.
+
+\begin{lem}[Edge-by-edge summation]\label{car:labels}
+On the reverse graph above, fix $14\le k<r\le 180$ and a positive rational $p/q$, and assign to each incoming vertex~$v$ the weight
+\[
+ \omega(v) = q[d(v)<r] - p[d(v)<k].
+\]
+If an integer vertex potential~$H$ satisfies
+\begin{equation}\label{car:inequalities}
+\begin{aligned}
+ H(v) &= 0 && \text{for every standard root } v,\\
+ H(v) &\le 0 && \text{for every vertex } v,\\
+ H(v) &\ge H(u) + \omega(v) && \text{for every directed edge } u\to v,
+\end{aligned}
+\end{equation}
+then $qN_r\le pN_k$. If moreover $p>q$ and $H(v)<0$ holds at every vertex with $\omega(v)>0$, then $qN_r < pN_k$ strictly whenever $0<N_k<\infty$.
+\end{lem}
+
+\begin{proof}
+When $N_k<\infty$, the reading has a standard tail and is represented by a finite path from a standard root back to time~$0$. Standard tails contribute zero weight, and each edge adds the exact weight of the newly prepended start. Telescoping~\eqref{car:inequalities} along the path bounds $qN_r-pN_k$ above by the final vertex's potential $H(v_{\mathrm{end}})\le 0$. In the strict case, every bad $k$-start contributes negative weight $q-p<0$, so any path with $N_k>0$ contains at least one edge of nonzero weight. If its last nonzero-weight edge is negative, the cumulative sum up to the predecessor is $\le 0$ and that edge makes the total strictly negative; if its last nonzero-weight edge is positive, the cumulative sum up to its target vertex is bounded by $H(v)<0$, and all later edges have weight~$0$. In both cases $qN_r-pN_k<0$.
+\end{proof}
+
+To compute~$H$, initialize standard roots to~$0$ and relax $H(v)\leftarrow\max(H(v),H(u)+\omega(v))$ until fixed point; the proof relies solely on independently checking~\eqref{car:inequalities} (and the strictness condition where required) on the converged labels.
+
+\subsection{From 951 integer label checks to all window lengths}
+
+Write $c_*(k,r)$ for the right-hand side of~\eqref{car:best}. For fixed~$r$, put $D_k=1/c_*(k,r)$, so that $N_r\le c_*(k,r)N_k$ is equivalent to $N_k\ge D_k N_r$. Consider the two sets of $k$-intervals:
+\[
+\begin{array}{c@{\qquad}l}
+ 15\le r\le 179: & [14,\min\{20,r\}],\\
+ 21\le r\le 105: & [21,r].
+\end{array}
+\]
+On each interval, retain its endpoints, every interior breakpoint where $2D_k\ne D_{k-1}+D_{k+1}$, and every pair where row~$0$ wins uniquely. Between consecutive retained points $D_k$ is affine, while $N_k$ is concave by Lemma~\ref{car:runs}, so $N_k\ge D_k N_r$ at the retained points implies it throughout the interval. Dropping trivial $k=r$ leaves $949$ ratio tests, of which $277$ additionally verify the strictness condition of Lemma~\ref{car:labels}.
+
+\paragraph{Denominators $14\le k\le 20$.}
+Add two increment checks for $I_{179}=N_{180}-N_{179}$ (marked per vertex by $[d(v)=179]$):
+\[
+ 6I_{179}\le N_{14},\qquad 12I_{179}\le N_{20}.
+\]
+Concavity on $[14,20]$ interpolates to $(k-8)I_{179}\le N_k$. Combined with the checked bound $N_{179}\le 171N_k/(k-8)$ and monotonicity of increments ($N_{j+1}-N_j\le I_{179}$ for $j\ge 179$), summing gives $N_r\le \frac{r-8}{k-8}N_k$ (row~$13$) for all $r\ge 179$.
+
+\paragraph{Denominators $k\ge 21$.}
+Use the checked inequality
+\[
+ \frac{N_{105}}{97} \le \frac{N_{21}}{13}.
+\]
+Put $a=N_{105}/97$. Concavity on $[21,105]$ gives $N_j\ge a(j-8)$ for all $21\le j\le 105$, and the secant slope from $21$ to $105$ is at most~$a$, so every subsequent increment satisfies $N_{t+1}-N_t\le a$ ($t\ge 105$). For any $j\ge 105$,
+\[
+ \frac{N_j}{j-8} = \frac{97a + \sum_{t=105}^{j-1}(N_{t+1}-N_t)}{97+(j-105)} \le a,
+\]
+and appending each additional increment $\le a$ cannot raise this weighted average. Hence $N_r/(r-8)\le N_k/(k-8)$ (row~$13$) holds for all $r\ge 105$ and $21\le k\le r$.
+
+Across all $951$ checks, the minimum vertex label is $-17{,}848$. Combined with the lower bounds of Subsection~\ref{car:witness}, this establishes~\eqref{car:best}. Direct rational arithmetic over the finite triangle $14\le k\le r\le 179$ then yields the exclusive winning pairs, all $277$ unattained pairs, and the crossover table $R_k$ (row~$13$ is already attained above this triangle), completing the proofs of Theorem~\ref{car:long} and Corollary~\ref{car:limit}.
+
+\subsection{Short-window counterexamples and the sharp \texorpdfstring{$10\to 11$}{10 to 11} bound}\label{car:short}
+
+We now turn to Theorem~\ref{car:small}. Because bad starts at a shorter window remain bad at every longer window, ruling out a finite multiplier for $(k,r_0)$ automatically rules it out for all $r\ge r_0$.
+
+\paragraph{Zero and bounded denominators.}
+All $4$-bit words appear in~$W$. For $r\ge 5$, the first column of Table~\ref{car:bit} gives $N_r=1$, proving $c(r,r)=1$ is attained. Each column of Table~\ref{car:bit} realizes $bW_p^\infty$ (verified by the seven-period continuation test of Subsection~\ref{car:witness}); its sole possibly bad start is time~$0$, whose first bad window length is precisely $k+1$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Finite-seed counterexamples prepending a single bit $b$ before a standard tail $W_p^\infty$.}\label{car:bit}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$k$ & 4 & 5 & 6 & 7 & 8 & 12\\
+\midrule
+Prepended bit $b$ & 0 & 0 & 0 & 0 & 0 & 1\\
+Phase $p$         & 24 & 83 & 93 & 99 & 25 & 0\\
+Initial mass      & 15 & 18 & 17 & 16 & 14 & 14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{car:bit} settles every nontrivial case with $k\le 8$ or $k=12$, and rules out finite multipliers for $k\in\{10,11\}$ with $r\ge 13$. For $k=13$, the row-$0$ family $U^n W_{23}^\infty$ has all cyclic $13$-factors standard, keeping $N_{13}$ bounded while $N_{14}\to\infty$.
+
+For $k=9$, put $B=\texttt{010000111101000010}$ and realize on finite seeds
+\begin{equation}\label{car:bee}
+ B^n W_{17}^\infty,\qquad (N_9,N_{10},N_{11},N_{12})=(1,n+1,2n+1,3n+1)\quad(n\ge 1).
+\end{equation}
+Starting north, $B$ displaces by $(1,3)$ with read heights in $[0,2]$, while $W_{17}$ displaces by $(2,2)$ with minimum read height~$-1$; both restore heading, so only the last copy of~$B$ can touch $W_{17}^\infty$. For $n=1$ the four counts are $(1,2,3,4)$; each prepended copy of~$B$ adds windows reaching at most into the next copy of~$B$, contributing cyclic counts $(0,1,2,3)$. Thus even $N_9=1$ allows arbitrarily large $N_{10},N_{11},N_{12}$.
+
+On arbitrary colourings, letting $U_p$ denote cyclic shifts of~$U$, the two readings below share a $13$-legal periodic tail:
+\begin{equation}\label{car:unrestricted}
+\begin{array}{l@{\qquad}c}
+\toprule
+\text{Reading} & (N_{10},N_{11},N_{12})\\\midrule
+\texttt{01101000010000111101}\,U_{26}^\infty & (0,0,1)\\
+\texttt{10}\,U_7^\infty & (1,2,2)\\
+\bottomrule
+\end{array}
+\end{equation}
+Both pass the seven-period alternation and projection check ($\|v\|^2=16$, allowing infinitely many black first reads). The first row simultaneously rules out finite multipliers for $(10,12)$ and $(11,12)$ on arbitrary colourings.
+
+\paragraph{End loss for $10\to 11$.}
+Checking every one-bit extension of every standard $10$-factor shows that a physically realizable $11$-word whose $10$-bit prefix and $10$-bit suffix are both standard must itself be standard. Thus every bad $11$-start covers at least one bad $10$-window; each bad $10$-start~$t$ can cover at most two $11$-starts ($t-1$ and~$t$, omitting negative indices), yielding
+\[
+ N_{11}\le 2N_{10},
+\]
+attained on an infinite colouring by the second row of~\eqref{car:unrestricted}.
+
+On finite seeds with $0<N_{10}<\infty$, Theorem~\ref{t:suffix} implies $L_{10}=L_9$: the last bad $10$-start~$t$ is also the last bad $9$-start. If $t=0$, it covers only one $11$-start ($0$). If $t>0$, then start $t-1$ also covers that bad $9$-factor and is therefore a bad $10$-start too, so the pairs $\{t-2,t-1\}$ and $\{t-1,t\}$ overlap at $t-1$. In both cases we lose at least one start:
+\begin{equation}\label{car:oneoff}
+ N_{11}\le 2N_{10}-1.
+\end{equation}
+For $d=N_{10}\ge 2$, taking $n=d-1$ in~\eqref{car:bee} achieves $N_{11}=2d-1$; for $d=1$, $\texttt{1}\,W_{21}^\infty$ achieves $(N_{10},N_{11})=(1,1)$. Hence $c(10,11)=2$ is approached arbitrarily closely on finite seeds without being attained at any positive finite denominator.
+
+\paragraph{Attaining finite seeds for $10\to 12$ and $11\to 12$.}
+Define the concrete binary blocks
+\begin{equation}\label{car:blocks}
+\begin{aligned}
+ M  &= \texttt{01000010},\\
+ A  &= \texttt{000111101000010},\\
+ B  &= \texttt{010000111101000010},\\
+ C  &= \texttt{1111000010010000111101000010},\\
+ D  &= \texttt{1100111100110000110010110110101100001101000010},\\
+ T' &= \texttt{110000110110000110000110},
+\end{aligned}
+\end{equation}
+and let $B^-$ denote $B$ with its last bit removed. (These names denote fixed strings only; no unique parsing of general readings is assumed.) Replaying $\texttt{011}\,M\,X\,B^-\,W_{16}^\infty$ and verifying permanent continuation gives two finite seeds:
+\[
+\begin{array}{l@{\quad}r@{\quad}r@{\quad}c}
+\toprule
+X & \text{Prefix length} & \text{Initial mass} & (N_9,N_{10},N_{11},N_{12})\\\midrule
+ACDBC^5 DB & 339 & 78 & (1,5,9,16)\\
+ACD        & 117 & 36 & (1,3,5,9)\\
+\bottomrule
+\end{array}
+\]
+The first attains $16/5$ and the second attains $9/5$. The matching upper bounds proved in Section~\ref{car:folds} hold for every physical reading with a standard tail; on finite seeds, finiteness of $N_{10}$ or $N_{11}$ implies $N_9<\infty$, so Corollary~\ref{ni:attract} applied after the last bad $9$-start guarantees a standard tail. (On arbitrary colourings this step fails, as witnessed by the first row of~\eqref{car:unrestricted}.)

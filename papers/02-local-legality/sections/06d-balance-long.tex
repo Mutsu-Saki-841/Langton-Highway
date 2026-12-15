@@ -1,0 +1,59 @@
+\section{The short and long regimes}\label{b:density}
+
+For the short windows use $G=\texttt{00001101101011}$. In coordinates $(y-x,-x-y)$ its displacement is $(-4,2)$, its heading is unchanged and its read box is $[-5,1]\times[-1,4]$. Nonadjacent copies are disjoint. The two-copy replay is physical and all eight-blocks are good. Since $D(G)=42$, the words $G^m$ give unbounded deficit with $N_k=0$ for every $k\le8$.
+
+\subsection{An exact fixed-length extremum}
+
+For a word of length $n$ put $H=4\#1-3n$. Then $D=16n+13H$. Write $h_n$ for the periodic vector in Theorem~\ref{b:long} when $n\ge7$ and set
+\[
+ (h_0,\ldots,h_6)=(0,1,2,3,4,1,2)
+\]
+for the exceptional small lengths.
+
+\begin{prop}\label{b:fixed}
+The largest number of black reads at length $n$ is $(3n+h_n)/4$. A maximizing physical word can be chosen with no good sixteen-letter factor.
+\end{prop}
+\begin{proof}
+Exclude just the three impossible words
+\[
+ \texttt{11111},\quad \texttt{01110},\quad \texttt{1011110111101}.
+\]
+Keeping the longest suffix which is a proper prefix of one of these leaves 20 states with 33 edges. Start with zero at the empty state and $-\infty$ elsewhere. Compute the maximum $H$ per state at \emph{exact} length $n$ by taking incoming maxima with increment $1$ for 1 or $-3$ for 0. The maxima agree with $h_n$ through 22, and the entire two vectors at 14 and 22 agree. The update is deterministic, which proves the upper bound at all lengths.
+
+For equality use
+\[
+ A_0=\texttt{1111011110},\quad B_0=\texttt{11011110},\quad C_0=\texttt{1111}.
+\]
+Take the first $n$ letters of $A_0 B_0^j C_0$ with the least nonnegative $j$ giving enough letters. In the original Cartesian coordinates $A_0$ ends at $(1,-1)$ facing south and reads in $[-1,1]^2$. With this new heading each $B_0$ advances $(2,0)$ with a read box $[0,2]^2$ relative to its start. The final $C_0$ reads in a relative box $[0,1]^2$. Only adjacent pieces can interact. A replay for $0\le j\le4$ covers all physical joins and all possible sixteen-letter factors. None of these factors is good. The repeated word has $H(B_0)=0$, so removing zero to seven letters at the right gives the claimed maxima. The lengths below seven are checked directly.
+\end{proof}
+
+\subsection{Bounding the value of good windows}
+
+Fix $k\ge16$ and write $l=k-1$. If every complete $k$-window is bad then $N_k=(n-l)_+$. By Proposition~\ref{b:fixed}, all the fixed-length upper bounds are achieved within this class. Below slope 16 the scores are unbounded. At or above 16 each additional eight letters beyond $l$ decrease the best score by $8(a-16)$, possibly zero. For the lengths through $l$ one obtains
+\[
+ \max_{0\le n\le l}\{16(n-l)+13h_n\}=R_{l\bmod8}.
+\]
+Indeed the last eight indices dominate every earlier index of the same residue. Thus this class gives exactly \eqref{b:longlaw}.
+
+Now suppose at least one window is good. Let $g_k$ be the number of good $k$-starts. Since $N_k=n-l-g_k$, at slope sixteen the excess over $16l$ is
+\[
+ S_k=D-16N_k-16l=13H+16g_k .
+\]
+Take the 44 replayed obstructions in \code{long.txt}, of maximum length 165. Store the longest matching proper prefix for the list and for $\FF_k$. Give each bit its contribution $13$ or $-39$ to $13H$, with a bonus of 16 on each good ending. Set a permanent flag at the first bonus. Starting from zero at the empty history, check the initial and edge inequalities of \eqref{b:dual} throughout the augmented graph. Impose the terminal cap only at flagged states. This gives
+\[
+\begin{array}{@{}crrr@{}}
+\toprule
+ k&\text{Unflagged base graph size}&\text{Reachable states with flag data}&\max S_k\\\midrule
+ 16&2982&3589&68\\
+ 17&3063&3754&52\\
+ 18&3145&3922&36\\
+\bottomrule
+\end{array}
+\]
+The same 68-letter physical word has $D=516$ and $N_k=13$ at all three lengths, attaining the three bounds. For $k\ge18$, use $g_k\le g_{18}$ and $36<\min R$. At $k=17$ the necessary comparison is $52=R_0$.
+
+For $k=16$ we have $R_7=62$. If $N_{16}\ge7$, the excess at slope $a$ is at most $68-7(a-16)$ and is dominated by the candidate $78-7(a-16)$ in \eqref{b:longlaw}. For smaller $N_{16}$ add a counter initially equal to $-15$. Increment it on each letter without a bonus and discard a state as soon as the counter exceeds 6. Once the flag is set this counter equals $N_{16}$. On 16,569 reachable states the respective bounds at counter values zero through six are
+\[
+ -3,\quad 10,\quad 23,\quad13,\quad26,\quad39,\quad52,
+\]
+all below 62. This proves Theorem~\ref{b:long}. The proof used only subword tests of length at most $\max(k,165)$ and a counting argument. Together with the preceding sections it proves Theorem~\ref{b:gap}.

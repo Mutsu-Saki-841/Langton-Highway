@@ -1,0 +1,13 @@
+\section{Reproducibility and scope}\label{tu:audit}
+
+The folder \code{advance/link} contains the literal words, an initial-site generator and an integer implementation of the complete count. The return construction uses the compact mask certificate in \sourcepath{advance/five-other/narrow/cycles}. The full scripts and recorded outputs are included in the companion files.
+
+\begin{itemize}
+\item \code{turncheck.py} checks the five local turns, the entry and exit, the two choices of corner, the match extensions and the arithmetic. The masks and return word are checked in \code{compact.py} and the adjacent scripts in the cycles folder.
+\item \code{fast.py 12 148 9 5 6 10 45} evaluates the second row of Table~\ref{tu:test}, with one additional width. The algorithm sums the truncated progressions instead of expanding the orbit.
+\item Compile \code{replay.cpp} with a C++17 compiler and supply the executable path to \code{turncheck.py --replay}. The recorded run in \code{turncheck.txt} includes 125 placements and 218,884,733 steps of independent Cartesian replay as counted by the driver. The checks compare all widths through 45 and the multiset of finite long matches. Instances serve to check the implementation. The geometric separation and finite local tests above justify arbitrary indices.
+\end{itemize}
+
+This is a research manuscript prepared with substantial assistance from OpenAI Codex in the derivations, software, tests and writing. No external peer review or comprehensive priority claim is implied.
+
+

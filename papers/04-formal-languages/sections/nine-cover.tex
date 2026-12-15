@@ -1,0 +1,133 @@
+\section{A finite graph and its regular pieces}\label{sec:graph}
+
+A useful graph records one necessary condition on a long reading.
+For each physical nine-legal word of 150 bits, draw an edge from
+its 149-bit prefix to its 149-bit suffix. Use only the endpoints of
+these edges as vertices. The two adjacent 149-windows of an actual
+reading give an edge whenever both are nine-legal, since together
+they test every nine-start of their union. Longer walks in the graph
+can violate the physical condition. We use them as a cover.
+
+\lead{Dictionary}
+Besides $W$ use a 24-bit axial word $T$, an eight-bit marker $M$
+and four tokens. A token string always stands for the concatenation
+of the corresponding bit strings. Capital $B$ denotes a token and
+lower-case $b$ a budget.
+\[
+\begin{array}{@{}r@{\quad}l@{}}
+ T&\texttt{000011011000011000011011}\\
+ M&\texttt{01000010}\\
+ A&\texttt{000111101000010}\\
+ B&\texttt{010000111101000010}\\
+ C&\texttt{1111000010010000111101000010}\\
+ D&\texttt{1100111100110000110010110110101100001101000010}
+\end{array}
+\]
+The four tokens are prefix-free and end in $M$. For each ordered
+pair of tokens, the only occurrence of $M$ beginning in the first
+token is its suffix. This takes 16 direct tests.
+
+\begin{lem}[Finite graph test]\label{lem:graph}
+There are 157114 vertices and 164283 edges. Exactly three strongly
+connected components contain cycles. Two are the simple cycles of
+$T$ and $W$. The third, called $H$, has 34712 vertices and no path
+to $W$. A walk visits at most 360 vertices outside the cyclic
+components.
+
+In each $H$ vertex the first marker begins at offset at most 45.
+If a vertex starts with $M$, the next three complete tokens after
+that marker exist, and the set of triples so obtained is
+\begin{equation}\label{eq:triples}
+\begin{array}{@{}l@{}}
+ AAB\quad ABA\quad ABB\quad ABC\quad BAA\quad BAB\quad BBA\quad BBB\\
+ BBC\quad BBD\quad BCA\quad BCB\quad BCC\quad BCD\quad BDB\quad CAA\\
+ CAB\quad CBA\quad CBB\quad CBC\quad CBD\quad CCA\quad CCB\quad CCC\\
+ CCD\quad CDB\quad CDC\quad DBB\quad DBC\quad DCB\quad DCC .
+\end{array}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Here and below, the indicated finite tests are part of the proof.
+They can be regenerated with the accompanying programs.
+Start with no cell assigned and grow the word one bit at a time.
+At a fresh cell try both bits, otherwise only the opposite of its
+last read. Reject an extension when the newest nine-window is absent
+from the 104 cyclic windows of $W$. Restore the pose and site record
+on backtracking. Induction gives exactly the edges just specified.
+
+One can instead fix the terminal pose. Move back one unit opposite
+the current heading before choosing the preceding bit. Follow the
+same alternating rule, now undoing the turn and testing the new
+initial window. Any final pose can be normalized by a direct rigid
+motion. The two lists agree word for word.
+
+For each of $T,W,C$ take a 149-bit window of its repetition and
+intersect the forward and backward reachable sets from this vertex.
+The sizes are $24,104,34712$ respectively. In the first two sets
+the vertices are the cyclic windows, with one internal successor
+each. The backward set for $W$ has 925 vertices and misses $H$.
+Contract the three sets, removing their internal edges. Repeatedly
+remove a source and propagate its maximum path weight to its
+successors, giving the contracted vertices weight zero and all
+others weight one. The graph empties and the maximum is 360.
+Lastly scan each vertex of $H$ for $M$ and decode at the 1376
+vertices beginning with $M$. This gives~\eqref{eq:triples}.
+\end{proof}
+
+\begin{lem}[Decomposition]\label{lem:runs}
+A finite physical word with at most $b$ bad starts splits into
+$O(1+b)$ regular runs and $O(1+b)$ exceptional bits. A regular run
+consists of complete copies of $T$, complete copies of $W$, or
+tokens obeying~\eqref{eq:triples}. In the token case, for every
+consecutive string $p$ of whole tokens within the run, $Mp$ is
+physical. The same conclusions hold on a one-sided or two-sided
+infinite reading with that total budget, allowing infinite runs.
+\end{lem}
+
+\begin{proof}
+Retain the indices of all complete nine-legal 149-windows. At most
+$141b$ indices of complete windows are discarded. The final 148
+letters of a finite word can be exceptional. Each surviving
+interval with at least two indices gives a graph walk. Discard
+isolated indices, and for a walk use its successive first letters.
+It visits each cyclic component in at most one interval. Its
+acyclic part is bounded by Lemma~\ref{lem:graph}. Align each
+periodic portion at the displayed phase and keep complete copies.
+For $H$, find the first marker and parse from its end. Each next
+marker is the suffix of a token just read. While still in the
+component one can apply the triple test again. Stop at the last
+complete token within the portion. This drops a bounded number
+of bits at each finite end. Each retained token has an actual
+preceding marker, as required. On a portion extending indefinitely
+to the left, markers occur arbitrarily far back and the pair test
+in the dictionary makes the parsings agree on overlaps. All these
+bounds are absolute per interval.
+\end{proof}
+
+\subsection{Recovering long matches}\label{sec:long}
+At entry $E=n$ the starts of standard 149-windows have a last
+infinite run starting at $n$ and some number $d$ of earlier finite
+runs. Indeed the phases of $W$ are distinct even on 20 bits, as
+direct cyclic comparison shows. Consecutive standard 149-windows
+agree in phase on their common part. A finite run with $s$ starts
+therefore yields the scores
+\[
+                   s+148,\ s+147,\ \ldots,\ 149 .
+\]
+A longer score would extend the run. Thus $h_j-h_{j+1}$ counts
+the finite lengths equal to $j$, for every $j\ge149$.
+In particular $d=h_{149}$, and subtracting 148 from the lengths
+gives a partition of weight at most $n$.
+
+Let $i$ be the last start of a finite run and $j$ the first start
+of the next. A graph walk from the first $W$ vertex to the second
+could only follow the simple cycle. There must be a bad nine-start
+in $[i,j+140]$, necessarily in $(i+140,j)$ by the two end windows.
+These gaps are disjoint. Hence $d\le N_9$. If $d=N_9>0$, there is
+no bad start before or in the first finite run of windows. No $H$
+portion can precede it, by the absence of a path from $H$ to $W$.
+In this case, up to the end of that first run, the decomposition
+uses an \emph{absolute} bounded number of periodic pieces and
+exceptional bits. A first length $\ell$ supplies at least
+$\ell/104-O(1)$ full copies of $W$.

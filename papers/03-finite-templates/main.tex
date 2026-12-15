@@ -1,0 +1,31 @@
+% Paper III: Finite Templates, Presburger Definability and Delay Thresholds
+\newcommand{\PaperNumber}{PAPER III}
+\newcommand{\ShortTitle}{Finite Templates and Presburger Definability}
+\input{../common/monograph}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Mathematical Studies of Langton's Ant, Paper III: Finite Templates, Presburger Definability and Delay Thresholds}}
+
+\begin{document}
+\monographtitle{PAPER III}{Finite Templates, Presburger Definability\\and Delay Thresholds}{Chapters 15 and 27 (\code{book/src/}\allowbreak\code{normal.tex}, \code{rank.tex}; \code{research/advance/normal/}, \code{rank/})}{%
+We study classical Langton's ant with arbitrary finite initial coordinates on $\ZZ^2$, imposing no bounding box, no bounded aspect ratio, and no prior highway-convergence hypothesis. Fix a mass bound $m\ge 0$, a window length $k\ge 9$, and a defect budget $B\ge 0$. By identifying clear empty diagonal cuts and proving a reversible gap transformation that shifts remote seed components by multiples of~$4$ while inserting or deleting complete $104$-step periods on finite crossings, we prove that the entire family of initial black-cell sets $S\subset\ZZ^2$ satisfying $|S|\le m$ and $N_k(S)\le B$ admits an effective finite template description. Moreover, membership in this family, the earliest permanent entry time $E$, and the complete graph of $r\mapsto N_r$ with both $k$ and $r$ treated as free variables are all Presburger definable. We prove finite-prefix quadratic and linear escape bounds, a terminating polynomial-time decision procedure for binary coordinates and unary budget~$B$, a linear-radius covering bound $R=18m+\lfloor 35A/8\rfloor$ (with $A$ the prefix $21$-defect bound of~\eqref{cnorm:A}), a simultaneous truncated-spectrum compression, eventual affineness of extremal defect curves, and a sharp dichotomy along any affine lattice motion on each residue class of the parameter modulo~$4$ (either $E$ is eventually affine with slope a multiple of~$104$ in the within-class index and every $N_r$ is eventually constant, or all $N_r$ for $r\ge 9$ share a common linear lower bound $cn-C$, allowing infinity). In the second half of the paper (Chapter~27), we determine on the entire plane the exact minimum defect count $b_k(m)$ and the exact delay threshold $d_k(m)=\min_{1\le t\le\min(m,11)}(b_k(m-t)+c_t(k))$ for $m\ge1$ (with $d_k(0)=\infty$), at which entry time ceases to be uniformly bounded, establish the exact Cantor--Bendixson derivative $X_{m,B}'\cap\mathcal{U}=D(U_{m,B})=\bigcup_{t=1}^{11}U_{m-t,B-c_t(k)}$ together with its iterated budget $P(k,m,j)$, and classify the short-window subcritical regimes and first unbounded zero-defect families for $k\in\{5,6,7,8\}$. The Presburger template theorem assumes both the mass bound $m$ and the defect budget $N_k\le B$ ($k\ge 9$). The unbudgeted case remains open.}{Langton's ant, Presburger arithmetic, finite templates, empty diagonal cuts, ray dichotomy, Cantor--Bendixson derivative, delay thresholds}
+
+\setcounter{tocdepth}{2}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+
+\input{sections/01-intro}
+\input{sections/02-cuts-gaps}
+\input{sections/03-templates-presburger}
+\input{sections/04-prefix-radius}
+\input{sections/05-dichotomy}
+\input{sections/06a-rank-thresholds}
+\input{sections/06b-rank-finite-seams}
+\input{sections/07-boundaries}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

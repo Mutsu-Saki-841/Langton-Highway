@@ -1,0 +1,105 @@
+\section{Joint constraint on width and drawdown}\label{p6:wa:record}
+
+The first-crossing theorem of Section~\ref{p6:wa:narrow} required no periodicity hypothesis. We now restrict to upward-translating periodic tails and give a complementary finite exhaustion. Assume that each period restores the heading, has zero $D$-displacement, and has strictly positive $F$-increment. Let $H=\max D - \min D$ be the transverse span over a full period, and let $B=\max_{i\le j}(F_i-F_j)$ be the maximum height drawdown along the tail (allowing $i$ and $j$ to lie in different periods). Identification of periodic reading words is always up to cyclic shift and taking powers.
+
+\begin{prop}[Old-wake width--drawdown exclusion]\label{p6:wa:lag}
+Let the upper background be of the disjoint standard-stripe type in Theorem~\ref{p6:wa:width}.
+\begin{enumerate}
+\item If $H+B\le 20$, the only possible periodic tail is $W$.
+\item If $H+B\le 21$, the only possible periodic tails are $W$ and $V$, which satisfy
+\[
+ (H,B) = (10,9),\qquad (12,9),
+\]
+respectively. Under the additional requirement that every cyclic $5$-bit window is legal, only $W$ survives throughout $H+B\le 21$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+The case $H\le 11$ is already covered by the flat-bottom cross-section result in Theorem~\ref{p6:wa:width}. For $H\ge 12$, the bound $H+B\le 21$ forces $B\le 9$. We now detail the reduction and exhaustive search implemented in \sourcepath{research/advance/wakes/wake.cpp}, which places no a priori upper bound on the period length.
+
+Among all sufficiently late strict height records along the periodic tail, consider only those at even height. At every such record the ant faces north, having stepped from a lower layer facing east on a black cell and turned north, so the immediately preceding read bit is~$1$. Among these even records, select one attaining the minimum recurring transverse row $D$, and translate a sufficiently late occurrence to the origin. Periodicity guarantees that such a record exists and that every subsequent even record satisfies $D\ge 0$. Any parity shift caused by this translation is covered by the four allowed standard-stripe masks. The origin and every site above it ($F\ge 0$) still hold their untouched old-stripe background colours.
+
+First step backward $12$ steps from the origin, enumerating all possible prior read colours subject to the constraints that every prior site lies at negative height $F<0$, visits to the same site alternate in colour, and the transverse span, drawdown, and their sum stay within the prescribed bounds. Record the colours of these sites at time~$0$, relaxing all constraints from earlier than $12$ steps ago. During the forward search, maintain the set of $12$-step histories still compatible with the forward trajectory: whenever a fresh negative-height site is visited, or the transverse span or drawdown grows, filter out incompatible histories; subsequent visits to any already-visited site follow deterministic flips. In the $5$-legal runs, the search also checks all $5$-bit windows inside the backward history, inside the forward trajectory, and across their seam.
+
+For first visits at nonnegative height $F\ge 0$, incrementally record the required initial colours of each observed $(D, y\bmod 2)$ pair. Feasibility is tested by a left-to-right dynamic program over rows: at each step one may place either a white row or, starting at an even row, one of the four $11$-line standard stripes compatible with all observed bits. To allow stripes to meet the search interval $[-H_0,H_0]$ only partially, the scan starts at row $-H_0-10$ and allows a final stripe to extend past $H_0$, where $H_0$ is the prescribed width bound. A branch is pruned only when no valid completion exists; this dynamic program tests global background realizability without treating distinct rows independently.
+
+Whenever the forward search reaches a new strict even height record $z$, let $h$ be the transverse span observed so far, let $S$ be the bound on $H+B$, and let $B_0$ be the bound on $B$. Set
+\[
+ b = \min(B_0,\, S-h).
+\]
+Once $z\ge b$, store the state consisting of $(D, z\bmod 4)$ together with the flip-parity bitmap (relative to the background) of the $b$ layers immediately below $z$. Because $h$ is nondecreasing, any earlier record saved at least as many layers as needed at a later record. Compare $D$ and $z\bmod 4$ at the two records and compare only the first $b$ layers below each, using the later record's value of $b$. If these data match, the future of a genuine periodic tail after either record never dips more than $b$ layers below that record, the untouched background above both records coincides, and the retained $b$ layers match because the vertical displacement is a multiple of $4$. Hence the word between the two records repeats permanently. This reasoning need only hold for an assumed true periodic tail; any spurious candidates introduced by relaxing the past beyond $12$ steps cannot miss a genuine cycle.
+
+Table~\ref{tab:p6wakes} records both the three archived runs from \sourcepath{book/src/wakes-record.tex} (\code{all20}, \code{d9-21}, \code{legal5-21}) and three smaller companion runs (\code{all18}, \code{legal5-18}, \code{all19}) independently re-compiled and re-executed during the December~2026 audit (Audit Revision~\#7, \code{research/review/AUDIT.md} \S4). All runs enforce a depth guard of $2048$ (reporting any branch reaching depth $2048$ without closing); in every run, the count of unresolved branches and non-$\{W,V\}$ recurrences is zero, and every closed recurrence is classified bit-for-bit. Thus the listed maximum depth is a post-exhaustion certificate rather than a truncation. Measuring $H$ and $B$ across two consecutive periods of $W$ and $V$ directly yields $(10,9)$ and $(12,9)$ (crossing more periods only decreases the drawdown), and $V$ contains exactly one cyclic bad $5$-bit window.
+\end{proof}
+
+\begin{table}[htbp]\centering\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\caption{Exhaustive old-wake record-recurrence searches (\code{wakes/wake.cpp}). All six runs reported $0$ unresolved branches (depth guard $2048$) and $0$ non-$\{W,V\}$ recurrences. In accordance with Audit Revision~\#7, the first three runs were re-executed with exact terminal match, while the three largest runs (corresponding to $(S,B_0)=(20,20),(21,9),(21,21)$ in \sourcepath{book/src/wakes-record.tex}) are cited from the preserved archive logs.}\label{tab:p6wakes}
+\begin{tabular}{@{}lcrrrrrl@{}}\toprule
+Run & $(S,B_0)$ / filter & Search nodes & $W$ hits & $V$ hits & Unres. & Max depth & Audit status\\\midrule
+\code{all18} & $(18,18)$ & $3{,}850{,}685{,}702$ & 0 & 0 & 0 & 293 & Re-run verified\\
+\code{legal5-18} & $(18,18)$, $5$-legal & $708{,}550{,}994$ & 0 & 0 & 0 & 282 & Re-run verified\\
+\code{all19} & $(19,19)$ & $40{,}354{,}552{,}000$ & 1{,}815 & 0 & 0 & 574 & Re-run verified\\
+\code{all20} & $(20,20)$ & $541{,}215{,}461{,}072$ & 66{,}275 & 0 & 0 & 638 & Archived log\\
+\code{d9-21} & $(21,9)$ & $2{,}650{,}288{,}355{,}107$ & 66{,}450 & 2{,}675 & 0 & 662 & Archived log\\
+\code{legal5-21} & $(21,21)$, $5$-legal & $561{,}777{,}374{,}312$ & 6{,}054 & 0 & 0 & 584 & Archived log\\\bottomrule
+\end{tabular}
+\end{table}
+
+A disjoint standard-stripe background behaves genuinely differently from an all-white background. For mask \hx{453A} at base point $(-145,-116)$, the end limit exhibits the cycle $V$ after a single standard crossing; for mask \hx{4238} at $(-146,-117)$, a $2752$-step local cycle with $\nu_5=63$ appears after four crossings. Both examples are verified by \code{five-other/ports.py}. A periodic cycle on an infinite end-limit background does not automatically lift to a permanent tail of any single finite-support seed.
+
+\section{First crossings and time cuts}\label{p6:wa:cross}
+
+\subsection{Locally forced words}
+
+Place a target old standard stripe on rows $-10\le D\le 0$, with row $-11$ all white. Denote the negative- and positive-direction residual colourings by $M$ and $P$, respectively, allowing simultaneous parity swaps. Suppose the ant starts in $D\ge 2$, with arbitrary initial colours on the starting side. Counting from the first arrival at $D=-3$ for $M$, or from the first arrival at $D=-2$ for $P$, whenever that first arrival occurs there are exactly five possible branches up to and including the first read on row $-11$:
+\[
+\begin{array}{@{}lccccc@{}}\toprule
+\text{Branch} & M_0 & M_1 & P_0 & P_1 & P_2\\
+\text{Reads required} & 49 & 63 & 26 & 36 & 40\\
+F\text{-increment at final read} & 4 & 6 & 3 & 1 & 5\\\bottomrule
+\end{array}
+\]
+All five branches end with \texttt{01010}, read sequentially on rows $-7$ through $-11$. Crossing in the opposite direction follows by a $180^\circ$ rotation.
+
+To verify completeness of this finite replay, drop the parity swap by symmetry. For $M$, if the first arrival at $D=-3$ has height $F\equiv 1\pmod 4$, the subsequent path reads only previously untouched rows. If $F\equiv 3\pmod 4$, normalize the first arrival height to $-1$: the immediately preceding step must have read black at $(0,-2)$ facing north. The initially black site $(-2,-2)$ cannot yet have been read, or else the ant would already have reached row $-3$; hence the step before that must have read white at $(-1,-1)$ facing west. The current colours of these three sites together with the untouched region uniquely determine branch $M_1$.
+
+For $P$, if the first arrival at $D=-2$ has height $F\equiv 0\pmod 4$, the subsequent path reads only untouched rows. Otherwise normalize the height to $2$ and track the four sites
+\[
+ (2,0),\quad (0,0),\quad (1,-1),\quad (1,1)
+\]
+in order. Before first arrival at $D=-2$, neither of the white sites $(-1,-1)$ and $(3,-1)$ can have been read. Entering this $4$-site block from outside can occur only facing west into $(1,1)$ or facing north into $(0,0)$. Running until the ant leaves the $4$-site block and allowing arbitrary exterior re-entry via these two ports---writing $X$ for diverting to a height-$0$ first arrival and $Y$ for a height-$2$ first arrival---gives the closed transition table:
+\[
+\begin{array}{ccc}\toprule
+\text{Current state} & \text{Enter west} & \text{Enter north}\\\midrule
+1110 & 1000 & X\\
+1111 & 1110 & X\\
+1000 & Y0011 & 1101\\
+1101 & 1100 & X\\
+1100 & Y0111 & X\\\bottomrule
+\end{array}
+\]
+Because the initial background lies in the first two rows, $Y$ occurs in only two states. The complete replay words are recorded in \code{crossing-check.txt}. One can also close a $1$-row or $3$-row white gap between two old stripes independently: before the ant first reaches three rows inside the right edge of the left stripe or three rows inside the left edge of the right stripe, starting below effective background height $u$, the middle gap can rise at most $8$ or $9$ layers above $u$ (see \code{BETWEEN.md} for finer bounds by direction and border row).
+
+\subsection{Why repeat crossings cannot be charged as first crossings}
+
+Suppose the upper background contains $K$ designated old stripes at starting rows $a_1<\cdots<a_K$, each flanked by a white row on both sides. Assume $F_t\to+\infty$, the reading contains only finitely many occurrences of \texttt{01010}, and the ant appears infinitely often on both sides of every designated stripe. Then at every sufficiently late pre-read time cut~$t$, at least $K-1$ of the designated stripes each contain a distinct site whose colour at time~$t$ is opposite to its initial colour and which will still be read again in the future.
+
+Indeed, if at time~$t$ the ant lies at least two rows to the right of a stripe, temporarily restore that stripe together with its adjacent left white row to their initial colours and extend them downward as the same background. If that zone contained no such flipped future-read site, restoring it would not change any future read; yet the next complete crossing of that stripe would then force \texttt{01010}, a contradiction. If the ant sits on the right adjacent white row facing west, prepending one step from the row further right enters the current pose; the opposite side is symmetric. When the ant sits inside a stripe, at most one stripe is exempted; when it sits on a white row shared between two stripes, its heading must be east or west, again exempting at most one stripe. Expanding each protected zone by one row on the side away from the ant keeps all $K-1$ zones pairwise disjoint.
+
+If the trajectory is eventually periodic of period $p$ with per-period height gain $\delta>0$, consider any sufficiently late period. Group all phases by $(D, F\bmod\delta)$, order each group by decreasing $F$ (ties by increasing time), and pair consecutive entries, discarding an unpaired final entry. Summing over the rows in the union of the protected zones gives
+\[
+ \sum_{(i,j)} \bigl(j - i + p(F_i - F_j)/\delta\bigr) \ge p(K-1).
+\]
+Each pair $(i,j)$ links an odd-numbered visit to a site with the next visit to that same site, and the summand counts the exact number of integer time cuts it straddles; higher up, one translated copy occurs per period, and summing over the $p$ cuts of a period gives the inequality. When $K\ge 2$, every strict record cut is straddled by at least one pair, forcing at least one downward step afterwards and hence $p\ge 3\delta$ (for further drawdown and spacing counts see \code{SEAMS.md}). Thus the first-crossing lemma applies specifically to the restored-colour hypothesis and cannot be charged repeatedly on every crossing.
+
+\section{Scope of periodic witnesses}\label{p6:wa:witnesses}
+
+The archive \sourcepath{research/advance/five-other/narrow/cycles/} stores $1345$ primitive periodic words (deduplicated under cyclic shift), each specifying its background, starting row, displacement, and reading word. For displacement $(s,s)$, grouping visits by $(D, y\bmod s)$ sorted by decreasing $y$ (ties by increasing time) gives the complete visit history of all high sites, while lower sites take suffixes of the same lists and determine the finite initial correction by their first remaining bit; finally, the boards before and after one period are compared on all future read sites. This catalogue is not an exhaustive classification by width or period length.
+
+In addition, take any binary string containing $a$ copies of block~$A$ and $b$ copies of block~$B$. Traversing the blocks forward in order, passing the right end, traversing them backward in reverse order, and passing the left end produces a periodic motion of displacement $(10,10)$ on an upper old-stripe background plus finitely many corrections. The outward lengths of $A$ and $B$ are $36$ and $278$, their return lengths are $28$ and $174$, and the two ends take $435+1013$ steps. The outward displacements $(\Delta F,\Delta D)$ are $(-4,12)$ and $(-14,48)$, respectively, with the return passes cancelling them. Because distinct blocks occupy disjoint rows, outward and return passes are verified jointly within each block, yielding
+\[
+ p = 1448 + 64a + 452b,\qquad H = 154 + 12a + 48b,\qquad
+ \nu_5 = 52 + 6a + 13b,\qquad \nu_6 = 177 + 15a + 65b.
+\]
+Each period crosses from $D=40$ to $D=41$ exactly once. If the word were a nontrivial power, the shorter root would have to restore heading (otherwise rotated displacements would sum to zero) and have zero transverse displacement, contradicting the unique crossing. Aligning at that crossing, the $25$-th outward bit distinguishes $A$ from $B$, giving $\binom{a+b}{a}$ cyclically inequivalent primitive words. The common context following every segment has length $24$ or $28$, which suffices to determine the longest standard match starting at every position inside the segment. By \code{family-check.txt}, the longest standard match is $44$ at the ends and $17$ inside the letter blocks, so every cyclic window defect count depends only on $(a,b)$. Unlike the finite-seed constructions of Paper~V (Chapter~34), which include entry and exit bridges into a permanent standard tail, this family operates on an infinite periodic background.

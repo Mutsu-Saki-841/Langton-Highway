@@ -1,0 +1,107 @@
+% Paper IV: Formal Languages, Defect Profiles and Asymptotic Enumeration
+\newcommand{\PaperNumber}{PAPER IV}
+\newcommand{\ShortTitle}{Formal Languages and Defect Profiles}
+\input{../common/monograph}
+\numberwithin{equation}{section}
+
+% Unified local macros for Parts I-V (checked collision-free)
+\newcommand{\Lk}{\mathcal{L}_k}
+\newcommand{\sg}{\mathcal{S}}
+\newcommand{\Gf}{\mathcal{G}}
+\newcommand{\prf}{\mathcal{P}}
+\newcommand{\prof}{\mathcal{P}}
+\newcommand{\cc}{\mathcal{C}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\turn}{\tau}
+\newcommand{\Adm}{\mathcal{A}}
+\newcommand{\Ent}{\mathcal{E}}
+\newcommand{\Lang}{\mathcal{L}}
+\newcommand{\Orb}{\mathcal{O}}
+\newcommand{\bern}{\nu_*}
+\newcommand{\Reads}{\mathcal{R}}
+\newcommand{\Amass}{\mathsf{A}}
+\newcommand{\typ}{\rho_*}
+\newcommand{\lstar}{\lambda_*}
+
+\hypersetup{pdftitle={Mathematical Studies of Langton's Ant, Paper IV: Formal Languages, Defect Profiles and Asymptotic Enumeration}}
+
+\begin{document}
+\monographtitle{PAPER IV}{Formal Languages, Defect Profiles\\and Asymptotic Enumeration}{Chapters 13 and 16--19 (\code{book/src/language.tex}, \code{profiles.tex}, \code{nine-profiles.tex}, \code{nine-words.tex}, \code{nine-resources.tex})}{%
+How much memory is needed to recognize a physically possible ant reading whose length-$k$ windows all occur on the standard highway? We find three regimes. At $k\le9$ the language is not context-free and one pass requires linear space. At $10\le k\le12$ a deterministic one-counter automaton suffices and the count is eventually cubic quasipolynomial of least period $2184$. At $k\ge13$ the language is regular. We also count complete defect profiles at prescribed finite entry time $n$ under a fixed budget $N_k\le B$. For $1\le k\le8$ their logarithmic count is $\pi\sqrt{d_k n/156}+O_B(\log(n+2))$, where $d_k$ counts admissible residues. For $k\ge10$ the count is eventually quasipolynomial. At $k=9$ and fixed $B\ge1$ the profile count has order $n^{B+11/2}$. In contrast, the number of physical finite words under this nine-letter budget is $\lambda^n\exp(\Theta(n^{1/3}(\log n)^{4/3}))$, where $\lambda^{-18}+\lambda^{-28}=1$. Factors of two-sided readings have only a polynomial correction to $\lambda^n$. Finally, for minimal mass $m$ and visited area $v$ we obtain $\max(14m+17v)=11n+\Theta_B(\sqrt n)$. A single profile can admit order $n^6$ distinct tuples of mass, area and the four coordinate extrema of the minimal seed.}{Langton's ant, formal languages, Chomsky hierarchy, defect profiles, Hardy-Ramanujan partitions, stretched exponential growth, streaming complexity, mass-area frontier}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+
+\input{sections/00-intro}
+
+\part*{Part I. Physical Word Recognition and Exact Counting (Chapter 13)}
+\addcontentsline{toc}{section}{Part I. Physical Word Recognition and Exact Counting (Ch. 13)}
+\input{sections/01a-language-main}
+\input{sections/language-nine}
+\input{sections/language-ten}
+\input{sections/language-gaps}
+\input{sections/language-count}
+\input{sections/language-high}
+\input{sections/language-audit}
+
+\part*{Part II. Complete Defect Profiles at Prescribed Entry Time (Chapter 16)}
+\addcontentsline{toc}{section}{Part II. Complete Defect Profiles at Prescribed Entry Time (Ch. 16)}
+\input{sections/02a-profiles-main}
+\input{sections/profiles-ports}
+\input{sections/profiles-partitions}
+\input{sections/profiles-terminal}
+\input{sections/profiles-tiles}
+\input{sections/profiles-budget}
+\input{sections/profiles-middle}
+\input{sections/profiles-audit}
+
+\part*{Part III. Shared Nine-Letter Geometry and the Half-Integer Power Law (Chapter 17)}
+\addcontentsline{toc}{section}{Part III. Shared Nine-Letter Geometry and the Half-Integer Power Law (Ch. 17)}
+\input{sections/nine-model}
+\input{sections/nine-observables}
+\input{sections/03a-nine-profiles-main}
+\input{sections/nine-cover}
+\input{sections/nine-histograms}
+\input{sections/nine-geometry}
+\input{sections/nine-p-upper}
+\input{sections/nine-ports}
+\input{sections/nine-p-build}
+\input{sections/nine-p-lower}
+\input{sections/nine-p-checks}
+
+\part*{Part IV. Entropy, Stretched-Exponential Growth, and Multi-Pass Recognition (Chapter 18)}
+\addcontentsline{toc}{section}{Part IV. Entropy, Stretched-Exponential Growth, and Multi-Pass Recognition (Ch. 18)}
+\input{sections/04a-nine-words-main}
+\input{sections/nine-w-shifts}
+\input{sections/nine-walks}
+\input{sections/nine-steering}
+\input{sections/nine-w-counts}
+\input{sections/nine-w-statistics}
+\input{sections/nine-w-fold}
+\input{sections/nine-w-grammar}
+\input{sections/nine-w-space}
+\input{sections/nine-w-alternatives}
+\input{sections/nine-w-audit}
+
+\part*{Part V. Mass, Visited Area, and Seed Ambiguity under Nine-Letter Budgets (Chapter 19)}
+\addcontentsline{toc}{section}{Part V. Mass, Visited Area, and Seed Ambiguity (Ch. 19)}
+\input{sections/05a-nine-resources-main}
+\input{sections/nine-r-frontier}
+\input{sections/nine-r-contact}
+\input{sections/nine-r-weight}
+\input{sections/nine-r-density}
+\input{sections/nine-r-box}
+\input{sections/nine-r-cuts}
+\input{sections/nine-r-many}
+\input{sections/nine-r-audit}
+
+\input{sections/99-boundaries}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

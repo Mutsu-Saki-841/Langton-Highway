@@ -26,12 +26,12 @@ $$
  f(s)\ge c q^r .
 $$
 The same conclusion holds for $f(-s)$. In fact the positive part $f_+=\max(0,f)$ satisfies
-$$
+```math
  \liminf_{M\to\infty}
  \frac{1}{2M+1}
  \sum_{\substack{x,y\in\mathbb Z,\ |x|\le M\\ r-B<mx+ny\le r}}
  f_+(mx+ny)\ \ge\ c q^r \tag{3}
-$$
+```
 after adjusting $c$. The limit is over positive integers $M$. Each $x$ contributes at most $1+B/n$ terms, so (3) implies the first claim, with a possible further decrease of $c$. For negative levels reflect both axes, which preserves products. The clock constructed in [CRITICAL.md](CRITICAL.md#4-a-positive-gain-in-27-steps) has $f(s)=O(q^{|s|})$, attaining this rate.
 
 Throughout the proof take $m\le n$ by interchanging the coordinates. No local boundedness of $f$ needs to be assumed. Both products $g=1,-1$ can occur in a first read at any given level, by choosing the cell colour. The endpoint levels of a single step differ by at most $n$, so the bound on $J$ in (1) bounds $|f|$ on every bounded interval.
@@ -64,13 +64,13 @@ $$
        \delta_{\ell+j\ell}+\delta_{2n+j\ell}\big).
 $$
 Coincident terms are counted with multiplicity. For $u$ vanishing on negative inputs, define
-$$
+```math
  (D*u)(r)=\sum_{d\le r}D_d\,u(r-d),\quad D_d=D(\{d\}).
-$$
+```
 All these sums are finite. For every shift $\eta\in\mathcal G\cap[-n,2n]$ let $f_\eta(r)=f(r+\eta)$ when $r\ge0$, and zero when $r<0$. For large $r\in\mathcal G$,
-$$
+```math
  (D*f_\eta)(r)\ \ge\ 4r/\ell-O(1) , \tag{5}
-$$
+```
 uniformly in $\eta$.
 
 Indeed use the path in [§6 of the critical-curve proof](CRITICAL.md#6-a-two-peak-obstruction) translated so the first peak has level $r+\eta$. The first peak, second peak and valley have negative products and occur at offsets $0,n-m,n$ below that level. The two positive-product arms have the four lists of offsets in the negative part of $D$. Take $h=\lfloor r/\ell\rfloor$ pairs of reads on each arm, with indices $0\le j<h$. All $4h+3$ read sites are distinct. The endpoint levels stay within a fixed bounded interval because $0\le r-h\ell<\ell$. Replacing this selection of arm terms by the exact cutoff $d\le r$ changes at most a bounded number of terms, all at bounded levels. The correction and these changed terms are uniformly bounded. Applying (1) proves (5).
@@ -101,10 +101,10 @@ $$
 ## 5. Summing on a strip of lattice positions
 
 This step makes no regularity or equidistribution assumption on $f$. To cover irrational slopes we keep the original lattice indices. For any function $F$ of bounded support in $\mathcal G$ bounded on that support, write
-$$
+```math
  \langle F(s)\rangle_M=
  \frac1{2M+1}\sum_{\substack{x,y\in\mathbb Z\\|x|\le M}}F(mx+ny).
-$$
+```
 For every fixed $d\in\mathcal G$,
 $\langle F(s-d)\rangle_M=\langle F(s)\rangle_M+O(1/M)$.
 In fact choose any representation $d=mi+nj$. A shift of the column range by $i$ changes only $O(|i|)$ columns and each column has boundedly many summands. Repeated levels when $m/n$ is rational cause no problem.
@@ -115,12 +115,12 @@ $$
  \mathbf 1_{0\le s\le t} q^{-s}G(s) C(t-s)\right\rangle_M.
 $$
 Expanding $C$ as a finite sum at these arguments and translating the column ranges separately gives, whenever $0\le u\le t\le R$,
-$$
+```math
  U_M(t)-U_M(u)
  =
  \left\langle \mathbf 1_{u<s\le t}\,q^{-s}(D*G)(s)\right\rangle_M
  +o(1). \tag{8}
-$$
+```
 Here $M\to\infty$ with $R,L$ and all cutoffs fixed. In particular, the error need not be uniform as $R$ grows.
 
 For $R\ge R_0+n$, equation (8) with $u=R_0,t=R$ and (6) give

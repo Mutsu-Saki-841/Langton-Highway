@@ -1,0 +1,57 @@
+\section{Checks, dependencies and scope}\label{sec:front-count-audit}
+
+Use Python 3.10 or later in the directory
+\sourcepath{advance/five-other/narrow/front/sweep9} of the accompanying
+materials. The four programs below use only the standard library.
+\begin{verbatim}
+python -B sparse.py
+python -B sequence.py
+python -B fibre.py
+python -B jointfibre.py
+\end{verbatim}
+
+\lead{The seven runs}
+The first program reads only \code{sparse-bits.txt}. It checks the
+pose and range tables, first black sets, changes to the log and
+matching lengths, all \(4\cdot983\) choices in the congruence test
+and sample word histograms. It replays finite examples directly in
+Cartesian coordinates from the prescribed seeds, including the two in
+Figure~\ref{fig:front-clusters}. The function \code{design(e,b)} returns
+\(n,a,s,t\), and \code{seed(n,a,s,chosen)} takes a set of altered
+zero-based copy indices. For example \code{trillion()} returns one
+1200-square seed from the large family in
+Section~\ref{sec:front-clusters}. The function
+\code{defect(n,a,s,t,r)} evaluates the exact count at any length.
+The large parameter tests generate the seed and apply the formulas
+without replaying all \(e\) moves.
+
+\lead{The compact example}
+The other three programs check the pass contacts, the infinite tail
+criterion, all single-change corrections, the equal-width examples and
+the exact integer interpolation. The function
+\code{jointfibre.design(e,b)} returns the widths, number of alterations
+and parity adjustment, when the chosen construction applies. Its
+site indices start from zero for both the pass and the group. In
+Proposition~\ref{prop:front-switch} the pass number instead starts
+at one. The initial black set is obtained by \code{jointfibre.make}
+using the choice of sites. The check outputs are stored in the
+corresponding files with suffix \code{.txt}. For the graphics run
+\code{figures-front.py} in \code{advance/paper} with ReportLab installed.
+
+\lead{Dependencies}
+The finite tests in this paper check specified words and finite logs.
+The general arguments use exact identities for translated lists and
+counts, so large-parameter cases do not rely on extrapolation. The
+extra upper bound in Corollary~\ref{cor:front-mass} without a radius
+limit uses the separate searches in \cite{front}. All other
+statements here can be verified without those searches. The results
+do not assert eventual highway entry for every finite seed or
+determine an optimal power of \(e\) at a general fixed mass.
+
+\lead{Preparation}
+This research manuscript, the constructions and verification programs
+were developed with OpenAI Codex. Checks are internal to this project.
+The results await independent review.
+
+\clearpage
+

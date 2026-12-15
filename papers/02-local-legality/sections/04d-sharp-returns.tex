@@ -1,0 +1,131 @@
+\section{First return to a standard phase}\label{sec:firstreturn}
+
+We now decompose long trajectories into first returns to a fixed standard phase. This separates upper bounds obtained on the reverse graph of Appendix~\ref{sec:reverse} from the physical coexistence of concatenated pieces on a single board.
+
+\begin{defn}[First return to phase~16]\label{sh:retdef}
+Starting at a sufficiently remote occurrence of standard phase~$16$ in the terminal tail, prepend readings along the reverse graph of Appendix~\ref{sec:reverse}. Cut the trajectory at every return to that same vertex. The letters newly prepended between two consecutive visits to phase~$16$, written in forward time order, form a \emph{first-return word}. The final segment after the last return to phase~$16$ (which lies at the very beginning of the forward reading) is called the \emph{initial fragment}. For each piece, count only windows whose starting index lies inside that piece, continuing into the actual suffix past its right endpoint. As before, write $K$ for the $14$-window defect count of a piece, and set $X_r=N_r-28K$.
+\end{defn}
+
+Unlike finite truncation of a reading, segmenting by starting indices makes every defect count strictly additive across pieces. Immediately to the right of phase~$16$, $180$ standard letters are already known. Put $R=W_{16}$, retain the words $Q,H$ of Appendix~\ref{sec:reverse}, and define
+\[
+\begin{aligned}
+ P &= R^2 R[:7], & M &= Q[32:60], & Z &= Q[32:177],\\
+ G &= R\,R[:93]\,H\,R[93:], & T_i &= P M^i Z, & D_i &= P M^{i+1} M[:20] R[9:],\\
+ B_i &= P M^{i+3} b, & C_i &= P M^{i+2} c,
+\end{aligned}
+\]
+where
+\[
+\begin{aligned}
+ b &= \texttt{110100001011001111001100001100101101011000011011000},\\
+ c &= \texttt{1101000010110011110011000011001011000011011000},
+\end{aligned}
+\]
+and all indices $i\ge 0$ are nonnegative integers. Every one of these words starts with~$R$. For two such words, write $X\odot Y = X\,Y[104:]$ so that they share a single standard period~$R$. The words $R$ and $G$ have lengths $104$ and $222$ and preserve heading; each $T_i$ has length $360+28i$ and reverses heading. We refer to $T_i$ below as a \emph{turn}.
+
+\begin{thm}[Extremal values of a single first-return word]\label{sh:return}
+For a prescribed value of $K$ inside a single first-return word and every window length $46\le r\le 180$, the maximum value of $X_r$ and all attaining words are given by Table~\ref{tab:firstreturn}. Every optimal word can be followed directly by $R^\infty$ and realized by a finite initial black set. At $r=45$, the optimum for $K=9$ changes to $-133$, attained jointly by $B_0$ and $C_1$.
+\end{thm}
+
+\begin{table}[htbp]\centering
+\caption{Maximum of $X_r=N_r-28K$ within a single first-return word ($46\le r\le 180$).}\label{tab:firstreturn}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$K$ & Maximum of $X_r$ & Unique optimal word\\
+\midrule
+$0$ & $0$ & $R$\\
+$1$ to $5$ & infeasible &\\
+$6$ & $r-176$ & $G$\\
+$7$ & $r-187$ & $D_0$\\
+$8$ & $r-178$ & $C_0$\\
+$9$ & $r-177$ & $B_0$\\
+$\ge 10$ & $r-174$ & $T_{K-10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Refinement by the number of visits to phase~26}
+
+Along the reverse-graph edges, the unique reverse successor (forward predecessor) of each standard vertex $t\in\{16,\ldots,25\}$ is $t+1$. Hence every first-return path must pass through phase~$26$, ending with the deterministic $10$-step passage from $26$ back to $16$ (in reverse, from $16$ to $26$), which creates no defects at any window length considered here. If the reverse walk visits phase~$26$ exactly $p\ge 1$ times, set $a=p-1$; then the walk splits into one $16\to 26$ segment together with $a$ segments from $26$ back to~$26$.
+
+\begin{prop}\label{sh:sector}
+When $a=0$, Table~\ref{tab:firstreturn} changes only at $K=7$, where the maximum is $r-203$, attained uniquely by
+\[
+ R\,R[:93]\,\texttt{00011011000011000011010110}\,R[93:].
+\]
+When $a\ge 1$, a first-return word is feasible if and only if $K\ge 7a$. Setting $m'=K-7a$, one has for every $46\le r\le 180$,
+\begin{equation}\label{sh:sectorformula}
+ \max X_r = a(r-187) + \max\bigl(\{0\}\cup\{r-176:m'\ge 6\}\cup\{r-174:m'\ge 10\}\bigr).
+\end{equation}
+All attaining words have the form $D_{i_1}\odot\cdots\odot D_{i_a}\odot Y$. Putting $I=\sum_{s=1}^a i_s$, the final piece~$Y$ is chosen according to the achieving branch: $Y=R$ with $I=m'$ for~$0$; $Y=G$ with $I=m'-6$ for $r-176$; and $Y=T_j$ with $I+j=m'-10$ for $r-174$. In case of a tie, all tied branches occur.
+\end{prop}
+
+The attaining words are counted directly by compositions into nonnegative integers; for instance, when $Y=T_j$, there are $\binom{m'-10+a}{a}$ attaining words. Because distinct outgoing edges at any vertex of the reverse graph prepend distinct bits, a word uniquely determines its reverse path, and the cuts at phase~$26$ together with segment lengths uniquely recover all indices without overcounting. Comparing $a=0$ against $a\ge 1$, only $K=7$ improves strictly upon allowing $a\ge 1$. Thus Proposition~\ref{sh:sector} implies the main body of Theorem~\ref{sh:return}. We now prove Proposition~\ref{sh:sector}.
+
+\subsection{Transfer from length 180 to shorter windows}
+
+Take phases~$16$ and~$26$ as boundary vertices and consider any segment $16\to 26$ or $26\to 26$ containing neither boundary vertex in its interior. Let $w$ be its forward reading and let $o\in\{16,26\}$ be its reverse starting vertex, with known $180$-bit right context
+\[
+ V_{16}=(RR)[:180],\qquad V_{26}=(RR)[10:190].
+\]
+The first $180$ bits of $wV_o$ form the standard prefix of phase~$26$. Only the $104$ standard vertices in the reverse graph store a standard $180$-bit prefix. If all of $wV_o$ agrees with the standard infinite future of phase~$26$, then every vertex along the segment is standard; by phase order, the sole possibility is the $16\to 26$ segment $R[10:]$.
+
+Otherwise, let $t$ be the earliest index at which $wV_o$ disagrees with the standard future of phase~$26$. Because standard $20$-factors identify phase uniquely,
+\[
+ 180\le t < |w|+20,
+\]
+since otherwise the first $20$ bits of $V_o$ would match and force the remainder of $V_o$ to match as well. For every $20\le r<180$, the start $t-r$ lies inside~$w$, is good at length~$r$, and becomes bad at length $r+1$. Hence
+\[
+ X_r \le X_{180} - (180-r).
+\]
+Whenever a candidate achieves a count difference of exactly $134$ between lengths $46$ and~$180$, every intermediate step increases by exactly~$1$, so equality at the endpoints propagates across the entire range $46\le r\le 180$.
+
+\subsection{Arbitrary repeat counts inside the finite graph}
+
+Assign remaining-weight label $h=0$ at both boundary vertices~$16$ and~$26$, and relax backward on all other vertices so that $h(u)\ge q(v)+h(v)$ on every edge $u\to v$, where $q$ is the per-edge contribution to~$X_{180}$. Vertices unable to reach either boundary receive $-\infty$, and we check that no edge connects them to a finite label. For the first step leaving~$16$ or~$26$, replace the left-hand side by $6$ or~$4$, respectively. The nonnegative integer difference between the two sides of each edge inequality is its \emph{slack}; summing along a segment gives the starting upper bound minus the actual contribution.
+
+The script \sourcepath{sharp/baseline/sectors.py} retains only edges usable by walks starting at a boundary with cumulative slack at most~$12$, producing $2{,}312$ vertices and $2{,}339$ edges. Compressing deterministic non-branching chains into single arcs leaves exactly two zero-slack axial cycles capable of arbitrary repetition, indexed in the program as
+\[
+ 43340\to 30333\to 43340,\qquad 46668\to 33972\to 46668.
+\]
+One traversal of either cycle reads~$M$ in forward time, increasing $K$ by~$1$ and increasing both endpoint window counts by~$28$. Assigning an independent nonnegative exponent to each full cycle traversal and enumerating the remaining arcs until the first return to a boundary yields a finite list of parametric templates; any unclosed long path would cause the check to fail.
+
+To prune nonphysical templates with unbounded exponents of~$M$, observe that $M$ preserves heading and translates the ant by $\pm 4$ along a coordinate axis. Set all exponents to zero and record the lattice offsets of every fixed step; at each exponent site, also simulate a single copy of~$M$ to record its offsets before restoring the pose. Let $D_\nu$ be the span of all recorded offsets along axis $\nu\in\{x,y\}$, and let $k_\nu$ be the number of exponents moving parallel to axis~$\nu$. Put
+\[
+ C_\nu = \lfloor D_\nu/4\rfloor + 2.
+\]
+Along each axis, sort the signed partial sums of exponents (starting from~$0$), replace every gap $d$ between adjacent distinct partial sums by $\min(d,C_\nu)$ while keeping~$0$ fixed, and recover the compressed exponents in their original chronological order. Each new exponent is at most $k_\nu C_\nu$, and all displacement signs are preserved.
+
+This compression preserves physical realizability. Along each axis, a visit in a fixed part sits at its local offset plus $4$ times the current partial sum, whereas a local step inside an $M$-power sweeps a directed arithmetic progression of step~$4$ along its moving axis with fixed transverse coordinate. Within each residue class modulo~$4$, physical alternation depends only on the ordering, equality, and existence of lattice points between interval endpoints. Endpoints separated across a compressed gap remain at distance at least $4C_\nu - D_\nu > 4$ both before and after compression, while uncrossed distances do not change. Treating both axes independently preserves which local steps share a lattice site, and within any $M$-power the index difference between copies sharing a site depends only on local offsets, so chronological visit order is preserved as well. By the alternation criterion, physical realizability is identical before and after compression.
+
+\subsection{Finite segment checks and realizing constructions}
+
+For $16\to 26$ segments, only two zero-slack templates achieve upper bound~$6$, corresponding precisely to $T_i[10:]$ for $i=0$ and $i\ge 1$. For $26\to 26$ segments, $216$ raw templates have total slack at most~$12$; replaying with the known $180$-bit right context under the compression test above eliminates $212$ of them. Apart from the deterministic $10$-step exit, the three surviving templates are precisely the segments obtained from $D_i$ by dropping its first $10$ and last $94$ bits, giving $X_{180}=-7$ and $K=7+i$. Every unexamined $26\to 26$ segment has $X_{180}\le 4-13=-9$. Every attaining template has count difference exactly $134$ between lengths $46$ and~$180$.
+
+Using $14$-window defects as nonnegative edge weights, shortest-path distances to phase~$26$ show that every $26\to 26$ segment consumes $K\ge 7$. Enumerating all $16\to 26$ walks with $K\le 9$ produces $33$ walks. For $K=0,6,7,8,9$, appending the known suffix and replaying leaves $1,1,1,4,9$ physical walks respectively; direct word-by-word comparison yields the five small-value optima of Proposition~\ref{sh:sector} together with the tie at $r=45$. When $a\ge 1$, deducting $7$ per $26\to 26$ segment leaves at most $m'$ for the initial segment. Among the small-value candidates, every choice other than $R$ and $G$ is dominated by an available alternative within the same $m'$-budget, while $T_j$ enters once $m'\ge 10$. This proves the upper bound in~\eqref{sh:sectorformula}.
+
+Finally, we verify that arbitrarily many optimal segments coexist physically on one board. Set $d_i=D_i[104:]$, $t_j=T_j[104:]$, and $g=G[104:]$. The required readings have the form
+\[
+ R\,d_{i_1}\cdots d_{i_a}\,z\,R^\infty,\qquad z\in\{\varnothing,g,t_j\},
+\]
+where $\varnothing$ denotes the empty word. Using $u=x+y$ starting from north, the lateral read ranges and final poses appear in Table~\ref{tab:urange}. Because each repetition of~$M$ translates subsequent pieces by $+4$ in~$u$, it suffices to compare the fixed endpoints and the first and last copies of~$M$.
+
+\begin{table}[htbp]\centering
+\caption{Lateral $u=x+y$ footprint and exit pose of each block in the first-return constructions.}\label{tab:urange}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Block & Read range of $u$ & Exit $u$ & Exit heading\\
+\midrule
+$R$   & $[-1,9]$       & $0$      & North\\
+$d_i$ & $[-1,17+4i]$   & $8+4i$   & North\\
+$t_j$ & $[-1,24+4j]$   & $20+4j$  & South\\
+$g$   & $[-3,9]$       & $-2$     & North\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among $R,d_{i_1},\ldots,d_{i_a}$ and an optional $t_j$, two nonadjacent blocks can intersect only when separated by a single copy of~$d_0$, because any earlier block extends at most $9$ units past its exit~$u$, any later block reaches at most $1$ unit behind its entry~$u$, and two $d$-blocks advance~$u$ by at least~$16$. Hence the compression check needs only verify
+\[
+ R\,d_i\,v_j,\qquad R\,d_i\,d_0\,v_j,\qquad v_j\in\{d_j,t_j\}.
+\]
+If the final piece is $t_j$, then relative to the start of $t_j$ every cell of the subsequent southbound $R^\infty$ satisfies $u\ge 20+4j-9>9$, so the tail cannot touch any earlier block. If the final piece is $\varnothing$ or~$g$, then relative to the exit of the last $d$-block, the entire future satisfies $u\ge -3$ and can meet at most the last two $d$-blocks; checking $R\,d_i$ and $R\,d_i d_j$ followed by $R^\infty$ or $gR^\infty$ covers all cases. The $d$-free optimal first-return words are likewise checked directly before~$R^\infty$. Vertical coordinate separation ensures that all periods beyond the third standard period are disjoint from the prefix, so checking three periods plus self-consistency of~$R^\infty$ suffices. All checks pass; initializing each visited cell to its first-visit colour produces the required finite-support initial black set.

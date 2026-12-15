@@ -1,0 +1,381 @@
+\newpage
+\sect{Unified branch counting, onset budget cutoff, and runner-up stability}\label{p7:add6-sec}
+
+This section provides the full unified branch-counting theorem and supporting
+tables from Chapter~6 (\code{budget.tex}, \code{budget-rest.tex},
+\code{budget-affine.tex}), followed by the complete unabridged development of
+the onset budget cutoff and budget-ceiling runner-up theorems from
+\code{add6.tex}.
+
+\sub{Unified branch counting formula and early ten-bit optimum}
+For $r\ge20$, when a finite maximal match of length $\ell$ grows by $x$
+letters under strip insertion, its contribution to the increase in $E$ is $x$
+while the subtracted match count increases by
+$(\ell+1-r+x)_+-(\ell+1-r)_+$, yielding a net contribution of
+\[
+ x-(\ell+1-r+x)_++(\ell+1-r)_+=\min\{x,(r-\ell-1)_+\}.
+\]
+Thus no growth appears at $r=\ell+1$; the first window length where growth
+manifests is $r=\ell+2$.
+
+\begin{thm}[Branch counting formula]\label{p7:bu-root}
+For every $4\times 4$ branch, indexing its root placement by $n=0$, there exist
+$p$ designated initial match lengths $\ell_1,\ldots,\ell_p$ such that for every
+$n\ge 0$ and every $r\ge 1$,
+\begin{equation}\label{p7:bu-master}
+ N_r(n)=N_r(0)+n d_r(C)+\sum_{i=1}^{p}\min\{104kn,(r-\ell_i-1)_+\}.
+\end{equation}
+The parameters $(k,C,p)$ and initial growing lengths are given in
+Table~\ref{tab:p7-rootlaw}. For the long residue $j=7$, indexing begins at the
+separately verified initial placement $n=0$, which satisfies the same formula.
+\end{thm}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Growth parameters for the three classes of $4\times 4$ branches.}\label{tab:p7-rootlaw}
+\begin{tabular}{lcccl}
+\toprule
+Branch class & $k$ & $C$ & $p$ & Initial lengths $\ell_i$ of growing matches\\
+\midrule
+Ordinary & $1$ & $W$ & $1$ to $6$ & Read from each branch's ordered match list\\
+Short & $1$ & $V$ & $1$ & Unique finite match of length $\ge 104$ at the root\\
+Long, residue $j$ & $10$ & $G$ & $4$ & $5229,5989,6005,6565$ each plus $104j$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+For any excursion cycle, shift its copy offsets $t_i$ into $[0,D]$. In $M>D$
+copies, the turn based at $z$ keeps the events with $0\le z+t_i<M$. Turns
+$0\le z\le M-1-D$ are complete and form one contiguous run. The partial turns
+at the low end depend only on $z$, and those at the high end only on $M-1-z$.
+Contracting each complete run leaves the partial turns, boundary crossing
+ordinals, and exterior logs independent of $M$; adding one copy therefore
+inserts one complete cyclic turn into each run, and insertions after entry do
+not alter the infinite standard suffix.
+
+For the short and long branches, direct replay checks $0\le n\le 6$ on every
+branch (together with $60$ preceding placements on \hx{453A}). Up to $r=104$,
+only the cyclic increment $d_r(C)$ occurs. For $r\ge 104$, each short branch
+has one growing match and each long branch has four (with residue $j=2$ having
+one additional fixed match of length $241$). At $n=5$, every complete run
+contains at least four full turns, so one turn may be inserted with at least
+one full turn on each side. Because $d_{25}(V)=116$ and $d_{45}(G)=2752$, no
+length-$104$ standard match can reach the nonstandard insertion; on standard
+runs, $20$-letter phase uniqueness preserves both boundary mismatches and
+lengthens the enclosing match by $104k$. Induction establishes
+\eqref{p7:bu-master} for all $n\ge 0$.
+
+For ordinary branches, all cycles are rotations of $W$. Orient the height axis
+in the net drift direction of a cycle. By the tree-depth description of
+Theorem~\ref{tree-thm}, the first entry of the canonical turn lies on the first
+layer of its copy while all earlier turns lie in earlier copies, so its height
+strictly exceeds all earlier heights. Since a period of $W$ advances four
+height units, checking whether a phase is a height record requires comparing
+only the preceding $104$ heights. Indexing $W$ from $0$, the four record phases
+are $45,46,55,56$, with maximum subsequent drops within one turn equal to
+$6,7,8,9$ respectively. With strip width $4$,
+\[
+ D=\left\lceil\frac{\text{maximum drop}}{4}\right\rceil\le 3.
+\]
+Thus at $n=4$ ($5$ copies) every cycle has at least two complete turns, and
+inserting a full standard period between two turns preserves boundary
+mismatches of every length-$\ge 20$ match crossing the seam (if multiple seams
+shared one match, that match would grow by multiple periods per insertion).
+Replaying $n=0,\ldots,5$ across all $1\,832\,942$ ordinary branches and
+comparing ordered lists of finite maximal matches of length at least $20$ (as
+well as exact counts for $r<20$) confirms that exactly $p$ distinct entries
+grow by $104$ at each step while all other lengths and short counts remain
+fixed. The indices of those $p$ entries are the same in every comparison
+starting at $n=0$. Since the onset increases by $104p$, these entries account
+for all pre-onset insertions, with no two seams in the same match.
+Induction and the net-increment identity above yield \eqref{p7:bu-master}.
+\end{proof}
+
+On an ordinary branch ($d_r(W)=0$), writing $\ell_{\min}=\min_i\ell_i$, the
+count $N_r(n)$ increases strictly until first reaching its plateau at
+\begin{equation}\label{p7:bu-plateau}
+ n_{\mathrm{flat}}(r)=\max\left\{0,\left\lceil\frac{r-\ell_{\min}-1}{104}\right\rceil\right\}.
+\end{equation}
+Table~\ref{tab:p7-ordinary} summarizes the six ordinary branch groups, showing
+in particular that every ordinary branch is constant in $n$ for $r\le 672$,
+while \hx{EF75} at $(-141,-123)$ ($\ell_{\min}=671$, stored constant $672$)
+first increases at $r=673$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Ordinary $4\times 4$ branch groups: counts, minimum cost, minimum growing match length $\ell_i$, and length witnesses.}\label{tab:p7-ordinary}
+\begin{tabular}{rrrrll}
+\toprule
+$p$ & Branches & Min cost & Min $\ell_i$ & Length witness & Root anchor\\
+\midrule
+1 & $1\,740\,216$ & 199 & 6389 & \hx{0001} & $(-139,-117)$\\
+2 & $84\,866$ & 227 & 671 & \hx{EF75} & $(-141,-123)$\\
+3 & $7\,435$ & 333 & 1309 & \hx{CCF8} & $(-143,-119)$\\
+4 & $410$ & 522 & 2048 & \hx{B5EA} & $(-145,-120)$\\
+5 & $14$ & 1419 & 2567 & \hx{4F5E} & $(-145,-119)$\\
+6 & $1$ & 3823 & 1887 & \hx{597F} & $(-140,-123)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:p7-budget10} displays the transition across the last failure of
+the ten-bit budget line, and Table~\ref{tab:p7-early} collects the permanent
+linear formulas, thresholds, and zero-cost maxima $M_r(0)$ for $6\le r\le 10$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Last failure of the ten-bit budget formula $47B-5463$.}\label{tab:p7-budget10}
+\begin{tabular}{rrrrl}
+\toprule
+Budget $B$ & $N_{10}(X_B)$ & $M_{10}(B)$ & Witness cost & Optimal placement\\
+\midrule
+280 & 7697 & 7701 & 279 & \hx{BD9F}, $(-11,6)$\\
+281 & 7744 & 7744 & 281 & \hx{453A}, $(-137,-108)$\\
+282 & 7791 & 7791 & 282 & \hx{453A}, $(-139,-110)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Permanent linear formulas, ceiling and exact-cost thresholds, and zero-cost maxima for $6\le r\le 10$.}\label{tab:p7-early}
+\begin{tabular}{rrrrrr}
+\toprule
+$r$ & $\nu_r$ & $C_r$ & $T_r=T'_r$ & Exact-cost threshold & $M_r(0)$\\
+\midrule
+6 & 7 & $-586$ & 285 & 285 & 17\\
+7 & 16 & $-1671$ & 282 & 280 & 51\\
+8 & 24 & $-2208$ & 300 & 299 & 93\\
+9 & 36 & $-3841$ & 284 & 280 & 140\\
+10 & 47 & $-5463$ & 281 & 280 & 182\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cor}[Ten-bit budget optimum]\label{p7:bu-ten}
+For all integers $B\ge 281$, $M_{10}(B)=47B-5463$, uniquely attained by $X_B$.
+The threshold $281$ is sharp for both the value and uniqueness. Under the exact
+cost constraint $N_5=B$, the corresponding sharp threshold is $280$.
+\end{cor}
+\begin{proof}
+Applying the obstruction-endpoint formula of Section~\ref{threshold} to the
+retained ten-bit table yields a maximum valid right endpoint of $280$,
+witnessed by \hx{BD9F} at $(-11,6)$ (Table~\ref{tab:p7-budget10}, cost $279$,
+$N_{10}=7701>7697$). Under the exact-cost constraint, compare the bins through
+$8630$, the largest cost outside the positive-increment branches. The last
+failure occurs at $b=279$. Above $8630$ only the positive-increment branches
+remain, so Theorem~\ref{X} applies.
+\end{proof}
+
+\sub{Witness tables for affine bounds and boundary equality recovery}
+To complement Theorem~\ref{bound}, Corollary~\ref{p7:bu-uniform}, and
+Theorem~\ref{planes} (\code{budget-affine.tex}), Table~\ref{tab:p7-intercept}
+lists the explicit ordinary-branch witnesses attaining the four positive-slope
+lines in $\Gamma_r$, and Table~\ref{tab:p7-low} summarizes the independent
+low-cost exhaustion ($f\le 3$, $65\,154$ certified survivors out of
+$11\,281\,920$ candidates across $195$ anchors).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Maximum intercepts after subtracting $116f$, by ordinary cycle count $p$, with attaining witnesses.}\label{tab:p7-intercept}
+\begin{tabular}{rrrrl}
+\toprule
+$p$ & Max intercept & Witness cost & Mask & Root anchor\\
+\midrule
+0 & $982$ & 3 & \hx{CEEB} & $(-5,0)$\\
+1 & $-12580$ & \multicolumn{3}{c}{strictly below upper envelope}\\
+2 & $-14672$ & \multicolumn{3}{c}{strictly below upper envelope}\\
+3 & $-21103$ & 333 & \hx{B14E} & $(-140,-122)$\\
+4 & $-36649$ & 522 & \hx{AD17} & $(-142,-123)$\\
+5 & $-106005$ & 1419 & \hx{D9CE} & $(-146,-117)$\\
+6 & $-294390$ & 3823 & \hx{597F} & $(-140,-123)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Independent exhaustion of all $4\times 4$ placements with $N_5=f\le 3$.}\label{tab:p7-low}
+\begin{tabular}{rrrlll}
+\toprule
+$f$ & Placements & Max $E$ & Unique witness & Anchor & First $r$ of permanent unique dominance\\
+\midrule
+0 & 409 & 678 & \hx{1955} & $(-7,-7)$ & 9\\
+1 & 3196 & 717 & \hx{2C0F} & $(4,-8)$ & 22\\
+2 & 20084 & 911 & \hx{18EC} & $(1,-5)$ & 8\\
+3 & 41465 & 1330 & \hx{CEEB} & $(-5,0)$ & 18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One can also recover all placements attaining the minimal intercept $\gamma$ in
+Theorem~\ref{planes} for any $\alpha\ge 116$, $\beta\ge 6$. Define
+\[
+ H_j(\beta)=\max_{1\le r\le 100}\{M_r^{=}(j)-\beta r\},\qquad
+ a(\beta)=\frac{H_3(\beta)-H_0(\beta)}{3}.
+\]
+When $\alpha>a(\beta)$ only cost-$0$ placements attain the minimum intercept;
+when $\alpha<a(\beta)$ only cost-$3$ placements attain it; and at
+$\alpha=a(\beta)$ both classes contribute. At cost $3$, the unique attainer is
+always $C=(\hx{CEEB},-5,0)$. At cost $0$, $Z=(\hx{1955},-7,-7)$ is the unique
+attainer for $\beta<388/15$, while for $\beta\ge 388/15$ length $r=1$ is
+attained jointly by all $409$ cost-$0$ placements (checked on boundary ties by
+\code{lowcost/audit.py}; for example, at $(\alpha,\beta)=(361/3,26)$, exactly
+$410$ distinct placements attain the minimal constant).
+
+\sub{Last finite onset budget (\code{add6.tex}, Part 1)}
+Grouping $4\times 4$ placements by five-bit cost $N_5$ without any anchor
+radius restriction, define
+\[
+ H(B)=\sup_{N_5\le B} E,\qquad H^{=}(b)=\sup_{N_5=b} E.
+\]
+For any single placement, $N_r=E$ once $r$ is sufficiently large, but choosing
+one window length simultaneously large enough for all placements in a budget
+set behaves quite differently.
+
+\begin{thm}[Last finite onset budget]\label{p7:add-onset}
+$H(B)$ is finite if and only if $0\le B\le 198$. Specifically,
+\[
+ H(194)=H(195)=H(196)=H(197)=H(198)=12065,\qquad H(199)=+\infty.
+\]
+At all five budgets $194\le B\le 198$, the unique placement attaining the
+maximum entry time is \hx{1413} at anchor $(0,16)$, which has cost $N_5=194$.
+\end{thm}
+\begin{proof}
+The unperturbed all-white orbit has $N_5=199$. By Table~\ref{tab:p7-ordinary},
+the smallest cost of any ordinary branch is also $199$, and all $27$ positive
+branch roots have cost strictly greater than $198$ (and cost increases along
+every positive branch). Consequently, every placement with $N_5\le 198$ is an
+isolated placement; there are $48\,515\,337$ such placements in total.
+
+To compute $H(B)$ without missing maximizers, we retain all placements
+attaining $H^{=}(b)$ in each cost bin (retaining only maximizers of $N_6$
+through $N_{10}$ could discard the onset maximizer), and then take cumulative
+maxima from $b=0$ upward, replacing the list of attainers at each strict new
+record and merging lists on ties. Including $B=0$, exactly $91$ budgets set a
+new record. Table~\ref{tab:p7-onset-table} displays the final six finite
+budgets $193\le b\le 198$. Bin $194$ has a unique maximizer \hx{1413} at
+$(0,16)$ with $E=12065$, and bins $195$ through $198$ all fall strictly short
+of $12065$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The last six finite onset budgets. The mask and anchor maximize $E$ at exact cost $b$.}\label{tab:p7-onset-table}
+\begin{tabular}{rrlrr}
+\toprule
+$b$ & $H^{=}(b)$ & Mask & Anchor & $H(b)$\\
+\midrule
+193 & 11982 & \hx{6AFE} & $(5,-17)$ & 11982\\
+194 & 12065 & \hx{1413} & $(0,16)$ & 12065\\
+195 & 12053 & \hx{7F53} & $(5,8)$ & 12065\\
+196 & 11992 & \hx{3DC3} & $(0,-8)$ & 12065\\
+197 & 11829 & \hx{F9F9} & $(17,-2)$ & 12065\\
+198 & 11950 & \hx{21FC} & $(2,-4)$ & 12065\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At cost $199$, there are already $9713$ ordinary branches. Take the explicit
+branch
+\[
+ Z_n=\bigl(\hx{E19E},(-146-2n,-118-2n)\bigr),\qquad n\ge 0.
+\]
+Its root has $31$ matching crossings on each of the cuts $h=22$ and $h=26$.
+Each strip insertion adds $104$ pre-onset steps and $0$ five-bit defects, so
+\[
+ N_5(Z_n)=199,\qquad E(Z_n)=16896+104n.
+\]
+This branch is feasible for every budget $B\ge 199$, proving $H(B)=+\infty$ for
+all $B\ge 199$.
+\end{proof}
+
+The divergence at $B=199$ occurs across the family of placements, while every
+individual $Z_n$ still enters the highway in finite time. Under exact cost
+$N_5=b$, a single ordinary branch already renders $H^{=}(b)=+\infty$; when no
+ordinary branch has cost $b$, there are only finitely many isolated placements
+and at most one point per positive branch, so $H^{=}(b)<\infty$. Exactly $3158$
+exact costs $b$ have $H^{=}(b)=+\infty$, the largest being $b=8011$.
+
+\sub{Runner-up stability after deleting the unique maximizer (\code{add6.tex}, Part 2)}
+For $6\le r\le 10$ and $B\ge T_r$ (Table~\ref{tab:p7-early}), delete only the
+single placement $X_B$ from the feasible set $\{X:N_5(X)\le B\}$ (other
+placements of the same mask \hx{453A} remain eligible) and define the
+runner-up maximum
+\[
+ M_r^{(2)}(B)=\max\{N_r(X):N_5(X)\le B,\; X\ne X_B\}.
+\]
+Also set
+\[
+ U_B=\bigl(\hx{1437},(437-2B,463-2B)\bigr).
+\]
+
+\begin{thm}[Runner-up under a budget ceiling]\label{p7:add-second}
+For each $6\le r\le 10$, the last column of Table~\ref{tab:p7-second-table}
+gives the least permanent budget from which $X_B$ is the unique maximizer, the
+indicated placement is the unique runner-up, and the score gap equals the
+tabulated value.
+\end{thm}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Stabilization of both the unique winner $X_B$ and the unique runner-up under a budget ceiling.}\label{tab:p7-second-table}
+\begin{tabular}{rrcrrr}
+\toprule
+$r$ & $T_r$ & Runner-up & $M_r^{(2)}(B)$ & Gap $\delta_r$ & Joint stabilization start\\
+\midrule
+6 & 285 & $U_B$ & $7B-589$ & 3 & 285\\
+7 & 282 & $U_B$ & $16B-1686$ & 15 & 283\\
+8 & 300 & $U_B$ & $24B-2219$ & 11 & 300\\
+9 & 284 & $X_{B-1}$ & $36B-3877$ & 36 & 285\\
+10 & 281 & $X_{B-1}$ & $47B-5510$ & 47 & 282\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+First suppose $B\ge 290$. Along the \hx{453A} branch itself, deleting $X_B$
+leaves $X_{B-1}$ as the best remaining point, incurring a loss of $\nu_r$.
+Among the other $16$ short branches, \hx{1437} (whose root has cost $290$) has
+the strictly largest intercept at all five lengths, giving losses relative to
+$X_B$ of
+\[
+ (3,15,11,54,103)
+\]
+for $r=6,7,8,9,10$. Taking the componentwise minimum with
+$(\nu_6,\ldots,\nu_{10})=(7,16,24,36,47)$ yields the strictly attained gaps
+$\delta_r$ in Table~\ref{tab:p7-second-table}, selecting $U_B$ for $r=6,7,8$
+and $X_{B-1}$ for $r=9,10$. On every long residue, subtracting $\nu_r$ times
+the root cost from the root count gives a value strictly below $C_r-\delta_r$,
+and every subsequent step widens the deficit by $63\nu_r-g_r>0$.
+
+Ordinary branches have constant counts at $6\le r\le 10$. Writing $P_r$ for the
+maximum of $N_r$ over all isolated placements, ordinary roots, and the
+all-white orbit, all these competitors lie strictly below the runner-up once
+\[
+ B\ge\max\left\{290,\left\lfloor\frac{P_r-C_r+\delta_r}{\nu_r}\right\rfloor+1\right\}.
+\]
+The remaining finite range from $T_r$ upward is scanned budget by budget. For
+isolated placements of cost strictly less than $B$, the binwise maxima and tie
+multiplicities suffice directly. When $B<285$, $X_B$ itself is an isolated
+placement, so it is deleted from bin $B$ before reading the remaining maximum
+and multiplicity of that bin. On each positive branch we take its farthest
+undeleted feasible point, and for $U_B$ at $B<290$ we directly replay the
+explicit coordinates.
+
+Between the stabilization of the first place ($T_r$) and the joint
+stabilization of the top two places, there are exactly three exceptional pairs
+$(r,B)$: at $(7,282)$, $(9,284)$, and $(10,281)$, the runner-up scores $2829$,
+$6382$, and $7701$, lagging $X_B$ by $12$, $1$, and $43$ respectively. In all
+three cases the unique runner-up is the single placement \hx{BD9F} at
+$(-11,6)$, with no ties. These three exceptions together with the minimality of
+$T_r$ in Table~\ref{tab:p7-early} establish the sharpness of the final column.
+\end{proof}
+
+For example, $X_{281}$ scores $N_{10}=7744$ and is the unique winner at
+$B=281$; at $B=282$ it moves to second place, still beating the cost-$279$
+competitor \hx{BD9F} by $43$ ten-bit defects. Under exact cost $N_5=282$,
+neither $X_{281}$ nor \hx{BD9F} is eligible. Verification tables reside in
+\code{advance/budget/data/} (\code{onset-bins.csv.gz},
+\code{onset-frontier.csv}, \code{alternates.csv}), audited by
+\sourcepath{advance/budget/stability.py}.

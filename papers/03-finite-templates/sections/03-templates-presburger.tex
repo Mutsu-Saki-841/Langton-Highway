@@ -1,0 +1,80 @@
+\section{Recovering all windows from the representative initial state}\label{cnorm:profiles}
+
+\subsection{Why failure after compression is also valid}
+
+Set $s=\min(k,21)$, and first test the weaker condition $N_s\le B$, which we call the \emph{initial screen}. Since $s\ge 9$, the nine-letter suffix criterion (Chapter~9 of~\cite{qunxingbook}, Theorem~\code{ni:suffix}) guarantees that every finitely supported initial state passing the initial screen has finite entry time. When $s<14$, the finite-prefix nine-letter linear control bound (Chapter~9 of~\cite{qunxingbook}, equation~\code{ni:control}) applied at $r=21$ yields $K\le 217m+351020(B+1)$. Taking any applicable bound $C_0$ from Table~\ref{cnorm:cap} ensures $C\le C_0$, and we set $U=15+C_0$. The last two rows of Table~\ref{cnorm:cap} use respectively the $13$-letter suffix criterion ($N_{13}=0\implies E=0$) and the exact latest entry time theorem for $B=0$, $9\le s\le 12$ (Chapter~9 of~\cite{qunxingbook}, Theorem~\code{ni:entry}, giving $E\le\max(0,12m-97)$).
+
+\begin{table}[htbp]\centering
+\caption{Upper bounds $C_0$ on the number of excluded cuts when passing the initial screen.}\label{cnorm:cap}
+\begin{tabular}{ll}\toprule
+Condition & $C_0$\\\midrule
+$s=21$ & $\lfloor 31B/8\rfloor$\\
+$14\le s\le 20$ & $31B$\\
+$9\le s\le 13$ & $\lfloor 31(217m+351020(B+1))/8\rfloor$\\
+$B=0,\ s=13$ & $0$\\
+$B=0,\ 9\le s\le 12$ & $\lfloor 31\max(0,12m-97)/8\rfloor$\\
+\bottomrule\end{tabular}
+\end{table}
+
+Sort the two coordinate lists $u=x+y$ and $v=x-y$ separately, inserting~$0$ into each list. Preserve all equalities, the pairing between the two lists for every black cell, and which side of the origin each coordinate lies on. Replace every gap of width $g\ge U$ by
+\begin{equation}\label{cnorm:reduce}
+ g_0 = U + \bigl((g-U)\bmod 4\bigr),
+\end{equation}
+leaving every gap smaller than $U$ unchanged, and reconstruct the coordinates outward from~$0$. Each coordinate changes only by a multiple of~$4$, so the two new diagonal coordinates of any black cell retain the same parity; hence $(x,y)=((u+v)/2,(u-v)/2)$ remains an integer lattice point, and distinct black cells are never merged. Since each axis has at most $m$ gaps, the resulting representative initial state has $\ell_\infty$-radius at most $m(U+3)$.
+
+If the original initial state passes the initial screen, then Lemma~\ref{cnorm:change} applies to every gap that needs shortening, allowing us to shorten it repeatedly by~$4$ until it reaches~\eqref{cnorm:reduce}. During each step, all other gap widths on the same axis remain unchanged, and all coordinates on the orthogonal axis remain completely unchanged. Every step preserves the initial screen condition, so the resulting representative initial state also passes the initial screen. This argument proceeds under the hypothesis that the original initial state succeeds; its contrapositive explains rigorously why failure of the representative initial state allows us to reject the original initial state.
+
+Conversely, if the representative initial state passes the initial screen, then every long gap left in it still has width at least~$U$, so we can select a clear cut in each such gap. When we expand another gap along the same axis, a chosen cut translates rigidly with its own two endpoints or stays fixed, and the distance from every mark to that cut never decreases; expanding a gap on the opposite half-axis only pushes far-side marks further away. When we expand a gap along the orthogonal diagonal axis, all heights along the original axis remain completely unchanged. Therefore, all of these cuts can be chosen simultaneously and expanded in any order, while preserving the order of the marks and preserving, for every segment and every cut, whether that segment crosses that cut. Restoring the compressed gaps one by one proves that the original initial state passes the initial screen.
+
+\subsection{Finite maximal standard intervals}
+
+Consider all inclusion-maximal intervals of standard letters of length at least~$20$ along the trajectory's reading. These are half-open intervals $[a,b)$ on the reading time axis. There is exactly one infinite interval, namely $[E,\infty)$; the remaining ones are called \emph{finite maximal matches}. Two distinct finite maximal matches may overlap in letters, but never by~$20$ or more letters, since sharing $20$ consecutive letters forces them to share the same phase. Equivalently, partition the set of good $20$-letter starts into maximal runs of consecutive indices along which the phase advances by~$1$ at each step, and extend each run to the right by $19$ additional letters; these are precisely the maximal standard intervals. Letting $L_1,\ldots,L_d$ be the lengths of the finite maximal matches and writing $x_+=\max(x,0)$, we have
+\begin{equation}\label{cnorm:length}
+ E - N_r = \sum_{i=1}^d (L_i + 1 - r)_+,\qquad r\ge 20,
+\end{equation}
+because every good $r$-letter start preceding entry is contributed by a unique finite maximal match.
+
+Every finite crossing segment lies inside a finite maximal match. More precisely, if the crossing segment is $[A,D)$, then $D-2$ is a bad $21$-letter start, while the good window at $D-3$ already forces the match to extend up to letter $D+17$ (inclusive, i.e., right endpoint $D+18$). If $A>0$, the good window at $A-1$ likewise forces the match to extend one step to the left. All intermediate good windows are locked to the same phase by $20$-letter overlaps. The bad window at $D-2$ makes it impossible to extend the match even one step further to the right, and when $A>0$ the bad window at $A-2$ forbids extending one step further to the left. This cleanly separates the crossing from the infinite match. Two distinct finite crossings of the same cut belong to different finite maximal matches, although a single segment may cross multiple cuts.
+
+Index all expandable gaps of the representative initial state by $g$, and suppose gap $g$ is expanded by $4q_g$ with $q_g\in\ZZ_{\ge 0}$. Set $a_{ig}=1$ if the $i$-th finite maximal match contains a finite segment crossing cut~$g$, and $a_{ig}=0$ otherwise. Under expansion, every $20$-letter start straddling a seam and whether it continues in the same phase at length~$21$ correspond identically before and after. Only maximal matches containing crossing segments increase in length. Denoting values for the representative initial state by a superscript~$0$, with $L_i$ still denoting the pre-expansion lengths, we obtain
+\begin{equation}\label{cnorm:lift}
+ \begin{aligned}
+ T_i &= 104\sum_g a_{ig}q_g,\qquad E = E^0 + \sum_i T_i,\\
+ N_r &= N_r^0 + \sum_i \min\bigl\{T_i,\,(r-1-L_i)_+\bigr\},\qquad r\ge 20.
+ \end{aligned}
+\end{equation}
+The second formula follows by taking the difference of~\eqref{cnorm:length} before and after the transformation. All counts for $r\le 21$ retain their original values, which agrees with the second formula on the overlapping range $r\in\{20,21\}$. The expressions in~\eqref{cnorm:lift} involve only affine integer combinations, maxima, and minima, and the representative's own counts $N_r^0$ are likewise given by~\eqref{cnorm:length}. Thus each template needs only finitely many integers and a finite binary matrix $(a_{ig})$ to describe all window lengths simultaneously.
+
+With $m$ and $B$ fixed, there are only finitely many values of $k<21$, while all $k\ge 21$ share a single initial-screen table. For $k>21$, replace $r$ by $k$ in~\eqref{cnorm:lift} and test whether the right-hand side is at most~$B$. All ordering, congruence, translation, and counting conditions can be written as formulas with integer addition, order, and quantifiers (when the black cells are given ordered indices, take the finite disjunction over all permutations). This proves the Presburger definability assertion of Theorem~\ref{cnorm:main}.
+
+\subsection{Local verification of cut constants}\label{cnorm:refine}
+
+The actual decision program uses~\eqref{cnorm:cut} throughout. Here we establish how long a window is guaranteed to remain unaffected by gap changes through additional local verification, and we distinguish two smaller exclusion constants that must be paired with modified cut criteria.
+
+For each phase $p$ starting from the origin facing north, let $d$ be its single-period displacement, define the projected height $h(z)=d\cdot z/2$, and denote the heights during the first period by $u_{p,i}$ ($0\le i<104$). Then the height at time $104j+i$ is $4j+u_{p,i}$, where $-9\le u_{p,i}\le 13$. Hence the minimum geometric length needed to achieve a height increase of at least $T\ge 23$ is
+\[
+ G(T)=\min_{p,i}\left(i + 104\left\lceil\frac{T-u_{p,i}}{4}\right\rceil\right),
+ \qquad G(T+4)=G(T)+104.
+\]
+Now adjoin the endpoint necessary condition: starting from phase $p$, read $L+18$ standard letters and then flip the very next letter, requiring the resulting word to pass the cell-by-cell alternation check. This is precisely the requirement imposed by the terminal bad window of the previous subsection. Testing lengths upward from the geometric lower bound yields Table~\ref{cnorm:min}. Note that this minimizes only a local necessary condition; it does not assert the existence of a global marked trajectory attaining the minimum.
+
+\begin{table}[htbp]\centering
+\caption{Geometric lower bounds on crossing length and minima under the endpoint necessary condition.}\label{cnorm:min}
+\begin{tabular}{rrrr}\toprule
+$T$ & $G(T)$ & Geometric minimizing phase & Minimum length with endpoint test\\\midrule
+23 & 361 & 101 & 369\\
+24 & 370 & 101 & 372\\
+25 & 371 & 101 & 447\\
+26 & 452 & 20 & unused\\
+\bottomrule\end{tabular}
+\end{table}
+
+The original criterion~\eqref{cnorm:cut} requires a height change of at least~$25$, so every finite maximal match that can grow satisfies $L_i\ge 447+18=465$. By~\eqref{cnorm:lift}, expanding outward along clear cuts leaves all defect counts $N_r$ invariant for $r\le 466$. Consequently, one may also use $s=\min(k,466)$ for the initial screen, choosing the gap cutoff for $s\ge 21$ still from $N_{21}\le B$. To prove that compression failure suffices to reject the original initial state, assume that the original initial state passes, shorten using only the bound on $N_{21}$, and then expand outward from the representative to recover the original state while invoking the $466$-letter invariance above. This argument again never assumes that an old cut remains usable after contraction.
+
+If we keep $a+11\le c\le b-4$ while tightening the two-sided mark margins from $(11,14)$ to $(10,13)$---that is, allowing $h\le c-10$ or $h\ge c+13$---then the endpoint height bounds in the proof of Lemma~\ref{cnorm:change} change to $h\le c+3$ and $h\ge c$, which still suffice for the cell-by-cell correspondence. For a segment drifting along the orthogonal diagonal, one must additionally check whether it can deviate by~$10$ layers from a non-initial mark. A single-letter segment poses no hazard. If the segment starts at $i+2$ and has length at least~$2$, then the $21$-letter window at $i+1$ is legal while the window at $i$ is illegal, so the $i$-th letter must be the opposite of the leftward standard continuation. Exhausting all $104$ standard phases shows that only phases $15,29,71,89$ can deviate transversely by~$10$ layers; the first two phases force the five letters starting at $i$ to be \code{10001}, and the last two force \code{00000}. Both words cause the fifth read to revisit the starting cell with the same colour, which is physically impossible. The initial segment already has sufficient clearance because $c\ge 11$. By Table~\ref{cnorm:min}, every non-initial crossing match has length at least $369+19=388$, while an initial crossing (starting at time~$0$) has length at least $372+18=390$. Thus this criterion guarantees invariance of $N_r$ up to $r=389$.
+
+Under the $(10,13)$ margin, each mark excludes $22$ integers. Using the same grouping as in Section~\ref{cnorm:count} and writing $d=r-l$, each group excludes at most $29+d$ integers. When $l<7$, the previous $r+2$ bound still applies. For $l\ge 7$, call any bad $21$-start earlier than $l-7$ assigned to the group an \emph{extra start}. If there are no extra starts and $d\in\{0,1,2\}$, then the two $14$-letter words starting at $l-5$ and $l+d+1$ are both legal. Splicing all pairs satisfying the overlap condition and checking the five preceding good starts, the bad endpoint starts, and cell-by-cell alternation leaves $2,4,2$ candidates for $d=0,1,2$ respectively, with maximum marked-height spans $3,5,4$, hence excluding at most $25,27,26$ integers respectively.
+
+If $d=0$ and extra starts are present, the isolated bad $14$-letter word has both of its $13$-letter faces legal. Only one of the $52$ terminal words from Section~\ref{cnorm:count} satisfies this; its mark offsets relative to the earliest extra start are $2,4,5,6,7,8,9,10,11$, with height span~$3$, again excluding at most $25$ integers. When $d=1$ with extra starts, the group has at least $10$ bad $21$-starts (and $29+1=30\le \frac{25}{8}\cdot 10$). When $d\ge 2$, we have $29+d\le 25(8+d)/8$. Whenever the group has $M\ge 2$ bad $14$-starts, we also have $29+d\le 29+8(M-1)\le 25M$. Combining all cases yields $C=\min(25N_{14},\lfloor 25N_{21}/8\rfloor)$.
+
+One can further reduce the margin to $(1,4)$ exclusively for marks whose preceding and following marks are both at distance~$1$. Both adjacent segments then have length~$1$ and cannot be crossings, so this condition continues to hold for such marks after expansion. Their excluded interval is $[z-3,z]$. For $d=0$ without extra starts, the heights of the first and last marks differ by at most~$1$, and the shrunk excluded interval of every interior mark falls inside the ordinary excluded interval of the first mark. For $d=0$ with extra starts, the ordinary margin is needed only at offsets $2,4,11$, whose height range is at most~$2$, while every remaining excluded interval falls inside the excluded interval of offset~$4$. Hence at $d=0$ at most $24$ integers are excluded. For $d\in\{1,2\}$, when there are no extra starts we use the direct check above, and when extra starts exist we use $29+d\le 3(9+d)$. For $d\ge 3$ we use $29+d\le 3(8+d)$. This gives $C=\min(24N_{14},3N_{21})$. Both of these smaller constants must be used strictly together with their respective mark conditions and cannot be substituted directly into programs implementing the original margin~\eqref{cnorm:cut}.

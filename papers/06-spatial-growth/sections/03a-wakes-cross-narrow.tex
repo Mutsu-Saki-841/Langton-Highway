@@ -1,0 +1,173 @@
+\section{Three outcomes of successive crossings}\label{p6:wakes}
+
+{\small\raggedright Chapter~35 of~\cite{qunxingbook} is the source for this part. Under \sourcepath{book/src/}, see \code{wakes.tex}, \code{wakes-narrow.tex}, \code{wakes-record.tex}, \code{wakes-cross.tex}, and \code{add35.tex}. The checks are in \sourcepath{research/advance/five-other/}, \sourcepath{research/advance/wakes/}, and \sourcepath{research/advance/strips/eight/}.\par}
+
+We return to rigid translations of a fixed finite shape $Y\subset\ZZ^2$, which may be arbitrarily large but stays fixed along a ray. The first-contact reduction of Paper~VII still applies: the set of sites read on the all-white board is the union of a finite set and finitely many rays, so it suffices to consider finitely many isolated placements and finitely many rays of the form
+\[
+ Y + nv,\qquad v = (-2,-2),\qquad n = 0,1,\ldots,
+\]
+where the ray base point has already been absorbed into $Y$. We make no prior assumption that a standard tail occurs at large $n$.
+
+\begin{thm}[Two-sided local limit trichotomy]\label{p6:wa:three}
+For every ray $Y+nv$, the deterministic procedure below of successively taking local limits at the two ends falls into exactly one of the following three cases:
+\begin{enumerate}
+\item \emph{Termination after $k$ standard crossings.} For all sufficiently large $n$, the complete reading word has the form
+\[
+ U_0 W_0^{n+c_0}\cdots U_{k-1} W_{k-1}^{n+c_{k-1}} U_k W_k^\infty,
+\]
+where $U_i$ are fixed finite words, $W_i$ are standard phases, and $c_i$ are integers. For every fixed $r\ge 1$, $N_r(n)$ is eventually constant, and $E(n) = 104kn + \beta$ holds eventually.
+\item \emph{A nonstandard end limit after finitely many crossings.} One end limit is no longer eventually standard; it starts from finitely many pairwise disjoint half-infinite standard stripes together with finitely many local flips, and satisfies $N_9=\infty$. Along the original ray, $N_9(n)\to\infty$.
+\item \emph{Infinitely many standard crossings.} Every finite prefix of crossings is realized for all sufficiently large $n$, using pairwise disjoint $11$-line standard stripes. In this case, $N_9(n)\to\infty$ and $E(n)/n\to\infty$.
+\end{enumerate}
+Moreover, if some subsequence $n_m\to\infty$ admits a uniform upper bound on $N_5(n_m)$, then in Case~2 the nonstandard end limit has only finitely many five-bit defects, and in Case~3 all sufficiently late transitions together with their flanking standard runs are $5$-legal.
+\end{thm}
+
+\begin{proof}
+Call the origin side End~$A$ and the translated side End~$B$. End~$A$ uses original coordinates $(x,y)$, while End~$B$ subtracts $nv$. Both ends share the transverse row coordinate $D=x-y$, and use inward heights $-x-y$ (at End~$A$) and $x+y$ (at End~$B$, in local coordinates), whose sum at any given lattice site is $4n$.
+
+The procedure begins at End~$A$ and alternates ends after every crossing. Each end maintains its own initial black cells, all flips performed during completed finite transitions at that end, and the half-infinite path flips produced by every standard crossing at that end: the departing end extends the crossing path into the future, while the arriving end lists the standard path backward into the past from before the first mismatch, both taking parity of actual flip counts. Because each crossing has nonzero drift, every lattice site receives only finitely many flips. At any fixed stage~$j$, the true board at the active end can differ from this limit board only at inward height at least $4n - O_j(1)$. This holds trivially at stage~$0$, and each step adds a fixed finite transition at one end while truncating a standard run at the far end, preserving the bound. Consequently, any fixed finite prefix of reads at the active end eventually agrees verbatim with the limit.
+
+If the active end limit is not eventually standard, we are in Case~2. Otherwise, before its earliest permanent entry the limit completes a finite transition. If the predicted standard tail does not head toward the opposite end, its inward height stays bounded above, so the true trajectory agrees with it forever and we are in Case~1. If it does head toward the opposite end, its $11$-line transverse strip must be disjoint from all previously laid standard stripes. Otherwise, two equal-width strips would overlap so that one solid-black outer border line of an old stripe falls inside the $11$ lines of the new stripe; by the standard-stripe verification (Paper~V, Chapter~33), every site on that border line is already black sufficiently deep inside the stripe, contradicting the white first-visit requirement of the new stripe.
+
+Therefore, along the new crossing, the only sites that can cause a mismatch with the predicted standard reading are those in the symmetric difference of the opposite end's initial support and the flips from previous finite transitions at the opposite end. Let $\delta = \pm v$ be the per-period displacement of this crossing, let $z_i$ ($0\le i<104$) be the $i$-th read site of one predicted period, and let $m$ range over those black sites in the opposite end's local coordinates. Solve
+\[
+ z_i + \kappa\delta = m,\qquad 0\le i<104,\quad \kappa\in\ZZ.
+\]
+If no solution exists, the crossing continues permanently as a standard tail (Case~1). Otherwise, choose the solution minimizing $\gamma = 104\kappa + i$. For all sufficiently large $n$, the first mismatch occurs at exactly $104n+\gamma$ steps after launch: the predicted read was white, while the actual colour is black. Switching to the opposite end immediately before reading that bit leaves the pose and phase fixed in the new end's coordinates. Induction completes the alternating procedure, and absorbing the remainder of less than one full period into the finite transition words yields the formula in Case~1.
+
+In Case~1, for any fixed $r$, bad $r$-windows can appear only inside or adjacent to the fixed finite transitions, so $N_r(n)$ is eventually constant. For $k=0$ the final word is fixed. For $k>0$, if the last end is standard from the mismatching bit itself, its backward continuation can cover at most $19$ preceding bits: $20$ would force the predicted bit instead. The preceding $19$ bits are fixed for large $n$, so the extension length is fixed. Otherwise entry occurs at a fixed positive offset in the final end trajectory. Hence $E(n) = 104kn + \beta$ eventually.
+
+In Case~2, suppose for contradiction that the nonstandard local limit had only finitely many nine-bit defects. Take an arbitrarily long prefix of this limit and realize it inside a sufficiently distant placement $Y+nv$. Prior to this prefix there are only a fixed number of standard crossings and finite transitions, and nothing is required afterwards. By nine-bit linear control (Paper~II), since the initial mass is fixed at $|Y|$, the count $N_{21}$ inside the prefix is uniformly bounded. Hence all sufficiently late $21$-bit windows in the limit word are standard; $20$-bit overlaps lock the phase permanently, contradicting Case~2. In Case~3, every mismatch creates a defective $21$-bit window. For any fixed $k$, all sufficiently large $n$ make these $k$ bad windows pairwise distinct, with the $k$-th mismatch at time $104kn + O_k(1)$. Applying nine-bit linear control together with the $19$-bit backward extension bound forces both $N_9(n)\to\infty$ and $E(n)/n\to\infty$.
+
+Finally, given any finite batch of transitions flanked by $4$ standard bits on each side, for sufficiently large $n$ the corresponding segments are pairwise disjoint. A uniform $N_5$ bound along a subsequence can allow only finitely many of them to contain a bad $5$-bit window; in Case~2, applying the same bound to arbitrarily long prefixes of the limit gives $N_5<\infty$ on the limit.
+\end{proof}
+
+This classifies the remaining scenarios that must be ruled out for the five-bit problem. If an isolated placement satisfies $N_5<\infty$ without becoming eventually standard, truncating past its last bad $5$-bit start produces a finite-support everywhere $5$-legal counterexample. Case~2 can likewise be truncated past its last bad $5$-bit start: if it reads only finitely many distinct preset black sites, deleting all other preset black sites preserves the entire reading and reduces to the finite-support case; otherwise it must be unbounded inward. Case~3 asserts only that every finite prefix of crossings is realized for sufficiently large $n$, and does not by itself yield infinitely many crossings at a single fixed $n$.
+
+\subsection{Necessary conditions for infinitely many crossings}
+
+Let $e_j$ denote the length of the finite transition at stage~$j$. At each end separately, maintain the smallest closed interval on the $D$-axis containing the origin and that end's initial support, enlarging it to include all poses visited during each finite transition at that end. Let $R_j$ be the increase in interval length at stage~$j$. Because every launch pose lies in the departing end's interval and every mismatch black site was placed by the arriving end's initial support or an earlier transition at the arriving end, both end intervals intersect every standard stripe traversed so far. Since stripe first rows are separated by at least $12$, after the first $2k$ crossings, at an end of initial $D$-diameter $D_0$,
+\[
+ \sum_{\substack{j<2k\\ j\text{ at this end}}} R_j \ge 24k - 22 - D_0.
+\]
+
+Under a uniform subsequence $N_5$-budget, the average transition length at each end has $\liminf \ge 190$, and each end has $e_j\ge 222$ infinitely often. We now give the counting proof. Rotate to the configuration starting at the origin facing north, with the upper half-plane $F=x+y\ge 0$ all white and $(0,-1)$ white. The minimum time required to reach height $h$ for the first time without reading \texttt{01010} satisfies
+\[
+\begin{array}{c|rrrrrrr}
+ h & 0 & 2 & 4 & 6 & 8 & 10 & 12\\\hline
+ B_h & 0 & 10 & 38 & 72 & 126 & 162 & 206.
+\end{array}
+\]
+This table is proved by finite exhaustion in \code{fresh.cpp}: unknown sites branch on both colours at first visit and follow flips on revisit. Reaching a positive even height for the first time always happens facing north after flipping the previous cell from black to white, so smaller entries in the table compose additively. Six consecutive height-increasing steps would force five alternating turns, and one of the two starting parities forces \texttt{01010}; partitioning by that parity into $6$-step blocks leaves at most $6$ remainder steps at the two ends combined, while each full block contains at least one height-decreasing step. If a segment has $b'$ decreasing steps and net height gain $s$, then $s+2b'\le 6b'+6$, so its duration is at least $P(s) = s + 2\max(0,\lceil (s-6)/4 \rceil)$, which prunes branches with insufficient remaining time.
+
+Let the old $D$-interval at an end be $[a,b]$. Set $\tau=11$ if $b$ is even and $\tau=10$ if $b$ is odd, so $D\ge b+\tau$ is entirely white. Reaching that odd row $b+\tau$ for the first time occurs facing east with the previous cell flipped white; rotating recovers the half-plane setup above. Reaching row $b+\tau$ from inside $[a,b]$ takes at least $15$ or $12$ steps, respectively. If the positive-side expansion is $\tau + 12u + 2v + c$ ($0\le v\le 5$, $c\in\{0,1\}$), it requires at least $206u + B_{2v} + c$ additional steps. Hence the positive-side time is at least $17$ times the positive-side expansion minus $218$ (which holds trivially when row $b+\tau$ is not reached, as the right-hand side is negative). The negative side is symmetric. Once $b-a\ge 640$, each accounting charge lies within at most $206$ steps before attaining the corresponding record; if both sides expand during the same transition, their accounting intervals are disjoint and crossing between the two sides takes more than $218$ extra steps. Therefore $e_j\ge 17R_j - 218$. Summing gives average $\liminf \ge 190$, and $R_j\ge 24$ infinitely often gives $e_j\ge 222$ infinitely often directly from the table.
+
+Finally, let $D_A(k)$ and $D_B(k)$ be the maximum inward depths reached at the two ends during the first $k$ transitions (including the initial supports). Whenever $G = 4n - D_A(k) - D_B(k) \ge 1000$, all $k$ crossings occur in the single placement $Y+nv$, each of length at least $26(G-104)$, because one period stays within $104$ levels of its start so far-end truncation never enters the transition zones. Consequently, if every individual placement eventually enters the highway, the two inward depths $D_A(k)$ and $D_B(k)$ cannot both remain bounded.
+
+\section{Transverse span of a first crossing}\label{p6:wa:narrow}
+
+\subsection{Why bounded transverse width forces periodicity}
+
+Suppose the initial colouring in the upper half-plane $F\ge u_0$ is invariant under translation by $(\Delta F,\Delta D)=(4,0)$, and consider a trajectory that is unbounded above in height ($\sup_t F_t=+\infty$). If the transverse coordinate $D$ remains bounded, then the reading word is eventually periodic with nonzero upward drift---with no assumption that the height drawdown is bounded.
+
+Fix $M\ge 0$. Call a sufficiently high level $q$ a \emph{narrow cross-section} if every visit satisfying $|F-q|\le M+2$ also satisfies $|D|\le M$. At any single site, transverse pass-throughs and reversals alternate because the incident axis at a fixed site is fixed. Along the two layers $q-1$ and $q$, any site at distance $i$ rows from the nearer transverse boundary is visited at most $K_i$ times, where
+\[
+ K_{-1} = 0,\qquad K_i = 4K_{i-1} + 1.
+\]
+Indeed, every transverse pass-through has either its preceding or succeeding site on the side nearer the boundary (one candidate each), giving at most $2K_{i-1}$ pass-throughs and hence at most $4K_{i-1}+1$ total visits including reversals. Tracing toward the boundary uses at most $M+1$ steps, staying entirely within $|F-q|\le M+2$.
+
+Record in chronological order the crossing log of all directed edges between layers $q-1$ and $q$, listing the departure row and arrival heading. By parity, each row has only one site from which an edge can cross between $q-1$ and $q$, so the log length is at most $(2M+1)K_M$. Adjoining $q\bmod 4$ leaves only finitely many possible logs. Each such cut above the starting point has a final upward crossing, by unbounded height and finiteness of its log. If two narrow cross-sections $q_1<q_2$ have the same log and the same residue $q\bmod 4$, compare the two upper half-planes $F\ge q_1$ and $F\ge q_2$: their initial colourings are translates of each other, every entry pose is dictated by the log, and exterior excursions below the cut do not modify the upper half-plane. By induction over the finitely many excursions above the cut, the two infinite tails after the final entry are translates of each other. The final entry into $q_2$ occurs strictly later than the final entry into $q_1$ (at the latter entry the height is $q_1<q_2$, so the walk must cross $q_2$ again afterwards), so the time difference yields the desired period. Consequently, for any non-periodic upward-unbounded trajectory and every $M$, all sufficiently high levels $q$ must exhibit $|D|>M$ within $|F-q|\le M+2$.
+
+\subsection{Common cross-sections on white and old-stripe backgrounds}
+
+Fix coordinates $F=x+y$ and $D=x-y$ with vertical incidence at even $D$. Starting below $u_0$, the upper half-plane $F\ge u_0$ is white except for arbitrarily many pairwise disjoint standard old stripes, each carrying one of the four standard-stripe residual masks (Paper~V, Chapter~33); initial colours below $u_0$ are arbitrary. For $u\ge u_0$, let $T_{u,L}$ denote the first time the ant reaches $F=u+L$. When $T_{u,L}<\infty$, define
+\[
+ H_{u,L} = \max D_t - \min D_t,\qquad 0\le t\le T_{u,L},\quad u\le F_t\le u+L,
+\]
+where the extrema are taken over all steps through $T_{u,L}$ lying in the strip $u\le F_t\le u+L$, including the landing point at $T_{u,L}$. Width refers to the difference in row numbers $D$. Let $V$ be the $116$-step periodic word oriented so that each period advances by $(2,2)$.
+
+\begin{thm}[Transverse span bounds on first crossings]\label{p6:wa:width}
+In each row of the table below, assume that the corresponding first hitting time $T_{u,L}$ is finite. If $H_{u,L}$ does not exceed the listed width bound, then by time $T_{u,L}$ at the latest, the ant has permanently entered one of the listed periodic cycles:
+\[
+\begin{array}{@{}lcrl@{}}\toprule
+\text{Upper background and word constraint} & L & \text{Width bound} & \text{Possible cycles}\\\midrule
+\text{Old stripes allowed} & 20 & 11 & W\\
+\text{Old stripes allowed} & 38 & 15 & W, V\\
+\text{All white} & 36 & 15 & W\\
+\text{Old stripes allowed, no }\texttt{01010}\text{ before }T_{u,L} & 22 & 12 & W\\
+\text{All white, no }\texttt{01010}\text{ before }T_{u,L} & 20 & 13 & W\\\bottomrule
+\end{array}
+\]
+Furthermore, let $A(n)$ count all occurrences (allowing overlaps) of \texttt{01010} completely contained in the first $n$ bits, and set
+\[
+ I_h(n) = \{u\ge u_0 : T_{u,2h+8}\le n,\quad T_{u,2h+8}<E,\quad H_{u,2h+8}\le h\}.
+\]
+Then
+\[
+ |I_{15}| \le 13A(n),\qquad |I_{15}\cup I_{16}| \le 30A(n),\qquad |I_{15}\cup I_{16}\cup I_{17}| \le 32A(n).
+\]
+When the upper background is all white, we also have
+\[
+ \#\{u\ge u_0 : T_{u,36}\le n,\ T_{u,36}<E,\ H_{u,36}\le 17\} \le 28A(n).
+\]
+\end{thm}
+
+In particular, if an upward-unbounded trajectory has $N_5<\infty$ and is not eventually standard, then every sufficiently high $43$-layer corridor must have transverse span at least $18$ during its first crossing (and on an all-white upper background, $37$ layers already force span at least $18$). These are local necessary conditions and do not rule out wider trajectories.
+
+\subsection{Finite closures and inductive verification of exits}
+
+We now describe the computer-assisted proof of Theorem~\ref{p6:wa:width}. Consider transverse rows $a,\ldots,a+h$. Strictly inside the corridor, any visit to an extreme row must reverse immediately, requiring white on an even row and black on an odd row. If neither parity colour of the background on an extreme row satisfies this requirement, that extreme row can never be first visited strictly inside the corridor. Trimming such an unusable extreme row also removes one layer from the top and bottom of the corridor. After $s$ trims, choose a lower cut $q\in\{u+s+1,\ldots,u+s+4\}$ aligned modulo~$4$. Shifting horizontally by an even number of rows while swapping all parity bits is absorbed by adjusting $q\bmod 4$; on an all-white background, only parity needs to be matched.
+
+Normalize rows by $j=D-a$. Store all cell colours inside either a flat-bottom box or a slant-bottom box
+\[
+ 0\le j\le h,\qquad \ell(j)\le F-q < L_0,\qquad \ell(j)=0\ \text{ or }\ \min(j,h-j).
+\]
+Before the first entry, the box holds its background colours. Whenever the trajectory exits below the box, we allow re-entry from any valid lower-boundary edge; exiting laterally discards the branch. Up to the first time the top $F=q+L_0$ is reached, this relaxation contains every true trajectory. When the \texttt{01010} filter is enabled, it is checked only along continuous in-box segments (bottom-to-bottom or bottom-to-top); the $4$-bit history is cleared only upon actually exiting below the box, never across the seam between the left and right halves.
+
+Flat-bottom boxes are closed bitmap by bitmap. Width $9$ is completed directly; widths $10$ and $11$ first apply extreme-row filtering. The numbers of backgrounds, checked profiles, and reached bitmaps are:
+\[
+\begin{array}{crrrr}\toprule
+ h & \text{Backgrounds} & \text{Checked} & \text{Bitmaps} & \text{Max rel.\ layer (excl.\ white }h=10\text{)}\\\midrule
+ 9 & 244 & 244 & 1{,}226{,}817 & 11\\
+ 10 & 305 & 93 & 4{,}978{,}511 & 12\\
+ 11 & 372 & 110 & 72{,}522{,}762 & 15\\\bottomrule
+\end{array}
+\]
+For the all-white width-$10$ profile, choosing even $q$ produces $40{,}788$ top hits at height $16$, leaving only $3$ distinct bitmaps on the top $8$ layers, which enter the standard highway permanently at phases $45,45,55$, respectively. Accounting for at most $2$ trims and the choice of $q$, a layer gap of $20$ suffices. The forbidden-word version additionally closes the $145$ compatible backgrounds at width $12$, giving the last two rows of the table in Theorem~\ref{p6:wa:width} (full tables and two independent steppers are archived in \code{TWELVE.md}).
+
+For slant-bottom boxes, represent collections of left-half and right-half boards as products $A\times B$. When bottom re-entry is unrestricted, first close independently all bottom-to-bottom excursions confined to a single half; these commute freely. Next, group executions by their first crossing into the opposite half: replace the modified half by the image of each group while keeping the untouched half unchanged. Starting from a prescribed inter-half entry, run only the active half until the next inter-half crossing, bottom exit, or top reach; within a group, the other half is never read or written and pairs freely with the entire group. Products from different sources are not merged arbitrarily; bitmaps are compared bit-for-bit, with hashing used solely for indexing. The official closure totals are recorded in Table~\ref{p6:wa:table}, where work is measured in local read steps. Box height is $L_0=24$ for widths $12,13$ and $L_0=32$ for widths $14$--$17$.
+
+\begin{table}[htbp]\centering\small
+\caption{Slant-bottom box closures. At width~$16$, three profiles enable the \texttt{01010} filter; at width~$17$, all profiles enable the filter; all other rows are unfiltered. The last two columns count top-reach projections deduplicated by profile, row, and top $16$-layer bitmap.}\label{p6:wa:table}
+\begin{tabular}{rrrrrrr}\toprule
+ $h$ & All & Checked & Products & Read steps & $W$ & $V$\\\midrule
+ 12 & 449 & 145 & 58{,}123 & 7{,}385{,}719 & 76 & 4\\
+ 13 & 532 & 158 & 30{,}569 & 7{,}519{,}481 & 35 & 0\\
+ 14 & 629 & 187 & 11{,}846{,}189 & 2{,}959{,}068{,}796 & 50 & 2\\
+ 15 & 740 & 206 & 10{,}848{,}810 & 8{,}094{,}807{,}249 & 23 & 4\\
+ 16 & 889 & 247 & 87{,}324{,}619 & 79{,}677{,}804{,}515 & 102 & 7\\
+ 17 & 1{,}076 & 278 & 403{,}280{,}321 & 357{,}221{,}009{,}980 & 46 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+Each top-reach exit is replayed for one full period in original coordinates, verifying the word, heading, displacement $\delta$, and that every read site stays inside the retained known region. Writing $B$ and $B'$ for the black-cell sets at the start and end of the period and $S$ for its footprint, we verify
+\[
+ \bigl(B \mathbin{\triangle} (B' - \delta)\bigr) \cap \bigcup_{i\ge 0} (S + i\delta) = \varnothing.
+\]
+Because the untouched region above is translation-invariant, this reduces to a finite comparison and proves permanent repetition by induction over periods. For $h\le 15$, after trimming to width $h'\ge 12$ we require only $L\ge L_0+4+2s$ with $s\le 15-h'$, which is at most $38$ in the worst case; on an all-white background, $4$ drops to $2$ and compatible extreme rows are even, leaving only $W$-exits (hence $L=36$). Trimming to $h'\le 11$ invokes the flat-bottom result.
+
+\subsection{Charging multiple narrow crossings to the same bad word}
+
+If a top reach occurs with $T_{u,L}<E$, it cannot produce a $W$-projection. For any $V$-projection, step the ant backward one site at a time from its head pose, undoing each flip and turn: using only the retained $16$ layers, within at most $73$ backward steps one encounters the palindrome \texttt{01010}. Let $z$ be the highest layer read by this occurrence of \texttt{01010}. Across the four widths $12,14,15,16$ having $V$-exits in Table~\ref{p6:wa:table}, the offset $q+L_0-z$ belongs respectively to
+\[
+ \{5\},\qquad \{5,7\},\qquad \{4,5,6\},\qquad \{5,7\}.
+\]
+Accounting for trimming gives $20\le z-u\le 32$ for $I_{15}$, so the same occurrence of \texttt{01010} can charge at most $13$ values of $u$.
+
+If instead the branch was filtered out by encountering \texttt{01010} inside the box, its four steps among five reads move monotonically by $4$ layers in one of $F,D$ while alternating in the other. Either the vertical span is $4$ layers, or among five consecutive transverse rows one lies at distance at least $4$ from the boundary; in both cases,
+\[
+ z - 31 \le q \le z - 4.
+\]
+In all three filtered profiles at width $16$, $q$ must be even, leaving at most $14$ values of $q$. Each $q$ allows $q-4\le u\le q-1$, whose union has size at most $30$ (specifically $5\le z-u\le 34$ for even $z$, and $6\le z-u\le 35$ for odd $z$), which also absorbs the backward-$V$ and trimmed witnesses. At width $17$ without trimming, $q$ need not be even, giving $5\le z-u\le 35$; trimming to width $16$ shifts the upper bound by~$1$, giving $5\le z-u\le 36$ (at most $32$ values of $u$). This establishes both union bounds.
+
+On an all-white upper background, pad the transverse span to $18$ rows, trim one layer at top and bottom to remove incompatible odd extreme rows, and choose even $q\in\{u+2,u+3\}$. Using only the all-white filtered profile at width~$16$, all $12$ exits enter $W$, while the $14$ allowed even values of $q$ correspond to at most $28$ values of $u$. This completes the proof of Theorem~\ref{p6:wa:width}.

@@ -23,9 +23,9 @@ $$
 * For $r_*<r\le\alpha$ all $c_{i,S}$ vanish.
 * For $r_*\le r<\alpha$ one also has $c=0$.
 
-Consequently there is no such clock with a uniform positive increment for $r_*<r<\alpha$. At $r=\alpha$ a uniform positive increment would require $c>0$ and a purely linear odd field. This conclusion is necessary. No sufficiency for a single one-sided field is claimed. The theorem makes no exclusion below $r_*$ except for the sign of $c$.
+Consequently there is no such clock with a uniform positive increment for $`r_*<r<\alpha`$. At $r=\alpha$ a uniform positive increment would require $c>0$ and a purely linear odd field. This conclusion is necessary. No sufficiency for a single one-sided field is claimed. The theorem makes no exclusion below $`r_*`$ except for the sign of $c$.
 
-**Four-direction corollary.** The odd field may also be a sum of up to four fields of the form (1) with weights $r^{\epsilon p_x+\delta p_y}$, $\epsilon,\delta\in\{-1,1\}$, and separate coefficients for each pair. The conclusions hold separately, with the sign condition $\epsilon\delta\,c_{\epsilon,\delta}\ge0$ in place of $c\ge0$. In particular no such sum supports a uniform positive increment for $r_*<r<\alpha$. At $r=\alpha$ all its nonlinear odd coefficients vanish. This includes the two opposite directions used for the square upper bound.
+**Four-direction corollary.** The odd field may also be a sum of up to four fields of the form (1) with weights $r^{\epsilon p_x+\delta p_y}$, $`\epsilon,\delta\in\{-1,1\}`$, and separate coefficients for each pair. The conclusions hold separately, with the sign condition $`\epsilon\delta\,c_{\epsilon,\delta}\ge0`$ in place of $c\ge0$. In particular no such sum supports a uniform positive increment for $r_*<r<\alpha$. At $r=\alpha$ all its nonlinear odd coefficients vanish. This includes the two opposite directions used for the square upper bound.
 
 ## 2. Two-arm tests
 
@@ -57,16 +57,16 @@ Choose a simultaneous-negation invariant probability law $F$ on $m$ signs. On ea
 
 Let $U$ be the uniform law on $m$ independent signs. For a finite word $v$ of signs and asterisks and an invariant measure $G$, let $D(v,G)$ prepend $v$ to a sample of $G$, truncate to length $m$, and randomize the simultaneous sign of all the fixed entries of $v$ by one independent uniform sign. Each asterisk is filled independently and uniformly. Extend this operation linearly to signed measures. In particular $D(*,G)$ inserts one independent uniform sign. Prepending preserves total mass.
 
-For an odd shape $S$ with least element zero, including the singleton, put $J=S\setminus\{0\}$. The response of its monomial in one orientation equals the $J$-moment of a signed measure on $m$ signs. The empty moment means the mass. To see this, the leftmost site of a contributing product must be visited. A free site before the last visit is independent uniform, and a product entirely beyond it is unchanged. At a visited anchor take its sign times its weight and the expected product on the later sites indexed by $J$, retaining only terms with an even number of subsequent visits. This last restriction is exactly the simultaneous sign randomization of the fixed entries in $D$. Indeed the later spins are sampled from the same independent free law for the initial and final states, while all visited signs reverse.
+For an odd shape $S$ with least element zero, including the singleton, put $`J=S\setminus\{0\}`$. The response of its monomial in one orientation equals the $J$-moment of a signed measure on $m$ signs. The empty moment means the mass. To see this, the leftmost site of a contributing product must be visited. A free site before the last visit is independent uniform, and a product entirely beyond it is unchanged. At a visited anchor take its sign times its weight and the expected product on the later sites indexed by $J$, retaining only terms with an even number of subsequent visits. This last restriction is exactly the simultaneous sign randomization of the fixed entries in $D$. Indeed the later spins are sampled from the same independent free law for the initial and final states, while all visited signs reverse.
 
 For $P$ the resulting measure is $-F+sD(*,F)$. For $Q$ it is
-$$
+```math
  -F-sD(*,F)+s^2D(--,F)+s^3D(+--,F).
-$$
+```
 For one $R$ line per unit last-visit weight it is
-$$
+```math
  M=(1+s)U+s^3D(*++,U)+s^4D(+*++,U).
-$$
+```
 In particular all these formulas concern the actual measured changes, including any effects on longer odd products with gaps. The opposite shifts on $P,Q$ cancel. The total measure in either orientation is
 $$
  \mathcal R=-2F+N F+C M,\qquad
@@ -81,7 +81,7 @@ Both orientations give the same singleton response. In (1) the singleton occurs 
 
 ### Making all nonlinear moments vanish
 
-For $r\ge r_*$ solve
+For $`r\ge r_*`$ solve
 $$
  F=\tfrac12(N F+C M-\lambda U). \tag{3}
 $$
@@ -89,19 +89,19 @@ The source measure $CM-\lambda U$ is nonnegative because
 $$
  C(1+s)-\lambda=\frac{2-2s-s^2}{1-s}\ge0
 $$
-for $s\le\sqrt3-1=1/r_*$. The operator $N/2$ is positive and has total variation norm at most $(s^2+s^3)/2<1$. Its geometric series gives a nonnegative invariant solution. Taking masses in (3) and using (2) shows that the solution has mass one. For $r>r_*$ it dominates a strictly positive multiple of $U$.
+for $`s\le\sqrt3-1=1/r_*`$. The operator $N/2$ is positive and has total variation norm at most $(s^2+s^3)/2<1$. Its geometric series gives a nonnegative invariant solution. Taking masses in (3) and using (2) shows that the solution has mass one. For $r>r_*$ it dominates a strictly positive multiple of $U$.
 
-Now $\mathcal R=\lambda U$ has every nonempty sign moment equal to zero. Nonpositivity of the total response gives $c\lambda\le0$. For $r_*\le r<\alpha$ we have $\lambda>0$, hence $c=0$. At $r=\alpha$ we have $\lambda=0$. Thus throughout $r_*<r\le\alpha$ the total response of the unperturbed law is zero.
+Now $\mathcal R=\lambda U$ has every nonempty sign moment equal to zero. Nonpositivity of the total response gives $c\lambda\le0$. For $`r_*\le r<\alpha`$ we have $\lambda>0$, hence $c=0$. At $r=\alpha$ we have $\lambda=0$. Thus throughout $`r_*<r\le\alpha`$ the total response of the unperturbed law is zero.
 
 ## 5. Rigidity by perturbation
 
-Choose either $P$ line alone. For any even nonempty $J\subseteq\{1,\ldots,m\}$ replace its law by
+Choose either $P$ line alone. For any even nonempty $`J\subseteq\{1,\ldots,m\}`$ replace its law by
 $$
  F+\delta\left(\prod_{i\in J}z_i\right)U(dz),
 $$
 with either sign of a sufficiently small $\delta$. This is an invariant probability law by the strict lower bound from (3). Its first sign is still unbiased, so the crossing construction of §3 leaves all the other required line marginals unchanged.
 
-Only the moment for $J$ changes. The last visit on this $P$ line gives the contribution $-\delta$ to the response of $S=\{0\}\cup J$. The preceding visit gives $s\delta$ for the shape $\{0\}\cup(1+J)$ of one larger span if that shape is present. There are no other effects. Since the original total response is zero and both signs of $\delta$ are allowed, the corresponding linear combination of coefficients must be zero. Induction down from maximal span proves $c_{i,S}=0$ for every shape on this axis. Repeat on the other axis.
+Only the moment for $J$ changes. The last visit on this $P$ line gives the contribution $-\delta$ to the response of $`S=\{0\}\cup J`$. The preceding visit gives $s\delta$ for the shape $`\{0\}\cup(1+J)`$ of one larger span if that shape is present. There are no other effects. Since the original total response is zero and both signs of $\delta$ are allowed, the corresponding linear combination of coefficients must be zero. Induction down from maximal span proves $c_{i,S}=0$ for every shape on this axis. Repeat on the other axis.
 
 If all odd coefficients vanish, a uniform positive increment is impossible. The finite paths in §2 have unbounded lengths and bounded endpoints at fixed $k$. Their expected even-interaction change is zero and their endpoint corrections are bounded. This completes the proof.
 

@@ -141,12 +141,12 @@ Use $c\ge g$, $16\le j\le29$, and delete $s=0$ or 1 letters at the
 beginning of the entire program. The prescribed pre-entry cut is at
 the start of the final $W^\infty$ when $b=1$, and seven letters
 earlier when $b>1$. Its position is
-\[
+```math
  \begin{split}
  n={}&117760k+6632+118(b-1)-7\,1_{b>1}\\
-    &\quad +1725\,1_{d=b}+1560t+28c+18j-s.                          \tag{4}
- \end{split}
-\]
+    &\quad +1725\,1_{d=b}+1560t+28c+18j-s.
+ \end{split} \tag{4}
+```
 Choose $s$ by parity and $j$ by the remaining congruence modulo 28.
 The resulting $c$ grows linearly with $n$. The continuation from the
 cut is a fixed phase of $W^\infty$ independent of the messages.

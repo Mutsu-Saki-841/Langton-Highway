@@ -1,0 +1,53 @@
+\section{Overview, main theorems, and proof architecture}\label{p2:intro}
+
+On $\ZZ^2$ the classical two-colour Langton's ant starts at the origin facing north ($+x$ east, $+y$ north), reads the colour $b_t\in\{0,1\}$ of its current site ($0$ white, $1$ black), turns right on $0$ or left on $1$, flips that site's colour, and moves one unit forward. The canonical 104-bit period of the blank-grid highway (starting at step~$9977$) is
+\[
+\begin{array}{@{}l@{}}
+W=\texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+\phantom{W=}\texttt{1010000100001111010000101100111100110000110010110110},
+\end{array}
+\]
+with cyclic shifts $W_i$ ($0\le i<104$). One period restores the heading, moves the ant by $2$ in each coordinate in absolute value, reads $58$ white cells and $46$ black cells, and increases the black population by $12$. Let $\FF_r$ be the set of length-$r$ cyclic factors of $W^\infty$. For a reading $w$, let $D_r(w)$ be the set of starts of complete length-$r$ factors outside $\FF_r$, write $N_r=|D_r|$ (and $N_r(T)$ for starts wholly contained in $w[0:T]$), and let $L_r=\sup D_r$ ($\sup\emptyset=-1$). A reading is \emph{$k$-legal} if $N_k=0$. The earliest permanent entry time is
+\[
+ E=\min\{e\ge 0:\ w[e:\infty)=W_i^\infty\text{ for some }i\in\{0,\ldots,103\}\},
+\]
+with $E=\infty$ if no such $e$ exists.
+
+This paper synthesizes Chapters~9--12 and~14 of~\cite{qunxingbook} into a unified local-to-global theory across the window-length hierarchy $r\in\{14,13,9,8\}$ and arbitrary window comparisons.
+
+\begin{thm}[Two suffix criteria for finite support]\label{t:suffix}
+For any finite initial black set $Q_0\subset\ZZ^2$,
+\[
+ L_9=L_{10}=L_{11}=L_{12},\qquad L_r=E-1\quad(r\ge 13),
+\]
+with the convention $\infty-1=\infty$. Both lower endpoints are sharp. Equivalently, for every $s\ge 0$, the suffix $w[s:\infty)$ is $9$-legal if and only if it is $12$-legal, and is $13$-legal if and only if $E\le s$ (restarting at time~$s$ preserves finite support and reduces the suffix to time~$0$). In particular, any finite-support trajectory that is eventually $9$-legal (equivalently, eventually $13$-legal) eventually enters the standard highway.
+\end{thm}
+
+\begin{thm}[Exact maximum entry time under $9$-legality]\label{t:entry}
+A finite seed of mass $m=|Q_0|$ with a $9$-legal future exists if and only if $m\ge 11$. For every $m\ge 11$ and every $9\le r\le 12$, the maximum entry time under an $r$-legal future is attained by a unique seed in the normalized frame and equals
+\begin{equation}\label{eq:entry}
+ E_*(m)=
+ \begin{cases}
+ 12m-97&\text{if $m$ is odd},\\
+ 12m-106&\text{if $m$ is even}.
+ \end{cases}
+\end{equation}
+For $m\ge11$ the corresponding maximum for $r\ge 13$ is zero. Returning to $9\le r\le12$, let $R=\texttt{000011000011011000011011}$ and $b=\texttt{00001100001}$; for $m=11+2j$ the maximizing stream is $R^{j+1}bW^\infty$, and for $m=12+2j$ one prepends $\texttt{011}$.
+\end{thm}
+
+\fig{entry}{Three unique maximizing seeds for Theorem~\ref{t:entry}. The solid red point is the initial position and the ring is the position at time $E$. Adding two black cells to an odd extremal seed lengthens the axial part by $24$.}{f:entry}
+
+\lead{Two distinct nine-letter proof routes}
+A central methodological distinction of this paper is that \emph{two independent proofs} of nine-letter attraction are developed for different goals:
+\begin{enumerate}
+\item \textbf{Route~A ($4\times 4$ parity potential, Section~\ref{sec:control}):} assigns a nonnegative integer table to overlapping $4\times 4$ blocks indexed by anchor parity and groups visits within 20 steps. Because it does not assume $N_9=0$, Route~A yields the finite-prefix linear control $N_r(T)\le 217m+(351000+r-1)(N_9(T)+1)$ for all $r\ge 1$ and---when coupled with the quadratic escape bound of Section~\ref{p2:eight}---the following equivalence for each fixed finite seed
+\[
+ E<\infty \iff \liminf_{T\to\infty}\frac{N_9(T)}{\sqrt{T}}=0.
+\]
+\item \textbf{Route~B (Compact 5-return-word / 33-triple descent, Section~\ref{p2:compact}):} eliminates the 150-bit graph in favour of 7 physical alternation conflicts, a 111-state markerless automaton isolating the 24-step axial cycle (excluded by finite support), 5 return words between occurrences of $M=\texttt{01000010}$, and a strictly decreasing natural-number functional over 33 legal triples, coupled with 300-node reverse trees. Route~B is formally verified in Lean~4 using \emph{only standard axioms} (\code{propext}, \code{Classical.choice}, \code{Quot.sound}, zero \code{native_decide}) in \code{MainNine.lean}, alongside pure-kernel proofs of the 14-letter guard (\code{MainGuard.lean}) and 13-letter dichotomy (\code{Main13.lean}).
+\end{enumerate}
+
+A separate $3\times3$ potential extends the attraction result to possibly infinite black sets $S$ satisfying $\liminf_{R\to\infty}|S\cap[-R,R]^2|/R<4000/22817$ (Theorem~\ref{ni:sparse}).
+
+\lead{Prior-art boundary}
+The finite-seed highway conjecture is stated in~\cite{gmg}. The closest precursor to Sections~\ref{sec:control}--\ref{p2:balance} is Ke's local-factor theory~\cite{mass,kesource}, which established attraction under $10$-legality with $E\le 12m+212$, the sharp slope $12$, the deficit bounds $D\le 1033N_9+1004$ and $D\le 351N_{10}+322$, the 90-letter witness for intercept $322$, and the 150-bit graph scale. Ke's 9-legality counterexample uses unbounded support. The new contributions gathered here are: (i) extending attraction and exact entry maxima to length~$9$ on finite support, together with the pure-kernel Lean~4 formalizations for lengths $14,13,9$; (ii) the complete two-window conversion law $N_r\le c(k,r)N_k$ for all $1\le k\le r$ (Section~\ref{p2:ratio}); (iii) the exact local-vs-global black-population analysis uncovering the unique exceptional window $k=15$ (Section~\ref{p2:balance}); and (iv) results at the eight-letter boundary: $K_{15}/K_{16}$ classification, $1/52$ vs.\ $1/26$ speed separation, active-support reductions up to $61$, $\Omega(\sqrt{T})$ defect growth for fixed non-entering finite seeds, and two local-potential obstructions (Section~\ref{p2:eight}). All comparisons are to the cited revisions.

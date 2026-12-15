@@ -1,0 +1,61 @@
+\section{Two inverse problems}\label{sec:intro}
+A single black cell can delay a highway for an arbitrarily long time. If the ant spends that time repeating the ordinary highway pattern on its way to the cell, few of its short observations record anything unusual. This distinction suggests measuring two different resources. How many exceptional observations can one obtain from a given number of cells? How many cells are needed to start a highway at a \emph{specified} time?
+
+Start at the origin facing north, with east and north the positive $x$ and $y$ directions. At time $t=0,1,\ldots$ the ant at $P_t$ reads white ($0$) or black ($1$), turns right on white and left on black, flips the cell, and takes one step. A seed $S\subset\ZZ^2$ specifies the initially black sites. Its mass is $|S|$. The infinite word $w$ of pre-turn readings determines the entire path. Our phase zero of the standard period is given by the concatenation
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+Write $\FF_r$ for the words of length $r$ in $W^\infty$. We count
+\[
+ N_r(S)=\#\{i\ge0:w[i,i+r)\notin\FF_r\}.
+\]
+Starts are counted separately, even when they overlap. The entry time $E(S)$ is the least $e$ such that $w[e,\infty)$ agrees with a phase of $W^\infty$. We allow $E=\infty$ and $N_r=\infty$. Permanent entry concerns the future path and observations. Cells outside the future path need never return to their old colors.
+
+For integers $m,N,e\ge0$ and $r\ge1$ put
+\begin{align*}
+ H_m(r)&=\sup_{|S|\le m}N_r(S),&
+ \mu^{\ge}_r(N)&=\min\{|S|:N_r(S)\ge N\},\\
+ \lambda(e)&=\min\{|S|:E(S)=e\}.&&
+\end{align*}
+A minimum over the empty set is $+\infty$. The event defining $\mu^{\ge}_r$ is equivalent to witnessing the required number of complete windows in some finite prefix. Indeed, finitely many chosen windows fit in one prefix. The entry problem has an infinite future condition.
+
+\begin{thm}[Defect targets]\label{t:inverse}
+For $r\le4$ all counts vanish. For every $r\ge5$,
+\begin{equation}\label{eq:inverse}
+ \mu^{\ge}_r(N)=\sum_{j=0}^2\ind_{\{N>H_j(r)\}}.
+\end{equation}
+In particular
+\[
+ \mu^{\ge}_{10}(N)=\begin{cases}
+ 0&0\le N\le4542,\\
+ 1&4543\le N\le56163,\\
+ 2&56164\le N\le146154,\\
+ 3&N\ge146155.
+ \end{cases}
+\]
+For each such $r$, unbounded counts already occur on three-cell seeds with finite entry. The same three-cell family works for all $r\ge5$.
+\end{thm}
+
+\begin{thm}[Prescribed first entry]\label{t:clock}
+Every nonnegative integer occurs as an entry time. The maximum of $\lambda$ is $13$, attained precisely at $e=1,2,4,5,6$. The smallest $c$ for which $\lambda(e)\le m$ holds for every $e\ge c$ is given by
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+m&2&3&4&5&6&7&8&9&10&11&12&\ge13\\\hline
+c&955&211&137&62&58&47&40&36&32&14&7&0 .
+\end{array}
+\]
+There is no finite such $c$ for $m\le1$. From $e=106259$ onward $\lambda(e)$ equals one on the residues listed below modulo $104$ and two elsewhere.
+\[
+ 2,3,13,14,19,26,27,31,36,42,43,62,66,68,71,88,89,91,92,95,103 .
+\]
+This starting point and the eventual period $104$ are sharp.
+\end{thm}
+
+\lead{Prior work and scope}
+Ke's defect synthesis theorem~\cite{count} gives an effective semilinear set of placements for every fixed pair of mass and ten-letter target, and a uniform upper bound of six for the minimum mass. The finite-prefix formulation and the question of improving six are explicit in the cited version. Ke's one-cell analysis~\cite{one} and imfinn's two-cell result~\cite{two} establish convergence in the small-mass cases. In particular, the use of first contacts, 22 remote channels and variable corridors has precedents in those works. The three-cell wave, including its unbounded ten-letter contribution, is due to imfinn~\cite{wave}. We use the same initial sites.
+
+Our contribution is a disjoint, independently checked description that keeps track of every defective start and the \emph{first} entry time. A local condition on the positions of bad 21-windows gives an exact rule for enlarging each gap. Only five charts reach the one- and two-cell maxima despite the number of distinct inputs. The same disjoint description gives the entry generating functions. The comparisons concern the versions cited. No priority claim depends on an exhaustive search of the literature.
+

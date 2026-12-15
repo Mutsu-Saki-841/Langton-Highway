@@ -1,0 +1,137 @@
+\section{An extremal entry-time proof using only three reverse search trees}\label{sec:trees}
+
+Section~\ref{sec:terminal} computed both the extremal entry times and the complete distribution of $9$-legal readings. If one asks solely for Theorem~\ref{t:entry}, a much smaller certificate suffices. Assuming $E<\infty$ from Corollary~\ref{ni:attract}, the argument below works backward from the final mismatch to deduce the exact upper bound and uniqueness. It does not invoke the $925$-vertex terminal graph of Section~\ref{sec:terminal}, though it relies on Corollary~\ref{ni:attract} for eventual entry.
+
+\subsection{The last mismatch and two repeating blocks}
+
+Set
+\[
+\begin{array}{ll}
+A=\texttt{101100001101100001100001}, & D=\texttt{011000011011000011000011},\\
+C=\texttt{00001100001}, & Q=\texttt{011}C.
+\end{array}
+\]
+If $E=0$, checking all $104$ phases of~$W$ shows that even the first standard period requires at least $11$ black first reads. Assume henceforth that $E>0$. Normalize the pose at time~$E$ to the origin facing north, with permanent suffix $W_p^\infty$. The immediately preceding bit at time $E-1$ must disagree with the last bit of~$W_p$; otherwise the permanent standard suffix would begin at $E-1$. Requiring that this bit followed by the first eight bits of $W_p$ be $9$-legal leaves only $15$ candidate phases. The preceding step is necessarily from $(0,-1)$. If starting from phase~$p$ the first revisit to $(0,-1)$ reads the same colour as the bit at time $E-1$, alternation fails. Checking just one standard period eliminates thirteen of the fifteen phases:
+\[
+ 1,9,10,15,23,36,42,51,54,57,66,84,85.
+\]
+The only surviving phases are $p=0$ and $p=16$, and in both cases the preceding bit must be~$1$.
+
+Consider suffixes of the form $G^n W_p^\infty$, where temporarily $G=A$ when $p=0$ and $G=D$ when $p=16$. Normalize the pose at the start of the suffix to the origin facing north, and take the axial coordinate $u=y$ for $p=0$ and $u=x$ for $p=16$. Both blocks preserve heading after $24$ steps, displace the ant by $+2$ along the chosen axis, and read exclusively within $0\le u\le 3$. Call the half-plane $u\ge 2$ the \emph{high part}. For the three suffix types $W^\infty$, $A^n W^\infty$ ($n\ge 1$), and $D^n W_{16}^\infty$ ($n\ge 0$), the number of initially black cells forced inside the high part satisfies the lower bounds
+\[
+ 3,\qquad 7+2n,\qquad 11+2n,
+\]
+respectively. The base cases ($W^\infty$, $AW^\infty$, $W_{16}^\infty$) are verified directly from the first-visit readings of $W$, $AW$, and $W_{16}$. Prepending one additional copy of~$G$ shifts the previous high part to $u\ge 4$ in the new normalized frame, so the new copy never touches those cells. Inspecting the first $30$ readings shows that $A$ forces $(0,2)$ and $(-2,3)$ to be black, while $D$ forces $(2,-1)$ and $(3,1)$ to be black. The six bits following $G$ agree whether the next block is another $G$ or $W_p$, so every prepended copy adds at least two distinct black cells in the high part.
+
+\subsection{What must be retained in a reverse step}
+
+For a finite word~$U$, write $I(U)$ for the partial map sending each cell visited by~$U$ (starting from the origin facing north) to its first-visit colour. The three suffix families correspond to three reverse search trees $Z$, $A$, and $D$, initialized at the root with the following necessary constraints:
+\begin{enumerate}
+\item \textbf{Tree $Z$} (suffix $W^\infty$): record the $19$ cells of $I(W)$ with $y\le 1$, and branch only on bit~$1$ for the first prepended step.
+\item \textbf{Tree $A$} (suffix $A^n W^\infty$, $n\ge 1$): record the $8$ cells of $I(AA)$ with $y\le 1$, together with $(-3,2)\mapsto 0$, and test both colours on the first prepended step.
+\item \textbf{Tree $D$} (suffix $D^n W_{16}^\infty$, $n\ge 0$): record the $7$ cells with $x\le 1$ on which $I(DD)$ and $I(W_{16})$ agree, together with $(2,2)\mapsto 0$, and branch only on bit~$1$ for the first prepended step (for $n=0$ this is forced by the last mismatch; for $n>0$ it is forced because $D$ first reads $(0,-1)$ as white).
+\end{enumerate}
+
+The double-block constraints are verified within the first $30$ bits. Each search node stores the current pose $(x,h)$, the prepended word~$s$, and the partial table~$P$ of known current colours. Encode headings north, east, south, west as $0,1,2,3$. The previous cell is $z=x-e_h$. A candidate prepended bit $b\in\{0,1\}$ is retained if and only if two checks succeed: (i) the initial $9$-bit block of $bs$ followed by the known suffix is standard; and (ii) whenever $P(z)$ is defined, $P(z)\ne b$. When retained, update the pose to $(z,(h-1+2b)\bmod 4)$ and set $P(z)=b$. Every physically realizable predecessor passes these checks, because omitting unrecorded constraints only enlarges the search tree.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete finite verification of the three reverse search trees.}\label{tb:three}
+\begin{tabular}{lrrrr}
+\toprule
+Tree & Cutoff depth & Nodes (incl.\ root) & Nodes at cutoff & Min.\ margin at shallower nodes\\
+\midrule
+$Z$ & 24 & 33  & 1 & 15\\
+$A$ & 47 & 133 & 3 & 0\\
+$D$ & 48 & 134 & 3 & 47\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Edge-by-edge verification confirms that every surviving edge has $z$ in the low part $u\le 1$, so no high-part black cell is ever altered. At every node reaching the cutoff depth in Table~\ref{tb:three}, the trailing $24$ bits of~$s$ immediately adjacent to the suffix equal the corresponding block~$G$. Hence whenever the remaining prefix length is at least the cutoff depth, we absorb those trailing $24$ bits into the suffix, increment $n$ by~$1$, renormalize, and restart the search (tree~$Z$ transitions to tree~$A$ on its first absorption; trees $A$ and $D$ stay in themselves). Each absorption strictly decreases the remaining prefix length.
+
+When the search terminates at a shallower node, let $d=|s|$ and let $a$ be the number of black entries in the low-part table~$P$ plus the constant term ($3$, $7$, or $11$) of the corresponding high-part bound. Then $m\ge a+2n$ and $E=d+24n$. Checking the smallest allowed~$n$ at every node confirms $a+2n\ge 11$. Writing $F(m)=E_*(m)$ for the right-hand side of~\eqref{eq:entry}, the margin for every allowed~$n$ is
+\[
+ F(a+2n)-E = 12a-d -
+ \begin{cases}
+  97, & \text{$a$ odd},\\
+  106, & \text{$a$ even}.
+ \end{cases}
+\]
+Its minimum over all shallower nodes appears in the final column of Table~\ref{tb:three}. Equality occurs at only four nodes, all in tree~$A$, with triples $(d,a,s)$ equal to
+\[
+ (11,9,C),\qquad (14,10,Q),\qquad (35,11,CA),\qquad (38,12,QA).
+\]
+Absorbing the extra~$A$ in the last two nodes leaves only the two extremal reading forms $CA^n W^\infty$ and $QA^n W^\infty$ ($n\ge 1$). Because $F$ is strictly increasing, equality also requires $m=a+2n$.
+
+\subsection{Explicit seeds attaining the upper bound and uniqueness}
+
+We now show that every case of the bound is attained. Define
+\[
+\begin{aligned}
+ L &= \{(-2,1),(-1,1),(0,0),(0,1)\},\\
+ H_1 &= \{(-6,2),(-5,2),(-5,3),(-4,2),(-4,4),(-3,4),(-2,3),(0,2),(0,4)\},\\
+ H_{n+1} &= \{(0,2),(-2,3)\}\cup\bigl(H_n+(0,2)\bigr).
+\end{aligned}
+\]
+Since $H_n\subset\{y\ge 2\}$, the two pieces in the recurrence are disjoint and $|H_n|=7+2n$.
+
+We first prove that starting at the origin facing north from any board agreeing with $L\cup H_n$ on $\{y\ge 0\}$ produces the reading $A^n W^\infty$. Let the reference board be the $13$ black cells of $I(W)$. One period of~$W$ reads entirely inside
+\[
+ \mathcal R=\{(x,y):x\le 0,\ y\ge 0\}\cup\{(-3,-1),(-2,-1)\}
+\]
+and finishes at $(-2,2)$ facing north. Translating the post-period board back to local coordinates reproduces the reference board on~$\mathcal R$. Because $\mathcal R+(-2,2)\subseteq\mathcal R$, agreeing with the reference board on~$\mathcal R$ forces the ant to read $W^\infty$ forever.
+
+For $n=1$, direct replay of $A$ on $L\cup H_1$ ends at $(0,2)$ facing north, where the translated board agrees with the reference board on~$\mathcal R$. For the inductive step, replaying $A$ on $L\cup\{(0,2),(-2,3)\}$ leaves exactly~$L$ on the new half-plane $y\ge 0$; restoring $H_n+(0,2)$, whose points all lie in $y\ge 4$ and are untouched by~$A$, leaves exactly $L\cup H_n$ on the new half-plane $y\ge 0$.
+
+Outside $H_n$, add $(-2,1),(-1,-1)$ starting at $(-1,0)$ facing west in the odd case, and add $(-2,1),(0,-1),(0,0)$ starting at $(-1,-1)$ facing north in the even case. Direct replay reads $C$ and~$Q$ respectively, touches only $y\le 1$, arrives at the origin facing north, and leaves $L\cup H_n$ on $y\ge 0$. Applying the coordinate changes $(x,y)\mapsto(y,-x-1)$ and $(x,y)\mapsto(x+1,y+1)$ puts both families into the standard origin-facing-north frame.
+
+Checking the $9$-blocks beginning in the first block of $CA,QA,AA,AW$ verifies $9$-legality across every seam. Since the final bit of~$A$ differs from the final bit of~$W$, permanent entry cannot occur earlier. The two families have $(m,E)=(9+2n,11+24n)$ and $(10+2n,14+24n)$ for $n\ge 1$, exhausting~\eqref{eq:entry}. (Noting that $CA^n$ and $R^n b$ differ only by notation for the cyclic shift of the $24$-bit axial block, these are the exact extremal streams of Theorem~\ref{t:entry}.)
+
+Finally, if two distinct optimal initial black sets have the same mass~$m$, the upper-bound proof forces them to generate the same infinite reading, hence identical poses at every step and identical initial colours on every visited cell. Their intersection therefore generates the exact same reading and entry time~$E$ with strictly smaller mass, contradicting the strict monotonicity of~$F$. This gives an independent proof of uniqueness.
+
+\section{Arbitrarily long delays and the critical length for uniform entry bounds}\label{sec:16}
+
+\begin{thm}\label{ni:16}
+Consider the following property of a window length~$k$: for every $m\ge 0$ there exists a finite bound $K(m)$ such that every finite initial black set of mass~$m$ satisfying $N_k=0$ has $E\le K(m)$. This property holds if and only if $k\ge 9$.
+\end{thm}
+
+\begin{proof}
+For $9\le k\le 12$, Theorem~\ref{t:entry} provides the required uniform bound $K(m)=E_*(m)$ for $m\ge11$. At smaller masses the claim is vacuous. For $k\ge 13$, Theorem~\ref{t:suffix} gives $E=0$ whenever a $k$-legal future exists. The minimum feasible mass remains~$11$: the first period of every standard phase requires at least $11$ black cells, and starting from the $13$-cell phase-$0$ reference board of Section~\ref{sec:trees} and advancing four steps (\texttt{1011}) leaves $11$ black cells with a standard future. Any excess black cells can be placed outside the visited region.
+
+To show that $k=8$ fails, set
+\[
+\begin{aligned}
+ F &= \{(-2,1),(-1,-3),(-1,0),(0,-3),(2,-3)\},\\
+ B &= \{(3,1),(3,5),(3,6),(3,7),(4,1),(4,2),(4,3),(4,6),(5,1),(5,4),(5,5)\},\\
+ S_n &= F\cup\bigl(B+(2n,2n-3)\bigr),\qquad n\ge 0.
+\end{aligned}
+\]
+Let $P$ be the $71$-bit word formed by concatenating the two rows
+\[
+\begin{array}{@{}l@{}}
+\texttt{000011000011010000100001111010000101}\\[-2pt]
+\texttt{11100001000010010000101100001100001},
+\end{array}
+\]
+and let $J=W[:14]=\texttt{10110000110110}$. We claim that starting from~$F$ produces $PW^\infty$, while starting from~$S_n$ produces
+\begin{equation}\label{ni:16word}
+ P W^n J W^\infty.
+\end{equation}
+
+We check the geometric continuation first. After reading~$P$, the ant is at $(0,-3)$ facing east. Apply the coordinate change $(x,y)\mapsto(-3-y,x)$ so that this pose becomes the origin facing north. In the new coordinates, the entire footprint read during~$P$ lies in $\{y\le 2\}$, whereas the eleven extra cells of $B+(2n,2n-3)$ map to
+\[
+ \{(-b_y,b_x):(b_x,b_y)\in B\} + n(-2,2),
+\]
+all of which satisfy $y\ge 3+2n$. Hence they cannot interfere with the prefix~$P$. Direct replay of~$P$ verifies that inside the region~$\mathcal R$ of Section~\ref{sec:trees}, apart from the extra cells, the board matches the $13$-cell phase-$0$ standard reference board.
+
+If $n>0$, the extra cells all have $y\ge 5$, whereas one standard period~$W$ reads only cells with $y\le 4$. After one period of~$W$, the ant stands at $(-2,2)$ facing north; shifting the origin restores the reference board on~$\mathcal R$ and decrements $n$ by~$1$. If $n=0$, direct replay of~$J$ ends at $(-1,3)$ facing north, and shifting the origin again restores the standard reference board on~$\mathcal R$. Because both displacements map $\mathcal R$ into itself, induction establishes~\eqref{ni:16word}.
+
+Finally, checking all $8$-blocks and $9$-blocks within each constituent word and across adjacent seams confirms that both $PW^\infty$ and $PW^nJW^\infty$ are $8$-legal. For $PW^\infty$, the bad $9$-starts are precisely $\{41,49,54\}$ and the earliest entry time is $E=71$. Inserting $W^nJ$ preserves those three starts and adds only the single bad $9$-start $77+104n$. Because the last $7$ bits of~$J$ agree with the last $7$ bits of~$W$, we obtain
+\[
+ |S_n|=16,\qquad N_8(S_n)=0,\qquad N_9(S_n)=4,\qquad E(S_n)=78+104n.
+\]
+Letting $n\to\infty$ proves that no finite uniform bound $K(16)$ exists for $k\le 8$.
+\end{proof}
+
+Two limitations of this counterexample should be kept clearly in view. First, every seed $S_n$ eventually enters the standard highway, so Theorem~\ref{ni:16} rules out a uniform entry-time bound at fixed mass~$m$ while leaving the global $8$-legality attraction question (whether $N_8=0$ on finite support always forces $E<\infty$) open. Second, five cells remain fixed while eleven translate together, so $S_n$ is not a rigid-translate family of a single finite pattern. In Section~\ref{p2:eight} (Theorem~\ref{de:class}) we will prove that under $8$-legality, mass~$16$ is indeed the exact minimum mass at which uniform entry-time bounds fail.

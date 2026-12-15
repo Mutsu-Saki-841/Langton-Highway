@@ -2,6 +2,18 @@
 
 [专著](../book/highway.pdf) · [按章节查找](chapters.md) · [增补索引](additions.md) · [按专题查找](topics.md)
 
+## 现行文本与勘误
+
+中文引用按 [588 页专著](../book/highway.pdf)的 PDF 页码。对照英文用[论集目录](../papers/README.md)和[中英文 233 条对照表](../papers/COVERAGE.md)。[核心定理与 Lean 声明](claims.md)列出证明依赖。[本轮审阅记录](../papers/REVIEW.md)说明内部校勘的范围。
+
+| 位置 | 2026 年 12 月 15 日修订 | 依据 |
+|---|---|---|
+| [第 39 章，第 565 页](../book/highway.pdf#page=565) | 补明 4×4 方框内半径达到 1,664 后的唯一极值只对窗长至少为 5 的缺陷计数成立。窗长 1 至 4 的缺陷数恒为零，所有摆放并列。第 5 章的定理和证明未变。 | [第 5 章](../book/highway.pdf#page=47) · [Lean 声明](../research/advance/lean-radius/MainRadius.lean#L21-L24) |
+| [第 36 章，第 522 页](../book/highway.pdf#page=522)及[第 585 页](../book/highway.pdf#page=585) | 补引 imfinn 的同底数正方形界及更精确的五行结果。[英文第一卷](../papers/01-escape-times/main.pdf)同步修订。 | [逃逸时间比较](related.md#有限区域的首次逃逸) |
+| [第 15 章](../book/highway.pdf#page=203)对应的[英文第三卷](../papers/03-finite-templates/main.pdf) | 标明由 Ke 的十位可达集直接取补能得到什么，以及可伸缩间距和变窗长结论的作用。 | [有限模板比较](related.md#从十位目标到有限模板) |
+
+中文 PDF 与 Word 同步修订，中文 PDF 各章起始页未变。[首发版](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v1.0.0)保留首发时的文件。引用修订稿时请附所用提交号，便于识别勘误和证明材料。
+
 ## 三个阅读版本
 
 1. 初期的方框分类见[英文短文](../research/output/pdf/langton.pdf)、[中文初稿](../research/output/pdf/langton-thesis-cn.pdf)、[中文源码包](../research/output/langton-thesis-cn-source.zip)和[两份补记](../research/output/review-note/)。这一阶段的目标、充分界和问题状态保留在当时的版本中。
@@ -12,7 +24,7 @@
 
 ## 早期工作与独立实现
 
-旧版复现包的全部 2,414 个文件保持原字节，目录外层统一改名为 `research`。在相同的相对路径下，另收录 162 个文件。它们不在旧版 173 项复核清单的覆盖范围内。
+首发版在 `research` 中收录了旧版复现包的 2,414 个文件，另收录 162 个不在旧版 173 项复核清单内的文件。本次给历史入口加了版本提示，并修正若干笔记在 Markdown 中被截断的不等式和公式编号。[当前清单](../research/REVIEW-SHA256SUMS)核对修订后的 2,413 个文件，不含清单自身。比对首发字节请用[首发版清单](https://github.com/Mutsu-Saki-841/Langton-Highway/blob/v1.0.0/research/REVIEW-SHA256SUMS)和同一标签下的文件。
 
 | 资料 | 用途 |
 |---|---|

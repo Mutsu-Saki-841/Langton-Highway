@@ -1,0 +1,82 @@
+\section{The first \texorpdfstring{$8$}{8}-legal defective block in fixed concatenations}\label{p6:add:joining}
+
+Within a translation family of a fixed finite shape, can one keep $N_8$ bounded by a constant while making $N_9$ arbitrarily large? This section studies a concrete class of constructions: fix a finite shape $Y\subset\ZZ^2$, and suppose a sequence of placements produces \emph{complete reading words} of the form
+\begin{equation}\label{p6:powers}
+ a_0 C_1^{m_1} a_1 C_2^{m_2} \cdots C_k^{m_k} a_k W_*^\infty,
+\end{equation}
+where $k$, the transition words $a_i$, the nonempty blocks $C_i$, and the standard phase $W_*$ are all fixed, while every exponent $m_i\to\infty$ (possibly at different rates). If any bounded exponent takes only finitely many values, one passes to a subsequence fixing it and absorbs it into the adjacent transition word. We do not assume that every translation family admits a representation of the form~\eqref{p6:powers}.
+
+\begin{thm}[Necessary conditions on the first $8$-legal, $9$-defective block]\label{p6:firstexc}
+In~\eqref{p6:powers}, suppose $N_8$ is uniformly bounded while $N_9$ is unbounded. Let $C$ be the primitive root of the first block $C_i$ satisfying $d_9(C_i)>0$. Then $d_8(C)=0$, $d_9(C)>0$, $C$ restores heading, and its nonzero drift is parallel to the all-white highway. Rotate coordinates so that the drift is $(u,u)$ with $u>0$, and along the bi-infinite periodic path write $F=x+y$ for height and $D=x-y$ for transverse row, setting
+\[
+ H = \max D - \min D,\qquad B = \max_{i\le j}(F_i - F_j).
+\]
+Then
+\[
+ |C| \ge 186,\qquad H + B \ge 32,\qquad (H,B) \ne (22,10).
+\]
+If $u$ is odd, then every visited row inside the long run is completely white prior to the arrival of the run. Whenever the input on all visited sites is white, we further have $|C|\ge 236$.
+\end{thm}
+
+\subsection{Why only the first exceptional block matters}
+
+If any block $C_j$ contained even one cyclic bad $8$-bit window, its power $C_j^{m_j}$ would contribute unboundedly many $8$-bit defects as $m_j\to\infty$; hence every $C_j$ is cyclically $8$-legal. The fixed transition words and seams contribute only boundedly many $9$-bit defects, so a first block $C_i$ with $d_9(C_i)>0$ must exist. Along the prefix prior to $C_i^{m_i}$, $N_9$ is uniformly bounded and the initial mass is fixed at $|Y|$. Applying nine-bit linear control (Paper~II) at window length $r=104$ shows that $N_{104}$ is also uniformly bounded along that prefix. Consequently, every preceding block $C_j$ ($j<i$) has all cyclic $104$-bit windows standard; overlapping by more than $20$ bits locks the phase uniquely, so every $C_j$ ($j<i$) is a power of a cyclic shift of the standard highway period $W$.
+
+The primitive root of any growing block $C_j$ must restore heading and have nonzero drift. Indeed, if its net rotation were nonzero, at most $4$ copies would restore both position and heading (since rotated displacements sum to zero), and the same holds if it restored heading with zero drift. Repeating that closed pose-returning block once more flips every visited site an even number of times, restoring the entire board as well. Since $m_j\to\infty$, enough copies are available to force a bounded periodic loop by determinism, contradicting the later standard tail $W_*^\infty$.
+
+Pass to a subsequence along which $N_9\to\infty$. If the placement never affects the ant, the reading is the all-white reading; if the placement stays within a fixed box, only finitely many boards occur, each with a fixed standard tail. Neither case yields unbounded $N_9$, so the first contact time with $Y$ must tend to infinity. Before first contact, the trajectory follows the all-white highway, so the very first growing block $C_1$ must be a standard highway power. Because $Y$ has fixed diameter and is struck by the all-white highway, the entire shape $Y$ lies inside a fixed-width strip parallel to the all-white highway.
+
+Suppose some block up to and including the first exceptional block $C_i$ had drift not parallel to that original strip, and consider the earliest such block. All reads prior to this block lie inside a widened, fixed-width strip parallel to the original highway. Under a non-parallel drift, a bounded number of copies carries the ant outside this strip, never again touching $Y$ or any earlier block. Since a single block has finite footprint and nonzero drift, the index gap between two copies of this block that can share a site is uniformly bounded. Past that threshold, the colour of every read site is determined solely by identical translated revisit histories or untouched white sites. Observing one full subsequent copy then proves by induction that this block repeats forever: if it were standard, the later exceptional block could never occur; if it were already exceptional, the later standard tail $W_*^\infty$ could never occur. Both cases are contradictory.
+
+\subsection{Old-stripe inputs and odd drift}
+
+Inside the longitudinal range of the exceptional run $C_i^{m_i}$, remove the bounded projection neighbourhoods of $Y$, all transition words, and the endpoints of all earlier runs. There are finitely many such intervals of bounded length. Choose a middle subinterval of the longest remaining gap whose length and distance from every excluded neighbourhood both tend to infinity. Every earlier standard trajectory either passes completely across this subinterval or misses it altogether. Passing to a subsequence fixes the transverse row, direction, and phase of each traversing earlier standard run. Since interactions between copies of $C$ span only boundedly many copies, the input and output of this middle segment are governed by the bi-infinite periodic path of $C$.
+
+For drift $(u,u)$, group visits within one period of $C$ by $(D, y\bmod u)$, sorted by decreasing $y$ and increasing time at equal $y$: a representative further forward translates backward by more periods to land on the same lattice site, giving the true chronological visit order. Each group must alternate colours, with its first bit equal to the input and the negation of its last bit equal to the output. For a downward standard run, sort by increasing $y$ instead. Encoding each row by the even-$y$ colour plus twice the odd-$y$ colour, a standard stripe reads both parities across $11$ consecutive rows, requires all-white first reads, and leaves one of the two masks
+\[
+ \texttt{32211120123},\qquad \texttt{32102111223},
+\]
+or the same with digits $1$ and $2$ swapped, starting at an even row with solid-black outer borders. If two earlier standard stripes overlapped, considering the earliest stripe to intersect a previous stripe shows that at least one solid-black outer border of an earlier disjoint stripe would fall inside the new stripe, violating its white first-visit condition. Hence the input seen by the first exceptional run consists exclusively of pairwise disjoint standard stripes of the above form, with all other rows white.
+
+Normalize coordinates (shifting by one cell if necessary) so that even rows have vertical incidence and odd rows have horizontal incidence. At the minimum row, the transverse coordinate can only increase upon leaving; at the maximum row, it can only decrease. Checking the turning rules shows that every read on either extreme row must have colour $D\bmod 2$. Since revisits alternate colour, each actual lattice site on an extreme row is read at most once.
+
+If $u$ is odd, consecutive copies of the same visit class alternate between even and odd $y$, yet require the same initial colour. Thus every visited row must have equal even-$y$ and odd-$y$ background bits, ruling out every half-black row of an old stripe. Every solid-black border row of an old stripe is immediately flanked on its interior side by a half-black row; since $D$ changes by $\pm 1$ per step, if $C$ ever read a solid-black border row, that row would have to be an extreme row of $C$. Because border rows have even $D$, an extreme row there must read white ($D\bmod 2 = 0$), contradicting its solid-black colour. Therefore, when $u$ is odd, every visited row is initially white.
+
+Whenever the required input on all visited sites is white, the bi-infinite periodic trajectory can be realized as the entire future of a finite initial black set. Split the bi-infinite path at a period boundary: the read sets of negative and nonnegative times intersect in only finitely many sites. Colour a site black initially if and only if it lies in this finite intersection and was flipped an odd number of times in negative time; leave all other sites white. Every future first read and revisit then matches the sorted visit history. Normalizing the starting pose allows applying the finite-support $8$-legal period lower bound of Paper~II (Chapter~14), giving $|C|\ge 236$. By contrast, when $C$ continually consumes black sites along old stripes, that finite intersection does not encode the unvisited future stripe black cells, so the length bound must be checked separately.
+
+\subsection{Finite exclusions allowing old stripes}
+
+We now present the computer-assisted proof of the remaining bounds in Theorem~\ref{p6:firstexc}. Along the bi-infinite periodic path of $C$, consider the strict records at which each even height is first attained. Choose an even record within one period minimizing the transverse row $D$, and translate it to the origin. At this pose the ant faces north, the preceding bit is~$1$, every subsequent even record satisfies $D\ge 0$, and the corresponding record one period later lies at $(F,D)=(2u,0)$. First visits at $F\ge 0$ are constrained by the disjoint old-stripe input; first visits at $F<0$ may take either initial colour unless already fixed by the backward history. Every revisit flips the cell and checks the newly completed $8$-bit window.
+
+To test input compatibility, maintain separately for even and odd $y$ the sets of rows required to be initially white or black. Starting $10$ rows to the left of the leftmost observed row, a left-to-right scan tries either a white row or, at any even row, one of the four $11$-line standard stripes, retaining only transitions consistent with all observed colours; reaching past the rightmost observed row certifies feasibility. Every old stripe capable of touching the observed region is captured by this scan.
+
+Step backward $32$ steps from the origin, reconstructing each previous position from the heading, trying both read colours while undoing the turn, and enforcing revisit alternation, internal $8$-bit legality, and $F<0$ prior to the origin. Store for each surviving prehistory its word, starting pose, transverse range, and the cell colours known at time~$0$. During the forward search, prune a prehistory only when it conflicts with a boundary-crossing $8$-bit window, the joint transverse span bound, or a cell colour. Both searches below share this representation.
+
+\paragraph{Periods of length at most $184$.}
+Take the last $8$ bits together with the heading as a state, allowing a $1$-bit extension whenever the new $8$-bit window is legal and the resulting $9$-bit segment is physically revisit-consistent; there are $88$ valid $9$-bit words. Let $A(j)$ be the maximum height gain over all paths of at most $j$ steps from any starting state in this graph. Initializing all states to $0$ and iterating dynamic programming over incoming edges (retaining shorter-path maxima) gives, by rotational symmetry for both coordinates and their negatives,
+\[
+ \bigl(A(52),\, A(64),\, A(80),\, A(92)\bigr) = (20,\, 22,\, 28,\, 30).
+\]
+Choosing the shorter arc on the period circle between the two extreme rows bounds $H$, and placing the maximum drawdown within one period bounds $B$ (if a drawdown arc exceeded half a period, its complementary arc would rise by $B+2u$). Hence any cycle of length $|C|\le 184$ satisfies $H\le 30$ and $B\le 30$.
+
+Any candidate of length below $32$ is raised to a power so that its total length lies in $[32,63]$. The forward search runs for at most $152$ steps and tests joining to any translated $32$-step prehistory whose junction row and heading match and whose translated endpoint height is a positive even integer strictly exceeding all earlier heights. For each closed join, the program checks cyclic $8$-bit legality, presence of a cyclic bad $9$-bit window, and full sorted visit-class alternation and input compatibility. Remaining-step maximum gain tables prune branches unable to return to row~$0$ or achieve a new height record. Backward joinability tables track only necessary conditions (pose, bits, and height), permitting early joins, and retain individually all still-joinable prehistories over the final $24$ steps: if net gain $g\ge 1$ is still needed for a new record, taking a step of gain $z$ leaves requirement $\max(1,g-z)$, so no valid join can be missed.
+
+In the archived run, there are $59{,}988{,}265$ pose joins in all, of which $12{,}956{,}277$ are cyclically $8$-legal with a bad $9$-bit window, and exactly $0$ satisfy the full cell-colour and disjoint-stripe input constraints (counted by labelled joins). Since $C$ restores heading, its length is even, proving $|C|\ge 186$.
+
+\paragraph{Arbitrary period length under geometric bounds.}
+Fix a drawdown limit $b$. After at least $9$ forward steps, whenever the trajectory reaches a new even height record $F\ge b$, store the current row $D$, $F\bmod 4$, the last $8$ read bits, and the flip-parity bitmap (relative to the input) of the $b$ layers below $F$. If two records match in all stored data, choose any input field compatible with the later prefix and compare the two records inside that same field. Since $y$ shifts by an even integer, the old-stripe field is invariant, the record and everything above it are untouched, and the retained $b$ layers have identical actual colours; because the segment between the two records never drops below those $b$ layers, it repeats permanently. The difference in completed bad $9$-bit windows immediately prior to the two cut points counts exactly one full cycle including seam-crossing windows; whenever this difference is zero, no bi-infinite defective cycle arises.
+
+For the joint constraint $H+B\le 31$, when the observed transverse span is $h$, set $b=31-h$ while checking the maximum drawdown seen so far. Because $b$ can only decrease, any earlier record stored at least the $b$ layers currently required, and comparison restricts to those $b$ layers. Both searches enforce a step guard and report as unresolved any branch reaching the guard without pruning or recurrence.
+
+\begin{table}[htbp]\centering\small
+\caption{Length-unbounded record-recurrence searches (\code{strips/eight/sweep.cpp}). The final column counts recurrences containing at least one cyclic $9$-bit defect.}\label{p6:add:lagruns}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Constraint & Search nodes & Recurrences & Max depth & Unresolved & Defective\\\midrule
+$H\le 22,\ B\le 10$ & $536{,}630{,}144$ & 48 & 616 & 0 & 0\\
+$H+B\le 31$ & $18{,}209{,}168{,}166$ & $24{,}847$ & 756 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+Both rows of Table~\ref{p6:add:lagruns} report $0$ unresolved branches and $0$ defective recurrences, establishing $H+B\ge 32$ and $(H,B)\ne(22,10)$. This completes the proof of Theorem~\ref{p6:firstexc}.
+
+In \sourcepath{research/advance/strips/eight/}, running \code{python -B check_wakes.py} verifies the standard stripes, short words, and gain table. The full enumerations compile \code{sweep.cpp} in C++17 with arguments \code{30 30 152 finite}, \code{22 10 1024}, and \code{31 31 2048 sum}, whose large-scale counts are archived in \code{sweep-check.txt} ($152$ is the prefix-length cap in the first run; $1024$ and $2048$ are the step guards in the second and third runs). All bounds above apply specifically to the \emph{first} exceptional block $C_i$: subsequent blocks may encounter altered non-standard inputs and cannot be ruled out by the same exclusion directly.

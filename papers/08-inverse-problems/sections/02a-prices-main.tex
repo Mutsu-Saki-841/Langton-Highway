@@ -1,0 +1,68 @@
+\section{The cost of just one departure}
+On the square lattice start at the origin facing north. East and north are the positive coordinate directions. A finite set $S$ of sites is initially black. At step $t=0,1,\ldots$ record the color at the current position $P_t$, turn right on white and left on black, flip the color and move forward. Write $w_t=0$ for white and $w_t=1$ for black. Concatenate the two lines
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\[-2pt]
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+The factors of $W^\infty$ of length $r$ form $\FF_r$. Put
+\[
+ N_r(S)=\#\{t\ge0:w[t,t+r)\notin\FF_r\},\qquad
+ \ex_r(n)=\min\{|S|: N_r(S)=n\}.
+\]
+We count overlapping starts on the entire orbit. The entry $E$ is the first time from which the readings permanently agree with a cyclic phase of $W$. Missing minima and absent entries are infinite. No convergence hypothesis is imposed.
+
+For $r=10$ the problem of obtaining \emph{at least} one bad window is already solved on blank. To obtain exactly one, any construction must also exclude departures at every subsequent time. The least number of sites is then thirteen. In the opposite direction, the minimum is exactly three for every $n>146154$.
+
+\begin{thm}[Exact totals]\label{p:main}
+Let $5\le r\le10$ and $n\ge0$. The following rule determines $\ex_r(n)$. Use the blank total $b_r$ and the two finite sets $\costset_{1,r},\costset_{2,r}$ of Table~\ref{p:totals}. The sets consist of totals with exactly one and two initially black sites read, respectively. They satisfy
+\[
+ b_r\in\costset_{1,r}\subseteq\costset_{2,r}.
+\]
+Return zero for $n=b_r$, one on the rest of $\costset_{1,r}$, and two on $\costset_{2,r}\setminus\costset_{1,r}$. Outside $\costset_{2,r}$ return three except for the entries of Table~\ref{p:high}. Every minimum has a witness with $E<\infty$ and with every initial black site visited. Thus imposing $E<\infty$ in the minimization gives the same answer.
+\end{thm}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$r$&$b_r$&$|\costset_{1,r}|$&$\max\costset_{1,r}$&$|\costset_{2,r}|$&$\max\costset_{2,r}$&$g_r$&$c_r$\\
+\midrule
+5&199&569&2850&4164&7501&2951&0\\
+6&885&1012&11371&13924&29901&9104&3\\
+7&1718&1183&21896&24343&57247&15732&10\\
+8&2850&1276&35423&36493&92461&21336&22\\
+9&3794&1318&46989&46371&122604&23786&31\\
+10&4542&1331&56163&53759&146154&26094&45\\
+\bottomrule
+\end{tabular}
+\caption{The first missing two-site total at or above 211 is $g_r$. The least $c_r$ such that three sites suffice for every $n\ge c_r$ is in the last column. The exact sets are stored as nonempty rows of \code{prices/price-bins.txt.gz}. Section~\ref{p:smallmass} gives a finite specification independent of the stored file.}\label{p:totals}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+$r$&Target $n$ with its required mass in parentheses\\
+\midrule
+5&none\\
+6&$0(5),1(5),2(4)$\\
+7&$0(5),1(6),2(6),3(5),4(5),6(4),7(4),9(4)$\\
+8&$0(5),1(7),2(6),3(6),4(6),5(5),6(5),7(4),9(4),10(4),12(4),21(4)$\\
+9&$0(11),1(11),2(10),3(5),4(7),5(7),6(6),7(6),8(6),9(7),10(5),11(4),$\\
+ &$12(5),13(5),15(5),17(4),18(4),19(4),24(4),30(4)$\\
+10&$0(11),1(13),2(11),3(10),4(10),5(9),6(10),7(9),8(5),9(7),10(6),$\\
+ &$11(7),12(6),13(6),14(6),15(5),16(5),17(4),18(5),19(5),20(5),$\\
+ &$22(4),24(4),25(4),26(4),29(4),39(4),40(4),44(4)$\\
+\bottomrule
+\end{tabular}
+\caption{All 72 pairs requiring more than three sites. These exceptions refer to exact observation totals. The table does not specify a required time of entry.}\label{p:high}
+\end{table}
+
+\lead{Small totals and large totals}
+The six rows share a sharp cutoff of 45. At target 44 the ten-letter row still needs four sites. At target 1 the six minima in increasing order of length are $2,5,6,7,11,13$. The large intervals of missing two-site totals argue against replacing the sets in the theorem by intervals. At length five all positive totals up to 2950 are possible with two sites. Target 2951 requires three, whereas 7501 is possible with two.
+
+\lead{Relation to earlier work}
+Ke~\cite{count} gives an effective semilinear description for a supplied mass and a fixed ten-letter \emph{lower} target. Taking the difference of the sets for $n$ and $n+1$ already yields decidability for a fixed exact target. The uniform answer here requires upper constructions for infinitely many targets and sharp exclusions at low mass. Ke's earlier construction~\cite{mass,count} has time and ten-letter increments $(220,47)$. The two-site convergence result, a three-site detour of period 2752 and the five-letter marker all have prior sources~\cite{two,wave,markers}. We use these works as background. The two periods used in the exact coverage below have lengths 116 and 1780. We make no priority claim for period lengths taken by themselves.
+
+\lead{Guide to the proof}
+Sections~\ref{p:cert} and \ref{p:smallmass} treat the infinite tail and the complete two-site obstruction. Sections~\ref{p:zero} and \ref{p:rect} settle the small exceptions. A three-site patch and the 918 returning paths finish the upper bound in Sections~\ref{p:one} and \ref{p:many}. The last sections examine the price of improving an entire sequence of longer-window counts.

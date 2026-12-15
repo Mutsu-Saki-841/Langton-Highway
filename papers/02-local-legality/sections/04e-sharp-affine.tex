@@ -1,0 +1,261 @@
+\section{Optimal affine bounds at the four transition lengths}\label{sec:affine}
+
+Fix $175\le r\le 178$, and put $d=r-174$ and $X=X_r=N_r-28K$. For every real slope~$s$, define
+\[
+ \beta(s)=\sup\{X-sK : K<\infty\},
+\]
+taken over all complete one-sided physical trajectories on arbitrary initial colourings. Thus $\beta(s)$ is the smallest additive constant valid when the multiplier on $K=N_{14}$ is fixed at $28+s$. By Theorem~\ref{t:sharp}, $\beta(s)=0$ for all $s\ge d/10$. We now determine the exact additive cost as $s$ decreases past $d/10$.
+
+\begin{thm}\label{sh:affine}
+Set
+\[
+ s_2=\begin{cases} d/13, & d\le 3,\\ 8/23, & d=4, \end{cases}\qquad
+ s_3=\begin{cases} d/17, & d=1,2,\\ 1/5, & d=3,\\ 14/41, & d=4. \end{cases}
+\]
+Then
+\begin{equation}\label{sh:intercept}
+ \beta(s)=
+ \begin{cases}
+  0, & s\ge d/10,\\
+  d-10s, & s_2\le s\le d/10,\\
+  2d-23s, & s_3\le s\le s_2,\ d\le 3,\\
+  20-56s, & s_3\le s\le s_2,\ d=4.
+ \end{cases}
+\end{equation}
+For $d=1,2$, $s_3$ is a genuine breakpoint. Every lower bound is attained by finite initial black sets. Moreover, finiteness of $\beta(s)$ requires the strict inequality
+\begin{equation}\label{sh:strict}
+ s > \max\bigl\{0,(d-2)/6\bigr\}.
+\end{equation}
+\end{thm}
+
+Written out explicitly, the two families of supporting upper bounds to be established are
+\begin{align}
+ X &\le
+ \begin{cases}
+  d(K+3)/13, & d\le 3,\\
+  (8K+12)/23, & d=4,
+ \end{cases}\label{sh:line2}\\
+ X &\le
+ \begin{cases}
+  d(K+11)/17, & d=1,2,\\
+  (K+7)/5, & d=3,\\
+  (14K+36)/41, & d=4.
+ \end{cases}\label{sh:line3}
+\end{align}
+
+\subsection{Supporting lines and attaining finite seeds}
+
+Every prefix listed in Table~\ref{tab:turns} is followed by $R^\infty$; physical realizability and permanent continuation are verified by first-visit colouring and the one-period shift test~\eqref{eq:tile}, after which defects are counted start by start.
+
+\begin{table}[htbp]\centering
+\caption{Supporting witnesses for the four transition lengths and the second-largest multipliers.}\label{tab:turns}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Prefix & Initial mass & $K$ & $N_{175}$ & $N_{176}$ & $N_{177}$ & $N_{178}$\\
+\midrule
+$T_0$              & 53  & 10 & 281  & 282  & 283  & 284\\
+$T_1$              & 58  & 11 & 309  & 310  & 311  & 312\\
+$T_0 G$            & 64  & 16 & 448  & 450  & 452  & 454\\
+$T_0 R^3 T_3$      & 107 & 23 & 646  & 648  & 650  & 652\\
+$T_0 T_3 R^2 T_7$  & 181 & 40 & 1123 & 1126 & 1129 & 1132\\
+$T_0 R^{25} T_0 G^6$ & 158 & 56 & 1564 & 1572 & 1580 & 1588\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $s=s_2$, the $K=10$ row always attains equality; in addition, the $K=23$ row attains equality for $d\le 3$ and the $K=56$ row attains equality for $d=4$. At $s=s_3$, this second witness remains tight. Consequently, once~\eqref{sh:line2} and~\eqref{sh:line3} are proved, taking convex combinations between consecutive supporting inequalities establishes both upper and lower bounds in~\eqref{sh:intercept}. For $d=1,2$, the $K=40$ row also attains equality at $s_3$, and for $s<s_3$ its intercept $3d-40s$ grows strictly faster than $2d-23s$, proving a genuine breakpoint at~$s_3$.
+
+\subsection{Screening first-return words that can affect the upper bound}
+
+Write each target inequality in~\eqref{sh:line2}--\eqref{sh:line3} in cleared-denominator form as $aX-bK\le C$, calling the left-hand side the \emph{cost}. Put $c=ad-10b$ and $e=6b-a(r-176)$, both positive integers. Then $R$ has cost~$0$, $G$ has cost~$-e$, and $T_i$ has cost $c-bi$. Two classes of reverse paths must be screened: complete first-return words with cost strictly greater than $-\theta$, and positive-cost initial fragments. Table~\ref{tab:near} records $a,b,\theta,c,e$ and the counts before and after physical replay for each bound.
+
+\begin{table}[htbp]\centering
+\caption{Screening of complete first-return words and initial fragments (counts in the reverse graph / counts retained after physical replay).}\label{tab:near}
+\small
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+Bound & $r$ & $a$ & $b$ & $\theta$ & $c$ & $e$ & Complete returns & Positive fragments\\
+\midrule
+\eqref{sh:line2} & 175 & 13 & 1  & 6  & 3  & 19 & 10/10   & 237/237\\
+                 & 176 & 13 & 2  & 12 & 6  & 12 & 10/10   & 234/234\\
+                 & 177 & 13 & 3  & 18 & 9  & 5  & 43/11   & 231/231\\
+                 & 178 & 23 & 8  & 24 & 12 & 2  & 11/7    & 152/152\\
+\midrule
+\eqref{sh:line3} & 175 & 17 & 1  & 21 & 7  & 23 & 33/29   & 553/553\\
+                 & 176 & 17 & 2  & 42 & 14 & 12 & 2709/34 & 546/546\\
+                 & 177 & 5  & 1  & 13 & 5  & 1  & 2621/24 & 462/385\\
+                 & 178 & 41 & 14 & 70 & 24 & 2  & 33/9    & 152/152\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Retain phase~$16$ as the sole cut vertex. Relax backward from the exit on all other vertices so that $h(i)\ge q(j)+h(j)$ on every edge $i\to j$, where
+\[
+ q(j) = a\,\ind_{\{\text{bad }r\text{-window}\}} - (28a+b)\,\ind_{\{\text{bad }14\text{-window}\}},\qquad h(16)=0.
+\]
+For complete first-return words, stopping is allowed only upon returning to phase~$16$; for fragments, stopping is allowed anywhere, so we additionally impose $h\ge 0$ at every vertex. Enumerating from phase~$16$ until the first return to phase~$16$ prunes any branch whose current cost plus remaining upper bound~$h$ does not exceed the threshold; fragments record only nonempty paths that have not yet returned to~$16$. For~\eqref{sh:line2}, complete returns are replayed alone and fragments are kept directly; for~\eqref{sh:line3}, both classes are replayed after appending the known right context $V_{16}$. Every enumeration terminates cleanly and verifies exact strings, $K$, and costs.
+
+The surviving lists admit a uniform description. Surviving complete returns consist of $R$, the word~$G$ whenever $e<\theta$, and all turns $T_i$ with $c-bi>-\theta$; additionally, in the two rows $r=176,177$ of~\eqref{sh:line3}, the four words $B_0,\ldots,B_3$ survive, with costs $a(r-177)-(9+i)b$. The surviving positive-cost initial fragments are precisely
+\[
+ T_i[z:],\qquad c-bi>0,\quad 1\le z\le 254-r,
+\]
+still having cost $c-bi$. These are necessary conditions on individual pieces; concatenations must still satisfy lattice consistency.
+
+\subsection{Two-sided geometric constraints and proof of~\eqref{sh:line2}}
+
+Split the trajectory at every complete first-return word whose cost is at most $-\theta$, as well as at every $B_i$, accounting for each separator individually. Discard the initial fragment if its cost is nonpositive. Each remaining segment consists solely of $R$, $G$, and turns~$T_j$, with at most the very first turn of the entire trajectory missing up to $79$ leading letters. Group each turn $T_j$ together with all copies of $R$ and $G$ between it and the next turn or separator (the final turn of the last segment is followed by infinitely many copies of~$R$). If this straight run contains $g$ copies of~$G$, define its combined cost and geometric score by
+\[
+ c - bj - eg,\qquad Y = 2j + g.
+\]
+Call a turn \emph{interior} if it has both a preceding turn in the same segment and either a following turn in the same segment or the final infinite tail. The last turn immediately preceding a separator~$B_i$ is handled separately.
+
+\begin{lem}\label{sh:guard2}
+For an interior turn~$T_j$ with geometric score $Y=2j+g$, let $p$ be the score of the immediately preceding turn in the same segment, and let $k$ be the index of the immediately following turn ($k=\infty$ before the final infinite tail). Then:
+\begin{enumerate}
+\item $Y\ge 6$, and $Y=6$ forces $p=0$.
+\item If $p\ge 6$ and $Y\le 10$, then $k\le 1$.
+\item If $p\ge 7$ and $Y\le 12$, then $k\le 2$.
+\item If a final turn immediately preceding a separator~$B_i$ has a preceding turn in the same segment, then $Y\ge 6$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Work in coordinates $(u,v)=(x+y,y)$ with the start of the current turn~$T_j$ at the origin facing north; $T_j$ ends at $(20+4j,2)$ facing south. Extend outward from both ends simultaneously: prepend blocks backward in time on the left and append blocks forward in time on the right. On either side, $R$ increases the vertical coordinate~$v$ by~$2$ and $G$ increases $v$ by~$7$. At each step, advance the side with smaller~$v$, breaking ties in favour of the left side. Try adding~$R$, adding~$G$, or closing that side with an adjacent turn. On the left it suffices to test $T_i[79:]$, because every permitted initial fragment contains that suffix and normalizing at its end places all visits at the same coordinates; on the right test full turns $T_k$ or separators $B_i$. Every turn index appearing in Table~\ref{tab:near} is at most~$27$.
+
+For each visited lattice cell, store only its earliest and latest read colours. When joining two pieces, every shared cell must have opposite latest colour in the earlier piece and earliest colour in the later piece. After each step, shift the left endpoint back to the origin and discard all stored cells more than $4$ rows below $\min(v_{\mathrm{left}},v_{\mathrm{right}})$. Direct replay verifies that every block added later stays at vertical coordinate $\ge -4$ relative to its attachment point; once one side stops, keep its final reference height fixed in the pruning threshold so no still-reachable cell is ever discarded.
+
+Each search state also records the relative pose of the right endpoint, the current~$Y$, and the number of copies of~$G$ prepended on the left (capped at~$7$); encountering $T_i$ on the left adds $2i$ to obtain the capped score~$p$. Any walk violating Lemma~\ref{sh:guard2} must satisfy both $Y\le L(p)$ and $Y\le A(k)$, where
+\[
+ L(p)=\begin{cases}
+  5, & p=0,\\
+  6, & 1\le p\le 5,\\
+  10, & p=6,\\
+  12, & p\ge 7,
+ \end{cases}\qquad
+ A(k)=\begin{cases}
+  5, & \text{ending in } B_i,\\
+  6, & k=0,1,\\
+  10, & k=2,\\
+  12, & k\ge 3\text{ or } k=\infty.
+ \end{cases}
+\]
+Hence it suffices to start from $0\le j\le 6$. When the first side stops, record its upper bound on~$Y$ and reject the state if $Y$ already exceeds it. If the right side is still growing, discard any extension that would raise $Y$ above this bound. Enforce the second bound when the remaining side stops.
+
+There are $5{,}663$ open states with neither side stopped. After one side stops, the counts of states extended by $0,1,2,3$ further blocks (counted with multiplicity) are $34{,}971$, $24{,}220$, $406$, and $255$. No valid second stop occurs and no path extends further. If the right tail is infinite, the left side has a preceding turn, so the lower-height-first rule necessarily reaches the left stop in finitely many steps and is already covered by this finite search.
+\end{proof}
+
+Inequality~\eqref{sh:line2} follows immediately from part~(1) ($Y\ge 6$). For $r=175,176$, the retained list of Table~\ref{tab:near} contains no~$G$, so every interior turn has $j\ge 3$ and hence cost $c-bj\le 0$. For $r=177,178$, $Y=2j+g\ge 6$ implies $9-3j-5g\le 0$ and $12-8j-2g\le 0$ respectively. Thus the first turn of any segment costs at most~$c$, and the last turn of a nonfinal segment costs at most~$c$. Because $\theta=2c$, every separator cancels the entire cost of the preceding nonfinal segment. In the final segment, the last turn is interior if it has a predecessor, so the final segment costs at most~$c$. This proves~\eqref{sh:line2}.
+
+\subsection{Interference across three turns}
+
+Proving~\eqref{sh:line3} requires two longer-range geometric constraints. The first involves only standard periods and turns.
+
+\begin{lem}\label{sh:tower}
+For all integers $a,b,c\ge 0$ and $k\ge 3$, the word
+\[
+ T_0[79:]\,R^a\,T_3\,R^b\,T_6\,R^c\,T_k
+\]
+cannot occur in any physical reading. Replacing $R^c T_k$ by $R^\infty$ is likewise impossible.
+\end{lem}
+
+\begin{proof}
+For $k\ge 9$, it suffices to test the common prefix $PM^9$ of~$T_k$; the remaining cases are $k\in\{3,\ldots,8\}$. Place the start of the full $T_0$ at the origin facing north, ignoring the read-colour constraints of its first $79$ steps. Assign integer height anchors to the four turns as
+\[
+ 0,\qquad a,\qquad a-b,\qquad a-b+c,
+\]
+and assign to each copy of~$R$ the consecutive integers along the direction of motion between consecutive turns (including the start turn's anchor and excluding the next turn's anchor). For any block at anchor~$t$, the lateral coordinates $u=x+y$ of its reads are independent of~$t$, while every vertical coordinate has the form $2t+\delta$ with $-6\le\delta\le 8$, verified directly by replay.
+
+Sort the four turn anchors and compress every gap between adjacent distinct sorted anchors to at most~$8$ while keeping~$0$ fixed. All anchors capable of touching a single horizontal row lie in an integer interval of diameter at most~$7$. Any such interval after compression can be translated back to the original anchor line preserving its order relation with every turn anchor: because every compressed gap still has length~$8$, the interval cannot straddle both endpoints of a compressed gap; if it contains one endpoint, anchor the translation to that endpoint, and if it lies strictly inside the gap, keep its exact length. Thus every horizontal row after compression corresponds cell-by-cell and visit-by-visit to a horizontal row of the original word, preserving chronological order even on descending runs. Compression therefore preserves physical realizability.
+
+Four sorted anchors have at most three gaps, so $a,b,c$ are \emph{each} bounded above by~$24$. For the infinite tail $R^\infty$, truncate at $c=b+8$ so that the fourth anchor exceeds the maximum of the first three by~$8$, an equality preserved under compression. Replaying over the full box yields $3{,}127$ physically feasible triples $(a,b,c)$ through $R^c$, all satisfying $c<b+8$. Testing each of the $7$ endings ($k=3,\ldots,8$ and $PM^9$) gives $21{,}889$ checks, every one of which hits a colour conflict. Both assertions are proved.
+\end{proof}
+
+\subsection{Restoring pruned rows on a returning descent}
+
+The second constraint applies specifically to $r=178$, where the maximum turn index in Table~\ref{tab:near} is~$6$. When extending upward on both ends, rows far below the lower end can be forgotten, but if the right end turns back downward, those forgotten rows become relevant again. Recording the discarded horizontal strips on state transitions allows exact layer-by-layer restoration during the downward scan.
+
+\begin{lem}\label{sh:descent}
+Suppose an interior turn is $T_0$, its preceding turn is complete with score $p\ge 6$, its own score satisfies $7\le Y\le 11$, and all adjacent turns have index at most~$6$. Then the right run after $T_0$ is finite and ends at a turn $T_k$ with $k\le 2$. Moreover, between $T_k$ and the next turn or separator, there cannot be $6-2k$ copies of~$G$. In particular, $T_k$ cannot itself be an interior turn.
+\end{lem}
+
+\begin{proof}
+Starting from $T_0$, grow both ends in the order of Lemma~\ref{sh:guard2}, testing full turns on the left stop and allowing up to $11$ copies of~$G$ on the right. If the left and right sides have added $g$ and $h$ copies of~$G$ respectively, the difference of their $u$-coordinates is $20+2h-2g$, which determines~$g$. At a left stop we require $2i+g\ge 6$. There are $4{,}649$ open two-sided states.
+
+After a left stop, the counts of states extended by $0,1,2$ further blocks are $3{,}400$, $1{,}983$, and $128$, with no further extensions and no valid right stop; thus an infinite right tail is impossible. At a right stop with $7\le h\le 11$, exactly $716$ feasible attachments occur, all satisfying $k\le 2$. We retain only the word assembled up to that right stop (a suffix of the true reading through $T_k$); any subsequent conflict in this suffix and its continuation cannot be repaired by prepending earlier history.
+
+To set up the downward scan, keep the left endpoint shifted to $(0,0)$. Each upward state kept all rows down to $\ell=\min(0,v)-4$. When an upward transition shifts the left origin to $(d_x,d_y)$ in old coordinates and updates the floor to~$\ell'$, annotate that transition edge with the latest read colours of all cells in the discarded strip
+\[
+ \ell \le y < d_y + \ell'
+\]
+after adding the block and before shifting. The remaining upward search never revisits those cells. Add one virtual incoming edge to the initial state restoring the bottom of~$T_0$.
+
+At a right stop, the downward scan begins at $(u-20-4k,v-2)$ facing north, needing $d'=6-2k$ copies of~$G$. From a current pose $(U',V')$ facing north, it suffices to track latest colours inside
+\[
+ U'-2d'-1 \le x+y \le U'+9,\qquad y \le V'+3,
+\]
+because from north, $R$ and $G$ displace by $(0,-2)$ and $(-2,-7)$ in $(u,v)$-coordinates and both read inside $[-3,9]\times[-8,3]$; before the final required $G$ starts, at most $d'-1$ lateral shifts occur, and every step shrinks the future-reachable window.
+
+Whenever $V'-8<\ell$, branch over every incoming edge of the current upward vertex, translate coordinates back, and restore the strip of latest colours stored on that edge, repeating until the stored table covers the next block. No reads are undone, since we are simply recovering the board already left behind prior to turning downward; once the virtual root edge is reached, no lower cells were visited earlier. Once sufficient rows are present, try appending $R$ or~$G$, enforcing colour alternation, updating latest colours and pose, and decrementing~$d'$ on~$G$.
+
+A downward state consists of the current upward vertex, current pose, remaining demand~$d'$, and the colour table on the required window. All future options depend solely on these data, so merging identical states loses no physically realizable path. The verifier \code{descent.py} explores $156{,}678$ downward states without any edge reducing~$d'$ to~$0$. An independent implementation using Cartesian coordinates and semi-ray pruning explores $53{,}858$ downward states and likewise finds zero valid completions.
+\end{proof}
+
+\subsection{Accounting across all segments and completion of~\eqref{sh:line3}}
+
+Consider first $r=175,176$. Dividing the costs by $b$ from Table~\ref{tab:near}, each turn together with its following run costs at most $7-j-6g$. The first turn of a segment costs at most~$7$, and the second (if interior) costs at most~$4$. From the third turn onward, an interior turn has predecessor score $p\ge 6$, so by Lemma~\ref{sh:guard2} a positive cost can occur only when $g=0$ and $j\in\{4,5,6\}$, contributing at most~$3$.
+
+When $j\in\{4,5\}$, Lemma~\ref{sh:guard2}(2) forces a next turn with $k\le 1$. When $j=6$ and $p>6$, Lemma~\ref{sh:guard2}(3) forces a next turn with $k\le 2$. In the remaining case $j=6$ and $p=6$, the predecessor's own predecessor score must be~$0$ by Lemma~\ref{sh:guard2}(1), so $p=6$ occurs at the second turn of the segment. If that second turn is $T_3$ with $g=0$, Lemma~\ref{sh:tower} forces a next turn after $T_6$ with $k\le 2$; otherwise the second turn has at least two copies of~$G$, giving cost at most $7-2-12=-7$ (or at most $-5$ for $j=0,g=2$), which already cancels the $+1$ cost of the third turn~$T_6$.
+
+Whenever a forced next turn $T_k$ ($k\le 2$) is itself interior, its score is at least~$6$, so it must be followed by at least two copies of~$G$ and has cost at most $7-0-12=-5$, cancelling the preceding positive term of at most~$3$; such pairings are disjoint. Hence the final segment has total cost at most $7+4=11$. Before a generic separator, the last turn adds at most~$7$ and the penultimate turn leaves at most~$3$ uncancelled, for at most $7+4+3+7=21=\theta$. Before a separator $B_i$, the last turn (if it has a predecessor) has $Y\ge 6$ by Lemma~\ref{sh:guard2}(4), hence cost at most~$4$; together with at most~$3$ uncancelled from the preceding turn, the segment totals at most $7+4+3+4=18$ (or at most $15$ when paired), easily offset by the penalty of at least $35/2$ from $B_i$ at $r=176$ (no $B_i$ survives at $r=175$).
+
+For $r=177$, the cost per turn-and-run is $5-j-g$. The first turn costs at most~$5$, and the second (if interior) at most~$2$. From the third turn onward, positive interior cost occurs only at $(j,g)=(4,0)$ or $(3,1)$, both giving~$+1$; Lemma~\ref{sh:guard2}(2) forces a next turn with $k\le 1$. If that next turn is interior, it has score at least~$7$ (since $p=8\ge 1$), hence $j+g\ge 6$ and cost at most~$-1$, cancelling the $+1$. Before a generic separator, the total is at most $5+2+1+5=13=\theta$. Before $B_i$, a last turn with a predecessor has $Y\ge 6$ and cost at most~$2$; if $+1$ remained uncancelled, that last turn has $k\le 1$ and hence $j+g\ge 5$, cost at most~$0$. Thus any segment before $B_i$ totals at most~$9$, offset by $B_i$'s cost of at most~$-9$, while the final segment totals at most~$7$.
+
+For $r=178$, the cost per turn-and-run is $24-2Y-10j$. The first turn costs at most~$24$, and the second (if interior) at most~$12$. From the third onward, positive interior cost forces $j=0$ and $7\le Y\le 11$ (cost at most~$10$), with a complete preceding turn of score $p\ge 6$. By Lemma~\ref{sh:descent}, a next turn must follow and cannot itself be interior. Hence no such positive term can occur in the final segment, whose total is at most $24+12=36$. Before a generic separator, adding at most $10+24$ gives at most $70=\theta$.
+
+Segments with fewer turns drop unused positive terms. Every nonfinal segment is cancelled by its following separator, and the upper bound on the final segment is precisely the cleared-denominator constant in~\eqref{sh:line3}. This completes the proof of~\eqref{sh:intercept}.
+
+\begin{cor}\label{sh:second}
+Restrict to trajectories with $0<K<\infty$. The maximum of $X/K$, equal to $d/10$, is attained solely at $K=10$. The second-largest value is $d/11$ (attained solely at $K=11$) for $d\le 3$, and $3/8$ (attained solely at $K=16$) for $d=4$.
+\end{cor}
+
+\begin{proof}
+By~\eqref{sh:line2}, every $K\ge 20$ gives $X/K$ strictly below the claimed second-largest value. For $0\le K\le 19$, stratify walks in the reverse graph starting at phase~$16$ by the cumulative value of~$K$. Within each layer, maximize $N_r$ along edges that do not increment~$K$ and verify the converged edge inequalities, then transition across edges that increment~$K$ to the next layer. The program \code{affine.py} computes exact upper bounds for every layer $1\le K\le 19$, confirming that no other layer reaches the claimed ratio. The first three rows of Table~\ref{tab:turns} provide finite-seed equality witnesses.
+\end{proof}
+
+\subsection{Two expanding families of turns and proof of~\eqref{sh:strict}}
+
+Finally we prove the strict lower bound~\eqref{sh:strict}. Finding a single positive-cost turn does not by itself show it can be repeated; we therefore enlarge both the width of the turns and the straight runs between them so that every piece touches only its immediate neighbours.
+
+Fix $n\ge 1$ and concatenate, for $j=0,\ldots,n-1$,
+\[
+ A_j R^{128(j+1)},
+\]
+followed by $R^\infty$. Family~I uses $A_j=T_{4j}$, and Family~II uses $A_j=T_0 G^{8j}$. Each $A_j$ starts in its local frame facing north and ends facing south. Use lateral coordinate $u=x+y$ in both families, and vertical coordinate $v=y$ in Family~I and $v=-7x-5y$ in Family~II. Setting $L_j=20+16j$, the relative dimensions of each stage are:
+\[
+\begin{array}{@{}ccccc@{}}
+\toprule
+\text{Family} & \text{End of } A_j & u\text{-range} & v\text{-range} & \text{End } v \text{ after } R^{128(j+1)}\\
+\midrule
+\mathrm{I}  & (L_j,2)    & [-1,L_j+4] & [-6,4]    & 258+256j\\
+\mathrm{II} & (L_j,-136) & [-1,L_j+4] & [-162,3]  & 376+512j\\
+\bottomrule
+\end{array}
+\]
+In Family~I, after $P$ each copy of~$M$ shifts $u$ by $+4$ with constant~$v$; in Family~II, each southbound $G$ shifts $u$ by $+2$ with constant~$v$. Write the last column as $a+bj$. Because the local frame rotates by $180^\circ$ at every stage, the starting coordinates in the global frame of stages $2h$ and $2h+1$ are
+\[
+ (-16h,-bh),\qquad (20+16h,a+bh).
+\]
+
+The $v$-ranges of all turns $A_i$ are pairwise disjoint. Each straight run $R^{128(j+1)}$ occupies only $[-9,1]$ in local~$u$ around its axis; runs of the same parity are separated in~$u$ by at least~$16$, and runs of opposite parity by at least~$20$. For $A_i$ versus run~$j$ with $j>i$, run~$j$ lies outside the $u$-range of $A_i$ with margin at least $16-9-4>0$. For $j\le i-2$, compare~$v$: a finite run extends beyond the $v$-interval between its two adjacent turn starts by at most~$3$ in Family~I and at most~$139$ in Family~II, whereas the earlier start lies at inward distance at least $256$ (respectively $376$) from~$A_i$, leaving clearances well above~$6$ and~$162$. Thus every turn can interact only with its two adjacent runs, and the final $R^\infty$ is likewise laterally separated from all earlier turns.
+
+To check adjacent joins for arbitrarily large~$j$, note that each copy of~$R$ displaces $v$ by $\pm 2$ and reads within $[-3,3]$, so checking four consecutive copies covers all contacts with earlier copies; the first copy needs $14$ black cells and later copies need none. In Family~I, the $k$-th copy of~$M$ inside $T_i$ spans $[-1+4k,6+4k]$ in~$u$, so only adjacent copies meet; the incoming run and $P$ reach at most $u=9$, while $Z$ starts at $u\ge -1+4i$ and the outgoing run at $u\ge 11+4i$, so only the first three and last copies of~$M$ can meet the ends, and each interior $M$ costs $5$ black cells. In Family~II, the first southbound $G$ starts at $(u,y)=(20,2)$ and shifts by $(2,7)$ with local $y$-range $[-3,8]$; again only adjacent copies meet, only the first meets $T_0$, only the last meets the outgoing run, the incoming run is laterally separated from all copies of~$G$, and each interior $G$ costs $11$ black cells.
+
+The script \code{staircase.py} verifies both turn types for repeat counts $0$ through~$11$ joined to four copies of~$R$ on either side, together with the local defect counts of inserted interior copies. Because every stage begins with $180$ standard letters, window counts up to $r=179$ decompose independently per stage followed by $R^\infty$; seven copies of~$M$ (or one copy of~$G$) already exceed~$179$, so further interior copies simply add their cyclic counts. Putting $t=n(n-1)/2$, the initial black counts are $14+39n+20t$ and $14+39n+88t$, while
+\[
+\begin{aligned}
+ \text{Family I:}\quad & K=10n+4t, & N_r&=28K+(r-174)n,\\
+ \text{Family II:}\quad & K=10n+48t, & N_r&=(r+106)n+8(r-8)t.
+\end{aligned}
+\]
+Hence Family~I makes $N_r-28K$ unbounded, and Family~II makes $6N_r-(r-8)K=4(179-r)n$ unbounded. This proves~\eqref{sh:strict}, completing Theorem~\ref{sh:affine}. (The strict lower bound does not assert that the infimum of feasible slopes is attained.)

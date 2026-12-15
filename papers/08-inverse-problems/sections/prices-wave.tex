@@ -1,0 +1,135 @@
+\section{A three-site patch with unit increment}\label{p:one}
+Let $b$ denote a prescribed $N_5$. The simplest unbounded construction in this paper has just three sites,
+\begin{equation}\label{p:triple}
+ A_b=\{(422-2b,450-2b),(424-2b,452-2b),(427-2b,460-2b)\}.
+\end{equation}
+
+\begin{prop}[A moving triple]\label{p:abc}
+For every integer $b\ge225$ this seed satisfies
+\[
+ N_5=b,\quad N_6=7b-556,\quad N_{10}=47b-5274,\quad E=220b-37205.
+\]
+At $E$ the head is at $(-10,23)$ facing east with reading phase 99. For $r\ge104$,
+\[
+ N_r=E-[104b-22968-r]_+.
+\]
+\end{prop}
+
+We give the proof for four patches at once, since compactness matters in Section~\ref{p:compare}. At $b=231$ take the following coordinates, with $A$ as in~\eqref{p:triple}. For general $b$ add $(b-231)(-2,-2)$ to every site.
+\begin{align*}
+ B:\ &(-54,-24),(-54,-21),(-53,-25),(-51,-25),(-50,-21),\\
+ C:\ &(-53,-24),(-53,-23),(-52,-25),(-52,-22),\\
+ &(-51,-23),(-50,-26),(-50,-23),\\
+ X:\ &(-36,-8),(-34,-8),(-37,-7),(-36,-7),\\
+ &(-37,-6),(-35,-6),(-35,-5).
+\end{align*}
+Here $X$ is the seven-site $4\times4$ benchmark from the translation problem~\cite{translation}. No translations of the starting head are made.
+
+\fig{fourpatch}{The patches to scale in separate bounding boxes. Each number below a box is the ten-letter advantage over $X$ at equal $b$. It stays constant throughout the common price range.}{p:seeds}
+
+\begin{proof}[Proof of Proposition~\ref{p:abc} and the companion formulas]
+Use the period
+\[
+ V=\texttt{561a586bc210f7a1e9e43d0b0c342}
+\]
+in hexadecimal, expanding every digit to four bits, most significant first. Its length is 116. At $b=231$ take $h=-x-y$, $v=(-2,-2)$ and $c=22$. There are two crossings, over $[9977,t)$ in the standard word and $[u,v_1)$ in a phase of $V$. Their respective displacements per repeat are $v$ and $-v$. For clarity the following table gives all indices used to find them and to check the permanent suffix.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrr@{}}\toprule
+Patch&First $b$&$E$ at 231&$t$&$u$&$v_1$&$h$ between&$h$ after\\\midrule
+$A$&225&13615&11032&12125&12901&$32:61$&$-19:15$\\
+$B$&218&14611&11758&12110&13897&$68:83$&$-19:15$\\
+$C$&218&14679&11655&12191&13965&$68:85$&$-19:15$\\
+$X$&225&13167&10836&11598&12453&$36:57$&$-19:15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are inclusive height ranges, through $E+104$ in the last column. The initial piece lies below 22 and every seed has height at least 26. In the first crossing the first period has maximum 15 and the last minimum at least 34. In the second the first period has minimum at least 28 and the last maximum 17. The entry pose is the one stated in the proposition for all four seeds. Test~\eqref{p:tail} succeeds with displacement $(-2,2)$ of zero height. It follows that the remainder stays low. Every black site is read.
+
+These checks are reproduced by the elementary simulation in \code{prices/three.py}. Apply Lemma~\ref{p:fold} with $q=b-231$. Each extra layer costs $104+116=220$ steps. In one cycle of $V$ the numbers of bad starts for $r=5,\ldots,10$ are $1,7,16,24,36,47$ and all 116 starts are bad at $r=25$. Thus the first count moves by precisely one. The interval $[9977,t)$ is the only finite maximal match of length at least 104. It grows by $104q$ and there are no new long matches. If $L$ denotes its length, the complete formulas from the replay are
+\begin{equation}\label{p:abcd}
+\begin{array}{c|rrrr}
+ &N_6-7b&N_{10}-47b&E-220b&L-104b\\\hline
+ A&-556&-5274&-37205&-22969\\
+ B&-554&-5218&-36209&-22243\\
+ C&-542&-5154&-36141&-22346\\
+ X&-586&-5463&-37653&-23165.
+\end{array}
+\end{equation}
+For $r\ge104$ use $N_r=E-[L+1-r]_+$. At every smaller $r\ge5$ the cyclic count is the common slope and the total at the base fixes the intercept. The entire list is \code{prices/coefficients.csv}. Replay the finitely many lower values of $b$ in the stated ranges directly. This accounts for 42 finite cases including the four bases.
+\end{proof}
+
+The five-letter row is now complete. At total zero use Proposition~\ref{p:unique}. The two-site list covers every positive price through 2950. Beyond it use $A_b$. In $0\le b\le7501$ the numbers with minimum mass zero, one, two and three are respectively $1$, $568$, $3595$ and $3338$. For $b>7501$ the minimum is three.
+
+\section{A common set of 918 returning paths}\label{p:many}
+A unit increment solves the first row of the problem. At other lengths an inserted wave generally makes several departures. We use another period and arrange for the starting totals to represent \emph{all} residue classes. This method gives a short proof even when the base paths are long.
+
+\subsection{The period and the seed data}
+The period $Z$ is the concatenation below in the same hexadecimal convention, with the leading zero retained.
+\begin{center}\footnotesize\ttfamily
+0843d2619e698643d087bd087b0d087bd087aac3426a9bc2c34279e4c3287a10\\
+f42bde130c9e7943d2c34a87bde16f09a586a1ed3cb30cc3350f4f3c9e590f43\\
+da9bc2c35e9a96f084c33cdea1e843d0b30cc337b287bd7a1e87a4f2c30dea1e\\
+843d0b30cc3343d3c87a1424d0f421ebc212c34f26a9ac34279e4c3287a10f42\\
+bde121e98643d0b3cc32c3426a9087bd43d7842c30dbc2a12f784c3242d61868\\
+5bd087a1e93cf256186acdef0843d785bd0f61bc243dbc2cbc2c3592425b429e\\
+7909e793c9e79685a4bd618687a10f42bc213cf2af784243decbde1784f2f
+\end{center}
+Its length is 1780. Counting cyclic windows against $\FF_r$ gives the increments $d_r$ of Table~\ref{p:res}. No cyclic factor of length 45 is legal.
+
+For each row of \code{prices/triples/short.txt} the first six entries specify the three initial sites. They are followed by $E$, endpoints $s_1,t_1,s_2,t_2,u,v_1$, a cut $c$ and an orientation index $j\in\{0,1,2,3\}$. Rotate $(-1,-1)$ clockwise by $j$ quarter turns to obtain $f$. Use $h(z)=f\cdot z$ and translation $v=12f$. The final fields give the entry phase and the counts $N_6$ through $N_{10}$, all of which are recalculated. The checks on each row are as follows.
+\begin{enumerate}
+\item The first two sites are high, the third is low, and all are visited. Simulate from the specified origin with these sites and verify the earliest entry using~\eqref{p:tail}.
+\item The three marked intervals are $[s_1,t_1),[s_2,t_2),[u,v_1)$ in order. The first two are maximal standard matches and the third matches a phase of $Z$. Their repeat lengths are $624,624,1780$ and their displacements per repeat are $v,-v,v$. Compare all matching positions, directions and letters at the stated spacings.
+\item Each interval has at least two full repeats. The first and last full repeats stay, respectively, on the starting and finishing sides. Test the intervening pieces, prefix and suffix on their proper sides, including 624 tail reads. If the tail later crosses back, treat it as an infinite negative crossing. Its first repeat is already high.
+\end{enumerate}
+These conditions pass on all 918 rows, whose entry times sum to 72437199. The elementary checks are independently implemented in C++ and Python.
+
+\begin{prop}[Residue coverage]\label{p:cover}
+Write $a_{i,r}$ for the initial price of row $i$ at length $r$. For $5\le r\le10$ the sites of the first two columns translated by $qv$, with the third site fixed, have first entry $E_i+3028q$ and price $a_{i,r}+d_rq$ for every $q\ge0$. In each column $r$ the union over $i$ contains every integer from $T_r$ onward.
+\end{prop}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}crrrr@{}}\toprule
+$r$&$d_r$&Smallest base&Largest residue minimum&$T_r$\\\midrule
+5&32&769&864&833\\
+6&163&3858&4491&4329\\
+7&346&8145&10357&10012\\
+8&554&13124&17756&17203\\
+9&747&17622&27725&26979\\
+10&918&21472&33968&33051\\\bottomrule
+\end{tabular}
+\caption{In each of the six projections of the same rows all residues occur. The rightmost threshold is for this collection of progressions alone.}\label{p:res}
+\end{table}
+
+\begin{proof}
+The checks above allow Lemma~\ref{p:fold} with $a=24$. The inserted standard pieces contribute no new short failures. They and the added $Z$ give a total length $624+624+1780=3028$. A period of $Z$ contributes its cyclic price, including all windows straddling the cut.
+
+For each $0\le u<d_r$ compute
+\[
+ A_r(u)=\min\{a_{i,r}:a_{i,r}\equiv u\pmod{d_r}\}.
+\]
+The table reports the largest of these minima. In particular all are finite. A price $n$ is covered if and only if $n\ge A_r(n\bmod d_r)$. The last missed integer is $\max_u A_r(u)-d_r$. This proves the threshold, without any presumption about how the records were found.
+\end{proof}
+
+At length ten the 918 rows are irredundant for this construction. Each contributes a single residue class, so no smaller number of progressions of step 918 can cover a full final interval. The same rows suffice at all five other lengths. This lower bound concerns the chosen common step.
+
+\begin{proof}[Proof of Theorem~\ref{p:main}]
+The small-mass input gives every price possible below three sites. At length five the conclusion follows from the preceding section. At lengths six through ten Section~\ref{p:rect} handles $0\le n\le210$, including the exclusion of every smaller mass. For $211\le n<T_r$ compare $\costset_{2,r}$ with the residue test $n\ge A_r(n\bmod d_r)$. In the first three rows $r=6,7,8$ the two-site set alone contains the whole interval. At $r=9,10$ the two tests together leave zero gaps, as checked by \sourcepath{prices/triples/verify_short.py}. For $n\ge T_r$ use Proposition~\ref{p:cover}. Thus the only prices requiring more than three cells are precisely those of Table~\ref{p:high}.
+\end{proof}
+
+\subsection{Two witnesses at length ten}
+A seed for exact total 1 consists of
+\[
+ \begin{gathered}
+ (1,-3),(1,-2),(1,-1),(2,-2),(3,-2),(3,0),(4,-3),\\
+ (4,0),(5,-3),(5,-1),(6,-2),(6,-1),(7,-1).
+ \end{gathered}
+\]
+It enters at time 1 in phase 103. For exactly one million departures take row 298, numbering from zero. It starts at $(273,-284),(264,-285),(-4,10)$ with $E=75360$ and $N_{10}=24166$. Since $1000000-24166=1063\cdot918$, translate the first two by $1063(12,-12)$. This yields
+\[
+ \{(13029,-13040),(13020,-13041),(-4,10)\},
+ \quad E=3294124 .
+\]
+Both examples have the least possible mass.
+
+\fig{returning}{At left the thirteen initial sites and the first step. At right the projection $x-y$ of the path in row 298, before elongation. The completed million-defect example has been replayed for $3294228$ reads, including the first full period after entry.}{p:example}

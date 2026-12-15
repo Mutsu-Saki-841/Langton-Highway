@@ -1,0 +1,90 @@
+\section{All minimal one-cell lists}\label{et:family}
+
+\subsection{A finite set of witnesses for every sublist}
+Take the union of the 13,307 totals from the short pairs with $K$
+from~\eqref{et:core}. This gives 13,308 totals. For \emph{any} list,
+the existence of a common total is unchanged by restricting to these
+rows. If it contains at least two widths below 46, every common total
+belongs to one of the pairwise intersections. Otherwise $K$ supplies
+a witness. The argument applies equally after deleting any test.
+This last point is necessary for counting minimal lists.
+
+Whenever $P_n\subseteq P_{n'}$, an intersection witnessed by $n$
+is also witnessed by $n'$. Keep one copy of each inclusion-maximal
+$P_n$. For a finite family of the representations above, use a final
+column $U$ no earlier than any finite tail start and strictly above
+all isolated points. Every row is constant thereafter. Thus inclusion,
+including strict inclusion, is decided on $[5,U]$. Sort by decreasing
+size there. A previous row contains a given row if it contains all
+its isolated points and its tail starts no later, with the convention
+$t_n=\infty$ when there is no tail. This procedure retains 7,894 rows
+and lowers the final column from 62,867 to 21,282. A minimal list
+uses at most one width from $U$ onward, as these widths now have
+identical effects on every intersection test.
+
+\subsection{Private witnesses and arbitrary list sizes}
+Let $D_r=\{n:r\in P_n\}$ on the retained rows. For a strictly
+increasing prefix $Q$ of a candidate list put
+\begin{equation}\label{et:private}
+ C=\bigcap_{r\in Q}D_r,\qquad
+ B_j=\left(\bigcap_{r\in Q\setminus\{j\}}D_r\right)\setminus D_j
+ \quad(j\in Q).
+\end{equation}
+A member of $B_j$ witnesses the need for $j$. If $B_j$ is empty,
+it remains empty upon every extension. With all $B_j$ nonempty,
+$C=\varnothing$ is necessary and sufficient for $Q$ to be a
+minimal valid list.
+
+Start with every pair in $[5,45]$ satisfying the private conditions.
+For a nonterminal prefix all larger choices preserving the old private
+witness conditions form
+\[
+ V=[\max Q+1,U]\ \cap\!
+          \bigcap_{j\in Q}\left(\bigcup_{n\in B_j}P_n\right).
+\]
+Count all final choices in $V\setminus\bigcup_{n\in C}P_n$ at once,
+using a binary mask. Each has the nonempty private set $C$. At any
+other $r\in V$ put $C'=C\cap D_r$. Recurse only if
+$\varnothing\ne C'\subsetneq C$. The old private sets become
+$B_j\cap D_r$ and the new one is $C\setminus C'$. If
+$r\ge\min_{n\in C}t_n$, one common total persists at this and all
+later widths, so no recursion is needed. If $|C|=1$, only final
+choices are possible.
+
+At every step the ordering fixes a unique generating prefix, and
+every prefix of a minimal list survives these necessary conditions
+until completion. The recursion visits 640,825 nonterminal prefixes.
+No size bound is imposed. The longest surviving prefixes have nine
+entries and none can be completed. Only sizes three through eight
+occur at completion.
+
+\begin{table}[htbp]\centering
+\caption{Minimal one-cell lists. The first two data columns give the
+least maximum $p_k$ and the count there. For $R\ge R_k$ the cumulative
+count is $M_{1,k}(21\,282)+b_k(R-21\,282)$.}\label{et:count1}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$&$p_k$&$M_{1,k}(p_k)$&$M_{1,k}(21\,282)$&$b_k$&$R_k$\\
+\midrule
+3&13&1&595\,085&28&4\,120\\
+4&10&2&156\,255\,160&7\,315&16\,745\\
+5&9&1&1\,254\,476\,619&60\,258&21\,281\\
+6&32&13&175\,998\,162&8\,352&15\,242\\
+7&51&1&2\,181\,915&103&3\,071\\
+8&59&2&42\,263&2&292\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Replacing a final choice $U$ by any larger integer preserves validity
+and minimality, and every list ending above $U$ is obtained this
+way. Thus the count of lists with maximum \emph{equal} to $R$ is
+constant from $U$ on. Reading back to the last unequal count gives
+the least onset $R_k$ in Table~\ref{et:count1}. For example the
+eight-test lists ending at $t>292$ are exactly
+\[
+             (35,36,39,41,56,64,a,t),\qquad a\in\{88,112\}.
+\]
+Both families already work from $t=176$. The total increment at
+$21\,281$ is $76\,057$, while at $21\,282$ and thereafter it is
+$76\,058$. This proves Theorem~\ref{et:main1}.

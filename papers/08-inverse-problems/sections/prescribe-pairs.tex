@@ -1,0 +1,46 @@
+\section{Exact inversion below three cells}\label{a:pair}
+Before spending a third cell we need an exact obstruction. The query may have both inputs far beyond any tabulated value. A lookup for some large but fixed window would miss this issue.
+
+\begin{prop}\label{a:p}
+For every $r\ge5$ and $n\ge0$ one can decide whether $\mu_r(n)\le2$ and, when the answer is positive, return a minimum seed. For $r\le789$ no such solution has $n>267793$.
+\end{prop}
+
+\begin{proof}
+Use the six short projections of~\cite{prices} and test the blank separately. Delete permanently unread initial sites, which change neither $E$ nor the reading. For one or two read sites the partition of~\cite{few} gives the following numbers of charts.
+\[
+\begin{array}{@{}lrrr@{}}
+\toprule
+\text{read sites}&\text{points}&\text{rays}&\text{two parameters}\\\midrule
+1&2036&22&0\\
+2&2274567&82675&506\\
+\bottomrule
+\end{array}
+\]
+Each parameter varies through nonnegative integers. A unit increment translates the indicated sites by a signed diagonal vector of coordinate magnitude two. In the word, each affected finite match is lengthened by 104 letters. There is no other change to the list of lengths above 104 or the short prices up to 104. In particular, $E$ increases by the sum of these length increments. The base data are generated twice. Every one of the 2,359,806 rows contains its sites and phase, entry, shifts, counts from 11 to 104, and the full list of matching lengths at least 105 with their growth indicators. The sorted multisets agree before any optimization.
+
+At $105\le r$ first use the base value $N_r(0,0)$ from~\eqref{a:profile}. Let $u,v$ be the two parameters, with an unused parameter fixed to zero if necessary. On a growing match of initial length $L_i$ let $\delta_i=u,v$ or $u+v$ according to which parameters lengthen it. Cancellation with the increase of $E$ gives exactly
+\begin{equation}\label{a:caps}
+ N_r(u,v)-N_r(0,0)=
+ \sum_i\min\bigl(104\delta_i,\ (r-L_i-1)_+\bigr).
+\end{equation}
+The minimum base lengths in the three growth classes are respectively 788, 819 and 4856. Up to width 789 only base values arise, and the largest base entry is 267793.
+
+For each of $u,v,u+v$ separately, split the nonnegative integers at all ceilings of the corresponding positive caps divided by 104. Each resulting interval contributes an affine function. One may restrict $u,v$ individually to at most the largest ceiling. Lowering an even larger parameter to this ceiling leaves every affected summand saturated. On each triple of intervals the equation is therefore
+\[
+ au+bv=t,\qquad u\in I,\quad v\in J,\quad u+v\in K
+\]
+with explicit integers $a,b\ge0$. When $a=b=0$, test $t=0$ and the intersection of $I+J$ with $K$. Otherwise let $g=\gcd(a,b)$. After the divisibility test, find one solution $(u_0,v_0)$ and intersect the three bounds on the integer parameter in
+\[
+ (u,v)=(u_0,v_0)+z(b/g,-a/g).
+\]
+This also handles one zero coefficient. Every permitted value is realized by the chart, so the procedure is exact.
+
+For speed the finite projections at widths 11 through 104 store 8,311,470 nonempty $(r,n)$ positions, excluding the separate blank test. At greater widths a base is a succession of intervals of the form $n=hr+b$ with $h$ the number of lengths at least $r$. For each $h,b$ and mass, discard a later interval only when already contained in an earlier one. The remaining right endpoints are strictly increasing in that group. This gives a binary search for a base witness. After a failed lookup, raw moving charts are still checked by~\eqref{a:caps}. A chart removed from the interval index need not have redundant motion.
+\end{proof}
+
+\begin{cor}\label{a:twoall}
+No target has $U(n)\le1$. For exactly 3,354 targets $U(n)=2$. They are the integers in \code{two.txt}.
+\end{cor}
+\begin{proof}
+At width five the maximum with two sites is 7501. Intersect the sets provided by Proposition~\ref{a:p} at widths $5,\ldots,125$ within $0\le n\le7501$. With one site or less the intersection is empty, already at $5,11,13$. With two the intersection is the stated list, from 395 to 7501. The constant intervals of the one- and two-site projection at $r\ge105$ include a representative for each listed $n$ with $E=n$ and no finite match as long as 105. Thus each passes all subsequent widths. One can also check the positive grid at widths 11 through 201, with its last row valid forever. The independent check in \code{tests-cross/} performs the full column comparison. Section~\ref{a:audit} explains how to verify the stored set.
+\end{proof}

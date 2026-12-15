@@ -1,0 +1,15 @@
+\section{Mathematical boundaries and open problems}\label{p3:boundaries}
+
+\lead{Essential hypotheses}
+Theorem~\ref{cnorm:main} (finite templates and unified decision) requires \emph{both} an upper bound $m$ on the initial black-cell count $|S|\le m$ \emph{and} a finite defect budget $N_k\le B$ at some window length $k\ge 9$. Without the defect budget hypothesis, the nine-letter linear control bound cannot bound the number of excluded cuts, and the low-level \code{trace} routine without a budget is only a partial procedure; likewise, failure of the budgeted decision check asserts only that the budget $B$ is exceeded, never that the trajectory fails to enter the highway. In Part~II, the iterated Cantor--Bendixson derivative $D^j(U_{m,B})$ in Theorem~\ref{rk:derivative} coincides with the ambient derived set on all of $X_{m,B}$ for $k\ge 9$ (via nine-letter attraction) and determines every ambient derivative intersected with $\mathcal{U}$ for $k\le 6$ (via $c_1(k)=0$), whereas at $k\in\{7,8\}$ it is restricted to the eventually standard subspace $\mathcal{U}$ and does not rule out non-standard limit points in the ambient space.
+
+\begin{openprob}[Decidability of the ray dichotomy]
+Proposition~\ref{cnorm:ray} establishes that along any diagonal translation ray $S+nv$ ($v\in\{(\pm 2,\pm 2)\}$), either $E$ is eventually affine with slope a nonnegative integer multiple of~$104$ (and every $N_r$ is eventually constant) or all $N_r$ ($r\ge 9$) satisfy a common linear lower bound $cn-C$. Does there exist a uniform algorithm that takes an arbitrary finite shape $S$ and ray $b_0+nv$ and decides which of the two alternatives holds?
+\end{openprob}
+
+\begin{openprob}[Removing the budget hypothesis]
+Does every finite initial black-cell set $S\subset\ZZ^2$ satisfy $N_9(S)<\infty$ (equivalently, $E(S)<\infty$)?
+\end{openprob}
+
+\lead{Evidence tiers}
+The mathematical proofs (Tier~T4) use selected exact integer, automaton, and exhaustive-tree Python and C++17 certificates (Tier~T3) in \code{research/advance/normal/} and \code{research/advance/rank/}, importing the pure-kernel Lean~4 nine-letter theorems (Tier~T1) of Paper~II for $k\ge 9$. Verification examples and source locations are given in Section~\ref{cnorm:check}, Section~\ref{rk:short}, and \code{verification.md}.

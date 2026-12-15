@@ -1,0 +1,31 @@
+% Companion Volume: Verification Handbook and General Index
+\newcommand{\PaperNumber}{HANDBOOK}
+\newcommand{\ShortTitle}{Verification Handbook and General Index}
+\input{../common/monograph}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Mathematical Studies of Langton's Ant, Companion Volume: Verification Handbook and General Index}}
+
+\begin{document}
+\monographtitle{HANDBOOK}{Verification Handbook and General Index}{Chapters 37--39 and Appendices A, B, C, E (\sourcepath{book/src/verification.tex}, \code{audit-new.tex}, \code{conclusion.tex}, \code{appendices.tex}, \code{reproduce.tex}, \code{addE.tex}; \code{research/review/AUDIT.md})}{%
+This companion handbook provides the unified verification architecture, Lean~4 axiom audit, tiered reproduction protocol, short-window parameter tables, board-checkable worked examples, and complete 39-chapter general index for the eight-paper series \emph{Mathematical Studies of Langton's Ant}. We document: (1) a second C++17 implementation of the census ($251{,}972{,}862$ finite representatives, $4{,}056{,}474{,}277{,}912$ aligned steps, $1{,}727{,}756{,}947{,}188$ post-contact updates) and compressed single-placement queries; (2) source counts and selected dependency audits for $333$ tracked \code{.lean} files (pure-kernel standard axioms vs.\ \code{native_decide} dependencies at both single-theorem and build-suite granularities); (3) all seven substantive revisions recorded during the December 2026 internal audit; (4) global conclusions, scope boundaries, and open problems; (5) a stand-alone Python five-bit verifier and $r=5..104$ unified radius parameters; and (6) three worked board-checkable examples ($6$-crossing cut, $2.82\times 10^9$-step separating patches, and the $k=122$ extra six-bit loop defect).}{Langton's ant, formal verification, Lean 4 axiom audit, reproducibility, independent replay, general index}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+
+\input{sections/01-general-index}
+\input{sections/02-computation-replay}
+\input{sections/03-audit-axioms}
+\input{sections/04-conclusions-open}
+\input{sections/05-appA-fivebit}
+\input{sections/06-appB-params}
+\input{sections/07-appC-reproduce}
+\input{sections/08-appE-examples}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

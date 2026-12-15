@@ -1,0 +1,81 @@
+\section{How much time fits into one epoch?}\label{sec:front-localtime}
+
+Hereafter split the prefix \([0,T)\) into its nonempty epochs \(I_q\),
+allowing the last one to be cut short. We need a time estimate that
+remains valid after restricting the transverse rows. The following
+argument uses only the turn and flip rules.
+
+\begin{lem}\label{lem:front-one}
+Fix an epoch \(I_q\) and a set \(\mathcal B\) of rows. Suppose at most
+\(A\) different squares are read at each height in those rows during the
+epoch. Let \(e\) count changes of membership in \(\mathcal B\) between
+successive positions of \(I_q\), and let \(j\) count all readings of
+the epoch at drawdown at least nine. Then
+\begin{equation}\label{eq:front-local8}
+ \#\{t\in I_q:D_t\in\mathcal B\}\le232A+121(e+2)+242j .
+\end{equation}
+For the full set of rows, with \(j'\) counting drawdowns at least eight,
+we also have
+\begin{equation}\label{eq:front-local7}
+                 |I_q|\le224(A+4)+341j'.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Keep vertices at times in the epoch with rows in \(\mathcal B\) and
+time edges between consecutive kept times a single step apart. Write
+\(X_i\) for the number of kept vertices at \(F=q-i\), \(C_i\) for the
+number of kept edges between that height and \(q-i-1\), and \(e_i\)
+for missing incidences at those vertices relative to degree two.
+With \(C_{-1}=0\),
+\[
+                 2X_i=C_{i-1}+C_i+e_i,\qquad
+                 \sum_i e_i\le e+2 .
+\]
+At a given square the incoming axis is fixed. Whether the head passes
+through monotonically in \(F\) or reverses in \(F\) therefore depends
+only on the bit. Those two behaviours alternate on successive visits.
+All visits to each square in the epoch are kept or all excluded. If
+\(P_i\) counts monotone passages with both edges kept, this gives
+\[
+ X_i\le A+2P_i+2e_i,\qquad P_i\le\min(C_{i-1},C_i).
+\]
+The first inequality grants a possible passage to every vertex missing
+an incidence. Hence
+\(C_i\le3 C_{i-1}+2A+3e_i\), and the reverse inequality with the two
+edge indices interchanged also holds. Starting down from \(C_{-1}=0\)
+for \(C_0,\dots,C_3\) and up from \(C_8\le2j\) for \(C_7,\dots,C_4\)
+yields
+\[
+ \sum_{i=0}^7 C_i\le232A+120\sum_i e_i+240j ,
+ \quad 232=2\sum_{k=1}^4(3^k-1),\quad 120=3+9+27+81 .
+\]
+There are at most \(2j\) other edges and at most \(e+1\) intervals of
+kept times. Counting vertices by edges plus intervals proves
+\eqref{eq:front-local8}.
+
+With all rows kept, use \(X_i\le A+4+2P_i\). Here \(P_0=0\), and
+\(P_i\) is at most twice the visits at either neighbouring height.
+Starting at \(i=0\) and iterating down to \(i=3\) gives
+\((1+5+21+85)(A+4)=112(A+4)\) for the sum. Starting at \(X_8\)
+and iterating up to \(i=4\) gives \(112(A+4)+340X_8\) for the
+other four heights. Since \(X_8\le j'\), counting the deeper visits
+and those at level eight gives \eqref{eq:front-local7}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:front-eight}]
+Let \(Z=Z_8(T)\). Since \(D\equiv F\pmod 2\), the span bound
+\eqref{eq:front-span} allows \(A=25+25Z/2\) in every epoch.
+Apply \eqref{eq:front-local8} with all rows and \(e=0\). Summing and
+using \eqref{eq:front-both-h} gives
+\[
+ T\le(2\,900 Z+6\,042)(15\,858+16\,283Z)+242Z
+    \le47\,220\,942(Z+3)^2 .
+\]
+The empty prefix is immediate.
+\end{proof}
+
+This argument uses a global width bound for every epoch. To obtain a
+linear estimate at \(B=7\), we need a width control depending only on
+the charges of a few recent epochs. We now develop the corresponding
+local result for both allowances.

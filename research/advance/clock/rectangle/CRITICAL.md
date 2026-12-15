@@ -15,9 +15,9 @@ $$
  C_{a,b}\sqrt{\left(\sum_D w\right)\left(\sum_D w^{-1}\right)} . \tag{2}
 $$
 In particular, with the notation of the [rectangle note](README.md),
-$$
+```math
  S(N,H)=O_{a,b}\!\left(a^{(N-1)/2}b^{(H-1)/2}\right).
-$$
+```
 The estimate holds **at equality** in (1), with no additional polynomial factor in $N,H$. For a rectangle the same order bound holds above the curve by replacing $(a,b)$ with $(a^\tau,b^\tau)$ at equality, $0<\tau<1$. For squares use $a=b=\alpha=(3+\sqrt{17})/4$. The [square certificate](../BOUND.md) gives the better explicit coefficient $18$ at this base. For fixed-height rectangles the [first moment recurrence](README.md) supplies a uniform polynomial without sending $a$ to one in (2).
 
 For $m,n>0$ real, let $q>1$ be the unique solution of
@@ -39,7 +39,7 @@ The alternation property also holds in any of the axis choices above.
 The following finite automaton retains a superset of all physical sign sequences.
 
 **Short forbidden words.** A digit string denotes successive run lengths in a contiguous factor of the sign sequence, with either initial sign. Forbid the fifteen patterns and their reversals.
-$$
+```math
 \begin{array}{c|l}
 \text{length in signs}&\text{run lengths}\\ \hline
 6&33,\ 222,\ 1221,\ 11211\\
@@ -49,16 +49,16 @@ $$
 22&4211312314\\
 26&421131321314
 \end{array}
-$$
+```
 For each entry, the steps strictly between the first and last signs return to their starting point with no earlier return, by counting horizontal and vertical signs separately. The product of the initial two signs equals the product of the last two. This contradicts alternation at the two visits. The test is preserved by reversal, global sign negation and exchanging the first axis. There are 50 distinct binary words. The two scripts below check all of them.
 
 **A further rule for arbitrarily long factors.** Within the subsequence on either axis, at each pair of consecutive identical signs $A,A$, store the record $(A,B)$ where $B$ is the sign of the intervening step on the other axis. Two successive records on that same axis cannot be exact negatives of one another.
 
 Indeed take the recorded axis vertical and the first $A$ positive, reflecting axes as needed. The first pair of vertical steps goes up through a row. Before the next recorded pair there are only alternations of vertical sign, so if the next pair is negative the path leaves through that row downwards after remaining in a two-row band. Its first and last horizontal signs agree by the return lemma. Equivalently, writing a dot for either sign, the additional forbidden factors are
-$$
+```math
  A\,B\,A\,(\,.\ {-A}\ .\ A\,)^*\,.\ {-A}\ {-B}\ {-A},
  \qquad A,B\in\{-1,1\}.
-$$
+```
 
 **States.** Store the longest suffix that is a proper prefix of any of the 50 short forbidden words, and the two latest records, possibly absent, in the order of the next axis and the other axis. All four two-bit words occur as proper prefixes, so the suffix contains the last two signs when these exist. Begin with either single sign and empty records. Append signs in order $-1,+1$, rejecting a completed forbidden word or a violation of the record rule. This yields 628 reachable states. Mark also the axis of the next step, doubling the number to 1,256. Each transition $i\to j$ carries the appended sign $k$, sign product $g$ and multiplier $r^k$, where $r=a$ for a horizontal step and $r=b$ for a vertical step. There are 1,692 transitions.
 
@@ -111,16 +111,16 @@ $$
  H=W h_i+ W^{-1}h_{i'}.
 $$
 The second copy uses $W^{-1}$ as its weight. Put $M=\max_i|h_i|$. Let $\delta$ be the least **positive** one-sided slack in (6). This exists since the graph is finite and some paths have more than 13 changes. For example, a constant alternation of signs can be realized along a staircase of distinct sites. Define
-$$
+```math
  \Gamma=b(ab)^6,\qquad
  \epsilon=\min\{1,\delta/(28\Gamma)\},\qquad
  f=W+W^{-1}-\epsilon .
-$$
+```
 Write $d_t,d'_t$ for the edge slacks in the two copies. Then
-$$
+```math
  \Delta_t=H_{t+1}-H_t-g_t f(P_t)=
  W_t d_t+W_t^{-1}d'_t+\epsilon g_t . \tag{7}
-$$
+```
 
 In any 27 consecutive reads, choose the copy whose weight is at least one at the middle read. Every read in the block is at most 13 steps from the middle, and axes alternate, so the chosen weight stays at least $1/\Gamma$. If the chosen copy has a positive slack the sum of (7) is at least $\delta/\Gamma-27\epsilon\ge\epsilon$. If every slack there vanishes, there are at most 13 changes, and $\sum g_t\ge27-26=1$. The sum of (7) is again at least $\epsilon$.
 
@@ -155,7 +155,7 @@ $$
 $$
 holds uniformly on finite physical paths. At equality in (1), the one-sided part of (6) proves this with $C=M$. Any bounded history coefficient multiplying $w$ in the head term of a nondecreasing one-sided clock would also imply (9).
 
-Take a path coming from the southwest by alternating positive steps to $(0,1)$, then going south to $(0,0)$ and east to $(1,0)$, then alternating negative steps starting south. Arrive at the first peak from the west. The two arms have $x-y\in\{-2,-1\}$ and $x-y\in\{1,2\}$, respectively. Every site is distinct, so every finite part is realizable with a finite initial colouring. Both peaks and the valley have negative products and all other products are positive. As both ends recede the endpoint weights vanish. The limit on the left is
+Take a path coming from the southwest by alternating positive steps to $(0,1)$, then going south to $(0,0)$ and east to $(1,0)$, then alternating negative steps starting south. Arrive at the first peak from the west. The two arms have $`x-y\in\{-2,-1\}`$ and $`x-y\in\{1,2\}`$, respectively. Every site is distinct, so every finite part is realizable with a finite initial colouring. Both peaks and the valley have negative products and all other products are positive. As both ends recede the endpoint weights vanish. The limit on the left is
 $$
  \frac{b(b+1)+a(a+1)}{ab-1}-(a+b+1)
  =\frac{4-(a-1)(b-1)(a+b+3)}{ab-1}.

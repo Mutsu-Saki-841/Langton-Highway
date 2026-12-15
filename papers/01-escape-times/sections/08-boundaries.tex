@@ -1,0 +1,15 @@
+\section{Mathematical boundaries, evidence tiers, and open problems}\label{ee:boundaries}
+
+\lead{Scope of the clock obstructions}
+Theorem~\ref{ee:optimal} and Appendices~\ref{ee:even}--\ref{ee:rigid} establish sharp exponential lower rates for the range of fixed additive clocks and several nonlinear extensions (even spin interactions, consecutive axial odd products, unit-square plaquette functions, and combined local interactions) whose correction term is bounded at each site. These results are \emph{proof-method barriers}: they constrain what can be proved using a fixed clock from the analyzed classes, and do \emph{not} prove an exponential lower bound on the actual worst-case exit time $S(n,n)$ of Langton's ant. They also place no restriction on arguments that construct a size-dependent potential separately for each $n$ or depart from fixed local-clock frameworks.
+
+\begin{openprob}[True growth order of $S(n,n)$]
+Determine the true asymptotic growth order of the worst-case square escape time $S(n,n)$ over arbitrary initial colourings. In particular, decide whether $S(n,n)$ grows polynomially in $n$ or super-polynomially (or exponentially) in $n$.
+\end{openprob}
+
+\begin{openprob}[Optimal polynomial degree in fixed-height strips]
+For fixed strip height $H\ge 5$, close the gap between known lower constructions and the upper bound $S(N,H)=O_H(N^{1+\lfloor(H+2)/4\rfloor})$ of Theorem~\ref{ee:residence}(2).
+\end{openprob}
+
+\lead{Evidence tiers and verification}
+The mathematical arguments (Tier~T4) include a hand proof for the square with constant $5400$. The stronger constant $18$ uses exact finite certificates (Tier~T3) in \code{research/advance/clock/}. No Lean~4 formalization of Chapter~36 has been completed yet, and the manuscript has not undergone independent external peer review. See \code{verification.md} for a map of the arguments and verification scripts.

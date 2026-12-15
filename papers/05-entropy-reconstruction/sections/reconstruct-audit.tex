@@ -1,0 +1,17 @@
+\section{Reproduction and limits}
+
+Use Python 3.10 or later and a 64-bit C++17 compiler in \code{advance/reconstruction}.
+
+\lead{Geometric tests}
+\code{bridges.py} encodes and decodes, tests alternation and verifies indefinite translation of a tail on its entire future footprint. It checks every physical word through length 14 and additional longer examples. \code{pack.py} implements the two turns and the packing at prescribed $n$. It selects a largest class at its input length without imposing the asymptotic revisit restriction on small examples. \code{decks.py} enumerates the small exceptions and verifies the two-armed walks, monotone pair construction and permutation examples. In particular \code{python -B decks.py --entry 48 --out examples} gives the two seeds in Figure~\ref{f:stairs}.
+
+\lead{Counts}
+The four enumerators are \code{words.cpp}, \code{primitive.cpp}, \code{forbidden.cpp} and \code{transfer.cpp}. Use \code{python -B check.py} to check~\eqref{eq:ilower}, the renewal identities and agreement of counts from unrelated algorithms. There are 325132280476 physical words at length 50, of which 6188800144 are bridges. The program using forbidden words reproduces the direct count at every length through 41. The truncated renewal root using 62 terms lies strictly between $1.625166$ and $1.625167$. This last interval describes the finite truncation. It is not an upper interval for $\mu$.
+
+\lead{Limits}
+The two entropy bounds leave a gap. General highway convergence remains open. Recovery identifies the reading and first-black seed. Unvisited sites can have either color.
+
+\lead{Preparation}
+OpenAI Codex contributed extensively to the mathematics, code, checks and writing. This draft awaits external review and has not been fully formalized.
+
+

@@ -1,0 +1,196 @@
+\section{An extension to disjoint old highway traces}\label{sec:front-wakes}
+
+This appendix gives a height estimate when some unvisited squares in
+front of the head already carry prescribed nonwhite patterns. Here
+unvisited refers to the trajectory under study. The patterns themselves
+model the colours left along the interior of previous highway passages.
+
+A trace occupies rows \([a,a+10]\) for even \(a\). In increasing order
+of \(D\), its row masks form one of the strings
+\[
+ \code{32211120123},\quad\code{31122210213},\quad
+ \code{32102111223},\quad\code{31201222113}.
+\]
+In a row use bit \(y\bmod2\) of its digit, numbering from zero, where
+\(y=(F-D)/2\). The two choices of phase interchange digits 1 and 2.
+For the result one may simply take these strings as definitions. They
+can also be recovered by grouping the readings of repeated \(W\) at
+each \(D\) by \(F\bmod4\) and counting flips modulo two, reversing the
+row order under a half-turn.
+
+\begin{prop}\label{prop:front-wakes}
+Suppose the initial colouring above and including \(F=U\) consists of
+disjoint traces, any of the four masks independently on each interval,
+with every other square white. The colouring below \(U\) is arbitrary.
+Take a reached \(q_0\ge\max(U+7,F_0+7)\), and let
+\(H_0=m^+(q_0)-m(q_0)\) for the seven preceding epochs. At every
+reached \(q\ge q_0\),
+\[
+ q-q_0\le123H_0+9\,723+
+          14\,767\big(J_7(t_q)+N_5(t_q)\big).
+\]
+\end{prop}
+
+\subsection{Why the first crossing incurs a defect}
+
+We supply the short local check because the initial-colour hypothesis
+here is essential. Rotate by a half-turn if necessary to consider travel
+toward decreasing \(D\). Translate the trace to \(-10\le D\le0\) and
+choose the phase so its masks are
+\(A^-=\code{32211120123}\) or \(A^+=\code{32102111223}\).
+The far neighbour \(D=-11\) is white. Start on \(D\ge2\) with arbitrary
+colours on the approaching side \(D\ge1\). For this local check take
+the prescribed trace and far neighbour at all heights. The restriction
+to a half-plane will be restored below.
+
+For \(A^-\) consider the first arrival on \(D=-3\), from the east
+facing west, at height \(q\). A representative \(q=1\) modulo four
+requires only the untouched colours on \(D\le-3\). For the other
+class use \(q=-1\). In this paragraph and the next, coordinates are
+written in the order \((F,D)\). Just before arrival the head was at
+\((0,-2)\) facing north and reading black. The square \((-2,-2)\)
+is initially black and cannot have been touched. Its first arrival
+from \(D=-1\) would already have led to \(D=-3\), while an arrival from
+\(D=-3\) is excluded. Hence two steps back at \((-1,-1)\) the heading
+had to be west and the reading white. The current colours at
+\((-1,-1),(0,-2),(-2,-2)\) are respectively \(1,0,1\). These and
+the untouched deeper rows suffice.
+
+For \(A^+\) take the first arrival on \(D=-2\), facing north.
+The representative \(q=0\) uses only untouched rows \(D\le-2\).
+For \(q=2\) track four squares in order
+\[
+      p=(2,0),\qquad z=(0,0),\qquad a'=(1,-1),\qquad k=(1,1).
+\]
+The two white squares \((-1,-1),(3,-1)\) have not yet been read,
+since a first arrival from \(D=0\) would immediately go to \(D=-2\)
+at a different height, and the other arrival is excluded. Hence the
+only exterior entries to the four squares are \(K\), westward into
+\(k\) from \(D=2\), and \(Z\), northward into \(z\) from \(D=1\).
+In the table an ordinary state is the state on exit. \(X\) forces a
+first hit of \(D=-2\) at height zero, and \(Y\) reaches \((2,-2)\)
+with the stated four colours. The parentheses give the intervening
+bits, before any forced step outside the four squares.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Colours&Entry \(K\)&Entry \(Z\)\\
+\midrule
+\code{1110}&\code{1000} (\code{011110})&\(X\) (\code{1})\\
+\code{1111}&\code{1110} (\code{1})&\(X\) (\code{1})\\
+\code{1000}&\(Y\)\code{0011} (\code{010})&\code{1101} (\code{00})\\
+\code{1101}&\code{1100} (\code{1})&\(X\) (\code{1})\\
+\code{1100}&\(Y\)\code{0111} (\code{010})&\(X\) (\code{1})\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows contain both possible initial states. Arbitrary
+external returns therefore leave only two possible cases at \(Y\).
+
+Starting at the indicated first arrival, the ordinary turn rule now
+gives the following finite tests. Stop after reading \(D=-11\).
+The five final rows in each test are \(-7,-8,-9,-10,-11\) and the five
+final bits are \(\code{01010}\). No unassigned exterior colour is
+queried.
+\begin{center}
+\begin{tabular}{@{}crlrr@{}}
+\toprule
+Trace&\(q\)&Extra colours as above&Reads&Last height minus \(q\)\\
+\midrule
+\(A^-\)&1&None&49&4\\
+\(A^-\)&\(-1\)&\code{101}&63&6\\
+\(A^+\)&0&None&26&3\\
+\(A^+\)&2&\code{0011}&36&1\\
+\(A^+\)&2&\code{0111}&40&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves that a first full crossing through the far neighbour forces
+the defect. Starting on the near neighbour \(D=1\) pointing west
+is allowed as well. Prepend a step from \(D=2\) that reaches that pose,
+choosing its initial bit as the complement of its desired final bit and
+its heading accordingly. The forced five readings occur after the added
+step. When this neighbour is initially white, starting there facing
+east leads to \(D=2\) on the next move. This reasoning claims no charge for a later crossing
+of a trace already changed by the same trajectory.
+
+\subsection{Fresh groups and the hard-boundary search}
+
+Use groups of 40 rows. In a group \([l,l+39]\) with no trace meeting
+\([l+11,l+28]\), the central eighteen rows suffice for the ordinary
+white test. Otherwise any trace meeting that central interval fits in
+the group with both neighbours. The neighbours are white because the
+trace origins are even and differ by at least twelve. At a history
+cut \(t_a\) with \(a\ge q_0\), this group's relevant levels
+\(F\ge a-7\) are untouched. In the absence of a drawdown charge in
+the group, the whole trace and its far neighbour may be extended to
+lower levels with the same masks and white, respectively. No changed
+square can be read before completing the group, since that would
+require a drawdown charge there. Along the real path the forced five
+bits therefore finish within the group. This proves the analogue of
+Lemma~\ref{lem:front-wall} with \(w=40\) and charge \(J_7+N_5\).
+
+For the analogue of Lemma~\ref{lem:front-hard}, the first bit at the
+minimum row \(a\) must still be \(b'=a\bmod2\), which may now be one.
+Normalize the rows to begin at \(b'\). Enumerate all mask strings on
+\([b',b'+13]\) by starting with fourteen zeros and placing any set of
+traces with even origins in \([b'-10,b'+13]\) separated by at least
+twelve, clipping to this interval. Count distinct strings with their
+starting parity. There are 532. Delete those containing no possible
+required first colour on the initial row, leaving 411. Up to simultaneous
+interchange of digits 1 and 2, each remaining string begins with exactly
+one of the following prefixes for its parity. The numbers of lengths
+\(6,7,8,9,10,11,12,14\) are respectively \(17,3,3,5,11,6,5,1\).
+\begin{center}\footnotesize
+\begin{tabular}{@{}cl@{}}
+\toprule
+\(b'\)&Prefixes\\ \midrule
+0&\code{003112 003120 102111 102130 123000 123031 123032}\\
+ &\code{1120123 1122300 1122303 12221021 12221130}\\
+ &\code{113000311 113000312 113000321 113000322}\\
+ &\code{0000311222 1130000032 1130311222 1130312012 1130322111}\\
+ &\code{00000000000 00003120122 11300000000 11300000003}\\
+ &\code{11300000311 11300000312 000000000031 000000311222}\\
+ &\code{000000312012 000000003112 000000003210 11303210211122}\\
+1&\code{120122 120123 122300 122303 130000 130003}\\
+ &\code{130311 130312 130321 130322 11120123 112221021}\\
+ &\code{1112230000 1112230003 1112230311 1112230312 1112230321 1112230322}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run the growing interval of Section~\ref{sec:front-retire} on each
+prefix using the given fresh masks at every new level. A convenient
+array stores the exclusive-OR of current colour with the background,
+whose phase is the record modulo four. Use the \(\code{01010}\) test
+except on the all-white prefix, already checked without it. For a final
+width \(w'\le14\), advance eight epochs per preceding width and choose
+\[
+ q_*=q-8(w'-2)-12-i,\qquad
+ q_*\equiv a-b'+2\epsilon\pmod4,\qquad 0\le i\le3,
+\]
+where \(\epsilon=1\) if the two digits were swapped and zero otherwise.
+The coordinate \(y=(F-D)/2\) then has exactly the needed parity shift.
+Every extension by a row preserves the phase. As in the white test,
+none of the branches marked at relative epochs 12 through 15 survives
+to record 24. Thus \(C_-=111,C_+=12\) suffice.
+
+For completeness, if the final step to record \(v\) starts on odd
+\(a\), a departure to \(a-1\) making a record would have to be north.
+Its arrival at \(a\) was from \(a+1\), hence west, so the previous
+height would already have been \(v\). This is impossible. For even
+\(a\) the earlier argument applies. Thus the half-open endpoint causes
+no exception in the mixed test either.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:front-wakes}]
+Apply \eqref{eq:front-trim} starting at \(q_0\). In place of the two
+global bounds on the end histories use
+\(m(a_{d+1})\le m^+(q_0)+(w-1)+wZ\), by grouping from \(q_0\).
+Hence \(\sum_i k_i\le H_0+(d+2)(w-1)+2wZ\).
+The same length sum now gives
+\[
+ q-q_0\le C H_0+(2w-1)C+B-1+(3wC+B)Z .
+\]
+Insert \(C=123,w=40,B=7\) and enlarge \(Z\) to the charge from time
+zero if necessary.
+\end{proof}

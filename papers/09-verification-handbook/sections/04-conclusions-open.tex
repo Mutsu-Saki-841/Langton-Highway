@@ -1,0 +1,32 @@
+\section{Global conclusions, scope boundaries, and open problems (Chapter~39)}\label{hb:conclusion}
+
+\subsection{Time versus defects under rigid translation}
+
+Translate the seven-cell $4$-connected shape \hx{1176} from $(-42,-15)$ by $n$ steps along $(-2,-2)$. The earliest entry time $E$ increases by $220n$, whereas five-bit defects increase by only $n$ and ten-bit defects by $47n$. Decomposing the added reading length into standard segments and return segments separates two distinct questions: how long entry takes, and how many anomalous local readings occur along the way.
+
+Among all $57{,}856$ normalized shapes fitting inside a $4\times 4$ box, precisely $18$ translation classes can drive the defect count $N_r$ to infinity for every fixed window length $r \ge 5$: $17$ shapes possess a $116$-step return word~$V$, and the single shape \hx{4238} possesses a $2{,}752$-step return word~$G$. Expanding the enumeration yields minimum bounding-box area~$12$ and minimum $4$-connected cell count~$7$ (uniquely \hx{1176}), whereas within the $4\times 4$ box without connectivity the minimum mass is~$5$. Once span restrictions are removed altogether, scattered three-cell constructions already produce unbounded defects~\cite{wave}.
+
+Inside the $4\times 4$ box, from radius $R = 1{,}664$ onward a single placement uniquely maximizes both entry time $E$ and every defect count $N_r$ ($r \ge 5$) simultaneously. Under a five-bit defect budget $N_5 \le B$ alone, the optimal ten-bit count grows with slope~$47$ from $B = 281$ onward ($47B - 5{,}463$; under exact budget $N_5 = B$ the affine regime starts at $B = 280$). By contrast, allowing the relative separation between two patches to vary provides separate families on which $N_6 - 7N_5$ and $N_{10} - 47N_5$, respectively, are unbounded above (Paper~V, Chapter~33 of~\cite{qunxingbook}).
+
+\subsection{Information retained by local readings}
+
+When the entire future orbit of a finite initial configuration is $9$-legal ($N_9 = 0$), the initial mass must satisfy $m\ge 11$. For every such mass the latest possible entry is $12m-97$ for odd $m$ and $12m-106$ for even $m$ (Paper~II, \code{Langton.Nine.exactMaximum}). For the $8$-legal family with $16$ initial black cells, the bad nine-letter starts are exactly $41,49,54,77+104n$. Thus the first defect stays fixed while the last can occur arbitrarily late, with $E=78+104n$. Even after the third defect, a long legal interval cannot certify permanent legality.
+
+For finite entry time, the full sequence $(N_r)_{r\ge 1}$ determines the multiplicities of maximal standard matches counted in Paper~IV. Whenever $E < \infty$, the eventual constant value of the profile equals~$E$. The order in which those match segments occur, however, can be lost: the two-patch twin constructions of Paper~V (Chapter~34 of~\cite{qunxingbook}) share identical mass, radius, and complete defect profile across all $r \ge 5$, yet remain distinguishable cell by cell in their return-region reading words.
+
+\subsection{Exact targets and unresolved regimes}
+
+For every integer $n \ge 137$ and every window length $r \ge 5$, the exact total $N_r = n$ is realizable using at most four black cells; at $n = 136$, four black cells fail to cover all window lengths (Paper~VIII). The exact minimum mass $\mu_r(n)$ is completely determined for $n\le 381{,}968$ or $5\le r\le10$ or $r\ge1{,}412$ (within the domain $r\ge5$, $n\ge0$). The first unresolved pair $(r,n) = (463, 381{,}969)$ admits a four-cell witness and no two-cell realization, leaving three-cell realizability open. The upper density bound established in Paper~VIII (Chapter~24 of~\cite{qunxingbook}) measures the density of the current proof gap and must not be interpreted as the frequency of targets that truly require four black cells.
+
+Neither the two-ended separation limits for fixed shapes nor the unconditional escape bounds from finite regions identify the time of the last defective window. Whether full-orbit $8$-legality forces entry on finite support, and whether every finite initial configuration admits a $9$-legal suffix, both remain open.
+
+\lead{Master list of open problems}
+\begin{enumerate}
+\item \textbf{General Finite-Seed Highway Conjecture:} Does every finite initial black set $Q_0 \subset \ZZ^2$ satisfy $E(Q_0) < \infty$ (equivalently, $\liminf_{T\to\infty} N_9(T)/\sqrt{T} = 0$, or equivalently, does the reading eventually have a $9$-legal suffix)?
+\item \textbf{Eight-Letter Global Attraction:} Does every finite-support $8$-legal orbit ($N_8 = 0$) eventually enter the standard period-$104$ highway?
+\item \textbf{Uniqueness of Finite-Support Highways:} Do there exist any nonstandard translating periodic highways of least period $>104$ on finite support?
+\item \textbf{True Worst-Case Escape Time:} What is the growth rate of the worst-case square escape time $S(n,n)$? In particular, is there a polynomial upper bound?
+\item \textbf{Scattered Three-Cell Convergence:} Does every initial configuration of three black cells at arbitrary separation eventually enter the standard highway?
+\item \textbf{Three-vs.-Four Cell Exact Target Gap:} Resolve the remaining single-width targets for $n > 381{,}968$, starting with $(r,n) = (463, 381{,}969)$.
+\item \textbf{Decidability of the Ray Dichotomy:} Does a uniform algorithm decide which alternative of Paper~III's ray translation dichotomy holds for an arbitrary finite shape?
+\end{enumerate}

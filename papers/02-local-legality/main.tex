@@ -1,0 +1,58 @@
+% Paper II: Local Legality, Nine-Letter Attraction and the Eight-Letter Boundary
+\newcommand{\PaperNumber}{PAPER II}
+\newcommand{\ShortTitle}{Local Legality and the Eight-Letter Boundary}
+\input{../common/monograph}
+\numberwithin{equation}{section}
+
+% Local helper macros from balance (Chapter 12) kept clean and collision-free
+\newcommand{\bloc}{b^{\mathrm{loc}}}
+\newcommand{\good}{\mathcal{F}}
+\newcommand{\om}{\omega}
+
+\hypersetup{pdftitle={Mathematical Studies of Langton's Ant, Paper II: Local Legality, Nine-Letter Attraction and the Eight-Letter Boundary}}
+
+\begin{document}
+\monographtitle{PAPER II}{Local Legality, Nine-Letter Attraction\\and the Eight-Letter Boundary}{Chapters 9--12 and 14 (\code{book/src/local.tex}, \code{sharp.tex}, \code{ratio.tex}, \code{balance.tex}, \code{delay.tex}; prior drafts \code{local.tex}, \code{balance.tex})}{%
+We develop a local-to-global theory for classical Langton's ant across the window-length hierarchy $r\in\{14,13,9,8\}$ and arbitrary pairs of defect window lengths. On arbitrary initial colourings, $14$-legality forces immediate standard motion and $13$-legality yields a sharp dichotomy between immediate standard motion and eventual $28$-step axial drift; on finite support, $13$-legality forces immediate standard motion while $9$-legality forces eventual entry with exact maximum entry time $E_*(m)=12m-97$ ($m$ odd) or $12m-106$ ($m$ even) for $m\ge 11$ and a unique maximizer in the normalized frame. We present both the pure-kernel Lean~4 attraction proof (5 return words, 33 triples, zero \code{native_decide}) and the distinct $4\times 4$ parity-potential route yielding finite-prefix linear control $N_r(T)\le 217m+(351000+r-1)(N_9(T)+1)$. Combining linear control with a legality-free quadratic escape bound yields the following equivalence for each fixed finite seed $E<\infty \iff \liminf_{T\to\infty} N_9(T)/\sqrt{T}=0$. We determine the exact sharp multiplier $c(k,r)$ in $N_r\le c(k,r)N_k$ for all $1\le k\le r$ (a $15$-row formula for $k\ge 14$, plus $16/5$ and $9/5$ for $10,11\to 12$ on finite seeds), and prove that bounded subword physicality matches full physicality in black-population deficit bounds at every window length except $k=15$. Finally, we map the open eight-letter boundary via a complete $16$-cell classification (showing $r=9$ is minimal for mass-uniform entry bounds), an $\ell_1$-speed bound of $1/52$ for non-entering finite seeds with $N_8(T)=o(T)$ versus $1/26$ on the highway, active-support results under eventual $8$-legality ($28$ sufficient, $61$ reduced to periods), and two obstructions ruling out fixed-pattern additive local potentials at length~$8$.}{Langton's ant, local legality, Lean 4 formalization, window conversion, black-population deficit, speed separation, local potential barriers}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+
+\input{sections/01-intro}
+\input{sections/02-nine-potential}
+\input{sections/02b-compact-lean}
+\input{sections/03-nine-entry}
+\input{sections/03b-trees-and-threshold}
+\input{sections/04a-local-deficit}
+\input{sections/04b-conversion-14}
+\input{sections/04d-sharp-returns}
+\input{sections/04e-sharp-affine}
+\input{sections/04f-sharp-fourth}
+\input{sections/04c-local-audit}
+\input{sections/05a-ratio-main}
+\input{sections/05b-ratio-upper-short}
+\input{sections/05c-ratio-folds-audit}
+\input{sections/06-balance-intro}
+\input{sections/06a-balance-results}
+\input{sections/06b-balance-joins}
+\input{sections/06c-balance-turns}
+\input{sections/06d-balance-long}
+\input{sections/06e-balance-audit}
+\input{sections/07a-delay-class}
+\input{sections/07b-delay-front-active}
+\input{sections/07c-add14-barriers}
+\input{sections/08-boundaries}
+
+\appendix
+\input{sections/A01-reverse}
+\input{sections/A02-endpoints}
+\input{sections/A03-balance-words}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -158,6 +158,10 @@ def classify(rel, shared):
     if rel in shared:
         basis, ref = shared[rel]
         return BY, basis, ref, EMBEDDED
+    if rel == "papers/common/monograph.tex":
+        return "MIT", "英文论文共用排版模板", "", "内嵌的英文论文说明适用 CC BY 4.0"
+    if rel.startswith("papers/") and rel != "papers/REVIEW.md" and ext in {".bib", ".md", ".tex", ".pdf"}:
+        return BY, "英文专题论文、附册、科研图及导航", "", EMBEDDED if ext == ".pdf" else "独立代码另见 LICENSE.md"
     if ext == ".lean":
         return "Apache-2.0", "Lean 形式化源码", "", ""
     if ext in CODE or f.name in {".gitignore", ".gitattributes", "requirements.txt"}:
@@ -171,6 +175,8 @@ def classify(rel, shared):
         return "NOASSERTION", "中文历史稿源码包，分成员授权", "", "见本表 !/ 成员行"
     if rel in {"book/highway.pdf", "book/highway.docx"}:
         return NC, "中文专著", "ADDITIONAL-PERMISSIONS.md", EXTRACTS + "，" + EMBEDDED
+    if rel in {"guide/highway.svg", "guide/atlas.svg", "guide/windows.svg"}:
+        return BY, "中英文首页共用的科研图", "", ""
     if rel == "guide/cover.png":
         return NC, "专著封面", "ADDITIONAL-PERMISSIONS.md", ""
     if rel.startswith(("research/advance/paper/", "research/paper/",
@@ -208,12 +214,18 @@ def render():
     out = io.StringIO(newline="")
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(FIELDS)
+    # A verbatim copy in the compilation must point back to the earlier source,
+    # even though papers/ sorts ahead of research/ in the output CSV.
+    originals = {}
+    for rel in sorted(hashes, key=lambda path: (path.startswith("papers/"), path)):
+        originals.setdefault(hashes[rel], rel)
     first = {}
     for rel, sha in sorted(hashes.items()):
         licence, basis, ref, notes = classify(rel, pairs)
-        original, terms = first.setdefault(sha, (rel, licence))
+        previous, terms = first.setdefault(sha, (rel, licence))
         if terms != licence:
-            raise ValueError(f"Conflicting labels for identical bytes: {original}, {rel}")
+            raise ValueError(f"Conflicting labels for identical bytes: {previous}, {rel}")
+        original = originals[sha]
         if original != rel and not ref:
             ref = original
             basis += "，同哈希"

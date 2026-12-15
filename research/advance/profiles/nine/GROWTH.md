@@ -427,13 +427,13 @@ This proves transcendence.
 ## 6. Reading the turn scale from a profile
 
 For any pre-entry word as in the theorem,
-\[
+```math
  \begin{split}
    K &= h_{20}-h_{21}+h_{28}-h_{35}+2h_{54}+O_b(1)\\
      &= -2h_9+h_{11}+2h_{12}-2h_{13}+h_{20}
-                                  -h_{27}+h_{28}+O_b(1).             \tag{15}
- \end{split}
-\]
+                                  -h_{27}+h_{28}+O_b(1).
+ \end{split} \tag{15}
+```
 Indeed on each of the nine cyclic basis words in [NINE §2](NINE.md)
 the two displayed combinations return respectively
 $0,0,0,2,2,2,2,1,1$. On $T$ they both vanish. These are exactly the

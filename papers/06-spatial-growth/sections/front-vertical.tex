@@ -1,0 +1,221 @@
+\section{Finite searches in the direction of increasing record}\label{sec:front-vertical}
+
+The two tests have an open side and a monitored interval of consecutive
+\(D\) rows. The end opposite the opening is the far end in a crossing
+test, or a hard boundary in a minimum-row test. We first specify the
+common projection. The numerical statements in this section are the
+outputs of exhaustive searches, with program names and instructions in
+Appendix~\ref{sec:front-audit}.
+
+\subsection{States and transitions}
+
+During an epoch of record \(q\) keep the levels
+\(f=F-q+B\) between 0 and \(B\). For each monitored row \(D\) store
+only the bits with \(D\equiv q-B+f\pmod2\). A state includes these
+bits, the record phase (parity for a white background), and either a
+head at the new record or an exterior symbol. A head at the first hit
+of a new record has just moved north for even \(q\) or east for odd \(q\).
+The initial time need not have this property. The crossing test starts
+with the head outside, and all hard-boundary tests start above the
+initial height.
+
+\begin{enumerate}
+\item From the exterior, allow the record to increase by one without
+changing monitored squares. Alternatively, choose any entry across the
+opening. The direction of the step in \(D\) and the parity of the landing
+row determine the heading. Try every landing height such that both ends
+of the step are in the retained levels. An entry that creates a new
+record can be represented by the exterior waiting for that record and
+then entering at its top from one level below.
+\item Inside, use the recurrence of Section~\ref{sec:front-check}. Stop a
+branch on a forbidden reading or an inadmissible drop. For a hard
+boundary discard motion beyond it. The crossing test instead reports
+failure at its target, as specified below. Return to the exterior on a
+valid exit through the opening.
+\item When the record rises, forget the bottom level, decrease the
+remaining level numbers by one and supply the prescribed fresh top.
+Store the new head at the top if inside. Reprocess every distinct
+exterior state until no new re-entry is possible. In the crossing test
+one may equivalently continue a deterministic excursion through several
+records until its next exit, updating the levels each time.
+\end{enumerate}
+
+In a fresh-row test we need the drawdown bound only on the monitored
+rows and their immediate neighbours. This justifies checking both ends
+of every boundary step while ignoring the rest of an exterior excursion.
+In a hard-boundary test the entire epoch is clean, so all new top squares
+can be supplied from the background. The case of arbitrary initial
+colours with \(M\) charged follows by assigning white provisionally to
+new, as yet unqueried squares whenever the background is to be white.
+A disagreement at their first reading is a charged event.
+
+For a five-bit test it suffices to reject \(\code{01010}\), or one may
+reject all five words listed in Section~\ref{sec:front-model}. For a
+six-bit test also reject
+\code{010011}, \code{101001}, \code{110111} and \code{111011}, found by
+listing the absent six-bit strings whose two length-five factors occur.
+The first monitored read in such a test is at time at least one. Thus
+even a rejected five-bit word ends at a time at least five and forces a
+six-bit defect there. Keep the longest suffix that is a proper prefix
+of a forbidden word and reject completed words. For \(\code{01010}\)
+alone one may keep the last four bits padded at the left with ones.
+Retain the state across an interior record increase. Reset it on
+re-entry, which merely omits tests crossing exterior motion.
+
+\lead{A union at the bottom}
+For \(B=8\) a successful arrival at \(f=0\) must turn back toward
+\(f=1\). At odd \(q\) the required reading is white, at even \(q\)
+black. After one such turn that square is unusable for the rest of this
+epoch. The bottom disappears at the next record. Thus states identical
+above the bottom and identical in all head, history and test fields
+can be replaced by the union of their sets of usable bottom squares.
+Every successful continuation from an original state remains possible
+in the union. Before the next record it queries only originally usable
+bottom squares, each once. Extra squares never queried do not affect the
+deterministic route. A strict enlargement is queued for reprocessing
+unless already pending. There are finitely many such enlargements per key.
+
+We use this union in the five-bit and unfiltered \(B=8\) searches.
+The other searches keep exact lower colours. In the 22-row crossing
+search a full colour array takes 99 bits plus a record parity bit. The
+highest 65 bits are stored, the bottom 11 bits are merged as above,
+and bits 11 through 34 are stored via the bucket number, equal to those
+24 bits exclusive-OR a fixed function of retained high bits. Equal
+buckets and high bits determine those 24 bits uniquely. Elsewhere the
+hash tables compare their full keys. No hash equality alone identifies
+two states.
+
+\subsection{The fresh-row test}\label{sec:front-crossing}
+
+For each line in Table~\ref{tab:front-panel}, start with the head outside
+the opening and the monitored array all white. Arbitrary waiting makes
+both initial record parities available. The directions in the table
+refer to the proposed traversal. For \(B=7\) choose the \emph{last}
+monitored row even and test for any reading of that row. The same
+alignment is used for \(B=8\) with the six-bit test, but the target is
+now the row just beyond the last monitored row. In the remaining
+\(B=8\) searches the \emph{first} monitored row is odd when traversing
+toward smaller \(D\), even in the opposite direction. The target is
+again the row just beyond. The row before the opening is always included
+in the group for charging purposes. In the latter tests include the far
+target row as well, so a step reaching it below the retained levels
+already incurs a charge there.
+
+\begin{table}[htbp]\centering
+\caption{Crossing searches. In each case the target is unreachable at
+zero cost. Counts are processed states, including possible reprocessing
+after a bottom union. The five-bit case uses the unfiltered decreasing
+direction.}\label{tab:front-panel}
+\begin{tabular}{@{}clcrrl@{}}
+\toprule
+\(B\)&Test&\(D\) travel&Rows&Processed&Closure check\\
+\midrule
+7&None&\(-\)&15&4\,911\,367&Levels \(24=28\)\\
+7&None&\(+\)&16&36\,160\,680&Levels \(20=24\)\\
+8&Six bits&\(-\)&14&2\,603\,485&Queue empty\\
+8&Six bits&\(+\)&13&16\,534\,535&Queue empty\\
+8&None&\(-\)&22&26\,193\,439&Queue empty\\
+8&Five bits&\(+\)&22&90\,056\,966&Queue empty\\
+8&None&\(+\)&22&425\,148\,481&Queue empty\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(B=7\) the full sorted sets at the indicated record numbers agree
+after a four-level shift, the phase of the implementation. Future
+evolution therefore repeats. This also tests arrivals exactly at a
+record boundary, whose next reading is deferred to the next epoch.
+The other searches close both parities in one queue. In the last three
+runs the numbers of distinct keys are \(12\,696\,901\), \(47\,169\,226\)
+and \(203\,395\,164\), respectively.
+
+\begin{proof}[Proof of Lemma~\ref{lem:front-wall}]
+In a group of 18 rows for \(B=7\) use the even row among the two farthest
+as the target. At most 16 monitored rows and one neighbour on the opening
+side fit with room for this choice. For the other two group widths,
+\(14+2+1\le17\) and \(22+2+1=25\) allow both neighbours and a parity
+adjustment. At the initial time the head lies outside every group, and at
+\(t_a\) it can have reached only the first row of the nearest group.
+It is still outside the monitored part. If there is no charge in a
+completed group, the real path projects into the search up to the
+target, a contradiction. Each completed group supplies a separate
+charge. Allowing \(w-1\) more rows on either side proves
+\eqref{eq:front-wall}.
+\end{proof}
+
+\subsection{A growing interval at a hard boundary}\label{sec:front-retire}
+
+Suppose a clean interval with minimum row \(a\) contains a reading
+on \(a\) in an epoch \(q\in[u+C_-,v-C_+)\). Its height is greater
+than \(u\). The first visit to this square and both adjacent positions
+of that first visit are in the clean interval. The incoming and
+outgoing neighbours must have row \(a+1\), forcing the first bit to be
+\(a\bmod2\) by the turn rule. Thus \(a\) is even in white background.
+
+Monitor rows \(a,a+1,\dots\) with a hard boundary at \(a\). Rather than
+enumerate every history on a large rectangle, begin at a first hit
+\(t_{q_*}\) with just two rows. Give the \(B\) lower levels arbitrary
+colours and the top its fresh colour. Allow the exterior symbol or a
+first hit of the top in the parity-compatible row. After a specified
+number of record increases, add one row on the open side and continue.
+The old colours and interior head, with its suffix, are inherited.
+On the new row allow arbitrary lower colours, either all at once or
+on first use. At least \(B\) record increases separate extensions, so
+unused arbitrary colours have disappeared by the next extension.
+
+If the former state is exterior, allow it to remain so. Also allow a
+first hit on the new row or on the former opening row, whichever has
+the correct parity. The latter possibility covers a record reached
+exactly on an inward step represented by exterior waiting. Forgetting
+the former word suffix in these extra choices is safe. Induction at
+every extension preserves a representative of the real motion.
+
+For \(B=8\) the hard-boundary runs use one further restriction. At an
+even fresh record the first hit points north and reads white. The next
+step east immediately makes another record, even if the first hit is
+outside the monitored region. Thus only top entries from the exterior
+are needed in that epoch. The bottom cannot be read then. The
+fresh-row tests, whose exterior is unrestricted, do not use this rule.
+
+\begin{table}[htbp]\centering
+\caption{Hard-boundary searches in white background. The stage column
+gives the total \(s\) of record increases before the last extension.
+There is no branch marked in epochs 12--15 of the final stage that
+reaches relative record \(n\).}\label{tab:front-edge}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+\(B\)&Test&Final rows&\(s\)&\(n\)&Processed&Peak keys\\
+\midrule
+7&None&11&72&24&32\,478\,709&4\,536\,496\\
+8&Six bits&12&80&20&145\,397\,240&15\,286\,542\\
+8&Five bits&16&160&16&614\,289\,138&19\,656\,472\\
+8&None&18&200&16&2\,611\,084\,998&53\,086\,981\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first two runs advance eight records per width before the last.
+For the last two advance eight per width for widths 2 through 11,
+then twenty per width before the last. When testing an intermediate
+width keep even the unmarked states for possible extensions. Mark a
+branch if it reads row \(a\) during relative epochs 12 through 15 of the
+current test. An empty marked set at or after record 16 suffices for
+the final test. The values of \(n\) in the table are safe horizons,
+even if the marked set vanishes earlier.
+
+\begin{proof}[Proof of Lemma~\ref{lem:front-hard}]
+Choose
+\[
+ q_*=q-s-12-i
+\]
+with \(0\le i\le3\) to align the record modulo four for \(B=7\), or
+\(0\le i\le1\) to make the record even for \(B=8\).
+Then \(q_*\ge u\) by Table~\ref{tab:front-height}.
+The reading in question marks a real branch at relative epoch \(12+i\)
+of the last width. The search must retain it to relative record \(n\),
+since \(q+n-12-i\le v\). At equality the last step might leave the
+interval. It cannot cross the hard boundary while making that record.
+From even row \(a\), decreasing \(D\) after the turn means going west
+and decreasing \(F\). Thus the check remains valid at this endpoint.
+The empty marked sets in Table~\ref{tab:front-edge} give the contradiction.
+\end{proof}

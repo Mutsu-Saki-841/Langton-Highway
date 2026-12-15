@@ -1,0 +1,12 @@
+\section{Open problems and evidence boundaries}\label{p8:boundaries}
+
+\begin{openprob}[The remaining three-vs.-four cell exact-target gap]
+Part~V proves $\mu_r(n)\le 4$ for every $r\ge 5$ and $n\ge 137$, and resolves $\mu_r(n)$ completely whenever $n\le 381{,}968$, $5\le r\le 10$, or $r\ge 1{,}412$. For every $n>381{,}968$, at most one window length $r$ remains unresolved between $3$ and $4$ cells, beginning with the first open input $(r,n)=(463, 381{,}969)$ (where $2$ cells are proved impossible and a $4$-cell witness is verified). Does every such unresolved pair admit a $3$-cell realization? If some require four cells, do such targets occur arbitrarily high?
+\end{openprob}
+
+\begin{openprob}[Complete classification of three-cell initial configurations]
+Part~I gives a full-plane partition of all $1$- and $2$-black-cell configurations (complementing the Lean~4 convergence proofs of~\cite{one,two}), and Part~III maps rich multi-period three-cell cascades. Proving that \emph{every} three-black-cell initial configuration enters the standard period-$104$ highway remains open.
+\end{openprob}
+
+\lead{Evidence tiers and audit notes}
+Paper~VIII combines mathematical arguments (T4) with finite C++17 and Python checks (T3). The Lean~4 cross-checks in \sourcepath{research/advance/prices/cross/} cover four explicit families. Global optimality requires separate exclusion arguments. Audit Revisions~\#2, \#3, and \#4 (\code{research/review/AUDIT.md} \S4) are incorporated: Part~I states the exact basepoint projection $\delta\cdot(z-P_t)/2$ ($+4$ per period); Part~V distinguishes default minimum fields from the geometric \code{--certificate} mode and exact nonstandard cyclic match lengths ($44,65$; increments $7663,7664$); and Part~VII uses the tightened adjacent-width constant $79{,}244$ (re-verified across $2{,}359{,}806$ records).

@@ -1,0 +1,53 @@
+\section{What a profile can distinguish}
+
+At the origin of the square lattice place a north-facing ant. At each time $i=0,1,\ldots$ it reads its current cell, turns right on white ($0$) or left on black ($1$), flips that cell and takes one step forward. A finite set $S$ of initially black cells is called a seed. Write $w=w(S)$ for its infinite binary reading. Use the following phase of the standard highway, written over two lines.
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+Let $\FF_k$ consist of the length-$k$ factors of $W^\infty$. Put
+\[
+ N_k=\#\{i\ge0:w[i:i+k]\notin\FF_k\},\qquad
+ E=\min\{i\ge0:w[i:]\text{ is a phase of }W^\infty\}.
+\]
+Slices are half-open. Either number can a priori be infinite. We study seeds for which $E$ has the prescribed finite value $e$. No conjecture about the other seeds is needed. A record with $N_k=0$ will be called $k$-legal.
+
+The \emph{profile} is the infinite vector $(N_1,N_2,\ldots)$. Count vectors once, irrespective of how many seeds or readings have that vector. Let $P_{k,B}(e)$ be their number when $E=e$ and $N_k\le B$, write $P_k=P_{k,0}$, and use $P=P_4$ for the unrestricted count. Indeed $\FF_4$ contains every four-bit word. Throughout, logarithms are natural.
+
+\begin{thm}\label{t:entropy}
+For $1\le k\le8$ let $d_k$ have the following values.
+\[
+\begin{array}{@{}c|rrrrr@{}}
+ k&1\text{--}4&5&6&7&8\\\midrule
+ d_k&102&101&88&60&32
+\end{array}
+\]
+At fixed $k$,
+\[
+ \log P_k(e)=\pi\sqrt{\frac{d_k e}{156}}+O(\log(e+2)).
+\]
+The formula still holds at any fixed finite budget $B$ in place of zero. For $B=o(\sqrt e/\log e)$ the error is $o(\sqrt e)$. The lower bound with logarithmic error needs only $O(\sqrt e\log e)$ black cells.
+\end{thm}
+
+\begin{thm}\label{t:small}
+For $9\le k\le12$ the same profiles occur at every $e$ for all four values of $k$. Their number is at most eight. From $e=47$ it is periodic of least period 24. The entire set of histograms encoding them obeys a translation rule from $e=48$. For $k\ge13$ one has $P_k(e)=\ind_{e=0}$.
+\end{thm}
+
+\begin{thm}\label{t:poly}
+Fix $k\ge14$ and an integer $B\ge0$. Put $d=\lfloor B/(k-8)\rfloor$. The function $P_{k,B}(e)$ is eventually quasipolynomial. It is eventually zero if $d=0$. If $d>0$, every constituent has degree $d-1$. When $B=d(k-8)$ and $d>0$, after refining the period to a multiple of $104$, the leading coefficient on each residue class is
+\[
+ \frac{1}{104^{d-1}(d-1)!}
+ \begin{cases}
+ 1/d!,&e\equiv14d\pmod {104},\\
+ 1/(d-1)!,&\text{otherwise}.
+ \end{cases}
+\]
+\end{thm}
+
+These counts are smaller than the number of different ant readings. Section~\ref{sec:tiles} gives an explicit many-to-one map. Even fixing the mass and all the $N_r$ leaves exponentially many possible readings for every sufficiently large $e$ under 8-legality.
+
+\lead{Prior work and scope}
+Ke studied the factor test for highways and quantitative bounds on defects~\cite{mass}, and the semilinear sets of seeds meeting fixed targets~\cite{count}. His axial structure is relevant to the change at nine. We count the \emph{image} of all finite seeds under the simultaneous, unbounded list of window counts at a prescribed entry time. We use the ordinary partition asymptotic of Hardy and Ramanujan~\cite{hr}, and the Presburger counting theorem of Woods~\cite{woods}. The proofs use small finite tests written out below. The numerical statements do not require a census of seeds in any chosen square.
+

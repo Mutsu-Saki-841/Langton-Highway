@@ -1,0 +1,164 @@
+\section{Fitting every sufficiently large entry time}
+
+We count choices in the construction, first with a prescribed
+least length $l$. The order of parameter choices matters. A fixed
+positive fraction of $n$ must remain available for $28c$ even
+for the smallest allowed axial exponent.
+
+\subsection{The top stratum}
+Take $\alpha=1$, $u=0$, $r=b-1$ in~\eqref{eq:scheme}. For
+$149\le l\le c_0 n/b$ prescribe
+\begin{equation}\label{eq:initial}
+       n_1=\left\lceil(l-61)/104\right\rceil,\qquad
+       s=104n_1+61-l .
+\end{equation}
+Thus $n_1\ge1$ and $0\le s\le103$. The first length is $l$.
+Choose
+\[
+ m_i=\max\{16,\lceil(l+1)/104\rceil\}+y_i,\qquad
+ y_i\ge0,\quad \sum_{i=1}^{b-1}y_i\le\lfloor\gamma n\rfloor.
+\]
+Every later length is greater than $l$. Including the initial
+part, the standard pieces cost at most
+$bl+104\gamma n+O(b)$ bits. There are
+\begin{equation}\label{eq:simplex}
+          \binom{\lfloor\gamma n\rfloor+b-1}{b-1}
+                   \ge\frac{(\gamma n)^{b-1}}{(b-1)!}
+\end{equation}
+ordered choices, also valid at $b=1$.
+
+Put $v=\min\{\sqrt n,n/l\}$ and $q=\lfloor\delta v\rfloor$.
+Choose each of the six multiplicities in $[q,2q]$ at multiples
+of four. The evenness and divisibility conditions hold. For
+$q\ge16$ there are $\gg q^6$ choices. The formulas
+\eqref{eq:legs}--\eqref{eq:free} give
+\[
+        |Z|\ll q(l+q),\qquad
+          X_{m+1}+Y_m+c_*\ll l+q ,
+\]
+with absolute constants. In particular $|Z|\ll(\delta+\delta^2)n$
+since $lv\le n$ and $v^2\le n$.
+
+Choose the free exponents $a,j,f$ in small intervals of positive
+linear length, say $[\gamma n,2\gamma n]$ for each. First take
+$\gamma>0$ sufficiently small, then $\delta>0$ sufficiently small,
+and finally $c_0>0$ sufficiently small compared with them.
+Uniformly for $b\le\sqrt n$ we then have $q\ge16$ and
+$q\gg v$ for large $n$. Indeed $v\ge\min(\sqrt n,1/c_0)$.
+The cost excluding $28c$ can be made less than $n/2$,
+and the right side of~\eqref{eq:reserve} less than $n/20$.
+Here we use $l\le c_0 n$, $q=O(\sqrt n)$ and the absolute
+bounds above.
+
+To reach the exact $n$, switch between $S$ and $S'$ by parity,
+since their lengths differ by nine. After this choice restrict
+$j$ to the one class modulo 14 for which the remaining length
+is divisible by 28. Such a class exists since $\gcd(18,28)=2$.
+The resulting $c$ meets~\eqref{eq:reserve} and is at least 16.
+There remain $\gg n^3 q^6$ choices besides~\eqref{eq:simplex}.
+
+The least length is unique and first. At most $(b-1)!$ assignments
+of the remaining lengths and two exit choices are possible for
+one profile. Apply Section~\ref{sec:decode}. This proves the
+lower estimate in~\eqref{eq:l} with an absolute $C$, at exact
+cost $b$. The two factorials have different origins. One comes
+from distributing the available length, the other from forgetting
+the order.
+
+\subsection{Fewer lengths than defects}
+For $0\le d<b$ take $\alpha=0$, $r=d$, $u=b-1-d$.
+Use the fixed geometric value $n_1=16$. Each short copy contributes
+one bad start and no long length. All short copies together cost
+$O(\sqrt n)$ when $b\le\sqrt n$. Use the ordinary join $S$, taking
+$s=0$ or 1 by parity. Take the six multiplicities as before with
+$q=\lfloor\delta\sqrt n\rfloor$, and take $m_i=16+y_i$ with
+$\sum y_i\le\lfloor\gamma n\rfloor$. The three free exponents
+and the remaining congruence work as above. For any assignment
+of the long lengths the possible initial deletions cost a factor
+of at most two. The same decoding now gives
+\begin{equation}\label{eq:sublower}
+                  P_{9,b,d}(n)\ge
+                       \frac{\exp(-C(d+1))n^{d+6}}{(d!)^2}.
+\end{equation}
+The loss in this estimate depends on $d$, uniformly even when
+$b-d$ grows, because the list of short copies is fixed by $b,d$.
+
+\subsection{Totals and growing budgets}
+Summing~\eqref{eq:l} already over $149\le l\le c_0\sqrt n$
+gives a lower bound matching~\eqref{eq:upper} with $\exp(-Cb)$
+in place of $\exp(Cb)$. We obtain
+\[
+           \log P_{9,b,b}(n)
+            =(b+11/2)\log n-2\log((b-1)!)+O(b).
+\]
+Bounding sums of logarithms by integrals yields~\eqref{eq:uniform}
+both here and for the total over $d$, by the smaller-strata estimate.
+Equations~\eqref{eq:subupper} and~\eqref{eq:sublower} similarly
+give~\eqref{eq:smaller}. At fixed budget these are
+\eqref{eq:strata}. The upper bounds used at most $b$ bad starts
+and the lower bounds use exactly $b$. This proves
+Theorem~\ref{thm:sharp} and the first assertions of
+Theorem~\ref{thm:main}.
+
+For $b\ge c\sqrt n$ and an upper budget, apply monotonicity at
+$b'=\lfloor c'\sqrt n\rfloor$ for sufficiently small fixed
+$c'\in(0,\min(c,1))$. The leading $b'\log(n/(b')^2)$ term then
+dominates the absolute $O(b')$ loss. For the upper bound at
+any budget, at most $(n+1)^{149}$ short histograms are possible.
+The remaining list is a partition of weight at most $n$.
+Evaluating the product of geometric series for the part sizes
+at $\exp(-t)$, $t>0$, bounds the logarithm of the number of
+such partitions by
+\[
+             tn+\sum_{j\ge1}\frac{1}{j(\exp(tj)-1)}
+                    \le tn+t^{-1}\sum_{j\ge1}j^{-2}.
+\]
+Take $t=n^{-1/2}$. This completes Theorem~\ref{thm:main}.
+No monotonicity is asserted for exact budgets.
+
+\subsection{Joint restrictions and moments}
+Fix $b$. For $d=b$ modify the construction with prescribed $l$
+by taking
+\[
+          q=\lfloor\delta\min\{k,n/l\}\rfloor,\qquad
+                  \gamma t\le a\le2\gamma t .
+\]
+Take the other small constants in the same order as before,
+reduce $c_b$ so that $c_b\le c_0/b$, and take $k_b,t_b$ large.
+Then $q\ge16$, and decreasing either the turn count or the axial
+duration leaves enough space for the final column. This is the
+reason for placing the variable $C^c$ after the sideways drift
+in~\eqref{eq:free}. The prescribed turns contribute at most $24q$.
+The bounded errors in $\turn,\sigma$ can therefore be absorbed
+to ensure $\turn\le k$ and $\sigma\le t$. There are
+$\gg_b n^{b+1}t\min\{k,n/l\}^6$ profiles by exactly the same
+decoding, proving~\eqref{eq:triple}.
+
+Sum over $149\le l\le c_b n/k$, decreasing $c_b$ below 1 if
+necessary. This yields $\gg_b n^{b+2}t k^5$ profiles. For $d<b$
+take $q=\lfloor\delta k\rfloor$ and the same axial interval in
+the second construction. This yields $\gg_b n^{d+2}t k^6$.
+The upper bounds in Section~\ref{sec:decode-upper} and the totals
+now prove Theorem~\ref{thm:joint}.
+
+\begin{cor}\label{cor:moments}
+For fixed $b\ge1$, under the uniform distribution on distinct
+profiles with $d=b$ at entry $n$, for every fixed real $s$,
+\[
+ \mathbb E[L^s]\asymp_{b,s}
+ \begin{cases}
+ n^{-1/2}&s<-1,\\
+ n^{-1/2}\log n&s=-1,\\
+ n^{s/2}&-1<s<5,\\
+ n^{5/2}\log n&s=5,\\
+ n^{s-5/2}&s>5.
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+Divide~\eqref{eq:l} by the top-stratum count and multiply by $l^s$.
+Through $\sqrt n$ the resulting sum has order
+$n^{-1/2}\sum l^s$. Above $\sqrt n$ it is bounded by a constant
+times $n^{5/2}\sum l^{s-6}$, with a matching lower estimate through
+$c_0 n/b$. Integral comparison gives the five cases.
+\end{proof}

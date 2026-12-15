@@ -1,0 +1,60 @@
+\section{Prescribing the first permanent entry}\label{sec:clock}
+The answer here is sensitive to first entry. A sufficient time after which a highway has been certified can be much larger than $E$. It also matters that two disjoint parts of a coordinate partition cannot represent the same reading once every site is essential.
+
+\subsection{Generating functions on the full plane}
+Let $A_m(e)$ count distinct infinite readings with exactly $m$ essential initial black sites and $E=e$. We have $A_0(e)=\ind_{\{e=9977\}}$. By~\eqref{eq:lift} and the disjoint partition, each chart with base entry $t$ contributes
+\begin{equation}\label{eq:series}
+ \frac{z^t}{\prod_{d\in(a,b),\ d>0}(1-z^{104d})}
+ \qquad\text{to}\qquad \sum_{e\ge0}A_m(e)z^e .
+\end{equation}
+The pair $a\ge b\ge0$ lists numbers of finite crossings of the two cuts separately, padding with zeros. The product uses multiplicity when $a=b>0$. Every active cut has a positive crossing count in this enumeration. Table~\ref{tab:pairs} summarizes the terms. The full coefficients, including each $t$, are the \code{G} rows of \code{pair/census.txt}.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}crrrrrrrrrr@{}}
+\toprule
+$m$&00&10&20&30&40&50&11&21&22&32\\\midrule
+1&2036&21&1&0&0&0&0&0&0&0\\
+2&2274567&76535&5482&636&21&1&448&43&14&1\\
+\bottomrule
+\end{tabular}
+\caption{Multiplicities in~\eqref{eq:series}. A column label concatenates the two digits $a,b$.}\label{tab:pairs}
+\end{table}
+
+For each residue modulo 104 the table with base times gives a two-site ray of slope $a=1$ with $t\le2852$. Hence every $e\ge2749$ occurs. Indeed, in the relevant residue, $e>2852-104$ implies $e\ge t$. A fixed two-site chart exists for every $955\le e\le2748$. There are exactly 359 earlier indices with $A_0(e)+A_1(e)+A_2(e)=0$, the last being 954. The small witness table \code{spectrum/witnesses.txt} provides the relevant fixed points and one ray per required residue. The single-cell progression with step 208 begins at 75309 in residue 13 modulo 104. Its support is contained in the step-104 progression starting at 16757, even though its readings are different. The other progressions give the 21 residues in Theorem~\ref{t:clock}. The largest isolated single-cell time $106258$ has residue 74, outside this list. A shorter eventual period for the list would induce a proper divisor of 104 as a period. The 21-element set could then be partitioned into cycles of the same length greater than one dividing 104, which is impossible.
+
+\begin{cor}[Multiplicity at a prescribed time]\label{c:multi}
+$A_1$ is eventually periodic with least period 208. The count $A_2$ is eventually affine on residue classes with least quasi-period 6240. The sharp starting points for these laws are $106259$ and $267794$ respectively. Moreover,
+\[
+ \sum_{e\le T}A_2(e)=\frac{2839}{129792}T^2+O(T).
+\]
+\end{cor}
+\begin{proof}
+For a positive pair, the coefficient counts solutions of $ax+by=(e-t)/104$ in nonnegative integers. Divide by the greatest common divisor and choose the least nonnegative $x$ in its residue class modulo the reduced $b$. Counting remaining steps gives an affine function on the indicated progressions once $e\ge t$. The common period bound is $104\cdot\mathrm{lcm}(1,2,3,4,5)=6240$. For one site the bound is 208. Their validity from the displayed points follows by passing all the base times.
+
+To test minimality, any two eventual periods of the affine coefficient sequences give their greatest common divisor as a period. The coefficients must agree on each infinite intersection of progressions. For each proper divisor $d$ of the proposed period check the step-$d$ second difference across one full cycle beyond the base times. It has a nonzero value for every such divisor. This finite calculation is in \code{spectrum/verify.py}. The isolated term at the index just before each stated starting point prevents moving it earlier. Finally each quadrant contributes area $T^2/(2\cdot104^2ab)+O(T)$ by counting unit lattice squares at the boundary. Summing the four quadrant columns gives the result.
+\end{proof}
+The linear growth of $A_2(e)$ on progressions has an exception. For $e\equiv49\pmod{104}$ no expanding quadrant contributes at large times, and the eventual values belong to $\{385,386,387,395,396,397\}$. In every other residue the increment over 6240 steps is positive. Both statements follow by the same coefficient check. At this level of detail a cover with overlapping charts would overcount.
+
+\subsection{The finite remainder}
+\fig{schedule}{Prescribed entry with no legality assumption. At left the five times requiring thirteen cells are highlighted. At right each row lists fifty consecutive times, indexed by the row start and column offset. Just two sites suffice at every time after the last orange cell.}{f:schedule}
+For a remaining $e$, choose a lookahead $k\ge0$ and enumerate feasible prefixes through $t=e+k$ reads under a trial mass cap. At each first visit try both colors, costing one for black and zero for white. At a return the next bit is forced. Every branch thus far is possible on some finite seed.
+
+Try every phase that matches the last $k$ bits. For $e>0$ require disagreement at the preceding bit. If the continuation succeeds, this condition gives the earliest entry, since any earlier permanent phase would have to agree throughout the infinite overlap. At $e=0$ omit this test. Starting at $P_t$ the predicted future is now entirely prescribed. Every required first contact in that future must agree with the board on already visited cells. Elsewhere a required black bit costs another initial site. This is the complete minimum seed for this candidate.
+
+Here is a finite stopping rule for the prescription test. For the future displacement $\delta$ in one period use the projection $f(z)=\delta\cdot(z-P_t)/2$, which gains four per period. The prefix has absolute projected height at most $2t$. For each phase the relative height in a period has absolute value at most 16 and range below 16, both checked by tracing one copy. A fourth copy sees at most the preceding three. A four-copy replay confirms alternation on every revisited site and a white requirement at each entirely new contact in the fourth copy. This repeats thereafter. It suffices to test the first three copies and every subsequent copy with minimum possible height at most $2t$. The rest cannot see the prefix or require a fresh black cell. This rule works even when some initial black cells are first touched after $e$.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Trial mass&3&4&5&6&7&8&9&10&11&12&13\\\midrule
+Lookahead&17&12&10&8&6&5&4&2&1&1&1\\
+New times&193&62&42&6&10&6&7&11&11&6&5\\
+Last missing&210&136&61&57&46&39&35&31&13&6&none\\
+\bottomrule
+\end{tabular}
+\caption{The remaining 359 times. Only unresolved entries pass to the next trial mass.}\label{tab:search}
+\end{table}
+\begin{proof}[Proof of Theorem~\ref{t:clock}]
+At a successful trial, each distinct prefix and phase gives one distinct reading. Two different readings of minimum mass give different minimum seeds, because the dynamics is deterministic. Conversely each minimum seed uses only visited black cells. Table~\ref{tab:search} therefore supplies both lower bounds and witnesses. The last five unsolved times before mass 13 are $1,2,4,5,6$. Combining the last missing indices with the large-time analysis proves the theorem. At the endpoint $954$ there are 295 minimum three-site seeds, including $\{(-4,-5),(5,-5),(7,-2)\}$. At $955$ there are six minimum pairs, including $\{(-2,-1),(-1,-4)\}$.
+\end{proof}
+

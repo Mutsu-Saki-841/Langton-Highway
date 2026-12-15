@@ -1,0 +1,18 @@
+\section{Open problems and evidence boundaries}\label{p2:boundaries}
+
+\begin{openprob}[Eight-letter global attraction]
+Does every finite initial black set $Q_0\subset\ZZ^2$ whose entire infinite reading is $8$-legal ($N_8=0$) eventually enter the standard period-$104$ highway?
+\end{openprob}
+
+Theorem~\ref{de:class} resolves this question for $|Q_0|\le 16$, Theorem~\ref{de:28} resolves it whenever active black support satisfies $\mu(t)\le 28$ eventually, Theorem~\ref{de:61} reduces it to nonstandard translating periods for $\mu(t)\le 61$, and Theorem~\ref{de:vel} restricts any counterexample to $\limsup L_T/T\le 1/52$, while Theorems~\ref{add:threepotential} and~\ref{add:generalpotential} rule out bounded growth for nonzero bounded-below $3\times3$ potentials and a uniform drop per nine-letter defect for arbitrary fixed-pattern potentials.
+
+\begin{openprob}[Removing the infinite-horizon hypothesis in the $\Omega(\sqrt{T})$ criterion]
+Theorem~\ref{p2:escape} proves $E(Q_0)<\infty \iff \liminf_{T\to\infty} N_9(T)/\sqrt{T}=0$ for every finite $Q_0$. Proving that no finite seed can sustain $N_9(T)=\Omega(\sqrt{T})$ forever is equivalent to resolving the general finite-seed highway conjecture.
+\end{openprob}
+
+\begin{openprob}[Sharpness of the 60--62 blank-front lock-in and active support threshold]
+Determine the exact minimal prefix length in $\{60,61,62\}$ locking a standard tail at a blank diagonal record under $8$-legality (Subsection~\ref{de:speed}), and determine whether the sufficient active-support bound $\mu(t)\le 28$ (Theorem~\ref{de:28}) can be pushed up to $61$ by excluding all nonstandard $8$-legal translating periods at $\mu\le 61$ (Theorem~\ref{de:61}).
+\end{openprob}
+
+\lead{Evidence-tier summary}
+Subsection~\ref{p2:lean} (\code{MainGuard}, \code{Main13}, \code{MainNine}: 95 distinct declarations audited across the build) is pure-kernel Lean~4 (Tier~T1, zero \code{native_decide}). The $4\times 4$ parity-potential control (Section~\ref{sec:control}), sparse-colouring and reverse-tree certificates (Sections~\ref{p2:compact} and~\ref{sec:trees}), sharp $14$-window conversion and supporting lines (Sections~\ref{sec:arbitrary}--\ref{sh:fourth}), two-window inequalities (Sections~\ref{p2:ratio}--\ref{car:folds}), $k=15$ population deficit theorem (Sections~\ref{p2:balance}--\ref{b:density}), and eight-letter results (Sections~\ref{p2:eight}--\ref{add:potential}) rely on exact integer/automaton/C/Python certificates (Tier~T3) and ordinary mathematical proofs (Tier~T4). See \code{verification.md} for evidence by result and selected replay commands.

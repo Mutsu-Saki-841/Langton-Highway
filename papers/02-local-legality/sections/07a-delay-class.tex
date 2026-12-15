@@ -1,0 +1,143 @@
+\section{The eight-letter boundary: complete 16-cell classification and late deviations}\label{p2:eight}
+
+Section~\ref{sec:16} constructed a $16$-cell family---five fixed black cells plus eleven translating together---that stretches the entry time of an $8$-legal trajectory arbitrarily far. We now establish the matching lower bound showing that $16$ is the exact threshold where uniform entry-time bounds fail, and distinguish how late a deviation can happen from how many late deviations a single trajectory can experience.
+
+Let $K_m$ denote the set of all infinite $8$-legal readings realizable from at most $m$ initially black cells (normalized to the origin facing north). Each reading is counted once even when realized by multiple boards; its unique minimal seed under inclusion consists of its black first-visit cells. Retain the $71$-bit word~$P$ of Section~\ref{sec:16}, and throughout this section write $D=W[:14]=\texttt{10110000110110}$ for the first $14$ bits of~$W$ (avoiding confusion with other symbols elsewhere).
+
+\begin{thm}[Complete classification up to 16 cells]\label{de:class}
+The set $K_4$ is empty. Every reading in $K_{15}$ and $K_{16}$ enters the standard highway: $K_{15}$ consists of exactly $7{,}318$ readings, all satisfying $E\le 282$; and $K_{16}$ consists of $21{,}619$ sporadic readings together with the disjoint one-parameter family
+\[
+ P W^n D W^\infty,\qquad n\ge 0.
+\]
+Every member of this family requires exactly $16$ initial black cells, enters at $E=78+104n$, and has bad $9$-starts at $\{41,49,54,77+104n\}$. Across all of $K_{16}$, the maximum value of $N_9$ is~$14$. Hence $16$ is the minimum initial-mass budget at which entry times under $8$-legality cease to be uniformly bounded.
+\end{thm}
+
+\begin{table}[htbp]\centering\small
+\caption{The $21{,}619$ sporadic readings in $K_{16}$ (excluding the entire parametric family), grouped by minimal initial mass.}\label{de:counts}
+\begin{tabular}{@{}rrrr@{\hspace{18pt}}rrrr@{}}
+\toprule
+Mass & Count & $\max E$ & $\max N_9$ & Mass & Count & $\max E$ & $\max N_9$\\
+\midrule
+5  & 1     & 71  & 3  & 11 & 106    & 127 & 6\\
+6  & 4     & 76  & 3  & 12 & 231    & 167 & 7\\
+7  & 6     & 77  & 4  & 13 & 593    & 207 & 11\\
+8  & 9     & 78  & 4  & 14 & 1{,}636 & 228 & 12\\
+9  & 17    & 91  & 4  & 15 & 4{,}669 & 282 & 13\\
+10 & 46    & 119 & 5  & 16 & 14{,}301 & 294 & 14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A sufficient condition for discarding early history}
+
+Normalize a phase-$0$ boundary to the origin facing north, and set $f=-x+y$. One period of~$W$ shifts by $(-2,2)$ and reads entirely within $0\le f\le 10$. Suppose the ant has just completed $W^7$, and every cell read prior to those seven periods satisfies $f<-20$.
+
+\begin{lem}[Cost of deviating from the standard word]\label{de:remote}
+Beyond such a boundary, $W^\infty$ can be continued with zero additional black first visits. Every other $8$-legal infinite continuation encounters at least $11$ additional black first visits. When the remaining budget is $11$, the $8$-legal infinite continuations distinct from $W^\infty$ are precisely
+\[
+ W^k D W^\infty,\qquad k\ge 0.
+\]
+\end{lem}
+
+\begin{proof}
+Direct replay of $W^4$ confirms that every cell first visited during the fourth period (relative to the first three) is read white, and every revisit obeys alternation. Earlier standard periods reach at most $f=-16+10=-6$, so they cannot touch the period starting at the current boundary. Thus $W^\infty$ continues without new black cells.
+
+If $k$ complete standard periods precede the first deviation, shift the origin to the most recent phase-$0$ boundary and retain only the seven immediately preceding standard periods. Every discarded standard period has $f\le -32+10=-22$. The original prehistory now lies in $f<-20-4k$. As long as the local search below never queries any cell with $f<-20$, the same seven-period model governs every~$k$.
+
+Already-visited sites have colours fixed by history, so the earliest deviation must read black on an unvisited site predicted white by~$W$. Checking all $104$ phases under $8$-legality leaves only the seven phases in Table~\ref{de:tree}. Force the deviation bit to~$1$, follow forced colours on revisits, and branch on unvisited sites within the remaining black budget.
+
+\begin{table}[htbp]\centering\small
+\caption{Perturbation trees from the first deviating bit (heights measured from the most recent phase-$0$ boundary before the deviation).}\label{de:tree}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+First deviating phase & Nodes visited & Longest legal run (capped at $416$) & Lowest queried $f$\\
+\midrule
+14 & 630{,}868    & 416 & $-4$\\
+27 & 4            & 3   & $4$\\
+32 & 4{,}865{,}679  & 224 & $-10$\\
+60 & 11{,}391{,}463 & 244 & $-14$\\
+61 & 616{,}846    & 204 & $-8$\\
+62 & 13{,}471{,}216 & 244 & $-14$\\
+75 & 2{,}696{,}902  & 224 & $-16$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The search in \sourcepath{research/advance/eight-general/check.py} counts the forced black deviation itself in the budget. With at most $10$ additional black cells, every branch dies within $230$ steps. With $11$ additional black cells, a single path---at phase~$14$---reaches $416$ steps, reading exactly $W^4$ starting from the deviation bit and exhausting all $11$ black cells. The preceding $D=W[:14]$ restores heading and shifts by $(-1,3)$, after which the standard trajectory stays in $f\ge 4$; all cells read prior to the last three standard periods lie below the new boundary height, so the four-period check above certifies infinite continuation $W^\infty$. Conversely, initializing those $11$ first-visit sites black realizes $W^k D W^\infty$. Because the lowest queried height across all seven trees is $-16>-20$, discarded earlier history never enters the check.
+\end{proof}
+
+\subsection{Termination of the finite search tree and cross-checks}
+
+\begin{proof}[Proof of Theorem~\ref{de:class}]
+Starting from the empty prefix, branch on both colours at unvisited sites and follow the forced colour at revisits, restricting total black first visits to at most~$16$. The first $7$ bits must extend to a standard $8$-factor; thereafter enforce $8$-legality at each newly completed $8$-suffix. Whenever a branch reaches the $W^7$-boundary of Lemma~\ref{de:remote}, record it as a continuable leaf and provisionally append $W^\infty$; dead ends with no legal continuation terminate. A depth cap triggers an error if any unresolved node ever reaches it.
+
+The program \code{eight-general/budget.cpp} explores $319{,}716{,}373{,}185$ nodes to maximum depth $1{,}437$ with zero unresolved nodes. It finds $21{,}626$ continuable leaves, every one using at least $5$ black cells. Exactly one leaf uses $5$ black cells, namely $PW^7$ truncated at step~$799$. Every other leaf has remaining budget at most~$10$, so by Lemma~\ref{de:remote} it admits no other $8$-legal infinite continuation. Allowing $11$ more black cells after the unique $5$-cell leaf $PW^7$ generates precisely the parametric family $PW^n D W^\infty$ for $n\ge 7$. The seven instances $n=0,\ldots,6$ already appear once each among the $21{,}626$ continuable leaves; removing them leaves exactly $21{,}619$ sporadic readings.
+
+No continuable leaf is a prefix of another. Shifting each leaf's permanent standard phase backward to its earliest entry time and grouping by minimal initial mass produces Table~\ref{de:counts}. Section~\ref{sec:16} already verified the coordinates and bad $9$-starts of $PW^n D W^\infty$; first visits are checked cell by cell for $n=0,\ldots,7$. For $n\ge 7$ the last seven periods of $PW^n$ give the same perturbation tree in the moving boundary frame, by Lemma~\ref{de:remote}. Its unique surviving deviation uses the same eleven new sites relative to that boundary as for $n=7$. Together with the five sites of the free prefix this gives minimal mass $16$ throughout the family.
+\end{proof}
+
+An independent verifier \code{check_budget.cpp} stores each cell's last-visit timestamp to recover its current colour and terminates at a $6$-period boundary with earlier history below $f=-16$. This criterion is likewise sufficient, because the omitted seventh standard period reaches at most $f=-18$ while the perturbation trees descend only to $f=-16$. It shifts $n=6$ into the parametric tail, so the two free-continuation catalogues differ by that single entry; a comparator verifies agreement on minimal mass, earliest entry time, phase, and full prefix. The archive \code{catalogue.txt.gz} uses the $7$-period version, so reconstructing $K_{16}$ appends $n\ge 7$.
+
+\subsection{How many arbitrarily late deviations can one reading exhibit?}
+
+Suppose at time~$t$ we predict the future reading as $W^\infty$, and if a deviation occurs we denote the first deviating step by~$d$. Require that immediately before~$t$ the reading ends with one of the suffixes $Y_q$ listed in Table~\ref{de:levels}, and that the start of $Y_q$ achieves a strict diagonal height record: normalizing time~$t$ to the origin facing north, every cell visited prior to the start of $Y_q$ has height $f=-x+y$ strictly less than the starting height $a_q$ of $Y_q$.
+
+\begin{table}[htbp]\centering\small
+\caption{The eight ranked predictions ($a_q=8-2q$; each $Y_q$ is a suffix of $W^7$).}\label{de:levels}
+\begin{tabular}{@{}rrrr@{\hspace{20pt}}rrrr@{}}
+\toprule
+$q$ & Length & $Y_q$ & $a_q$ & $q$ & Length & $Y_q$ & $a_q$\\
+\midrule
+4 & 162 & $W[46:]W$   & $0$  & 8  & 370 & $W[46:]W^3$ & $-8$\\
+5 & 256 & $W[56:]W^2$ & $-2$ & 9  & 464 & $W[56:]W^4$ & $-10$\\
+6 & 266 & $W[46:]W^2$ & $-4$ & 10 & 474 & $W[46:]W^4$ & $-12$\\
+7 & 360 & $W[56:]W^3$ & $-6$ & 11 & 568 & $W[56:]W^5$ & $-14$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thm}\label{de:many}
+On any $8$-legal infinite reading produced from $m$ initially black cells, assigning to each distinct deviation time~$d$ its maximum qualified rank $q(d)\in\{4,\ldots,11\}$ yields
+\[
+ \sum_d q(d) \le m-5.
+\]
+In particular, there are at most $\lfloor (m-5)/11\rfloor$ rank-$11$ deviations, and this bound is attained for every $m\ge 5$.
+\end{thm}
+
+\begin{proof}
+Direct replay of $W^7$ shows that each $Y_q$ in Table~\ref{de:levels} is precisely the suffix starting at the first visit to $\{f\ge a_q\}$; consequently, throughout $\{f\ge a_q\}$ the visited sites and their known colours agree with the seven-period model of Lemma~\ref{de:remote}. The colours of unvisited sites remain free. Taking them white permits continuation by $W^\infty$ without further black first visits, since the standard footprint lies in $0\le f\le10$ and the join is standard. After any number of complete standard periods this agreement still holds in the new frame: the discarded standard periods reach at most $f=-22$. Across the perturbation trees of Table~\ref{de:tree}, once $c=0,\ldots,11$ new black first visits have been spent, the lowest height queried on the next step is respectively
+\[
+ 0,\ 0,\ 0,\ 0,\ -2,\ -4,\ -6,\ -8,\ -10,\ -12,\ -14,\ -16.
+\]
+Hence up to and including spending the $q$-th new black cell, all queries remain in $\{f\ge a_q\}$, so those $q$ cells are genuine global first visits. By the exhaustive pruning of Lemma~\ref{de:remote}, no $8$-legal infinite continuation can spend fewer than $q$ black cells.
+
+Take any finite collection of distinct deviation times $d_1<\cdots<d_k$, and pick for each $d_i$ a prediction boundary $t_i$ attaining its maximum rank $q(d_i)$. Necessarily $t_{i+1}>d_i$: otherwise the two predictions would overlap on at least $20$ matching bits before the later boundary, forcing identical phases and hence identical predictions at~$d_i$, contradicting that one fails at~$d_i$ while the other agrees.
+
+Continuing freely with $W^\infty$ at $t_1$ yields an $8$-legal infinite reading, which requires at least $5$ black cells by Theorem~\ref{de:class} (empty $K_4$). Likewise, continuing freely with $W^\infty$ at each $t_{i+1}$ shows that at least $q(d_i)$ new black cells are spent during $[d_i,t_{i+1})$, while for $d_k$ we use the actual infinite tail. Because these intervals are disjoint, summing gives $\sum_{i=1}^k q(d_i)\le m-5$.
+
+To attain equality for $k\ge 1$, pick arbitrary integers $n_1,\ldots,n_k\ge 6$ and form
+\[
+ P W^{n_1} D W^{n_2} D \cdots W^{n_k} D W^\infty.
+\]
+Before the end of $PW^6$, discarding six full periods leaves all earlier reads at $f\le -18$. Each inserted $D$ reads in $f\in[0,4]$ while the preceding trajectory reached at most $f=6$, and the next boundary advances by at least $4+6\cdot 4=28$, so the six-period continuation check applies repeatedly. In particular, the last six periods contain $Y_{11}$, and all earlier reads lie below its record height $-14$. Each deviation therefore has rank $11$ and replaces predicted $W[14]=0$ by $W[0]=1$ at cost exactly~$11$. The joins are separated by more than nine letters. The prefix $P$ contributes three bad nine-letter starts, and each insertion of $D$ contributes one. The final $D$ agrees with the end of $W$ in its last seven letters but not its last eight, giving $E=71+104\sum_i n_i+14k-7$. Thus
+\[
+ m_{\min}=5+11k,\qquad N_9=3+k,\qquad E=64+104\sum_{i=1}^k n_i + 14k.
+\]
+For $k=0$ take $PW^\infty$. Choosing $k=\lfloor(m-5)/11\rfloor$ and placing the remaining $m-(5+11k)$ black cells outside the visited region attains the bound for every $m\ge 5$.
+\end{proof}
+
+\subsection{Limits in the prefix topology}
+
+Inside $K_m$, let $U_m\subseteq K_m$ be the subset of readings that eventually enter the standard highway. Equipping binary sequences with the prefix topology, write $X'$ for the derived set of non-isolated points of a subspace~$X$, and $X^{(k)}$ for its $k$-th iterate (taking all sets empty for negative indices).
+
+\begin{cor}\label{de:der}
+For every integer $m\ge 0$,
+\[
+ K_m'\cap U_m = U_m' = U_{m-11},\qquad U_m^{(k)} = U_{m-11k}.
+\]
+For $m\ge 5$, the Cantor--Bendixson rank of $U_m$ (the least number of derived-set iterations reaching $\emptyset$) is $1+\lfloor(m-5)/11\rfloor$. The sole non-isolated point of $K_{16}$ is $PW^\infty$.
+\end{cor}
+
+\begin{proof}
+Let $w\in U_m$ have minimal mass~$c$. Choose a prefix along the standard tail of~$w$ long enough that all $c$ black cells have been visited and the seven-period hypothesis of Lemma~\ref{de:remote} holds. Any distinct $8$-legal reading sharing this prefix requires at least $11$ additional black cells, so $w\in K_m'$ implies $c+11\le m$, i.e.\ $w\in U_{m-11}$. Conversely, if $w\in U_{m-11}$, inserting $D$ at arbitrarily late phase-$0$ boundaries followed by $W^\infty$ produces a sequence of distinct readings in $U_m$ (each of minimal mass $c+11$) converging to~$w$. This proves $K_m'\cap U_m = U_m' = U_{m-11}$; iterating on $U_m$ gives $U_m^{(k)}=U_{m-11k}$. By Theorem~\ref{de:class}, $U_j$ is empty for $j<5$ and contains $PW^\infty$ for $j\ge5$. This gives the stated rank. In particular $K_{16}=U_{16}$ and $K_{16}^\prime=U_5=\{PW^\infty\}$. (No higher-order derived-set identity is claimed here for $K_m\setminus U_m$ when $m>16$.)
+\end{proof}

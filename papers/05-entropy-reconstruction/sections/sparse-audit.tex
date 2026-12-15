@@ -1,0 +1,22 @@
+\section{Reproduction and limits}
+
+In the research bundle work from \code{advance/reconstruction}. The two sparse scripts use Python's standard library and the basic rule in \code{bridges.py}. The following commands reconstruct the example and a general prescribed pair, respectively.
+\begin{quote}\small
+\code{python -B sparsecheck.py --save examples}\\
+\code{python -B sparse.py 1000000 1000 --save custom.txt}
+\end{quote}
+The first command writes three members of the same class and compares their complete 2048-letter decks by using each binary factor as an integer of that fixed length. Each deck has 8722 positive entries at length 2048. The second command uses a default spacing rule and can give a different class with the same two prescribed integers. It reports failure if the sufficient spacing conditions are unavailable.
+
+The direct checks start from the constructed sites. At the final phase-zero boundary take the black set $B$, run one copy of $W$, and take the resulting black set $B'$. With displacement $v$ and set of sites $U$ of that copy, verify
+\[
+ \ind_B(z)=\ind_{B'}(z+v),\quad
+ z\in U+\NN_0v,\qquad \NN_0=\{0,1,\ldots\}.
+\]
+The projection onto $v$ gives a finite stopping rule, and induction gives the entire future. The preceding mismatch fixes earliest entry. The check also recovers every finite matching length of at least 45 from the actual reading. The accompanying transcript is \code{sparsecheck.txt}.
+
+The construction gives only a lower bound for the million-step class. The asymptotic theorem concerns the logarithm. Neither the exact maximum at these finite parameters nor a formula for all intermediate growth rates of $m$ and $k$ is asserted. The six-letter condition restricts the question essentially. For an independent construction without this condition see the companion work on sweeps~\cite{sweep}.
+
+\lead{Preparation}
+OpenAI Codex contributed extensively to the mathematics, code, checks and writing. This research draft awaits independent review.
+
+

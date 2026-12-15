@@ -1,0 +1,74 @@
+\section{The reverse certificate and equality examples}\label{sec:reverse}
+\subsection{A finite graph dominating the physical readings}
+It suffices to handle finite $K=N_{14}$, so start on the terminal standard tail at any point from which the reading is periodic. Build a larger class of readings by prepending bits. Each state retains the following information.
+
+\begin{enumerate}
+\item The first 180 letters of the known future, stopping earlier if the third bad 14-block has just ended. This is enough to classify every length tested. A truncated word already contains a defect, and the unknown continuation cannot repair it. Prepending a letter and truncating again requires no additional data.
+\item The longest prefix of the future that is a proper suffix of a member of the list in \code{sharp/forbidden.txt}, allowing the empty word. All 28 members fail physical replay. Reject a prepend that completes any listed word. Every shorter partial match is a prefix of the retained one.
+\item The active partial matches of the family $CA^n BA^pD$ from the next subsection. Start a fresh match at each letter. Reading backwards, after $D$ or a right-hand $A$ try $A$ or $B$. After $B$ or a left-hand $A$ try $A$ or $C$. Completing $C$ rejects the step.
+\end{enumerate}
+
+In the frame where the known first position is the origin facing north, the previous cell is $(0,-1)$. If the retained future visits it, the first such reading forces the opposite bit at the newly prepended step. Otherwise try both bits. Failure to see a more distant constraint only enlarges the tested set. Initialize the two partial-match memories by reading full standard periods backwards to a fixed point, checked separately on every phase. This is essential because a forbidden word may cross the onset.
+
+The reachable graph has $69\,931$ vertices and $102\,357$ edges. For each inequality in Theorem~\ref{t:sharp} move the right side to the left and clear denominators. Charge only the new start at the destination of a reverse edge. For example the test at 74 has charge
+\[
+ q=11\ind_{\{\text{good at 74, bad at 75}\}}-2\ind_{\{\text{bad at 14}\}}.
+\]
+For each of the twelve tests the verifier constructs integer labels $h$ satisfying
+\[
+ h=0\ \text{on standard phases},\qquad
+ h(j)-h(i)\ge q(j)\ \text{on every edge }i\to j,\qquad h\le0.
+\]
+These inequalities telescope from a standard phase to the true beginning. In increasing order the conversion minima are
+$-567,-5691,-5712,-5733,-5754,-5775$.
+For the six increment tests the minima are $-43,-21,-22,-22,-44,-23$. Each final inequality is checked again independently of the relaxation order. A second implementation uses the opposite system, bounding maximum future excess with the option to stop at every vertex.
+
+\subsection{Forbidding a two-parameter family}\label{sec:fold}
+Here are the two longer words in the test, with the two rows of $B$ concatenated.
+\[
+\begin{aligned}
+ A&=\texttt{1100001001000011110100001011},\\
+ B&=\begin{array}[t]{@{}l@{}}
+  \texttt{001111001100001100101101101011000011010000101111000}\\[-1pt]
+  \texttt{010010000111101000010111100001001000011110100001011}.
+ \end{array}
+\end{aligned}
+\]
+Use $C=\texttt{10000110100001011}$ and $D$ either $D_0=\texttt{00}$ or $D_1=\texttt{1100001001000010111}$. We show the word $C A^n B A^p D$ is impossible for all $n,p\ge0$. The folds $A,B$ use the axial geometry of~\cite{mass}. The endpoint conditions here are specific to the certificate.
+
+Begin $C$ facing north. At time 3 it reads zero at $(0,1)$, then ends at $(1,0)$ facing west. Each west-facing $A$ advances four units east, keeping all reads at $y\le0$ and local $x\ge0$. The middle $B$ starts at $(1+4n,0)$ and ends at $(4n-10,1)$ facing east. Each east-facing $A$ advances four units west, reading only at $y\ge1$ and local $x\ge-5$. Finally $D$ begins at $(4q-10,1)$ facing east, with $q=n-p$. The following alternatives use zero-based times and copy indices.
+
+\begin{itemize}
+\item For $n=0,1,2$ the first return to $(0,1)$ is in $B$ at local time 30, 54 or 82, respectively, always with zero.
+\item Let $n\ge3$. In $B$ the least local $x$ on rows 0 and 1 is $-2$ and $-12$, respectively. It misses $(0,1)$. If $q\le2$, the first east-facing copy starting at $(2,1)$ returns there at time 8 with zero. All earlier east-facing copies start at $x\ge6$. When $q=3$ and the ending is $D_1$, that ending makes the same visit instead.
+\item With $D_0$ and $q\ge3$, the point $(4q-10,0)$ is read as zero by west-facing copy $q-3$ at time 7, and next as zero at time 1 of $D_0$. With $D_1$ and $q\ge4$, the point $(4q-13,0)$ is last read as one by west-facing copy $q-4$ at time 16, and next as one at time 18 of $D_1$. Later west-facing copies and $B$ are farther right on that row, and east-facing copies miss the row.
+\end{itemize}
+All cases give two consecutive identical readings of one cell. The local positions in these comparisons are replayed in \code{optimal.py}.
+
+\subsection{Lower examples for both tables}
+For compact witnesses use a prefix $s$ followed by $W_i^\infty$. Prescribe the black first reads in $sW_i$ and test \eqref{eq:tile} after $s$. Four such checks in the literal array \code{ENDS} of the verifier give the following rows.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Phase $i$&$|s|$&Initial mass&$K$&Equality\\
+\midrule
+102&1&14&1&$N_r=1$ for all $r\ge5$\\
+16&47&26&2&$I_{58}=1$\\
+0&70&24&4&$I_{73}=1$\\
+16&170&43&11&$I_{78}=2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row the complete reading starts with the missing word $\texttt{01010}$ and is standard from time 1. Nonincreasing increments extend the other three rows leftward to the respective intervals in the table.
+
+For the short lengths take $U^nZ^\infty$, $n\ge1$, $Z=W_{23}$. The six black first reads of $U$ include one cell already prepared by its preceding copy. The standard $Z$ has 16 black first reads and drift $(-2,-2)$. Its initial footprint has highest row zero, and the preceding axial part meets the entire tail in two cells, $(1,-1),(0,-1)$ relative to the terminal pose. Both are already black when needed. Adjacent axial copies were checked in Theorem~\ref{t:guard}, and $Z$ passes \eqref{eq:tile}. Thus the necessary mass is $6+5(n-1)+14=5n+15$. Direct counting gives $N_{13}=10$ and $N_{14}=n+10$. At each fixed $r$ the count is $n\,d_r(U)+O_r(1)$, where $d_r$ counts bad starts per cyclic turn. The counts $d_r(U)$ equal $c_r$ for $14\le r\le39$, with successive differences $b_r$ for $14\le r\le38$. Monotonicity extends the lower bound 28 through length 174.
+
+For the four transition lengths the verifier supplies the literal $Q$ of length 256 and checks $W_{95}^2 Q W_{95}^\infty$ using 56 black cells. The terminal phase extends back exactly 79 letters into $Q$, giving $E=385$. The ten bad starts at length 14, relative to the beginning of $Q$, are $59,87,138,139,140,141,142,143,175,176$. The counts for lengths 174 through 179 equal $r+106$.
+
+Finally put $X=W_5$ and $H=\texttt{00011011010110}$. Both restore the heading, with displacements $(2,2),(3,1)$. The coordinate $x+y$ increases by four per block, with local footprints in $[-3,7]$ and $[-2,4]$. Blocks at index distance at least three cannot meet. Replaying the eight triples proves that all concatenations are physical. Use
+\[
+ (X^dH)^n X^\infty,\qquad 104d\ge r+1.
+\]
+The first $X$ costs 12 black cells. Each $H$ costs three new black cells and the next $X$ eight, with no additional cost until the next $H$. These are the first-read differences for the possible preceding pairs. The marker $H[1:10]$ is absent from $\FF_9$, using half-open indices. The first nine and last twelve bits of $H$ coincide with the corresponding ends of $X$. A window of length $r\ge9$ avoiding the marker is therefore standard, while one containing it is bad. The separation gives $N_r=(r-8)n$, $K=6n$ and $I_r=n$. This proves both last coefficients.
+
+For $14\le r\le174$ and $r\ge179$ these unbounded families show that even a fixed additive constant cannot improve the conversion coefficient. The four intermediate transition lengths $175\le r\le 178$ with additive constants are resolved in Sections~\ref{sec:affine} and~\ref{sh:fourth}.

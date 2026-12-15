@@ -11,13 +11,13 @@ Use a single fixed clock on the plane with the following components in the spin 
 * Arbitrary even interactions $U_E(-s)=U_E(s)$ on finite sets, with each site in only finitely many sets. A correction is allowed with a uniform bound at each fixed ant position over all boards and histories.
 
 All coefficient fields are arbitrary fixed real functions of both coordinates. Suppose the clock increases by at least one at every update for every finite-support initial colouring and every initial site and heading compatible with a chosen checkerboard class $\kappa$. For $u,v>0$ put $D_R=[-uR,uR]\times[-vR,vR]\cap\mathbb Z^2$. Then
-$$
+```math
  \liminf_{R\to\infty}\frac1R\log
  \sum_{p\in D_R}\bigg(1+|F(p)|+\sum_{i\in Q}|C_i(p)|
                        +\sum_{e,d}|C_{e,d}(p)|\bigg)
  \ \ge\ \min_{\substack{a,b>1\\(a-1)(b-1)(a+b+3)=4}}
              (u\log a+v\log b).
-$$
+```
 If the additional even interactions have uniformly bounded diameter, the range on initial boards supported in $D_R$ at a fixed central pose has at least the same exponential rate. The pure [product clocks](CRITICAL.md) attain the rate.
 
 This includes arbitrary functions on each unit square, and odd products on **consecutive** intervals on either axis. It does not include every function of the spins on a longer interval. For the range implication, the same prescribed product experiment as in [LINES.md](LINES.md), §1, works for each of the finitely many shapes separately. Use modulus $2m+1$ so no tested shape meets two selected sets. A proper nonempty subproduct on a selected set has mean zero. All odd monomials except the selected ones therefore cancel in the comparison.
@@ -57,9 +57,9 @@ For $d=7,9,\ldots,m$ take both means zero. The two visits at the peaks have sign
 ### Strict slack
 
 Since the top-triangle construction gives $\max(|b'|,|c'|)<1+v_*$ and $\rho<0$, it suffices to prove at the central direction and $d_0$ of [TRIPLES.md](TRIPLES.md), §3, that
-$$
+```math
  1-q(-\rho+1+v_*)>0. \tag{2}
-$$
+```
 Here $0<x,y\le1$. With the notation of that sign certificate, multiplying (2) by $Jh^3Z$ gives the polynomial
 $$
  (Jh^3-Jh^2-v')Z-Jh A'Q_0 .

@@ -1,0 +1,69 @@
+\section{What changes when the distance between patches varies?}
+
+The ant starts at the origin facing north. It reads the color at its position, turns right on white ($0$) and left on black ($1$), flips the color and takes one unit step. The initial black sites are a finite seed $S\subset\ZZ^2$. The reading $w$ records colors before the turns. Our word of the standard highway is
+\[
+ W=\begin{array}{@{}l@{}}
+ \texttt{1011000011011000011000011010000101111000010010000111}\\
+ \texttt{1010000100001111010000101100111100110000110010110110}.
+ \end{array}
+\]
+Let $\FF_r$ be the length-$r$ factors of $W^\infty$. Count defect starts and define the entry time by
+\begin{align*}
+ N_r&=\#\{i\ge0:w[i:i+r]\notin\FF_r\},\\
+ E&=\min\{i\ge0:w[i:]\text{ is a phase of }W^\infty\}.
+\end{align*}
+Indices start at zero and intervals are half-open. The quantities may in general be infinite. In our examples $E$ is finite. Every initial black site is visited, so the presented seed is the unique least seed giving this reading. Write $M=|S|$ and $\mathcal R=\max_{z\in S}\|z\|_\infty$.
+
+Consider the following restricted form of motion of the initial condition:
+\begin{equation}\label{tu:family}
+ S_n=U\cup\big(V+n(8,-8)\big),\qquad n\ge0 .
+\end{equation}
+The two finite patches are disjoint for all $n$. A patch can have several connected components. The initial head does not move. The motion in~\eqref{tu:family} changes relative positions, so results for all translates of a single rigid patch do not settle this problem.
+
+\begin{thm}[Realization]\label{tu:main}
+Fix $h\ge1$. For each bit vector of length $3h+2$ and weight $t$ there is an explicit family~\eqref{tu:family}. At every $n\ge0$ its parameters are
+\begin{align}
+ M&=36h+77-t,\qquad \mathcal R=43h+55+3\ind_{h=1}+8n,\label{tu:m}\\
+ E&=4472h^2+(10894+104\epsilon)h+16581+(932h+3000)n,\label{tu:e}\\
+ N_5&=3h+17+t+(18+h)n,\label{tu:5}\\
+ N_6&=17h+57+3t+(92+10h)n,\label{tu:6}\\
+ N_{10}&=115h+261+6t+(447+65h)n,\label{tu:10}
+\end{align}
+where $\epsilon=h\bmod2$. The entry phase is 102, and every initial black site is visited. Changing a coordinate from 0 to 1 removes exactly one black site and introduces a local eleven-step detour that returns to the same position and heading. For a fixed $h,n$, all $2^{3h+2}$ readings differ, yet for every $r\ge20$ the sets of defect starts are identical. At fixed weight, the counts $N_r$ agree at all lengths and so do all individual word counts through length 372 in $w[0:E]$.
+\end{thm}
+
+\begin{cor}[An exact cost]\label{tu:prices}
+For every integer $b\ge4502$ one can arrange $N_5=b$ and $N_6>7b+33$ with $M\le500$. For every $b\ge11925$ one can arrange $N_5=b$ and $N_{10}>47b+258$ with $M\le874$. The second construction also gives $N_6>7b+33$ there. Respectively 30 and 41 fixed pairs of patches suffice. With one fixed pair, $N_6-7N_5$ can tend to infinity at mass 471, and $N_{10}-47N_5$ at mass 834.
+\end{cor}
+\begin{proof}
+For any $h\ge8$ and $b\ge5h+2$, take the representative
+\[
+ t\equiv b-3h-17\pmod{18+h},\qquad 2h-15\le t\le 3h+2 .
+\]
+This interval is a complete residue system. Take the first $t$ bits equal to 1 and the rest zero. Equation~\eqref{tu:5} gives a nonnegative integer $n$, and $M\le34h+92$. Now
+\begin{align*}
+ N_6-7b&=(3h-34)n-4h-62-4t,\\
+ N_{10}-47b&=(18h-399)n-26h-538-41t .
+\end{align*}
+Use $h=12$ in the first and $h=23$ in the second. In each residue the last failure occurs by taking the floor of the desired boundary minus the constant term, divided by the positive slope. Its price is increasing in $t$. The last failures occur at $(n,t)=(147,38)$ and $(287,71)$, respectively. The $h=23$ six-letter inequality follows from the first line. Finally keep the bits all 1 and increase $n$.
+\end{proof}
+
+\begin{table}[htbp]\centering\small
+\caption{Tests on the two sides of each price boundary. The last column subtracts $7N_5+33$ in the first two rows and $47N_5+258$ in the last two.}\label{tu:test}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$h$&$n$&$t$&$M$&$\mathcal R$&$E$&$N_5$&$N_r$&Excess\\\midrule
+12&147&38&471&1747&2,876,325&4501&31,539&$-1$\\
+12&148&9&500&1755&2,890,509&4502&31,664&117\\
+23&287&71&834&3340&9,648,355&11924&560,686&0\\
+23&288&31&874&3348&9,672,791&11925&562,388&1655\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lead{Meaning of the comparison}
+For a seed fitting a $4$ by $4$ square at any location, companion work~\cite{translation} gives $N_6\le7N_5+33$ and $N_{10}\le47N_5+258$. For an upper budget $N_5\le b$ in that same catalogue, the exact maximum at length ten is $47b-5463$ for $b\ge281$. The two lines in Corollary~\ref{tu:prices} compare against the entire catalogue, including small costs. These examples use much larger patches. No minimality of the masses or universal optimality of the slopes is implied.
+
+\lead{Context}
+Ke studies single-site perturbations, factor conditions and defect synthesis~\cite{one,mass,count}. A three-cell construction of imfinn~\cite{wave} already gives arbitrarily long detours by changing relative separation. Here the object is the relation among several simultaneous defect counts at exact prescribed costs. Our construction lays parallel strips of the standard highway, returns across their old colors and finally leaves them for a permanent highway. At each long turn a transverse stretch of the standard word keeps the number of initial black sites bounded independently of the distance crossed. All local words and finite checks are included. The existence proofs have no convergence hypothesis.
+

@@ -1,0 +1,143 @@
+\section{Why no context-free grammar can recognize these words}
+\label{sec:grammar}
+
+A context-free language restricted to an ordered sequence of
+powers has a restriction on which exponents can grow together.
+We give the needed parse-tree argument, closely related to the
+stratified periods of bounded context-free languages~\cite{gs}.
+
+\subsection{A parse-tree lemma}
+Tag the bits of each variable power separately by its index and
+offset in the repeated word. Use disjoint alphabets for different
+powers. Give every fixed intervening string its own tags.
+Restrict to the regular syntax of these tagged pieces in order,
+the powers having arbitrary positive exponents. If the original
+binary language is context-free, the tagged words of this syntax
+projecting into it also form a context-free language. Indeed
+replace each terminal by the finite choice of its possible tags.
+To impose the regular restriction, attach initial and final
+automaton states to every grammar variable and require matching
+states at concatenations and the prescribed transitions at
+terminals. An empty production leaves the state unchanged.
+The root uses the initial and an accepting state.
+
+\begin{lem}\label{lem:pump}
+For a fixed grammar in this syntax there is a constant $K_0$
+such that the tag counts in each parse tree decompose into
+counts of a remainder of length at most $K_0$ and nonnegative
+increments with the following properties.
+\begin{enumerate}
+\item Each increment has size at most $K_0$ in bits. It can be
+inserted around a subtree of the original parse any number of
+times while remaining in the language. On each power it increases
+the exponent by an integer.
+\item Each increment touches at most two variable powers and
+no fixed tag.
+\item Two supports cannot be $\{i,k\}$ and $\{j,l\}$ with
+$i<j<k<l$ in the order of the powers.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+If a variable repeats on any path, take a deepest node whose
+subtree has such a path. That repetition involves the node itself
+and a proper descendant. With $v$ grammar variables and maximum
+production length $D_1$ raised to at least two, the subtree has
+at most $K_0=D_1^{v+2}$ terminal leaves, since each proper child
+subtree has no repeat on a path. The two occurrences of a variable
+$Z$ give a derivation $Z\Rightarrow^* uZv'$ with terminal side
+strings $u,v'$. Replace the upper subtree by the lower one,
+recording the side strings and the upper node. Even if both
+strings are empty the tree shrinks. Continue until all paths
+have distinct variables. The remaining word then has length at
+most $K_0$ and the removed leaves give the increments.
+
+Every recorded upper node was present in the original tree.
+Even if there were earlier contractions inside it, one can
+insert its recorded derivation around that occurrence in the
+original tree and keep its original subtree as the central
+$Z$. This proves the insertion property. A side string cannot
+contain any fixed tag, since its repetition would change a fixed
+count. Nor can it span distinct power alphabets, since repeating
+it would reverse the order of those alphabets at the join.
+The syntax forces the increments on each power to count whole
+copies.
+
+If two powers $i<k$ are touched, the left string is in power
+$i$ and the right in power $k$. Their retained leaves belong
+to the original upper subtree. Its original yield cannot include
+an earlier or a later power, since insertion around it must preserve
+the prescribed order. Thus its extreme power indices are exactly
+$i,k$. The subtrees of the original tree are nested or disjoint,
+which rules out interlacing pairs of supports.
+\end{proof}
+
+\subsection{Two forced pairs of powers}
+For any language in Theorem~\ref{thm:recognition} use the positive
+instances of Section~\ref{sec:fold} with $X=Y=0^k$.
+In chronological order each outer stage array is then a power of
+a fixed five-stage word, different on the two sides. Take these
+as two independent variable powers in the grammar syntax.
+Take the seven powers of~\eqref{eq:seven} as seven more independent
+variables, in particular with $l_1,l_2,l_3$ free separately.
+The filling $C$ power is also a variable. Any incomplete final
+copy of $C$ in the first recognition problem is a fixed remainder.
+All other pieces have bounded length for the fixed $b,d,g$.
+Choose an infinite subsequence of lengths with the same fixed
+pieces, including the initial deletion and the exponent $j$
+in~\eqref{eq:fixedend} when present. This defines one regular
+syntax and hence one proposed grammar.
+
+Apply Lemma~\ref{lem:pump} to a designated positive word in
+this subsequence with
+\begin{equation}\label{eq:largegrammar}
+                 L>2g K_0+4g,\qquad N>(64L+1)K_0+4g .
+\end{equation}
+These conditions hold eventually since $L=\lfloor\sqrt n\rfloor$
+and $N=\lfloor n/800\rfloor$. The three powers with exponents
+$l_i$ occupy $64L$ bits together. At most $64L$ nonzero increments
+can touch them, since each such increment accounts for at least
+one of their bits. Including the remainder, these account for
+at most $(64L+1)K_0$ bits. Both $B^{u_0}$ and $C^{v_1}$ are
+longer. There is therefore an increment growing $u_0$ and one
+growing $v_1$, each avoiding $l_1,l_2,l_3$. We allow them to
+touch variable powers outside the centre. Such changes cannot
+repair an internal collision in~\eqref{eq:seven}, whose pose
+can always be normalized at $D$.
+
+Take any such increment growing $u_0$. If it does not grow
+$u_1$, insert it $2g$ times. Primes denote the resulting
+exponents. Then
+\[
+      u'_0\ge N+2g,\quad v'_0\le N+2gK_0,\quad
+      u'_1+4=N+g,\quad v'_1-3\ge N+L-g .
+\]
+The old $B^{u'_0}$ intersects the new $C^{v'_1}$ at
+$(N+g,v'_0)$. The distances to all four arm endpoints along
+the two segments are at least $g$ by~\eqref{eq:largegrammar}.
+Both coordinates are integers, so this is a common anchor.
+The intervening $C^{v'_0}$ has $U=0$, the reversal is at
+the original fold and the first new $B$ segment has $V=-3$.
+They are far away. The two-read contradiction shows that the
+support must be $\{u_0,u_1\}$.
+
+Now take the increment growing $v_1$. If it does not grow $v_0$,
+it cannot grow $u_0$ either, by the preceding result and the
+two-power bound. Again insert it $2g$ times. Now
+\[
+  u'_0=v'_0=N,\quad N+g\le u'_1+4\le N+g+2gK_0,\quad
+                          v'_1-3\ge N+L+g .
+\]
+The earlier $B^{l_1}$ intersects the new $C^{v'_1}$ at
+$(u'_1+4,N+L)$, again with margins at least $g$. In addition
+to the previous intervening pieces, $C^{l_2}$ has $U=N$ and
+$B^{u'_0}$ has $V=N$. All miss the site. Thus the support
+must be $\{v_0,v_1\}$.
+
+The two required pairs interlace in the order $u_0,v_0,u_1,v_1$,
+contradicting Lemma~\ref{lem:pump}. This proves the grammar part
+of Theorem~\ref{thm:recognition}, including the language selected
+by $\pi_n,D_n$. In particular neither $X_H$ nor $X_b$ is sofic,
+since the finite factors of labels of bi-infinite paths in a
+finite graph form a regular language. One simply keeps the
+vertices admitting the requisite infinite past or future as
+possible initial and final states.

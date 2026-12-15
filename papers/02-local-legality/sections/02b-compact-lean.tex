@@ -1,0 +1,148 @@
+\section{A second attraction proof via five return words, sparse colourings, and pure-kernel Lean~4}\label{p2:compact}
+
+The linear control of Section~\ref{sec:control} handles finite prefixes interrupted by arbitrarily many defects. If one asks solely whether permanent $9$-legality suffices for attraction (Corollary~\ref{ni:attract}), the proof shrinks dramatically. Below we reprove Corollary~\ref{ni:attract} using five return words, twelve states, and thirty-three directed edges, extend the same machinery to radially sparse infinite colourings, and record the pure-kernel Lean~4 formalizations for lengths $14$, $13$, and~$9$.
+
+\subsection{Finding the marker}
+
+Fix the $8$-bit marker $M=\texttt{01000010}$ and place a cut immediately after its final bit. Consider first an infinite suffix that never contains~$M$. Enumerating all physically realizable, $9$-legal words of length~$61$ that avoid~$M$ yields exactly $96$ words. In every one of these $96$ words, the $21$-bit subword occupying zero-based indices $35$ through $55$ occurs in $T^\infty$, where $T=\texttt{000011011000011000011011}$ is the $24$-bit axial word of Lemma~\ref{l:graph}. Because the $24$ cyclic $20$-bit factors of~$T$ are pairwise distinct, sliding this $61$-bit window one step at a time locks the suffix into repeating~$T$ eventually.
+
+Replaying one copy of~$T$ from the origin facing north first reads $(0,-3)$ at step~$23$ with colour black, and ends after $24$ steps at $(0,-2)$ again facing north. Every cell read during that period satisfies $y\ge -3$. Therefore the $j$-th copy of~$T$ ($j\ge 0$) requires $(0,-3-2j)$ to be initially black, since no earlier copy reaches that site. Finite black support makes this impossible.
+
+Suppose now that $M$ occurs sufficiently late that at least $19$ bits have been read by the end of~$M$. Checking all physically realizable $9$-legal endings of length~$19$ that finish with~$M$ leaves only four possibilities:
+\[
+\begin{array}{ll}
+\texttt{0001100001101000010}, & \texttt{0101100001101000010},\\
+\texttt{1101100001101000010}, & \texttt{0010000111101000010}.
+\end{array}
+\]
+From each of these four left histories, extend bit by bit under the first-visit physicality rule and $9$-legality, stopping as soon as the next copy of~$M$ is completed. Every branch either terminates at~$M$ or dies within $61$ steps. Hence any physical infinite $9$-legal tail decomposes into consecutive return words between cuts, drawn exclusively from the five words listed in Table~\ref{tb:returns}. The first three left histories permit only $A,B,C$; the fourth permits all five. The symbols $A,B,C,D,L$ denote these return words throughout this section.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The five return words between consecutive occurrences of $M=\texttt{01000010}$ in a $9$-legal reading.}\label{tb:returns}
+\begin{tabular}{crl}
+\toprule
+Name & Length & Word (beginning immediately after one $M$ and ending with the next $M$)\\
+\midrule
+$A$ & 15 & \texttt{000111101000010}\\
+$B$ & 18 & \texttt{010000111101000010}\\
+$C$ & 28 & \texttt{1111000010010000111101000010}\\
+$D$ & 46 & \texttt{1100111100110000110010110110101100001101000010}\\
+$L$ & 61 & \texttt{1100111100110000110010110110101100001101100001100001101000010}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Whenever we test physical realizability of a concatenation of return words below, we prepend one initial~$M$. Direct replay shows that $DL$ and $LL$ are nonphysical, and neither $BL$ nor $CL$ can be followed by any of the five return words. Thus whenever $L$ has a predecessor, that predecessor must be~$A$. Further replay shows that $XAL$ is physical only for $X=C$, and $XCAL$ is physical only for $X\in\{D,L\}$, while $XDCAL$ is nonphysical for every choice of~$X$. Consequently, any occurrence of~$L$ preceded by at least four return words must be immediately preceded by $LCA$. If $L$ occurs infinitely often, stepping back three tokens at a time from arbitrarily late occurrences shows that after a finite prefix the sequence repeats $LCA$ forever. This concatenation $LCA$ is precisely one full period of~$W$ starting at phase~$76$.
+
+\subsection{Three-block local check and global descent on the board}
+
+It remains to exclude an infinite tail built solely from $\{A,B,C,D\}$. Among triples $XYZ\in\{A,B,C,D\}^3$ whose concatenation $MXYZ$ is physically realizable, there are $49$ triples. Iteratively retain only those triples $XYZ$ that have both a predecessor $PXY$ and a successor $YZQ$ in the current set such that $MPXYZ$ and $MXYZQ$ are physically realizable. After three pruning rounds the set shrinks to $37$, $36$, and then $33$ triples, after which it stabilizes. Every triple preceded by at least three tokens in an actual infinite $\{A,B,C,D\}$-tail survives all three rounds. Viewing each surviving triple $XYZ$ as a directed edge $XY\to YZ$ produces a graph on exactly $12$ states.
+
+Write $X_i$ for the $i$-th return word and $B_i$ for the board immediately before $X_i$ is read. Encode the $3\times 3$ square with lower-left anchor $p=(x,y)$ using bit index $3u+v$ ($0\le u,v\le 2$). When $x+y$ is even, look up the nonnegative integer weight in \code{compact-nine/weights.txt} by this $9$-bit mask; when $x+y$ is odd, first rotate the mask via $(u,v)\mapsto(v,2-u)$. Denote the resulting score by $f(B_i,p)$. The weight table is invariant under $180^\circ$ rotation and assigns $0$ to the all-white mask. Each step of the ant flips both the coordinate-sum parity and the quarter-turn parity, while rotating a $3\times 3$ square shifts its lower-left anchor by an even displacement; thus renormalizing the pose at the start of any segment leaves the total score unchanged.
+
+Rather than evaluating a single board snapshot, couple three consecutive cut boards. Writing $m_p(B)$ for the $3\times 3$ mask of~$B$ at anchor~$p$, define
+\begin{equation}\label{ni:phi3}
+ \Psi_i=\sum_{p\in\ZZ^2}
+ \begin{cases}
+  f(B_i,p), & m_p(B_i)=m_p(B_{i+1}),\\
+  f(B_{i-1},p), & m_p(B_i)\ne m_p(B_{i+1}).
+ \end{cases}
+\end{equation}
+On any finite-support board this sum is finite and nonnegative. If $X_i$ causes no net change in the mask at anchor~$p$ (so $m_p(B_i)=m_p(B_{i+1})$), then the contribution of anchor~$p$ to $\Psi_{i+1}-\Psi_i$ is identically zero. Otherwise the term in $\Psi_i$ comes from $B_{i-1}$, while the term in $\Psi_{i+1}$ comes from $B_i$ or $B_{i+1}$ depending on whether $X_{i+1}$ produces a net change at~$p$.
+
+For each surviving triple $XYZ=X_{i-1}X_iX_{i+1}$, replay $MXYZ$ from the normalized origin to determine the four snapshots $B_{i-1},B_i,B_{i+1},B_{i+2}$ on all visited cells. Every cell not visited during $MXYZ$ is assigned an unknown Boolean variable, shared across all overlapping $3\times 3$ squares that contain it. Represent the contribution of each affected square to $\Psi_{i+1}-\Psi_i$ as a small table over its unknown variables. To eliminate a variable, sum all tables containing that variable, maximize over its two Boolean values for each assignment of the remaining variables in those tables, and replace those tables by the resulting single table. Because the untouched tables do not depend on the eliminated variable, exact maximization is preserved. Performing elimination greedily (choosing at each step the variable minimizing the union of dependent variables) across all $33$ triples eliminates $937$ variables in total, with at most $8$ variables in any single intermediate table, yielding exact upper bounds $C(XYZ)$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The twelve integer state heights for the three-block descent check.}\label{tb:h12}
+\begin{tabular}{crcrcrcr}
+\toprule
+State & Height & State & Height & State & Height & State & Height\\
+\midrule
+$AA$ & 3871 & $BB$ & 4163 & $CA$ & 4164 & $CD$ & 1846\\
+$AB$ & 3319 & $BC$ & 1704 & $CB$ & 3965 & $DB$ & 4036\\
+$BA$ & 2899 & $BD$ & 0    & $CC$ & 1701 & $DC$ & 3951\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Comparing $C(XYZ)$ against the heights~$h$ in Table~\ref{tb:h12} confirms that every one of the $33$ edges satisfies
+\[
+ \Psi_{i+1}-\Psi_i \le C(XYZ) \le h(YZ)-h(XY)-1.
+\]
+For instance, on $AAB$ the local maximum increment is $-625$, whereas $h(AB)-h(AA)=-552$. Summing over $n$ consecutive edges, since $\Psi\ge 0$ and $0\le h\le 4164$, we obtain $n\le \Psi_1 + 4164$. This rules out every infinite $\{A,B,C,D\}$-tail and gives a second, compact proof of Corollary~\ref{ni:attract}. All $33$ edge bounds are tabulated in \code{compact-nine/edges.csv}.
+
+\subsection{From finite support to radially sparse infinite colourings}
+
+The compact return-word potential strengthens to an infinite-support attraction theorem whenever the initial black density grows sufficiently slowly with radius.
+
+\begin{thm}[Sparse initial colouring]\label{ni:sparse}
+Allow $S\subset\ZZ^2$ to be an infinite initial black set. If
+\begin{equation}\label{ni:density}
+ \liminf_{R\to\infty}\frac{|S\cap[-R,R]^2|}{R} < \frac{4000}{22817},
+\end{equation}
+then eventual $9$-legality implies permanent entry into the standard highway. In this case both equalities of Theorem~\ref{t:suffix} remain valid.
+\end{thm}
+
+Notice that the denominator in~\eqref{ni:density} is the radius~$R$, not the box area $(2R+1)^2$: knowing only that the two-dimensional density tends to zero does not suffice for this theorem. The threshold $4000/22817$ is a sufficient constant whose optimality is not established.
+
+\begin{proof}
+Finitely many cell flips, together with translation and rotation to normalize an intermediate pose, leave the $\liminf$ in~\eqref{ni:density} unchanged. If the tail avoids $M$ and therefore eventually repeats~$T$, the black cells $(0,-3-2j)$ ($j\ge 0$) forced along the axis yield a $\liminf$ of at least~$1/2$, contradicting~\eqref{ni:density}. If the return word~$L$ occurs infinitely often, the trajectory enters the standard cycle~$W$ as above. It remains to strengthen the $\{A,B,C,D\}$-descent bound by incorporating spatial displacement.
+
+Extend the $33$ surviving triples rightward one return word at a time, requiring every $3$-block factor to lie in the $33$-edge table and requiring $M$ followed by the full concatenation to be physically realizable. For lengths $3$ through $9$ this yields
+\[
+ 33,\ 96,\ 270,\ 686,\ 1797,\ 4485,\ 11295
+\]
+words, respectively. Iteratively prune all $9$-block words lacking either an overlapping $8$-block predecessor or an overlapping $8$-block successor in the current set. Four rounds reduce the count to $9919$, $8967$, $8597$, and $8542$, after which the set is stable. Each pruning round discards at most the first element of an actual infinite tail, so every sufficiently late $9$-block of an infinite $\{A,B,C,D\}$-tail survives.
+
+Keep the coupling formula~\eqref{ni:phi3}, replacing the weights by the $512$-entry table in \code{compact-nine/sparse.txt}. In bit-index order $3u+v$, allocate to a black cell inside an even-parity anchor the nine charges
+\[
+ (10153,754,5843,22223,36139,22223,5843,754,10153),
+\]
+with the corresponding rotation at odd anchors. Direct inspection over all $512$ masks shows that every mask weight is bounded above by the sum of charges of its black bits. Every black cell belongs to nine $3\times 3$ squares and receives total charge $114085$. Because every term in $\Psi_i$ comes from either $B_{i-1}$ or~$B_i$, $\Psi_i$ is bounded above by $114085$ times the cardinality of the union of the black sets of $B_{i-1}$ and~$B_i$.
+
+For each surviving $9$-block $s=X_0\cdots X_8$, use all visit constraints of $Ms$ to fix the four snapshots around $X_4$ and compute the exact upper bound $C(s)$ on $\Psi_5-\Psi_4$ by the variable-elimination algorithm above. Let $s^-,s^+$ denote the prefix and suffix $8$-blocks of~$s$, and let $R_h$ denote clockwise rotation by $h$ quarter-turns. Execute $X_4$ from the origin facing north, with endpoint $v$ and net turn $e\in\ZZ/4\ZZ$. On the $13464$ oriented $8$-block states, the verifier certifies integer heights $0\le H\le 485666$ satisfying all $34168$ inequalities
+\[
+ H(s^+,h+e)-H(s^-,h) \ge C(s)+1+20000\,(R_h v)_x,\qquad h\in\ZZ/4\ZZ.
+\]
+Each inequality is a direct integer check. Verification can run elimination independently on all $8542$ contexts, or group them into $153$ equivalence classes determined by the three central blocks and the known colours within distance~$2$ of cells flipped net by~$X_4$ in its normalized frame.
+
+Consider $n$ consecutive $9$-block windows along an actual infinite $\{A,B,C,D\}$-tail. Retain as initially black only those cells that are read black on their first visit during $MX_0\cdots X_{n+7}$, setting all other initial cells white; this gives a finite reconstruction with $m_n$ black cells. Up to board $B_4$ at most $8+4\cdot 46=192$ steps have elapsed, so $\Psi_4\le 114085(m_n+192)$. Write $P'_i$ for the ant's position at the start of $X_i$. For each fixed $a\in\{0,1,2,3\}$, shift all orientations along the path by $a$ quarter-turns and sum the certified edge inequalities. Both heights and rotated displacements telescope; since $\Psi_{n+4}\ge 0$, taking the maximum over $a\in\{0,1,2,3\}$ yields
+\[
+ n+20000\,\|P'_{n+4}-P'_4\|_\infty \le 114085(m_n+192)+485666.
+\]
+If the cut positions $P'_i$ remained bounded, then since each block has length at most~$46$, the right-hand side would be bounded while $n\to\infty$, a contradiction. Hence for every sufficiently large $R$, let $n$ be the least index with $\|P'_{n+4}\|_\infty > R$. The crossing block together with the four following blocks takes at most $5\cdot 46=230$ steps, so every cell read in $MX_0\cdots X_{n+7}$ lies inside the square $[-R-230,R+230]^2$. Accounting for the fixed finite prefix discarded before the tail, there is a constant $K$ independent of~$R$ such that
+\[
+ |S\cap[-R-K,R+K]^2| \ge \frac{20000}{114085}R - K = \frac{4000}{22817}R - K.
+\]
+Dividing by $R+K$ and taking $\liminf_{R\to\infty}$ contradicts~\eqref{ni:density}. Performing the telescoping sum on finite reconstructions avoids subtracting infinite potentials. Finally, once permanent entry occurs, the suffix equalities $L_9=L_{10}=L_{11}=L_{12}$ and $L_r=E-1$ ($r\ge 13$) depend solely on the terminal subgraph of Section~\ref{sec:terminal}, which requires no bound on the black population off the visited path; applying it to every suffix completes the proof.
+\end{proof}
+
+\subsection{Pure-kernel Lean~4 formalizations for lengths 14, 13, and 9}\label{p2:lean}
+
+For finite black support the compact return-word proof, together with the $14$-letter immediate recognition theorem (Theorem~\ref{t:guard}), the $13$-letter dichotomy, and the three reverse-search trees of Section~\ref{sec:trees}, has been formalized end to end in Lean~4.30.0 using solely the standard axioms \code{[propext, Classical.choice, Quot.sound]}, with zero uses of \code{native_decide}, and independently replayed with \code{leanchecker --fresh}.
+
+Write $\mathrm{StandardNow}(s)$ for the property that the infinite reading from state~$s$ agrees with $W_p^\infty$ from step~$0$.
+
+\begin{thm}[Pure-kernel 14-letter guard and 13-letter dichotomy]\label{p2:guard13}
+Let $s$ be an arbitrary state on $\ZZ^2$ (allowing infinite black support).
+\begin{enumerate}
+\item (\code{Langton.Guard.minimalWindow}) The implication from $n$-legality to $\mathrm{StandardNow}(s)$ holds for every state $s$ if and only if $n\ge 14$.
+\item (\code{Langton.Thirteen.dichotomy}) If $s$ has a $13$-legal future, then either $\mathrm{StandardNow}(s)$ holds, or there exists $i\ge 0$ such that the suffix from time~$i$ equals the $28$-step axial drift word $\mathrm{push}^\infty$ (a cyclic shift of $U=\texttt{00101111000010}\allowbreak\texttt{01000011110100}$).
+\item (\code{Langton.Thirteen.zeroThirteen}) If $s$ has finite black support, then $N_{13}(s)=0 \iff \mathrm{StandardNow}(s)$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Part~(1) is Theorem~\ref{t:guard}, proved in Section~\ref{sec:arbitrary}. For~(2), if all $14$-starts are good, apply~(1). Otherwise shift to a bad $14$-start. The first $100$ good $13$-starts in this frame are indexed $0,\ldots,99$, including the shifted origin. In the encoding of \code{Branches13.lean}, the only possible bad $14$-blocks have codes $6678$ and $14871$. The finite tests \code{noLeftFront} and \code{forcedFront} in \code{Conflict13.lean} exclude the former and force the latter to emit the first $28$ bits of $\mathrm{push}$ and to recur at step~$28$. Since the entire future is $13$-legal, the same argument applies at each recurrence. This gives the axial suffix in~(2).
+
+For~(3), $\mathrm{push}(t)=U[(21+t)\bmod 28]$. Advance seven more steps so that the suffix begins with $U$ at phase zero, and rotate the frame to face north. The board still has finite black support. A direct replay of $U$ preserves heading, translates by $(0,-4)$, and reads only at heights $-5\le y\le0$. At step~$4$ of each copy, counting from zero, the ant first reads the relative site $(2,-2)$ and reads it black. In that copy's frame all previous copies stayed at heights at least $-1$, so this site had to be black already at the beginning of the rephased suffix. Infinitely many copies would require infinitely many distinct such cells. Thus every $14$-start is good, and~(1) gives $\mathrm{StandardNow}(s)$. Conversely every standard reading has $N_{13}=0$.
+\end{proof}
+
+In the Lean~4 development for $9$-legality (\code{lean-nine/MainNine.lean}), the markerless step replaces the $61$-bit enumeration with a $111$-state, $120$-edge suffix automaton built from the $73$ cyclic $8$-bit factors of~$W$ and the proper prefixes of length $\ge 9$ of seven minimal alternation conflicts (five of length~$13$ and two of length~$21$):
+\begin{center}\small\ttfamily
+0001100001100,\ 0011000011000,\ 1001100001101,\ 1011000011001,\ 1100001000011,\\
+001100001101100001100,\ 101100001101100001101.
+\end{center}
+Assigning each state a rank equal to the size of its reachable set isolates the single $24$-state cycle emitting~$T$ (\code{NineLangGraph.lean}, \code{NineLangMarker.lean}, \code{NineAxis.lean}). The return-word alphabet \code{a,b,c,d,e} (\code{NineAlphabet.lean}) and the $33$-triple strict descent functional $F(\mathrm{run}(|x|,s),y,z)<F(s,x,y)$ (\code{NinePotential.lean}, \code{NineScore.lean}, \code{Langton.Nine.descent}, \code{Langton.Nine.attraction}) establish Corollary~\ref{ni:attract}. Combining this with the $300$-node reverse-search trees of Section~\ref{sec:trees} (\sourcepath{lean-entry/EntryCheck.lean}) and the $16$-cell $8$-legal delay family of Section~\ref{sec:16} (\code{NineEntryDelay.lean}, \code{NineEntryCount.lean}) yields kernel-checked proofs of Theorems~\ref{t:suffix}, \ref{t:entry}, and~\ref{ni:16} (\code{Langton.Nine.uniformEntryIff}). The $95$ distinct declarations audited across the build (including the $13$ primary declarations from \code{MainNine.lean}) depend exclusively on \code{[propext, Classical.choice, Quot.sound]} (\sourcepath{research/advance/lean-nine/kernel-check.txt}).

@@ -7,19 +7,19 @@ The proof uses the averaging, the long arms and the four simple paths in [FIELD.
 ## 1. The clock
 
 Fix either checkerboard invariant $\kappa$. As in [EVEN.md](EVEN.md), write $r_p=(-1)^{\kappa+p_x+p_y}\sigma_p$, with $\sigma_p=1$ for white and $-1$ for black. The spin at a read equals the step-sign product $g_p$ there and is then negated. Use the labels
-$$
+```math
  A=(0,0),\quad B=(1,0),\quad C=(0,1),\quad D=(1,1),
  \qquad Q=\{A,B,C,D\}.
-$$
+```
 A triple of type $i$ consists of the three corners **other than** $i$. Write $r_E=\prod_{p\in E}r_p$ and let $r^0$ denote the all-white field. Consider the clock
-$$
+```math
  \begin{aligned}
  &\tfrac12\sum_p F(p)(r_p-r^0_p)
  +\tfrac12\sum_{p,i} C_i(p)
     \big(r_{p+(Q\setminus\{i\})}-r^0_{p+(Q\setminus\{i\})}\big)\\
  &\hspace{15mm}+\sum_E\big(U_E(r|_E)-U_E(r^0|_E)\big)+J .
  \end{aligned}
-$$
+```
 All fields are fixed. Each $E$ is finite, each site belongs to only finitely many such $E$, and $U_E(-s)=U_E(s)$. The correction $J$ is uniformly bounded at each fixed ant position over all boards and histories. Expanding a function of four spins in the basis of their square-free products gives only even terms, singletons and the four triples above. The linear field here is the total linear coefficient after collecting all singletons.
 
 **Theorem.** Suppose the clock increases by at least one on each update from every finite-support initial board and every initial site and heading compatible with the chosen class. For any $u,v>0$,
@@ -29,10 +29,10 @@ $$
  \ \ge\ \Lambda(u,v), \tag{1}
 $$
 where $D_R=[-uR,uR]\times[-vR,vR]\cap\mathbb Z^2$ and
-$$
+```math
  \Lambda(u,v)=\min_{\substack{a,b>1\\(a-1)(b-1)(a+b+3)=4}}
        (u\log a+v\log b).
-$$
+```
 If the additional even interactions have uniformly bounded diameter, the same lower rate holds for the clock range over initial boards supported in $D_R$ with a fixed central pose. The pure product clocks of [CRITICAL.md](CRITICAL.md) attain the rate. In particular, arbitrary local functions on translated unit squares do not reduce the square base $(3+\sqrt{17})/4$ in the side-length parameter. The statement concerns a fixed clock on the plane. It does not assert that actual escape times attain this rate.
 
 The range implication follows as in [LINES.md](LINES.md), §1. In an inner rectangle select one type of triple with anchors in one residue class modulo 5 in both coordinates, or one such class of singletons. In each selected set independently prescribe the product sign to align with the coefficient, using uniform spins subject to that sign. All other spins in the large rectangle are independent and uniform, and the exterior is white. Proper nonempty subproducts in a selected triple have mean zero. No tested triple meets two selected sets. Comparing with simultaneous negation in the inner rectangle cancels even terms by symmetry if the margins exceed the interaction diameters. Only the selected odd terms contribute to the expected difference, apart from the bounded central correction. Taking the best of the finitely many choices and shrinking the inner rectangle by one more layer to accommodate all triples proves the assertion from (1).
@@ -40,12 +40,12 @@ The range implication follows as in [LINES.md](LINES.md), §1. In an inner recta
 ## 2. Simple paths and positive growth
 
 For any path with distinct read sites $T$, set $r_p=g_p$ on $T$. Give the remaining spins in all interactions meeting $T$ any joint law invariant under simultaneous negation. All other sites can be white. The even terms have zero expected change. For a triple $I$ write $C_I$ for its coefficient. The bounded-endpoint estimate, including reversal to the chosen $\kappa$ if necessary, is
-$$
+```math
  |T|+\sum_{p\in T}g_pF(p)+
  \sum_{I\subset T} C_I\prod_{p\in I}g_p+
  \sum_{I\cap T=\{p\}} C_I g_p\,\mathbb E r_{I\setminus\{p\}}
  \ \le\ C_{\rm end}. \tag{2}
-$$
+```
 In the last sum $p$ denotes the unique read in the triple. This is the argument of [LINES.md](LINES.md), §2. Only **pair correlations** of free spins matter in (2). Independent uniform spins have zero pair correlations. On a disjoint family of free pairs we may prescribe each pair correlation independently in $[-1,1]$ by choosing a uniform first sign and a product of the prescribed mean.
 
 ### A periodic pattern with zero signed sums
@@ -85,13 +85,13 @@ All these assertions follow by checking the squares containing a given pair. A d
 Choose the sign of each added pair to gain the absolute coefficient of its triple. Over all $24\cdot18$ translations by period residues every anchor in the common interior receives such a gain for each type across the four experiments. The linear and triple signed baselines cancel there. Reflections of the construction only permute the types, shift the anchor by a fixed amount and multiply the signs by a common factor. All pair choices transform accordingly.
 
 The rest of the argument of [LINES.md](LINES.md), §3, applies without changing the estimates. For clarity set $G(z)=F(z)+F(z+e_1)$ and
-$$
+```math
  M_*(S)=\sum_{p\in S}\bigg(1+|G(p)|+\sum_i |C_i(p)|\bigg).
-$$
+```
 Keep the signed linear boundary residual, add a copy translated by $e_1$ and discard its gains. This replaces the linear boundary field by $G$. In a square array of side $W$ divisible by 24 and 18, use $I=[m,W-1-m]^2$ and $O=[-m,W-1+m]^2$ with $m=300$. These margins allow for the period translations, the omission of boundary pairs and all anchor shifts. The pair experiments bound $\sum_{p\in I,i}|C_i(p)|$ by a constant plus a fixed multiple of $M_*(O\setminus I)$. Separately maximize the **linear** scores using the four tile alternatives of [EVEN.md](EVEN.md) with independent uniform free spins. The reflected stencils give at least $|G|$ per interior site above the linear baseline. Bound all triple costs by a fixed multiple of $\sum_{p\in O,i}|C_i(p)|$. The lengths pay one unit per site of $I$. Combining the two estimates gives
-$$
+```math
  M_*(I)\le c_0+c_1 M_*(O\setminus I).
-$$
+```
 The same holds under the fixed translations and coordinate reflections of the placement argument at the end of [LINES.md](LINES.md), §3, with $c_1$ uniform and $c_0$ allowed to depend on the placement. Applying that argument and $|G(z)|\le |F(z)|+|F(z+e_1)|$ proves that the liminf in (1) is strictly positive.
 
 ## 3. The local calculation
@@ -101,7 +101,7 @@ $$
  Z_j=\sum_z w_j(z)\bigg(|F(z)|+\sum_i|C_i(z)|\bigg),
  \qquad \langle H\rangle_j=Z_j^{-1}\sum_z w_j(z)H(z).
 $$
-As in [LINES.md](LINES.md), §4, the translation formula holds for every coefficient and its absolute value. In a small angular neighborhood choose local coordinates given by a signed permutation $P$. Each signed visit picks up the factor $\omega$, the product of the two signs of $P$. Each triple in (2) has an odd number of visits and picks up this same factor. Write $C^P_i(z)$ for the coefficient of the triple $z+P(Q\setminus\{i\})$. It is one of the original fields at a fixed translated anchor. The four types are permuted bijectively.
+As in [LINES.md](LINES.md), §4, the translation formula holds for every coefficient and its absolute value. In a small angular neighborhood choose local coordinates given by a signed permutation $P$. Each signed visit picks up the factor $\omega$, the product of the two signs of $P$. Each triple in (2) has an odd number of visits and picks up this same factor. Write $C^P_i(z)$ for the coefficient of the triple $`z+P(Q\setminus\{i\})`$. It is one of the original fields at a fixed translated anchor. The four types are permuted bijectively.
 
 Use local translation ratios $a,b$ of [FIELD.md](FIELD.md), §6. At the central direction $a>1,\ b\ge1$ and $(a-1)(b-1)(a+b+3)<4$. Put
 $$
@@ -135,14 +135,14 @@ One can check the table by adjacent rows. At height zero the occupied columns ar
 
 ### Free spins
 
-All listed vertices are unvisited. The exterior graph is a chain of triangles joined at single vertices, with one edge at each junction. For three unbiased spins, three edge correlations $(b_*,c_*,v_*)$ can be realized with a simultaneous-negation invariant law exactly when
-$$
+All listed vertices are unvisited. The exterior graph is a chain of triangles joined at single vertices, with one edge at each junction. For three unbiased spins, three edge correlations $`(b_*,c_*,v_*)`$ can be realized with a simultaneous-negation invariant law exactly when
+```math
  1+v_*\ \ge\ |b_*+c_*|,\qquad
  1-v_*\ \ge\ |b_*-c_*|. \tag{3}
-$$
+```
 Indeed the three edge products have product one. The probabilities of their four possible triples of signs $(s_1,s_2,s_3)$ are $(1+b_*s_1+c_*s_2+v_*s_3)/4$. Choose one root spin uniformly and propagate the sampled edge products through the chain. Choices on different triangles and junction edges can be made independently.
 
-* **Top.** Set $v_j=(j,1-j)$ for $0\le j\le k+1$ and $w_j=(j+1,1-j)$ for $0\le j\le k$. Use the correlations $(b_*,c_*,v_*)$ in order on $v_jw_j,\ w_jv_{j+1},\ v_jv_{j+1}$. Their effects at anchor $(j,-j)$ have types $B,C,D$ respectively, each with sign $-1$.
+* **Top.** Set $v_j=(j,1-j)$ for $0\le j\le k+1$ and $w_j=(j+1,1-j)$ for $0\le j\le k$. Use the correlations $`(b_*,c_*,v_*)`$ in order on $v_jw_j,\ w_jv_{j+1},\ v_jv_{j+1}$. Their effects at anchor $(j,-j)$ have types $B,C,D$ respectively, each with sign $-1$.
 * **Left exterior.** Set $f_n=(-1-n,1-n)$ and $h_n=(-2-n,1-n)$ for $n\ge0$. On $f_nh_n,\ f_nf_{n+1},\ h_nf_{n+1}$ choose correlations $(\rho,-1,-\rho)$ with $|\rho|\le1$. Their effects at $(-2-n,-n)$ have types $A,C,D$ with sign $+1$. The edge $f_0 v_0$ has correlation zero for now. A unit increase there contributes $-A+B$ at anchor $(-1,0)$, using the labels for the corresponding coefficients.
 * **Right exterior.** Reflect the left exterior by $R$. The types $B,C$ are interchanged, with the right junction ending at $v_{k+1}$.
 * **Interior.** Use independent chains of unbiased alternating spins, with correlation $-1$ on each consecutive edge. The chain $l_n=(-1-n,-2-n)$ for $n\ge0$ contributes on the edge $l_n l_{n+1}$ to type $B$ with visit sign $+1$ at $(-2-n,-3-n)$. Its reflection contributes similarly to $C$. For $k=1$ these chains coincide, so use a single chain contributing to **both** terms. Finally use the chain $m_j=(j,-2-j)$ for $0\le j\le k-2$ if nonempty. The edge $m_jm_{j+1}$ contributes to $A$ with visit sign $-1$ at $(j,-j-3)$.
@@ -156,7 +156,7 @@ $$
  L=\frac{\lambda x^2}{1-q},\qquad R_0=\frac{\mu y^2}{1-q}.
 $$
 From the tables, the normalized coefficients of $F,C^P_A,C^P_B,C^P_C,C^P_D$ in the limiting signed score, apart from the common sign $\omega$, are
-$$
+```math
  \begin{array}{c|l}
  F & f=(S+3q-1-(3+S-q)d)/(1-q)\\[1mm]
  A & A_0+(L+R_0)\rho\\
@@ -164,9 +164,9 @@ $$
  C & c_0-c_*\\
  D & D_0-(L+R_0)\rho-v_*
  \end{array} \tag{4}
-$$
+```
 with
-$$
+```math
  \begin{aligned}
  A_0&=q(3-S)+d(S^2-2S-q),\\
  b_0&=q(\mu-\lambda)+
@@ -175,12 +175,12 @@ $$
        \frac{\lambda x q+\mu q^2-\mu q^2x}{1-q}-L,\\
  D_0&=-d-q(\lambda+\mu).
  \end{aligned}
-$$
+```
 For example, before division by $T_k$, the contribution to $A_0$ is
-$$
+```math
  q(1+t^k)-y^2\sum_{j=0}^{k-2}t^j
  -{\bf1}_{k=1}qy+y^3\sum_{j=0}^{k-3}t^j ,
-$$
+```
 using zero for an empty sum. Dividing the last two terms together gives $y^3(1-\mu(1+t^{-1}+t^{-2}))$ even at $k=1$. The two geometric families of full $B$ triples sum to $(q^2+t^kyq)/(1-q)$, the inner chain subtracts $q^2y/(1-q)$, and the right exterior subtracts $T_kR_0$. The remaining type $C$ follows by symmetry. The linear symbol is $B_k/T_k$ from [FIELD.md](FIELD.md), §6.
 
 ### Non-axis directions
@@ -192,10 +192,10 @@ $$
 It lies strictly between $d_1=q/S$ and $d_\infty=\min(x,y)$. Indeed $f(d_1)>0$ by the subcritical inequality at the center, and for $x\le y$ one has $f(x)=-(1+x)^2(1-y)/(1-q)<0$, with the other case symmetric. As $k$ increases, $d$ increases from $d_1$ to $d_\infty$. Thus a positive mixture of $k=1$ and some **fixed finite** larger $k$ realizes $d_0$ and nearby values, because (4) is affine in $d$ at fixed correlations. Each score is first divided by its own $T_k$.
 
 To cancel the four triple symbols set
-$$
+```math
  \rho=-A_0/(L+R_0),\qquad b_*=b_0,\qquad c_*=c_0,\qquad
  v_*=D_0+A_0. \tag{5}
-$$
+```
 We verify that these choices are strictly feasible at $d_0$. First $A_0<L+R_0$ throughout the interval of $d$. By affinity it suffices to check its endpoints. At $d_1$, $A_0=q-q^2/S<q$ while $L+R_0=(x^3+y^3)/(S(1-q))\ge q/(1-q)$. At $d_\infty=x\le y$,
 $$
  A_0=x(y-x)-x^2(1-x)<y(y-x)/(1-q)=L+R_0 .
@@ -207,7 +207,7 @@ $$
  H=(1+U)^2(1+V)^2(4+4U+4V+3UV).
 $$
 At $d_0$, direct substitution into (4)–(5) gives
-$$
+```math
  \begin{aligned}
  HA_0={}&2U^2V^2(U+V)+UV(U^2+V^2)+16U^2V^2\\
         &+13UV(U+V)+4(U^2+UV+V^2),\\
@@ -217,7 +217,7 @@ $$
  H(1-v_*+b_*-c_*)={}&2(1+U)P_0(U,V),\\
  H(1-v_*-b_*+c_*)={}&2(1+V)P_0(V,U),
  \end{aligned}
-$$
+```
 where
 $$
  P_0(U,V)=U^2(V^3+2V^2+2V)
@@ -228,19 +228,19 @@ All are positive for $U,V>0$. Consequently (5) has $|\rho|<1$ and strict inequal
 ### Axis directions
 
 At an axis take $0<x<1,\ y=1$. Use just $k=1$, with $d=d_1$. Here $A_0=x/(1+x)$ lies strictly between zero and $L+R_0$. The top correlations in (5) become
-$$
+```math
  b_*=\frac{-x^2+x-1}{1+x},\qquad c_*=\frac{x(2x-1)}{1+x},\qquad v_*=-x.
-$$
-Thus $b_*+c_*=x-1$ and $|b_*-c_*|<1+x$. Increase the correlation on the **common** inner chain from $-1$ to $-1+\epsilon$ for some small $\epsilon>0$. This is realized by independent edge products of that mean. Each of $b_0,c_0$ increases by $\epsilon\lambda q^2y/(1-q)$, since $\lambda y=\mu x$ at $k=1$. Use the increased values for $b_*,c_*$. Now both inequalities (3) are strict, and all triple symbols still vanish. Reflecting the second coordinate gives a second test with the same ratios at the axis and opposite $\omega$. Since $f(d_1)>0$, their signed linear symbols have opposite strict signs. By continuity the two tests work on a sufficiently small neighborhood of the axis, keeping the same $\epsilon$ and using the formulas for the respective orientation. Values of the local $b$ slightly below one cause no problem since $q<1$.
+```
+Thus $`b_*+c_*=x-1`$ and $`|b_*-c_*|<1+x`$. Increase the correlation on the **common** inner chain from $-1$ to $-1+\epsilon$ for some small $\epsilon>0$. This is realized by independent edge products of that mean. Each of $b_0,c_0$ increases by $\epsilon\lambda q^2y/(1-q)$, since $\lambda y=\mu x$ at $k=1$. Use the increased values for $`b_*,c_*`$. Now both inequalities (3) are strict, and all triple symbols still vanish. Reflecting the second coordinate gives a second test with the same ratios at the axis and opposite $\omega$. Since $f(d_1)>0$, their signed linear symbols have opposite strict signs. By continuity the two tests work on a sufficiently small neighborhood of the axis, keeping the same $\epsilon$ and using the formulas for the respective orientation. Values of the local $b$ slightly below one cause no problem since $q<1$.
 
 ## 5. Passing to the plane and recovering absolute coefficients
 
 We spell out the limiting step because the fields have no assumed spatial regularity. For fixed core width $k$ and arm length $K$ pairs, use the finite two-arm path of [FIELD.md](FIELD.md), §5. Keep the indicated spin law only on free vertices of the chains within sup distance $K/2$ of the core start in local coordinates, using their joint marginal. The marginal can be sampled on a finite portion containing all intervening edges. Outside this box use independent uniform free spins. For large $K$ the reads in and near this smaller box agree with the infinite-arm picture, and the bounded-endpoint completion avoids it. Thus all experiments use only finitely many nonwhite sites as needed.
 
 Let $Y_{k,K}(z)$ denote the signed score in (2) without length for the truncated path based at $z$. For nonnegative continuous angular tests $\phi$ supported in the neighborhood, the positive-part estimate of [LINES.md](LINES.md), §4, holds for each of the finite set of widths used here:
-$$
+```math
  \limsup_j\langle\phi (Y_{k,K})_+\rangle_j\le C_\phi e^{-cK}. \tag{6}
-$$
+```
 Indeed every triple whose contribution changes on completing the path is within one site in sup distance of an extra read, and its change is at most twice its absolute coefficient. This is exactly the bounded-distance modification of the proof of (12) in [FIELD.md](FIELD.md). It is uniform over the allowed spin laws.
 
 For fixed $K$ and continuous choices of the edge means, the signed angular mean is computed by translating each coefficient to $z$ using the translation formula. As $K$ tends to infinity these finite symbols converge uniformly to (4) after normalization. Only boundedly many terms at the cut ends and geometric tails are omitted, with ratio $q$ uniformly below one. In particular, for a normalized positive mixture $Y_K$ of the scores $Y_{k,K}/T_k$ with the continuous choices of §4,

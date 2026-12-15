@@ -29,12 +29,12 @@ with fixed $c>0$ the upper-budget logarithm is of order $\sqrt n$.
 Retain the turn count $K=\sum_H(\#A+2\#D)$ of [WEIGHTED](WEIGHTED.md).
 For $d=b$ denote the chronological first finite long standard length
 by $\ell$, and the least of the $b$ lengths by $L$. We claim
-\[
+```math
  \begin{split}
         K &\ll b+\min\{\sqrt n,n/\ell\},\\
-        K &\ll \min\{\sqrt n,n/L\}\qquad (b\le\sqrt n).                \tag{3}
- \end{split}
-\]
+        K &\ll \min\{\sqrt n,n/L\}\qquad (b\le\sqrt n).
+ \end{split} \tag{3}
+```
 Constants are absolute. By [NINE §1](NINE.md) no bad nine-start can
 occur before the first standard 149-window in this stratum. The legal
 path leading to it cannot come from $H$. Thus up through the first

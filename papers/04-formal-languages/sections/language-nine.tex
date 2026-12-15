@@ -1,0 +1,84 @@
+\section{Nine letters allow independent choices}\label{sec:small}
+
+We use two different routes around a rectangle. One reads a chosen bit of a long message. The other compares three lengths and rules out a pushdown automaton. Let
+\[
+\begin{aligned}
+ U&=\texttt{0010111100001001000011110100},\\
+ C&=\begin{array}[t]{@{}l@{}}
+ \texttt{0010000111101000010010000111101000010111100001001000}\\[-2pt]
+ \texttt{0111101000010111100001001000011110100}.
+ \end{array}
+\end{aligned}
+\]
+The 28-letter axial word and 89-letter corner are taken from Ke's nine-letter construction~\cite{kesource}. From a north-facing start $U$ moves by $(0,-4)$ with unchanged heading, and $C$ by $(13,-4)$ with a counterclockwise quarter turn. Their read sites lie in $[0,3]\times[-5,0]$ and $[0,14]\times[-4,0]$. Only adjacent $U$ copies can touch. At a corner only the last incoming and first outgoing copies can meet the corner, and the two arms are disjoint. Replay of $U^3$ and $U^2CU^2$ verifies those contacts and all nine-letter factors.
+
+\subsection{An indexed return}
+
+Take $P=\texttt{010000111101000010}$ and
+$Q=\texttt{1111000010010000111101000010}$. Both preserve the heading. Their respective displacements are $(1,3)$ and $(0,4)$, with read footprints in $[0,3]\times[0,2]$ and $[-1,2]\times[-1,3]$. The four pairs from $\{P,Q\}^2$ are physical and nine-legal by direct replay. Since nonneighbors cannot meet, the same is true of every concatenation. Set $X=PQ$ and $Y=QP$. These are distinct words of length 46 and common displacement $(1,7)$. Taking prefixes of infinite concatenations gives at least $2^{\lfloor n/46\rfloor}$ distinct physical words of length $n$.
+
+\begin{lem}\label{l:index}
+For each $s\ge1$ there are $2^s$ equal-length prefixes and $s$ common query suffixes, all of length $O(s)$, such that each prefix followed by any suffix is nine-legal, and physicality of the concatenation gives the selected bit.
+\end{lem}
+\begin{proof}
+Encode the bits by $Z_i\in\{X,Y\}$ and form
+\[
+ Z_0X^3 Z_1X^3\cdots Z_{s-1}X^3 X.
+\]
+There are $m=4s+1$ codewords. To read the one at index $j=4i$ put $d=(m-j-1)/4\ge1$ and
+\[
+ a=9,\quad b=m+8,\quad c=a+7d-1,\quad t=b-d .
+\]
+In zero-based slice notation the suffix is
+\begin{equation}\label{eq:query}
+ U[4:]\ U^a C U^b C U^c C U^t\,0.
+\end{equation}
+Every boundary is nine-legal. At the first one this follows by replaying $Z X U[4:]U^3$ for both choices of $Z$. The remaining boundaries were checked above, and the final zero is the first letter of $U$.
+
+From $(m,7m)$ the partial block moves to $(m+2,7m+2)$ facing south. After each of the three corners the position is respectively
+\[
+ (m-11,7m+4a+6),\quad
+ (m-15-4b,7m+4a-7),\quad
+ (m-2-4b,7j).
+\]
+The final zero is read at $(j-1,7j)$. The top horizontal arm lies strictly above the message, the left vertical one strictly to its left, and the return arm lies in $7j\le y\le7j+3$. It misses the departing arm by $m-j\ge5$. The initial partial block can touch only the final codeword, as checked at the join. The recorded height bounds show that only the chosen codeword can touch the return arm. In its coordinates all code sites have $x\ge-1$. On the way back only the final copy of $U$, starting at $(-5,0)$ and facing west, can read any such site before the final zero.
+
+Merge the time lists of the chosen codeword and this last copy followed by zero. For $X$ all colors alternate. For $Y$ the only failure is the final zero, which repeats the zero at offset 9 of $Y$ at $(-1,0)$. This two-word calculation verifies both outcomes independently of all other choices.
+\end{proof}
+
+\fig{readback}{Selecting the second of five encoded letters. The two codewords have the same displacement. Only one visits the marked site before the query. The final bit requested in both cases is zero.}{fig:readback}
+
+Distinct messages require distinct states after the prefix. An exact reader thus needs at least $s$ bits there. Conversely a reader can store its whole input and recompute the position of every pair of readings, using only a logarithmic number of additional bits.
+
+For the error-tolerant version let $Z$ consist of $s$ independent fair bits, $R$ be the random tape independent of them, and $L$ the memory after the prefix. Give the decoder the same coins, indexed by input step so that it can run the corresponding suffix. For bit $i$ the conditional entropy $H(Z_i\mid L,R)$ is bounded by the binary entropy $h_2(\epsilon)$ of the error bound $\epsilon<1/2$, since the guess and the error bit recover $Z_i$. Thus $H(Z\mid L,R)\le s h_2(\epsilon)$, while $H(Z\mid R)=s$. The memory contains at least $s(1-h_2(\epsilon))$ bits of information. Private coins can equally be drawn afresh after the cut. This is the usual one-way indexing argument, included to specify the model.
+
+\subsection{Three lengths compared by two possible collisions}
+
+For positive integers $i,j,k$ let $a=16i$, $b=16j+8$, $c=16k+16$ and set
+\[
+ V(i,j,k)=U^a C U^{12} C U^b C U^{24} C U^c C U^{36}.
+\]
+It is always nine-legal. The six axial arms start at
+\[
+\begin{array}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+ &x&y&&x&y\\\midrule
+ 1&0&0&4&52&13+4(b-a)\\
+ 2&13&-4a-4&5&-48&4(b-a)\\
+ 3&65&9-4a&6&-35&4(b-a-c)-4\\\bottomrule
+\end{array}
+\]
+When $i=j=k$ the path is physical. Indeed the first five arms including their following corners have horizontal spans $[0,14]$, $[13,65]$, $[51,65]$, $[-48,52]$, $[-48,-34]$. The fourth stays at heights at least 31 and the sixth at most $-4a-33$. Together with the displayed starts these bounds separate every nonadjacent pair. The joins have already been checked.
+
+Two other cases are impossible.
+\begin{enumerate}
+\item If $b<a$, the site $(2,10+4(b-a))$ is read as one in copy $a-b-3$ of arm 1 at offset 12 and in copy 12 of arm 4 at offset 5. The first is the last reading there by arm 1, the second the first there by arm 4.
+\item If $b>a$, $c<b$ and $a+c-b\ge8$, the site $(0,4(b-a-c)-1)$ is read as zero in copy $a+c-b-1$ of arm 1 at offset 27 and copy 8 of arm 6 at offset 14. Again the visits are consecutive.
+\end{enumerate}
+These indices start at zero. In each case the footprint bounds exclude the intervening arms and corners. At the contact itself the claim only requires the visit list of $U$ and its adjacent copies.
+
+\fig{spiral}{Six arms comparing three exponents. The two rejected records stop here at their first inconsistent read. Each of the three full proposed records passes the nine-letter test.}{fig:spiral}
+
+Suppose $\mathcal L_h$ were context-free for some $h\le9$. By inverse homomorphism and intersection with a regular language, so would be the language of $x^i \alpha y^j\beta z^k\gamma$ with $i,j,k\ge1$ such that $V(i,j,k)$ is physical. Send $x,y,z$ to $U^{16}$, the two interior separators to $CU^{12}CU^8$ and $CU^{24}CU^{16}$, and the final one to $CU^{36}$. This uses the familiar closure of pushdown languages under simulating a fixed output word per input letter and carrying a finite state.
+
+Apply the context-free pumping lemma at $(n,n,n)$ with $n$ more than four times the pumping length plus ten. Neither pumped piece can include a separator. Together they touch at most two neighboring runs. Their increment vector is nonzero and cannot have three equal entries. Pumping either down once or up once therefore gives $j<i$ or $k<j$. If the first occurs then $b<a$. Otherwise the second gives $c<b$, $b>a$ and $a+c-b\ge8$ by the choice of $n$. Both contradict physicality. This completes the small-window part of Theorem~\ref{t:languages}.

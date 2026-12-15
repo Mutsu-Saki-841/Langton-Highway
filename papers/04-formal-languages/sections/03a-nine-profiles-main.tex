@@ -1,0 +1,142 @@
+\section{Counting the observations}
+
+
+
+\subsection{The change produced by a single defect}
+Write $P_{9,b}(n)$ for the number of different complete profiles
+of finite seeds with $E=n$ and $N_9\le b$. A profile counts once,
+regardless of how many seeds or different readings yield it.
+The support of the seed has no prescribed radius.
+
+\begin{thm}\label{thm:main}
+For each fixed $b\ge1$,
+\[
+                P_{9,b}(n)\asymp_b n^{b+11/2}.
+\]
+Uniformly over integers $1\le b\le\sqrt n$,
+\begin{equation}\label{eq:uniform}
+ \log P_{9,b}(n)=b\log(n/b^2)+\tfrac{11}{2}\log n+O(b).
+\end{equation}
+Both conclusions hold also with $N_9=b$. They apply to every
+sufficiently large integer $n$.
+For each $c>0$, $\log P_{9,b}(n)\asymp_c\sqrt n$ for all $b\ge c\sqrt n$
+under the upper-budget convention. At zero budget ($b=0$), $P_{9,0}(n)$
+is uniformly bounded in $n$.
+\end{thm}
+
+Here $f\asymp_b g$ means upper and lower bounds by positive
+constant multiples with constants allowed to depend on $b$.
+The error constant in~\eqref{eq:uniform} is absolute. In particular,
+the logarithm is equivalent to $b\log(n/b^2)$ when $b\to\infty$
+and $b=o(\sqrt n)$. To see the dominance over $\log n$, split
+at $b=n^{1/4}$. At fixed positive budget the count cannot be
+eventually quasipolynomial, since every constituent would need
+nonintegral degree.
+
+To state a finer result, take the consecutive runs of starts
+where the 149-letter window is standard. One run is infinite.
+For each finite run of $s$ starts record the \emph{length} $s+148$,
+so it counts letters throughout the union of its windows.
+Write $d$ for the number of these lengths and $L$ for their least
+value when $d>0$. They can be recovered as a multiset from the
+profile. The choice 149 comes from a convenient finite graph.
+
+\begin{thm}\label{thm:sharp}
+One always has $d\le N_9$. Let $P_{9,b,d}(n)$ count the profiles with
+$E=n$, $N_9\le b$ and the indicated $d$ (so $d\le b$). For fixed $b\ge1$,
+\begin{equation}\label{eq:strata}
+ P_{9,b,d}(n)\asymp_b
+ \begin{cases}
+ n^{d+6}&0\le d<b,\\
+ n^{b+11/2}&d=b.
+ \end{cases}
+\end{equation}
+For $0\le d<b\le\sqrt n$ the uniform version of the first line is
+\begin{equation}\label{eq:smaller}
+ \log P_{9,b,d}(n)=d\log\frac{n}{(d+1)^2}+6\log n+
+                         O\big(d+\log(2+b)\big).
+\end{equation}
+The second line admits~\eqref{eq:uniform}. More precisely, let
+$p_b(n,l)$ count the profiles with $d=b$ and $L=l$. For absolute
+constants $C,c_0>0$ and $1\le b\le\sqrt n$ put
+\[
+ D_b(n,l)=\frac{n^{b+2}}{((b-1)!)^2}\min\{\sqrt n,n/l\}^{6}.
+\]
+Then
+\begin{equation}\label{eq:l}
+ e^{-Cb}D_b(n,l)\le p_b(n,l)\le e^{Cb}D_b(n,l)
+             \qquad(149\le l\le c_0 n/b).
+\end{equation}
+The upper bound holds through $l=n+148$. All these estimates
+apply also at exact cost $b$.
+\end{thm}
+
+For instance, at cost one the profiles with no long finite match
+have order $n^6$. Those with one such match have order $n^{13/2}$.
+The difference can already be seen by summing the lower bound
+in~\eqref{eq:l} over the first $\asymp\sqrt n$ possible lengths.
+
+\subsection{Profile statistics}
+Two short linear combinations of histogram entries will measure
+turning and axial travel. Put
+\begin{equation}\label{eq:stats}
+ \turn=h_{20}-h_{21}+h_{28}-h_{35}+2h_{54},\qquad
+ \sigma=h_{27}-h_{28}.
+\end{equation}
+Under the uniform distribution on distinct profiles at given $n,b,d$
+we have the following estimates. Both cost conventions are allowed.
+
+\begin{thm}\label{thm:joint}
+Fix $b\ge1$ and $0\le d\le b$. There are positive constants
+$k_b,t_b,c_b$ such that, for $k_b\le k\le\sqrt n$ and
+$t_b\le t\le n$,
+\begin{equation}\label{eq:joint}
+ \Pr\{\turn\le k,\ \sigma\le t\}\asymp_b
+ \frac{t}{n}
+ \begin{cases}
+ (k/\sqrt n)^6 & d<b,\\
+ (k/\sqrt n)^5 & d=b .
+ \end{cases}
+\end{equation}
+For $d=b$, the number of profiles satisfying both inequalities
+and $L=l$ is
+\begin{equation}\label{eq:triple}
+       \asymp_b n^{b+1}t\,\min\{k,n/l\}^6
+       \qquad(149\le l\le c_b n).
+\end{equation}
+The corresponding upper estimate holds for all admissible $l$.
+\end{thm}
+
+Taking $t=n$ imposes no additional restriction. The exponent drops
+from six to five in~\eqref{eq:joint} because reducing the turn count
+enlarges the range of useful $l$. Conversely, one can omit the
+turn restriction and get order $t/n$ for the axial probability by
+the same estimates below.
+
+\lead{Related work}
+Gajardo developed the symbolic projection and forbidden-word
+description of ant trajectories~\cite{gajardo}. Ke used the standard
+highway language, a graph of 150-letter physical words and further
+physical exclusions to study local rigidity and mass growth
+\cite{mass}. His nine-letter mass analysis already uses the 164283
+edge words below. He also proved effective semilinearity for
+placements of a fixed number of black cells reaching a prescribed
+number of length-ten defects~\cite{count}. Here the statistic is the
+entire sequence of window counts, with the seed size free.
+The companion manuscript~\cite{profiles} studies other windows
+and gives preliminary bounds at nine. The present proof needs
+neither those bounds nor a convergence hypothesis for arbitrary
+finite seeds.
+
+\lead{Proof strategy}
+We recover the long intervals and reduce the rest of the histogram
+to nine token counts and one period count. Six token counts involve
+turns. A finite test on pairs of local paths controls intersections
+even across separate runs, and a geometric argument then bounds
+the number of turns. If $d=b$, the first long interval furnishes
+a straight initial path and improves this bound. For the converse
+we vary four types of reversal and two types of quarter turn in
+an expanding path. The resulting readings admit an integral
+decoding from their profiles up to a permutation of the long lengths
+and bounded choices at the ends.
+

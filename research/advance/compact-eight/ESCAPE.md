@@ -6,22 +6,22 @@ This argument requires finite initial support. It imposes **no factor legality a
 
 The ant reads its current colour, turns right on 0 and left on 1, flips, and advances. Let $W$ be the 104-letter word in [escape.py](escape.py). Let $E$ be the least time from which the readings are a cyclic phase of $W^\infty$, with $E=\infty$ if no such time exists. Write $P_j$ for the position before step $j$, $S$ for the initial black set, $m=|S|$, and $B_T$ for the black set at time $T$. Define
 
-$$
+```math
 d_T=\operatorname{span}_x(S\cup\{P_0,\ldots,P_T\})
     +\operatorname{span}_y(S\cup\{P_0,\ldots,P_T\}).
-$$
+```
 
 A span is maximum minus minimum. In particular $d_0$ is at most $4R$ when the support lies within $\ell_\infty$ distance $R$ of the initial position. Let $N_r(T)$ count all starts of nonstandard length-$r$ windows contained in the first $T$ readings, including overlaps.
 
 **Theorem.** For every finite $T\le E$, putting $n=N_{21}(T)$ gives
 
-$$
+```math
 \begin{aligned}
 d_T&\le d_0+7n+20,\\
 3T-26(|B_T|-m)&\le237n+580,\\
-6T&\le13(d_0+7n+22)^2-52m+474n+1160. \tag{1}
-\end{aligned}
-$$
+6T&\le13(d_0+7n+22)^2-52m+474n+1160.
+\end{aligned} \tag{1}
+```
 
 Every right side is increasing in $n$. For $T\le E+104$ the last inequality holds with the additional term $624$, by applying (1) at $\min(T,E)$. In particular, once a simulation exceeds the bound in (1) with its current defect count, permanent entry must have occurred earlier. Exceeding the version with $624$ allows a full period after entry to be read.
 
@@ -64,7 +64,7 @@ Proceed from time zero. If the remaining prefix has length at most 20, use it as
 
 Each nonfinal segment beginning at $a$ receives one bad 21-window. If $L<20$ use the window starting at $a$, which is bad by maximality. If $L\ge20$ use the window starting at $a+L-20$, ending at the mismatch. The 104 cyclic 20-letter factors are distinct, so those 20 letters force the predicted next bit in every standard continuation. These assigned starts lie in disjoint matched segments and all windows are inside the prefix. Thus at most $n$ segments are charged.
 
-Each matched segment increases the two spans by at most 7. A final arbitrary segment increases their sum by at most 20. This proves the first line of (1). For any matched segment $u$ the deficit $3|u|-26(\#0-\#1)$ is at most 237. A full period contributes zero and the bound is obtained by checking all residues at all phases. The final arbitrary segment contributes at most $29\cdot20=580$. Summing these deficits proves the second line. The black set lies in the enclosing box. By the arithmetic-geometric mean inequality,
+Each matched segment increases the two spans by at most 7. A final arbitrary segment increases their sum by at most 20. This proves the first line of (1). For any matched segment $u$ the deficit $`3|u|-26(\#0-\#1)`$ is at most 237. A full period contributes zero and the bound is obtained by checking all residues at all phases. The final arbitrary segment contributes at most $29\cdot20=580$. Summing these deficits proves the second line. The black set lies in the enclosing box. By the arithmetic-geometric mean inequality,
 
 $$
 |B_T|\le\frac{(d_T+2)^2}{4}.
@@ -83,7 +83,7 @@ $$
 
 For a fixed initial board with $E=\infty$ this yields
 
-$$
+```math
 \begin{aligned}
 \liminf_{T\to\infty}\frac{N_{21}(T)}{\sqrt T}
   &\ge c,\qquad c=\frac{\sqrt{6/13}}7,\\
@@ -92,7 +92,7 @@ $$
 \liminf_{T\to\infty}\frac{N_9(T)}{\sqrt T}
   &\ge c/351020.
 \end{aligned}
-$$
+```
 
 In particular, a subsequence with $N_9(T)=o(\sqrt T)$ forces eventual entry. The nine-letter conclusion uses the cited finite-prefix inequality. It does not follow from a statement just about infinite nine-legal words.
 

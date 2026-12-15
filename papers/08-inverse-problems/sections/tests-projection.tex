@@ -1,0 +1,105 @@
+\section{From positions to finite columns}\label{et:project}
+
+\lead{Physical input}
+We use the classification by first contact and the expansion of
+empty diagonal cuts from the two-cell enumeration~\cite{few}.
+We specify the input here because a finite box of initial positions
+would give only one direction of the tests. A black site never read
+may be deleted. The first black site read must be fresh on the blank
+trajectory. With just this site retained, the second must be fresh
+on the resulting trajectory at a later time. Conversely, placing a
+black site at such a fresh position preserves all earlier steps.
+This orders the two choices even for an unordered initial set.
+
+On the blank trajectory the fresh positions before $9977+30\cdot104$
+are treated separately. The next 104 steps contain 22 new positions
+whose translates along the highway give all later first choices.
+For a moving first choice the expansion inserts copies of a slab of
+four diagonal levels. A fresh second position either stays on the
+fixed side, moves with the far side, or lies in one of the copies.
+In the last case the independent parameters count copies before and
+after it. The periodic tail of the one-site reading contributes its
+own 22 progressions of fresh positions. This gives point, ray and
+quadrant families. The geometric checks include the validity of every
+crossing and of the infinite tail, also in the presence of the initially
+black sites.
+
+In each ray, values before a certified cut are split off as points.
+In a quadrant, once two cuts work at $(k,k)$, retain the translated
+quadrant above it and partition its complement into $k$ rays in each
+direction without duplication. Repeating the ray procedure gives the
+following counts, indexed by the number $j$ of initial black sites
+actually read. The expansion parameters in each final chart are
+independent nonnegative integers.
+\[
+\begin{array}{@{}rrrrr@{}}
+\toprule
+j&\text{points}&\text{rays}&\text{quadrants}&\max N_5\\
+\midrule
+0&1&0&0&199\\
+1&2\,036&22&0&2\,850\\
+2&2\,274\,567&82\,675&506&7\,501\\
+\bottomrule
+\end{array}
+\]
+
+\lead{The width profile}
+The 104 cyclic factors of length 20 of $W$ are distinct by direct
+comparison. A good window of length at least 20 therefore extends to
+a unique maximal match to one phase. Distinct maximal matches can
+overlap in fewer than 20 letters, but cannot share such a window.
+One is the infinite tail beginning at $E$. If $\ell_i$ are the
+lengths of the finite maximal matches of length at least 20, counting
+good starts before $E$ gives, with $x_+=\max(0,x)$,
+\begin{equation}\label{et:profile}
+ N_r=E-\sum_i(\ell_i+1-r)_+
+     =N_{20}+\sum_i\min(r-20,\ell_i-19),\qquad r\ge20 .
+\end{equation}
+In a chart with parameters $u,v$ (omitting unused ones), expansion
+changes the data to
+\[
+ \ell_i'=\ell_i+104(a_i u+b_i v),\qquad
+ E'=E+\sum_i(\ell_i'-\ell_i).
+\]
+The bits $a_i,b_i$ indicate which cuts the match crosses. A match
+crossing both still occurs only once in~\eqref{et:profile}. The new
+letters are full periods inside those matches, so $N_5,\ldots,N_{19}$
+are unchanged, and the formula gives the same for $N_{20}$.
+The measured base lengths of growing matches range from 788 to 9848.
+
+\begin{lem}\label{et:finite}
+Every fixed-width column is finite. Every valid list, even an infinite
+one, contains a finite valid sublist.
+\end{lem}
+\begin{proof}
+There are finitely many charts. In each chart every summand in the
+second expression in~\eqref{et:profile} is bounded at fixed width,
+and the shorter counts are constant. The empty list is invalid since
+it accepts all nonnegative integers. Fix a member of a valid list.
+For each total in its column outside $\mathcal U_m$, retain one more
+member excluding that total. These finitely many tests suffice.
+\end{proof}
+
+\lead{Two truncations}
+Take $B=7501$, and write $[a,b]$ for an integer interval. For now keep
+only totals in $[0,B]$. If some $\ell'_i\ge r\ge B+21$, then
+$N_r\ge r-20>B$. Otherwise, once all finite matches are shorter than
+$r$, the count has reached $E'$ permanently. Thus all clipped columns
+are constant from $L=B+21=7522$ on. Through width $L$ it suffices to
+cap each expansion parameter at 72, since $125+104\cdot72>L$.
+This cap works even when both parameters increase the same length.
+The evaluation uses
+\[
+ N_{r+1}-N_r=\#\{i:\ell'_i\ge r\},\qquad r\ge20 .
+\]
+For example, when $u>0$ and $s$ is the shortest new length affected by
+$u$, all widths through $s-103$ have the same value at $u-1$. They
+need only be recorded once.
+
+Recomputing through $L$, the clipped columns for exact contact counts
+$0,1,2$ become constant at widths $16,106,610$ respectively. These are
+statements about clipped columns only. The union for at most two
+contacts changes between 609 and 610 only at 954. At width 609 the
+sites $(0,2),(-22,21)$ give 954 with $E=1267$, whereas $E=954$
+requires three sites~\cite{diagonal}. We shall account for totals above
+$B$ separately for each budget.

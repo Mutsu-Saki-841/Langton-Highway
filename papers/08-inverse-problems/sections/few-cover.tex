@@ -1,0 +1,66 @@
+\section{A disjoint partition of the moving seeds}\label{sec:cover}
+Call an initial black cell \emph{essential} when the ant eventually visits it. Removing all other initial sites preserves the reading. Conversely a reading determines whether each visited site was initially black, by its first read. Thus the reading determines its unique minimal seed. With an eventual standard tail one can always add any finite number of black cells outside the finite prefix and periodic strip. For our purposes it suffices to count readings by their essential seeds.
+
+\subsection{Closing a tail and listing the first visits}
+At a boundary of phase zero, let $\delta$ denote the displacement of the next period and put $f(z)=\delta\cdot z/2$. The 104 relative positions of the period have $f$-values in $[0,10]$, and $f(\delta)=4$. A copy can meet at most the preceding two copies. A literal check of three periodic copies gives alternating ordered visits and all first visits in the third copy read white. Thus if three complete copies have already been read and the seed sites and visits before those copies have height strictly below the present boundary, the standard continuation is permanent. Each subsequent copy sees the same relative contribution from the preceding two and otherwise untouched white cells. Walk back through agreeing bits at distance 104 to determine the earliest $E$.
+
+For a stronger separation choose a phase-zero boundary $U$ with at least seven standard periods before it, and with all seed sites and visits before $U-728$ strictly below $f(P_U)-20$. The first visits in the infinite tail at or beyond $U$ form rays
+\[
+ P_{U+s}+k\delta,\quad k\ge0,\qquad
+ s\in\begin{array}[t]{@{}l@{}}
+ \{13,14,15,27,28,29,32,38,45,46,47,\\
+ \quad55,56,57,60,61,62,70,71,72,75,89\}.
+ \end{array}
+\]
+The list is obtained by comparing a copy with the preceding two copies and its own earlier visits. These sites are distinct for all listed $s,k$, since each occurs for the first time at its indicated index.
+
+\subsection{Choosing the first black site}
+Before first contact with the initial black set the walk agrees with the blank walk. Hence the first contacted site $p$ is a first visit of that walk. Its checked entry is $9977$, with phase zero and displacement $v=(-2,-2)$. Split the blank at $T=9977+30\cdot104=13097$. There are 2036 first visits before $T$. Call the corresponding first sites fixed. Each of the 22 first visits in $[T,T+104)$ supplies a moving first site $p+nv$.
+
+For every one of the 2058 base sites simulate the walk with that site alone. Each closes as above. The largest entry is $106258$ and the largest selected $U$ is $107090$, both at $A$. At each moving base, for height $h(x,y)=-x-y$, the cut test~\eqref{eq:cut} holds with $c=32$ except for the first visit at $T+72$. There the point is $(-77,-58)$ and $c=36$. Every moving base has $h(p)\ge128$. By Lemma~\ref{l:cut} these same calculations describe the one-cell walk at every $p+nv$.
+
+\subsection{Choosing the second site without reversing the order}
+On a one-cell walk retain all first visits $q$ strictly after the first visit to $p$. Setting any such site black changes the reading only from its first visit onward. Conversely, in every two-cell seed with both cells essential, the second one is such a site. For a fixed first site the preceding tail list partitions the possibilities into points and rays.
+
+For a moving first site, the fold in Lemma~\ref{l:cut} gives the following inverse images of an original site $q$.
+\[
+ \begin{cases}
+ q & h(q)<c,\\
+ q+jv,\quad 0\le j\le n & c\le h(q)<c+4,\\
+ q+nv&h(q)\ge c+4.
+ \end{cases}
+\]
+One has to check the ordering of first visits to two \emph{different} sites. The comparison is automatic in distinct marked pieces, and in a single piece when both sites are on the right, since their local time increments agree. Otherwise, in a piece containing $p$ and a left or middle site, the height difference is at least $h(p)-(c+3)>9$. In a positive crossing the other site must precede $p$, by the drawdown bound. Its time increment $104j$ is no larger than $104n$ at $p$. In a negative crossing it must follow $p$, and its increment $104(n-j)$ is at least the increment zero at $p$. Here a left site takes $j=0$. This proves both directions of the ordering assertion.
+
+No tail ray meets the replicated middle band. If $\delta=v$ the tail is beyond $p$ in height. If $\delta=-v$ it lies beyond the origin on the opposite side. If $\delta$ is transverse, the whole last piece is on one side by the height-range bound, and advancing along its ray preserves $h$. For a middle site put $n=i+j$. All parameters in Table~\ref{tab:children} are then independent nonnegative integers.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+First site&Second site&Source of second site&Number\\\midrule
+$p$ fixed&$q$&before $U$&1883320\\
+$p$ fixed&$q+k\delta$&tail&44792\\
+$p+nv$&$q$&left, before $U$&1130\\
+$p+nv$&$q+nv$&right, before $U$&24897\\
+$p+(i+j)v$&$q+jv$&middle, before $U$&22\\
+$p+nv$&$q+k\delta$&left, tail&22\\
+$p+nv$&$q+nv+k\delta$&right, tail&462\\
+\bottomrule
+\end{tabular}
+\caption{The 1954645 base pairs before the final subdivisions. Time order picks one ordering of the two sites.}\label{tab:children}
+\end{table}
+
+The parameters enlarge outward gaps. In the middle row with $n=i+j$, the $i$ direction increases the separation between $q$ and $p$ and the $j$ direction increases the separation from the origin. In a tail row $f(q)\ge\max(0,f(p))+21$. Thus the new gap is either farther out, on the opposite side, or on the perpendicular axis. For uniqueness, recover the earlier first visit on the blank path. This fixes its base and $n$. Folding then recovers the second original site and the replica index, after which the original first visit determines its finite or tail row and any remaining parameter. This also proves coverage of unordered pairs.
+
+\subsection{Making the cuts explicit on the two-cell walks}
+The cuts used in deriving the coordinate partition were tested on the one-site parent. The child can have a different trajectory, so the cuts must be found again. On a ray, certify the individual points $0,\ldots,j-1$, then give a clear cut for the remaining ray at $j$. On a quadrant give both clear cuts at $(k,k)$, covering the quadrant above it. This leaves the $k$ rays with first coordinate $0,\ldots,k-1$ and any second coordinate, followed by the $k$ rays with second coordinate $0,\ldots,k-1$ and first coordinate at least $k$. Apply the ray rule to each. All pieces are disjoint.
+
+The largest actual $j$ is 46 and the largest $k$ is 32. The final accounting is
+\begin{equation}\label{eq:counts}
+\begin{array}{c|rrr}
+\text{essential mass}&\text{points}&\text{rays}&\text{quadrants}\\\hline
+1&2036&22&0\\
+2&2274567&82675&506.
+\end{array}
+\end{equation}
+The finite search produces an explicit subdivision and proves the tail and cuts at every base. There is no bound on the original coordinates in this argument. The size of the arrays used to verify bases is a computational guard. A violation stops the calculation with an error.

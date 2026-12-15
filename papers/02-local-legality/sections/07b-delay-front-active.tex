@@ -1,0 +1,208 @@
+\section{Late first visits, speed separation, quadratic escape, and active support}\label{de:returns}
+
+\subsection{A finite-time first-black horizon}
+
+For any segment of a trajectory, redefine ``first visit'' relative to the start of that segment. If a physically realizable $8$-legal finite word has every black first visit strictly before index~$116$, then $N_9\le 17$, and if it has no legal continuation preserving this condition then its length is at most~$251$. Under the same condition there are exactly $9{,}378$ infinite readings, all eventually standard with $E\le 174$ and $N_9\le 11$. All four upper bounds are attained.
+
+Specifically, \sourcepath{eight-general/horizon.cpp} branches under $8$-legality and alternation during the first $116$ steps, and thereafter allows only white reads on unvisited sites. Any branch reaching a terminal $W^3$ whose prior reads all lie in $f<0$ relative to the phase-$0$ boundary is closed (since the next standard period depends only on the last three); all remaining leaves are dead ends. The full tree inspects $31{,}863{,}919{,}238$ prefixes and terminates within depth~$493$. No continuable leaf is a prefix of another, and each already carries three standard periods, so no further bad $9$-windows arise; consequently every qualifying finite word of length $\ge 252$ uniquely determines its qualifying infinite continuation.
+
+The horizon $116$ comes directly from the standard highway itself: replaying $W^4$, every black read in the fourth period is preceded by a white read of the same cell at most $116$ steps earlier, with maximum gap exactly~$116$, while earlier periods are disjoint from the fourth.
+
+\subsection{Partitioning an arbitrary finite segment}
+
+Let $A$ be the set of indices in a finite segment where the ant either reads black on its first visit in the segment or reads black after a revisit gap strictly exceeding $116$ steps from the previous visit to the same cell; write $G$ for the count of such long black revisits. Let $\kappa_{108}(A)$ denote the maximum cardinality of a subset of~$A$ whose elements are pairwise separated by at least~$108$.
+
+\begin{prop}\label{de:cut}
+Every physically realizable finite word satisfies
+\[
+ N_9 \le 17 + 20N_8 + 18\kappa_{108}(A).
+\]
+If the word starts from $m$ black cells, then $\kappa_{108}(A)\le m+G$. Consequently, across any family of trajectories with uniformly bounded initial black population, $N_9$ is uniformly bounded if and only if both $N_8$ and $G$ are uniformly bounded.
+\end{prop}
+
+\begin{proof}
+At every long black revisit~$j$, the $117$-bit window $[j-116,j]$ cannot be standard, because along a standard word every black read revisits its cell within $116$ steps. Applying Theorem~\ref{t:global} (nine-letter linear control) therefore gives
+\[
+ G \le N_{117} \le 217m + 351116(N_9+1),
+\]
+and $N_8\le N_9+1$ holds since every bad $8$-start except possibly the last extends one bit right. This proves necessity.
+
+For sufficiency, at most $2N_8$ bad $9$-windows contain a bad $8$-window; call every other bad $9$-window an \emph{exception}. A cut at~$s$ (placed immediately before bit~$s$) is straddled by the $9$-windows starting at $s-8,\ldots,s-1$. Two local facts are verified by exhaustive search: (i) for every bad $8$-start~$p$, some cut $s\in\{p+1,\ldots,p+4\}$ is straddled by at most one exception; and (ii) for every index~$j$, some cut $s\in\{j-8,\ldots,j\}$ is straddled by at most one exception. Fact~(i) is checked on $19$-bit physical words with $p=7$ ($12{,}657$ prefixes) and fact~(ii) on $24$-bit physical words with $j=16$ ($16{,}994$ prefixes), stopping each branch once a valid cut appears, with zero counterexamples. Near either end of the word, pad backward or forward via the deterministic dynamics (reversing steps restores prior colours and turns without erasing existing exceptions).
+
+First place one cut via~(i) for every bad $8$-start, splitting the word into $8$-legal pieces. Then sweep left to right: from the current piece's start~$t$, find the earliest relative black first-visit index $j\ge t+116$, cut via~(ii) at some $s\in[j-8,j]$, and resume from~$s$. If the site at~$j$ was visited earlier in the whole word, its previous visit occurred before~$t$, so $j\in A$. Every subsequent chosen index is at least $s+116\ge j-8+116=j+108$, even if a pre-existing bad-$8$ cut intervenes. Hence the total number of cuts is $b\le N_8+\kappa_{108}(A)$. Each resulting piece is $8$-legal with all relative black first visits before offset~$116$, hence contains at most $17$ exceptions; each cut is straddled by at most $1$ exception. Thus
+\[
+ N_9 \le 17(b+1) + b + 2N_8 = 17 + 18b + 2N_8 \le 17 + 20N_8 + 18\kappa_{108}(A).
+\]
+For infinite trajectories, take the supremum over finite prefixes.
+\end{proof}
+
+The identical partition yields, for every $r\ge 9$,
+\[
+ N_r \le C_r + (C_r+r-1)\bigl(N_8+\kappa_{108}(A)\bigr),\qquad C_r=\max(174,252-r).
+\]
+The long-revisit term $G$ cannot simply be dropped. On any hypothetical finite-support $8$-legal trajectory that never enters the highway, let $\mu(t)$ be the number of currently black cells at time~$t$ that will be read at or after time~$t$, and let $h(t)$ be the relative offset of the last black first visit in the suffix from~$t$. By Theorem~\ref{de:class} and the $116$-step horizon, $\mu(t)\ge 17+w_t$ (using $\mu(t+1)=\mu(t)-1$ when $w_t=1$) and $h(t)\ge 116$. Picking $t_0$ after all global black first visits, setting $t_{i+1}=t_i+h(t_i)$, and letting $a_i$ be the immediately preceding visit to the cell read at $t_i$ ($i\ge 1$), one necessarily has
+\[
+ a_i < t_{i-1} \le a_{i+1} < t_i < t_{i+1},\qquad t_{i+1}-t_i\ge 116,
+\]
+since otherwise $t_{i+1}$ would already be a black first visit in the suffix from $t_{i-1}$, contradicting maximality of~$t_i$. Because horizontal and vertical steps alternate, returning to the same site requires an even number of each, forcing $t_i-a_i\ge 120$. Thus any non-entering $8$-legal orbit must sustain an infinite chain of overlapping long revisits.
+
+\subsection{Blank diagonal records and speed separation}\label{de:speed}
+
+Rotate coordinates so $s=x+y$ measures the chosen diagonal height. Suppose that after at least two steps the ant enters the origin facing north, achieving a strict height record with the entire half-plane $\{s\ge 0\}$ still white. The two preceding sites must be $(-1,-1)$ and $(0,-1)$ (otherwise $s=0$ was reached earlier); entering $(0,-1)$ from the west, the ant turns left toward the origin, so $(0,-1)$ was read black and left white.
+
+If the first $93$ bits from such a record form a standard factor, then the entire infinite suffix from the record is standard, and $93$ is the sharp uniform threshold when no future legality is assumed. Under finite initial support and permanent $8$-legality from the record onward, $62$ bits suffice, with the exact threshold lying in $\{60,61,62\}$.
+
+Indeed, testing all $104$ phases for black first visits lying in $\{s\ge 0\}$ or at $(0,-1)$ eliminates all but phases $\{19,45,55,88\}$ by length~$62$, and only $\{45,55\}$ survive to length~$93$. For phases $45$ and~$55$, the last first visit in $\{s<0\}$ occurs at indices $71$ and~$81$ respectively, after which all new sites lie in the blank half-plane and the three-period check passes. Phase~$88$ matches for $92$ bits before requiring $(2,-2)$ to be black where it must be white (initializing its minimal seed plus $(-1,-1),(0,-1)$ black and starting south at $(-1,-1)$ realizes the $92$-bit sharpness witness).
+
+Under $8$-legality, forcing a first deviation between offsets $62$ and~$92$ across the four surviving phases yields $0,2,2,6$ feasible deviations respectively. All but one die around total length~$168$. The lone exception deviates from phase~$88$ at offset~$76$ and completes $A^4$, where $A=\texttt{0000111101}$, ending facing east at $s=-3$ with all earlier relative history below $d-5$ ($d=x-y$). Each copy of~$A$ shifts by $(1,-1)$ and reads within relative $d\in[-2,1]$; testing a first deviation in the next copy leaves only phase~$5$, which dies within $66$ steps without querying below the height floor. Thus the reading must repeat $A^\infty$, requiring an initial black cell at relative offset $(0,1)$ (on $s=-2$) in every copy, contradicting finite support. Meanwhile, \code{eight-general/front.py} gives a finite seed matching $59$ bits, deviating at bit~$60$, and later entering the highway.
+
+An independent blank-front check replaces prefix matching by a drawdown bound: if the previous bit together with the first $545$ bits from the record are $8$-legal, and during steps $0$ through $422$ the ant avoids $\{s<0,\ x<-8\text{ or }y<-8\}$, then by step~$229$ it has entered a northeast standard tail. The program \code{record.cpp} branches on both colours in the unknown negative half-plane, stops upon entering the drawdown zone, and closes a leaf once the ant enters a standard tail facing east in $\{s\ge 0\}$. It checks $5{,}499{,}373{,}481$ prefixes, finds $10{,}903$ continuable leaves, latest drawdown entry at step~$422$, longest dead end at $432$, and maximum depth~$545$.
+
+\begin{thm}[Velocity bound on finite prefixes]\label{de:vel}
+For any finite initial black set~$S$, put $R_1=\max_{z\in S\cup\{P_0\}}\|z-P_0\|_1$ and $L_T=\max_{0\le j\le T}\|P_j-P_0\|_1$, and write $N_8(T)$ for the number of bad $8$-starts wholly inside the first $T$ readings. Then for every finite $T\le E$ (allowing $E=\infty$),
+\[
+ L_T \le R_1 + \frac{T}{52} + 48N_8(T) + 39.
+\]
+Consequently, whenever $N_8(T)=o(T)$, either the trajectory enters the standard highway (with limiting $\ell_1$-speed $1/26$), or $\limsup_{T\to\infty} L_T/T \le 1/52$.
+\end{thm}
+
+\begin{proof}
+Translate $P_0$ to the origin and rotate the axes so the chosen signed diagonal projection is $s=x+y$. The incoming axis alternates with site parity, so successive new positive levels are entered alternately from the south and from the west. Call a north-entering strict record at level $r\ge R_1+7$ a \emph{mark}. Consecutive marks increase level by~$2$ and are separated by at least $10$ steps (checked directly from the initial five bits \texttt{00001} and the two colour choices at $(-1,0)$). Call a mark at time~$\tau$ \emph{good} if $\tau\ge 25$, $\tau+102\le T$, no bad $8$-start occurs in $[\tau-25,\tau+94]$, and no bad $8$-start in the prefix occurs at a level in $[r-6,r-1]$.
+
+Enumerating all $20$-bit heads together with $17$-bit preceding histories under these conditions leaves only two $20$-bit heads:
+\[
+ U=\texttt{00001000011110100001},\qquad V=\texttt{00001111010000100001}.
+\]
+At offset $10$ of~$V$ the ant reaches $(1,1)$ facing north, and the sixth letter from this new mark is white. Thus if good it must have head~$U$. For $U$ we apply the local triangle test described in the proof of Theorem~\ref{de:28} below. The test uses only the levels $[r-6,r-1]$, initially white since $r\ge R_1+7$. Every eight-letter window starting there before the mark is in the prefix and legal by goodness. This covers even short fragments of visits to the triangle. The time condition supplies the $25$ preceding and $102$ following legal letters. The only standard candidate among the initial $62$-letter heads is phase~$55$. The backward test on the others leaves $316$ candidates. Phase~$55$ is ruled out because its only $8$-legal deviations before offset~$93$ occur at offsets $63$ and~$81$, dying by lengths $65$ and~$101$ respectively; hence $102$-bit $8$-legality forces $93$ standard bits and permanent entry before~$T$, contradicting $T\le E$.
+
+Consider consecutive marks, all good and with no intervening bad $8$-start. Each of the $316$ $U$-heads stays below local height $2$ for all $62$ reads. Continue it until the first hit of height~$2$ and try either to attach another $U$-head or to attach \texttt{0000111101} followed by a $U$-head (enforcing forced flips on revisits and branching on unknown sites allowed by the record condition). The program \code{compact-eight/speed.c} exhaustively searches gaps up to $116$ for $U\to U$ ($111{,}240$ nodes) and up to $196$ for $U\to V\to U$ ($11{,}106{,}178{,}587$ nodes), finding zero solutions, pruning solely by the board-free maximum vertical climb attainable from the last $7$ bits, heading, and remaining steps. Since gaps are even, $(U,U)$ requires at least $118$ steps (level gain~$2$) and $(U,V,U)$ at least $198+10=208$ steps (level gain~$4$).
+
+Let $n=N_8(T)$, let $m$ be the total number of marks, and let $q$ be the number of bad marks. The two ends of $[0,T]$ disqualify at most $2+11=13$ marks; each bad $8$-start disqualifies at most $12$ marks by the time window and at most $3$ by the level window, so $q\le 13+15n$. The two ends remove only a prefix and a suffix of the mark list. Since mark times and levels both increase, each bad start removes at most two intervals of mark indices, one by time and one by level. This leaves at most $2n+1$ runs. Splitting these at gaps containing a bad start makes at most $n$ further cuts, giving $g\le 3n+1$ runs. Inside a run of $k$ good marks spanning $\Delta t$ steps, discarding a leading or trailing~$V$ loses at most $4$ in level, while the interior transitions $(U,U)$ ($\ge 118$ steps per $+2$) and $(U,V,U)$ ($\ge 208$ steps per $+4$) satisfy $2(k-1)\le \Delta t/52 + 4$. Summing over all runs gives
+\[
+ 2(m-1) \le \frac{T}{52} + 2q + 6g - 2 \le \frac{T}{52} + 30 + 48n.
+\]
+The first mark sits at height $\le R_1+8$, and the maximum height exceeds the last mark by at most~$1$ (or is $\le R_1+7$ if $m=0$). Taking the maximum over all four signed diagonal projections proves the inequality.
+\end{proof}
+
+\subsection{Quadratic escape bound and the unconditional \texorpdfstring{$\Omega(\sqrt{T})$}{Omega(sqrt(T))} entry criterion}
+
+For completeness alongside Theorem~\ref{de:vel} and Theorem~\ref{t:global}, we record the legality-free finite-prefix quadratic escape bound. For any finite initial black set $S=Q_0$ of mass~$m$, write $d_T=\operatorname{span}_x(S\cup\{P_0,\ldots,P_T\})+\operatorname{span}_y(S\cup\{P_0,\ldots,P_T\})$.
+
+\begin{thm}[Finite-prefix quadratic escape bound and global entry equivalence]\label{p2:escape}
+For every finite $T\le E$ (allowing $E=\infty$), setting $n=N_{21}(T)$ gives
+\begin{equation}\label{p2:quad}
+\begin{aligned}
+ d_T &\le d_0 + 7n + 20,\\
+ 3T - 26(|Q_T|-m) &\le 237n + 580,\\
+ 6T &\le 13(d_0 + 7n + 22)^2 - 52m + 474n + 1160.
+\end{aligned}
+\end{equation}
+Combining~\eqref{p2:quad} with the nine-letter linear control $N_{21}(T)\le 217m + 351020(N_9(T)+1)$ of Theorem~\ref{t:global} yields, for any fixed finite seed with $E=\infty$,
+\[
+ \liminf_{T\to\infty}\frac{N_{21}(T)}{\sqrt{T}} \ge c := \frac{\sqrt{6/13}}{7},\qquad
+ \liminf_{T\to\infty}\frac{N_{14}(T)}{\sqrt{T}} \ge \frac{c}{9},\qquad
+ \liminf_{T\to\infty}\frac{N_9(T)}{\sqrt{T}} \ge \frac{c}{351020}.
+\]
+Consequently, for every fixed finite initial configuration $Q_0\subset\ZZ^2$,
+\begin{equation}\label{p2:equiv}
+ E(Q_0) < \infty \iff \liminf_{T\to\infty}\frac{N_9(T)}{\sqrt{T}} = 0.
+\end{equation}
+\end{thm}
+
+\begin{proof}
+At $a<E$, take the longest prefix of the infinite suffix at $a$ that occurs in $W^\infty$. Its length $L$ is finite and positive. Fix any realizing phase. At the mismatch, $P_{a+L}$ is fresh relative to this match: a repeated visit would force the same bit by alternation. Let $A$ consist of the positions from $P_a$ through $P_{a+L}$, and let $K$ contain $P_a$, the sites first read black during the match, and $P_{a+L}$ if predicted white (hence actually black). The old box at time $a$ contains $K$. Writing $d$ for the sum of the two coordinate spans, adding the match, or any truncation of it, increases the box span by at most $d(A)-d(K)$.
+
+In the phase-zero frame facing north the standard period stays in $[-8,0]\times[-1,4]$ at its read sites and translates by $(-2,2)$. Looking back four periods suffices to check that every predicted black read has a previous visit within $116$ steps. For $L\ge624$, the start and first black sites satisfy $x\ge-12$, $y\le8$, while the fresh mismatch is predicted white and lies at $x\le-12$, $y\ge11$. For $L\ge728$, shortening by $104$ preserves freshness, since an earlier visit would translate to an earlier visit in the full match. Restoring that period increases $d(K)$ by four. It also increases $d(A)$ by four, since the east and south extrema occur in the first period and the west and north extrema translate with the final period. Thus \code{compact-eight/escape.py} need only check $104$ phases and $1\le L<728$ at fresh mismatches to give $d(A)-d(K)\le7$. It also checks that the deficit $3|u|-26(\#_0u-\#_1u)$ of any matched word $u$ is at most $237$: whole periods contribute zero.
+
+Partition $[0,T)$ greedily. Stop if at most $20$ letters remain, or if the current match reaches $T$. Otherwise take the $L$ matched letters and restart at the mismatch. For $L<20$, charge the bad $21$-window starting at $a$, which is bad by maximality. For $L\ge20$, charge the one starting at $a+L-20$: the $104$ distinct cyclic $20$-factors force the predicted next bit. The charged \emph{starts} lie in disjoint matched segments, even when their windows overlap. Thus at most $n$ matches are charged. The final piece is either a truncated match, covered by the same bounds, or has length at most $20$, span increase at most $20$ and deficit at most $580$. Summing gives the first two inequalities in~\eqref{p2:quad}. Applying $|Q_T|\le (d_T+2)^2/4$ (AM--GM) gives the third. Substitution of $N_{21}(T)\le 9N_{14}(T)+3$ and $N_{21}(T)\le 217m+351020(N_9(T)+1)$ proves the $\liminf$ lower bounds; conversely, if $E<\infty$ then $N_9(T)\le N_9<\infty$, giving~\eqref{p2:equiv}.
+\end{proof}
+
+\section{Active black support and possible nonstandard periods}\label{de:active}
+
+Throughout this section, $\mu(t)$ denotes the number of cells that are black at time~$t$ and will still be read at or after time~$t$, i.e.\ the minimal mass of the suffix starting at time~$t$. (This differs in general from both $|Q_0|$ and $|Q_t|$.)
+
+\begin{thm}[Sufficient condition at 28 active cells]\label{de:28}
+If a trajectory from a finite initial black set is eventually $8$-legal and satisfies $\mu(t)\le 28$ for all sufficiently large~$t$, then it eventually enters the standard highway. (Optimality of the constant~$28$ is not claimed.)
+\end{thm}
+
+\begin{proof}
+Any trajectory of Langton's ant is unbounded: if it visited only finitely many cells, choose a cell maximizing $x+y$ among those visited infinitely often. After all finitely visited cells are exhausted, every visit to that cell must arrive from and depart to lower neighbours. Since each step toggles the parity of $x+y$ and alternates between horizontal and vertical axes, every entry to that cell comes along the same axis, forcing the same turn every time and contradicting colour alternation.
+
+Pick a signed diagonal projection unbounded above, giving arbitrarily late north-entering strict records. For sufficiently late records the early violations are below level $r-6$ and precede the required $25$-step history. Thus the local $U,V$ tests in the proof of Theorem~\ref{de:vel} apply. Every $V$ is followed $10$ steps later by~$U$. Hence it suffices to examine $U$-records.
+
+During the first $20$ bits of~$U$, starting from offset~$0$ there is only $1$ black first visit (at $(-1,-1)$), whereas starting from offset~$9$ there are $5$ black first visits. The cells visited during $[0,8]$ and never revisited during $[9,19]$ are precisely
+\[
+ Q = \{(1,0),(1,-1),(0,1)\},
+\]
+each read white once during $[0,8]$. If $k\ge 0$ of these three cells are visited again later, then $\mu(9)=\mu(0)+4+k$, since every cell first visited at or after step~$20$ contributes identically to $\mu(0)$ and $\mu(9)$. Hence $\mu(9)\le 28$ implies $\mu(0)\le 24$, so it suffices to rule out nonstandard $8$-legal continuations from a $U$-record with $\mu(0)\le 24$.
+
+Inside $\{s<0\}$, consider the $21$-cell triangle
+\[
+ \mathcal P = \{(x,y) : x,y\ge -3,\ x+y<0\}
+\]
+and its translates $\mathcal P+(a,-a)$, all spanning heights $-6\le s\le -1$. For a sufficiently remote record, each triangle starts completely white and is untouched by the early non-$8$-legal prefix. Track the set of possible black masks on $\mathcal P$ whenever the ant is outside~$\mathcal P$: starting from the empty mask, test all $6$ entries from $\{s<0\}$ compatible with axis parity, simulate deterministically inside~$\mathcal P$ enforcing $8$-legality (prefixes shorter than~$8$ must extend to a standard $8$-factor), and record the exit mask upon re-leaving into $\{s<0\}$. During the simulation also store each \emph{interior} mask just before a read, indexed by the site and incoming heading. Closing the outside set under successive visits yields $262{,}364$ exterior masks (without constraining the external trajectory between visits, so only enlarging the candidate set).
+
+First enumerate all $62$-bit heads with $\{s\ge 0\}$ blank and the sixth bit white, giving $7{,}242$ heads (the sole standard one is phase~$55$, already settled). For each remaining head, extend backward $25$ steps, requiring at every step that each translate of~$\mathcal P$ containing the current cell admit a stored interior mask for that site and heading. It must match the earliest known colours on the cells read from this cut onward. Every real prehistory passes this test, since its successive entries and exits are included in the closure. Allowing independent masks across translates can only enlarge the search. Visiting $24{,}759$ nodes reduces the surviving $62$-bit heads to exactly~$316$.
+
+Drop all further pre-record history constraints, keeping only the known white cells, and exhaustively search all $8$-legal continuations of each of the $316$ heads using at most $24$ black first visits. Close a branch at a $W^7$-boundary with prior history in $f<-20$ only when the remaining budget is at most~$11$. Lemma~\ref{de:remote} leaves just the free standard continuation below $11$, and at $11$ also allows $W^k D W^\infty$. All have standard tails. Continue any unclosed branch until no legal successor remains. The sharded run of \code{compact-eight/frontier.c} ($6{,}449$ tasks) inspects $1{,}613{,}239{,}800{,}741$ nodes, closes $105{,}286$ paths, reaches maximum depth $1{,}521$ (never approaching the error cap $2{,}048$), and finds zero surviving nonstandard infinite continuations. (An unsharded cross-check independently covers budget $\le 23$.)
+\end{proof}
+
+\subsection{Reducing small active budgets to nonstandard periods}
+
+Let $X_m$ be the set of $8$-legal infinite readings whose suffixes all have minimal mass at most~$m$. Because any violation appears in a finite prefix, $X_m$ is compact and forward-shift invariant. If a sequence of distinct readings in $X_m$ converges to~$w$, then on a sufficiently long common prefix all black first visits of~$w$ are already exposed, while the first mismatch must turn a predicted white unvisited cell black; hence $w$ has minimal mass at most $m-1$, and if $w$ has a standard tail, Lemma~\ref{de:remote} strengthens this to $m-11$. The same applies to every suffix of~$w$.
+
+By Theorem~\ref{de:28}, every accumulation point of $X_{29}$ lies in $X_{28}$, hence has a standard tail, and therefore lies in $X_{18}$. Along the standard highway, suffix minimal mass ranges from $11$ to~$22$ (attaining~$22$), so $X_{18}=\emptyset$ and $X_{29}$ is finite. Every word in $X_{30}$ is eventually periodic: if its shifts were pairwise distinct, all limit points of late shifts would lie in the finite set $X_{29}$; choosing $k$ separating the $k$-bit prefixes of $X_{29}$, every sufficiently late $(k+1)$-factor would agree with a prefix of $X_{29}$ (else a subsequence yields a new limit), making the next bit a function of the previous~$k$ and forcing eventual periodicity.
+
+\begin{thm}[Reduction of active budget up to 61]\label{de:61}
+For every integer $0\le M\le 61$, the following two statements are equivalent:
+\begin{enumerate}
+\item There exists a finite-support, permanently $8$-legal, non-entering trajectory with $\mu(t)\le M$ for all sufficiently large~$t$.
+\item There exists a finite-support, permanently $8$-legal, nonstandard periodic reading with $\mu(t)\le M$ for all~$t$, admitting a period that restores heading with nonzero displacement.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+$(2)\Rightarrow(1)$ is immediate. For $(1)\Rightarrow(2)$, suppose to the contrary and choose the minimal $M\le 61$ for which $(1)$ holds while $(2)$ fails. Dropping a finite prefix yields $w\in X_M$ whose shifts are pairwise distinct (otherwise $w$ is eventually periodic, giving~(2): a period changing heading repeats at most four times to restore pose, and zero displacement contradicts unboundedness). A periodic witness at a smaller budget would also work at $M$. Thus minimality of~$M$ forces every reading in $X_{M-1}$ to be eventually standard. We take $X_m$ empty for $m<0$.
+
+\paragraph{Limits of late defects.}
+In this proof, call a bad $21$-start a \emph{defect}. The reading~$w$ has infinitely many defects (else $20$-bit phase uniqueness forces a standard tail). Center at defects tending to $+\infty$ and pass to a subsequence converging on every finite window. At each fixed right cut the approximants are distinct shifts of $w$, so the one-cell convergence bound applies at that cut and every later one. Each right suffix of the limit therefore lies in $X_{M-1}$ and has a standard tail. Reapplying the eleven-cell bound at every cut puts each such suffix in $X_{M-11}$.
+
+Let $Y_m$ be the set of bi-infinite readings all of whose right suffixes lie in $X_m$. Set $C=W[64:]W^{20}$, which has minimal mass~$22$. Whenever $m<M$ and $m\le 32$, every word in $X_m$ contains~$C$, so by compactness the distance from time~$0$ to an occurrence of~$C$ is uniformly bounded. Thus any $y\in Y_m$ contains $C$ arbitrarily far to the left, leaving at most $m-22\le 10<11$ cells to deviate thereafter; hence $y$ is globally standard. This already rules out $M\le 43$.
+
+Moreover, whenever $m<M$ and $m\le 43$, the diameter of the defect set of any $y\in Y_m$ is uniformly bounded: otherwise centering at defects whose last defect drifts to $+\infty$ and choosing distinct last-defect locations yields a limit in $Y_{m-11}$, which must be globally standard since $m-11\le 32$, contradicting a defect at~$0$.
+
+\paragraph{Finite connectors and their black first visits.}
+Call a bi-infinite reading with a nonempty finite defect set a \emph{connector}; its two ends are standard rays separated by a bounded core. Center a connector at the first cell disagreeing with the incoming standard ray, and call it a \emph{reversal} if the incoming and outgoing rays point in opposite directions. Write $q$ for the number of cells read black on their global first visit in the bi-infinite connector. Every site is visited finitely often. On the two-sided standard path every black read has a preceding visit within $116$ steps. This applies throughout the incoming ray and after the first $116$ outgoing steps, so all $q$ global black first visits lie in the intervening finite interval. For every other black read there, include a preceding visit by taking a phase-$64$ cut sufficiently far back. The incoming part then costs exactly $22$ black cells, and the remaining part adds exactly $q$. The seven-period perturbation lemma at the last incoming boundary gives $q\ge11$.
+
+We record the finite verification for reversals. Normalize the last phase-$0$ boundary before deviation to the origin facing north, with lateral coordinate $d=x+y$; the incoming strip spans $J=[-7,3]$. Every reversal satisfies $q\ge 15$. Whenever $q\le 19$, the outgoing strip is $J+\lambda$ with $\lambda\in\{-20,-18,-16,-14,-12\}$; setting $I=[-7+\lambda,3]$ for the spanning interval, every site visited by the reversal stays within $2$ rows of~$I$, and at least $14$ of its global black first visits lie inside~$I$ at distance at least~$2$ from both endpoints of~$I$.
+
+These claims are verified by \code{compact-eight/turns.c} starting from~$C$, branching over the $7$ deviating phases of Table~\ref{de:tree} with at most $19$ new black cells. Discarded incoming cells have $f<-60$ while all queries stay $\ge -42$. Non-reversals close at a $W^7$-boundary with the required clearance from the earlier history. Since $q\ge11$, at most eight units of the $19$-cell allowance remain, too few for another deviation. Reversals grow along $g=x-y$: require the $W^7$-end boundary~$Z$ to satisfy $g(Z)\ge 22$ with all post-deviation reads prior to those $7$ periods below $g(Z)-20$. The incoming strip has already left its final colours in $g\ge g(Z)-20\ge2$, since the predicted incoming periods from phase zero onward have $f\ge0$ and hence $g\le0$. Thus sorting the $22$ cell classes modulo period shift gives row mask \texttt{32201121123} (both boundary rows solid black). After a $180^\circ$ rotation about~$Z$, local cell $(u,v)$ corresponds to original row $Z_x+Z_y-u-v$ and $y$-parity $(Z_y-v)\bmod 2$. Testing any further deviation within the remaining budget $\le 4$ via \code{reversals.py} visits $72{,}262$ nodes (all queries in relative longitudinal range $[-2,18]$, dying within $107$ steps), and period shifts preserve the mask and parities, ruling out arbitrarily late second deviations. The main tree with forced steps grouped explores $211{,}991{,}364{,}884$ nodes (max depth $1{,}342 < 1{,}900$), finding $3{,}747$ reversal leaves ($1,28,195,778,2745$ for $q=15,\ldots,19$), whose overshoot and interior black-visit counts are verified leaf by leaf (\code{compact-eight/ACTIVE.md}).
+
+\paragraph{Counting widely separated connectors.}
+Suppose several adjacent defect clusters converge around their own centres to fixed connectors, with the standard stretches between them and at both outer ends growing without bound. Assume every suffix of each approximating path costs at most $m$. Pass to a subsequence fixing ray directions. Consecutive centres differ by $n_i v_i + O(1)$ with $n_i\to\infty$ and standard displacement~$v_i$. Truncating at~$C$ before the first connector, the second connector's black first visits lie far from the first core and off the second's incoming ray, forcing budget $m\ge 22+q_1+q_2$. If three consecutive connectors have a non-reversal in the middle, projecting along $v_2$ (with $v_1\cdot v_2\ge 0$) separates the third centre from the first core, adding $q_3$. If four consecutive connectors have two non-reversals in the middle, projecting along $v_3$ (when $v_3\cdot v_1\ge 0$) or along $v_2$ (when $v_3=-v_1\perp v_2$) separates the fourth from the first, adding $q_4$.
+
+We now show that every word in $Y_{M-11}$ has only finitely many defects. If infinitely many defects occurred to the left, centering at defects drifting left yields a limit in $Y_{M-22}$; since $M-22\le 39$, defect diameters in $Y_{M-22}$ are uniformly bounded by some~$K$. Grouping defects within distance $K+1$ leaves every far-left cluster of diameter $\le K$ (else scanning from one end until exceeding~$K$ produces a centred limit with two defects separated by $[K+1,2K+1]$) and forces inter-cluster gaps to $\infty$. Taking simultaneous limits of three consecutive clusters forces the middle one to be a reversal (else $M-11\ge 22+3\cdot 11=55>50$); taking four consecutive clusters forces both interior ones to be reversals, requiring $M-11\ge 22+2\cdot 15=52>50$, contradiction.
+
+Thus every late-defect limit of~$w$ is a finite connector. Fix one such limit and recenter the approximating windows of $w$ at the first defect of that limit. The nearest defects outside this finite cluster recede on both sides by local convergence. Their indices in $w$ still tend to $+\infty$: even the preceding neighbour eventually lies beyond any fixed defect of $w$. Pass to subsequences centred at those neighbours. Their limits are again finite connectors, with the selected neighbours as their last and first defects, respectively. Repeating this for any fixed number of neighbours gives arbitrarily long chains. With a neighbour on either side, two adjacent non-reversals are impossible by the four-connector bound $22+4\cdot11=66>61$. A single non-reversal flanked by two reversals would require $22+15+11+15=63>61$. Any fixed chain can be extended by two neighbours at each end before applying these bounds. Hence every connector in the original chain is a reversal.
+
+\paragraph{Geometric contradiction of three consecutive reversals.}
+Along any longitudinal interval of unbounded length, successively traversed parallel standard strips must be pairwise disjoint: away from its ends, each strip visits every row (first white) and leaves two solid-black boundary rows; for an overlapping pair of least index difference, at least one solid-black edge of the earlier strip lies inside the later strip untouched by intervening strips, forcing a black read where white is required.
+
+Take three consecutive reversals $A,B,D$ with four adjacent parallel strips $J_0,J_1,J_2,J_3$. Orient the longitudinal axis along the first strip; the three centres $a,b,d$ satisfy $a-b\to\infty$ and $d-b\to\infty$. Call a reversal \emph{small} if $q\le 19$. If $A,B,D$ are all small, adjacent lateral shifts $\lambda\in[-20,-12]$ alternate sign in global coordinates, so $J_0,J_2$ differ by at most $8$ rows (and likewise $J_1,J_3$); whether $d\ge a$ (overlap of $J_0,J_1,J_2$ below~$a$) or $d<a$ (overlap of $J_1,J_2,J_3$ below~$d$), two parallel strips overlap on an unbounded interval, contradiction.
+
+Hence a large reversal ($q\ge 20$) must occur; take it as the middle reversal~$B$. Because adjacent pairs satisfy $q_A+q_B\le M-22\le 39$ and $q_B+q_D\le 39$, both $A$ and~$D$ are small. Each strip has width $11$ rows. Parallel or opposite headings at phase-zero boundaries imply even time differences, so the strip centres have the same parity. Thus two disjoint strips have centres at least $12$ rows apart; consequently a small reversal ($|\lambda|\le 20<24$) cannot accommodate a third disjoint strip between its two strips.
+
+Truncating at~$C$ before~$A$ already spends $22+q_A+q_B$ black cells. Select $14$ global black first visits of~$D$ lying inside $D$'s spanning interval at distance $\ge 2$ from both ends; they are untouched by $D$'s incoming strip and far from~$B$. If $|d-a|$ stays bounded along a subsequence, all four strips share an unbounded longitudinal interval and are pairwise disjoint, so the spanning intervals of $A$ and~$D$ are disjoint with nearest endpoints separated by at least~$2$ rows, and $A$'s overshoot ($\le 2$) cannot reach the $14$ selected cells. If $|d-a|\to\infty$, the cut at $C$ leaves only a bounded part of $J_0$ near $A$. An earlier contact could therefore occur only deep inside $J_1$. Such a contact would put $d$ far below $a$ and far above $b$, giving $J_1,J_2,J_3$ a common longitudinal interior of unbounded length just below $d$. These bands must then be disjoint. Since $J_1$ cannot fit between $J_2$ and~$J_3$, it would miss all $14$ selected cells, a contradiction. Hence $M\ge 22+15+20+14=71>61$, a final contradiction.
+\end{proof}
+
+\subsection{Excluded nonstandard periods}
+
+Suppose a nonstandard $8$-legal periodic reading exists with heading-restoring period length~$p$ and nonzero $\ell_1$-displacement $D=|v_x|+|v_y|>0$; heading restoration forces both $p$ and $D$ to be even. Along a diagonal projection maximizing drift, each period contains $m=D/2$ marks; because $V$-marks cannot be adjacent, letting $b$ be the number of $V$-marks per period yields cyclically
+\[
+ p \ge 118(m-2b) + 208b \ge 52D + 14\,\ind_{\{D\equiv 2\pmod 4\}}.
+\]
+Thus $p<236$ forces $118\le p\le 234$ and $D\in\{2,4\}$. Up to rotation only six displacements occur: $(0,2),(1,1),(0,4),(1,3),(2,2),(3,1)$. The first two contain one $U$-mark per period; the remaining four consist of adjacent $(U,V)$ with $V$ occurring $10$ steps before the next~$U$.
+
+The program \code{periods.c} extends each $U$-head backward $45$ bits ($78{,}334$ pairs), fills the last $45$ steps backward from the displacement endpoint (fixing the last $10$ bits when $D=4$), and computes a board-free reverse shortest-path lower bound to the target end-state alongside a forward mismatch count (every site $z$ whose current colour disagrees with the next period's required first-visit colour at $z-v$, excluding reachable final-segment sites, adds a step lower bound). Pruning whenever either lower bound exceeds remaining steps and testing exact closure whenever both vanish finds zero physical matches across all six displacements, proving $p\ge 236$ (\code{compact-eight/PERIODS.md}).
+
+Together, the $28$-cell sufficiency theorem, the $61$-cell reduction to periods, and the period lower bound $p\ge 236$ leave open both longer nonstandard $8$-legal periods and trajectories with unbounded active black support $\mu(t)$; thus global attraction under $8$-legality on arbitrary finite boards remains open.

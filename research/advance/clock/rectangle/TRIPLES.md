@@ -5,19 +5,19 @@ This strengthens [PLAQUETTE.md](PLAQUETTE.md) by permitting both straight and be
 ## 1. Statement and reduction
 
 Keep the hypotheses of [PLAQUETTE.md](PLAQUETTE.md), §1. In addition to the four missing-corner triples and all even interactions, include the terms
-$$
+```math
  \tfrac12\sum_{p,i=1,2} C^{\rm line}_i(p)
    (r_pr_{p+e_i}r_{p+2e_i}-r_p^0 r_{p+e_i}^0 r_{p+2e_i}^0).
-$$
+```
 As before all coefficients are fixed arbitrary functions on the plane. Each additional even interaction is on a finite set and each site belongs to only finitely many such sets. The correction is bounded at each fixed position uniformly over boards and histories. The unit-increment hypothesis holds for all initial boards of finite support in a fixed $\kappa$ class.
 
 **Theorem.** For any $u,v>0$, $D_R=[-uR,uR]\times[-vR,vR]\cap\mathbb Z^2$,
-$$
+```math
  \liminf_{R\to\infty}\frac1R\log
  \sum_{p\in D_R}\bigg(1+|F(p)|+\sum_{i\in Q}|C_i(p)|
                         +\sum_{i=1}^2 |C^{\rm line}_i(p)|\bigg)
  \ \ge\ \min_{\substack{a,b>1\\(a-1)(b-1)(a+b+3)=4}}(u\log a+v\log b).
-$$
+```
 If the even interactions have uniformly bounded diameter, the same lower rate holds for the range over initial boards supported in $D_R$ with a fixed central pose. The pure [product clocks](CRITICAL.md) attain the rate. This covers arbitrary functions of the four colours on each unit square and arbitrary functions of three consecutive colours on each row or column, all together. The [mixed extension](MIXED.md) also allows higher consecutive odd products on rows and columns.
 
 The range proof of [PLAQUETTE.md](PLAQUETTE.md), §1, carries over using the same modulus 5. Its path inequality (2) applies literally with the two further types of triples. We describe the changes needed for the two stages of that proof.
@@ -28,7 +28,7 @@ Use exactly the periodic experiment of [PLAQUETTE.md](PLAQUETTE.md), §2. The ba
 
 In two further separate experiments use the ten correcting pairs and add a single free pair per eastward tile. The pair $(3,4),(4,4)$ affects only the horizontal axial triple at $(2,4)$ with sign $-1$ among axial triples. The pair $(0,4),(0,5)$ affects only the vertical axial triple at $(0,3)$ with sign $+1$ among axial triples. These choices may also affect missing-corner triples, whose absolute coefficients are already controlled by the first four experiments.
 
-More precisely, with $M_*$ now including both additional absolute coefficients, the first four experiments bound the missing-corner mass in the common interior $I$ by $O(1)+O(M_*(O\setminus I))$. The two additional experiments bound the axial mass there by that same form of bound plus a constant times the missing-corner mass in $O$. The latter is absorbed by the first bound on $I$ and the definition of $M_*$ outside $I$. The linear experiment and the placement count are unchanged. This gives strictly positive lower exponential growth.
+More precisely, with $`M_*`$ now including both additional absolute coefficients, the first four experiments bound the missing-corner mass in the common interior $I$ by $`O(1)+O(M_*(O\setminus I))`$. The two additional experiments bound the axial mass there by that same form of bound plus a constant times the missing-corner mass in $O$. The latter is absorbed by the first bound on $I$ and the definition of $M_*$ outside $I$. The linear experiment and the placement count are unchanged. This gives strictly positive lower exponential growth.
 
 ## 2. The augmented angular calculation
 
@@ -46,9 +46,9 @@ $$
  L=\lambda x^2/(1-q),\qquad R_0=\mu y^2/(1-q).
 $$
 Keep the coefficients $A_0,b_0,c_0,D_0$ of (4) in that note. Keep the inner chains, including the common chain for $k=1$, with edge correlations $-1$. Keep both junctions at zero. Set
-$$
+```math
  \rho=-\frac{A_0}{L+R_0},\qquad v_*=D_0+A_0.
-$$
+```
 The left and right exterior triangles retain the first and third correlations $\rho,-\rho$ of that note. Their middle correlations will be adjusted separately. The last correlation on every top triangle remains $v_*$.
 
 ### Extra straight triples
@@ -83,23 +83,23 @@ This annihilates both axial symbols. The averages of the first and second top co
 ### Adjusting the exterior triangles
 
 Put
-$$
+```math
  \Delta_B=P_B-b_0,\quad\Delta_C=P_C-c_0,\quad
  \tau=\min\{\Delta_C,(1+\rho)L\},\quad
  c_{\rm end}=(\tau-\Delta_C)/\mu . \tag{2}
-$$
+```
 In the **right** exterior triangles change the middle correlation to $-1+\Delta_B/R_0$. In the **left** ones use $-1+\tau/L$. This adds $\Delta_B$ to the $B$ symbol and $\tau$ to the $C$ symbol. By (2) both now vanish. The $A,D$ symbols already vanish by the choices of $\rho,v_*$. All parameters are common across the mixed widths at a given direction. Their use in the normalized formulas is valid because the sums with parameters held fixed are affine in $d$.
 
 The following eight strict inequalities suffice whenever $d,\lambda,\mu,L,R_0>0$ and $-1<\rho<0$:
-$$
+```math
  \begin{aligned}
  &\Delta_B>0,\qquad \Delta_C>0,\qquad
    2(1+\rho)R_0-\Delta_B>0,\qquad -v_*>0,\qquad b'>0,\\
  &1+v_*-b'-c'>0,\qquad 1+v_*-b'+c'>0,\\
- &\mu(1+v_*-b')-\Delta_C+(1+\rho)L>0 . \tag{3}
- \end{aligned}
-$$
-Indeed $(\rho,-1+s,-\rho)$ is feasible for a spin triangle precisely when $0\le s\le2(1+\rho)$ in this range of $\rho$. The two exterior choices are in the interior. For the top triangles the first two correlations have absolute sum at most $b'+\max(|c'|,|c_{\rm end}|)$. This is strictly less than $1+v_*$ by (2)–(3). Since $v_*<0$, the two triangle inequalities of [PLAQUETTE.md](PLAQUETTE.md), (3), are strict. Thus there is slack for individual top-edge perturbations.
+ &\mu(1+v_*-b')-\Delta_C+(1+\rho)L>0 .
+ \end{aligned} \tag{3}
+```
+Indeed $(\rho,-1+s,-\rho)$ is feasible for a spin triangle precisely when $0\le s\le2(1+\rho)$ in this range of $\rho$. The two exterior choices are in the interior. For the top triangles the first two correlations have absolute sum at most $b'+\max(|c'|,|c_{\rm end}|)$. This is strictly less than $`1+v_*`$ by (2)–(3). Since $`v_*<0`$, the two triangle inequalities of [PLAQUETTE.md](PLAQUETTE.md), (3), are strict. Thus there is slack for individual top-edge perturbations.
 
 ## 3. Polynomial sign certificate
 
@@ -110,14 +110,14 @@ $$
 Then $UV(5+U+V)<4$. For a non-axis direction $d_0$ lies strictly between $q/S$ and $\min(x,y)$, as proved in [PLAQUETTE.md](PLAQUETTE.md), §4. At the axis $y=1$ one has $d_0=x$, so $\lambda=L=0$. At that endpoint we check only the expressions in (3), which have no division by $\lambda$ or $L$. The actual experiment will use a nearby $d<d_0$ with both positive. The proof that $-1<\rho<0$ at $d_0$ in that note applies also at this axis endpoint since $0<x<1$ and the numerator of $A_0$ is still positive.
 
 Here are integer polynomial instructions to verify (3). They are included so the calculation is independent of a symbolic-algebra package. Write
-$$
+```math
  \begin{aligned}
  X&=1+U,\quad Y=1+V,\quad h=XY,\quad J=4+4U+4V+3UV,\quad W=4-UV,\quad Q_0=h-1,\\
  l&=V(X+1)^2,\quad r=U(Y+1)^2,\quad l'=lY^2,\quad r'=rX^2,\quad Z=l'+r'.
  \end{aligned}
-$$
+```
 Thus $d_0=W/J,\ \lambda=l/J,\ \mu=r/J,\ L=l'/(JQ_0h),\ R_0=r'/(JQ_0h)$. Compute
-$$
+```math
  \begin{aligned}
  A'&=J(3h-X-Y)+W((X+Y)^2-(2X+2Y+1)h),\\
  v'&=-Wh^2-(l+r)h+A',\\
@@ -129,8 +129,8 @@ $$
  K_R&=(hZ-A'Q_0)r'h,\qquad K_L=(hZ-A'Q_0)l'h,\\
  M&=(Jh^2+v')h^2ZW-JYP'.
  \end{aligned}
-$$
-The positive factors used below include $D_*=JQ_0h^3Z$ and $E_*=Jh^4ZW$. In order, the left sides of (3) multiplied by the factors in the second column give exactly the indicated polynomials.
+```
+The positive factors used below include $`D_*=JQ_0h^3Z`$ and $`E_*=Jh^4ZW`$. In order, the left sides of (3) multiplied by the factors in the second column give exactly the indicated polynomials.
 
 | Numerator | Factor | Degrees in $U,V$ | Positive monomials in regions I, II |
 |---|---|---|---|
@@ -146,9 +146,9 @@ The positive factors used below include $D_*=JQ_0h^3Z$ and $E_*=Jh^4ZW$. In orde
 For example $A'=Jh^2 A_0$, $\rho=-A'Q_0/(hZ)$, $P'=Jh^3 ZP_B$ and $b''=JQ_0h^2 b_0$. These identities give the first numerator immediately.
 
 For each polynomial $P(U,V)=\sum p_{ij}U^iV^j$ of respective degrees $m,n$, expand
-$$
+```math
  \sum_{i,j}p_{ij}\,a_1^i b_1^{m-i} a_2^j b_2^{n-j}.
-$$
+```
 This clears the denominators in $P(a_1/b_1,a_2/b_2)$. Use the two substitutions below in fresh variables $s,t$.
 
 | Region | $a_1$ | $b_1$ | $a_2$ | $b_2$ |

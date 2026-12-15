@@ -1,0 +1,109 @@
+\section{Limit points and delay thresholds under finite budgets}\label{rk:rank}
+
+\subsection{Two budgets and two critical values}
+
+In Chapter~14 of~\cite{qunxingbook} (Paper~II), increasing the black-cell budget under everywhere eight-letter legality from $15$ cells to $16$ cells produces a sequence of readings whose entry times tend to infinity. Reading all terms of this sequence simultaneously from time~$0$, the words agree on longer and longer prefixes, yet their limit enters the highway very early. In Part~II of this paper (Chapter~27 of~\cite{qunxingbook}), we formulate this phenomenon as a limit-point problem under two simultaneous budgets.
+
+Fix a positive integer $k$. Allow at most $m$ initial black cells to be placed anywhere on the entire plane $\ZZ^2$, subject to $N_k\le B$. The initial configuration may translate as a whole, or part of the initial black cells may remain fixed while the rest move arbitrarily far away. Define
+\[
+ b_k(m)=\min_{|S|\le m} N_k(S),\qquad
+ d_k(m)=\min\Bigl\{B\ge 0 : \sup_{|S|\le m,\ N_k(S)\le B} E(S)=\infty\Bigr\}.
+\]
+Both minima are taken over integers, with the minimum of the empty set defined as $\infty$, and we retain the convention $E=\infty$ for non-entering trajectories. Thus $b_k(m)$ is the critical threshold at which readings first appear, and $d_k(m)$ is the critical threshold at which entry time ceases to admit a uniform upper bound. Denote by $X_{m,B}$ the set of all infinite binary readings satisfying both budgets $|S|\le m$ and $N_k\le B$, by $\mathcal{U}$ the space of all eventually standard readings, and set $U_{m,B}=X_{m,B}\cap\mathcal{U}$. Whenever either budget is negative, the set is empty.
+
+\begin{thm}[Two thresholds under unrestricted placement]\label{rk:th}
+We have $d_k(0)=\infty$. For every $m\ge 1$,
+\begin{equation}\label{rk:formula}
+ d_k(m)=\min_{1\le t\le \min(m,11)}\bigl(b_k(m-t)+c_t(k)\bigr),
+\end{equation}
+where the distant first-departure costs $c_t(k)$ are given by Table~\ref{rk:cost} and equation~\eqref{rk:long}. If $B<b_k(m)$, no reading exists. If $b_k(m)\le B<d_k(m)$, there are only finitely many distinct readings, and every one of them enters the highway. If $B\ge d_k(m)$, there exists a family of finite initial states incurring exactly $d_k(m)$ defects whose entry times are $E_0+104n$ for all $n\ge 0$. Replacing ``at most $m$ cells'' by ``exactly $m$ cells'' leaves both thresholds unchanged.
+\end{thm}
+
+\begin{table}[htbp]\centering\small
+\caption{Minimum defect counts $b_k(m)$ and minimum entry times. The bottom row takes the minimum over $E$ separately.}\label{rk:min}
+\begin{tabular}{@{}crrrrrrrrrrrr@{}}\toprule
+ $k\backslash m$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & $\ge 11$\\\midrule
+ 5 & 199 & 2 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+ 6 & 885 & 12 & 5 & 3 & 2 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+ 7 & 1718 & 22 & 8 & 5 & 5 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+ 8 & 2850 & 32 & 11 & 8 & 7 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+ 9 & 3794 & 44 & 16 & 14 & 11 & 3 & 3 & 3 & 3 & 3 & 2 & 0\\\midrule
+ $\min E$ & 9977 & 310 & 162 & 126 & 67 & 62 & 49 & 45 & 40 & 24 & 17 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+For $k\le 4$, we have $b_k(m)=0$ identically. For $m=0$, $b_k(0)$ is determined by the blank board. For $m\ge 11$, the $11$-cell phase-$4$ configuration that is standard from step~$0$ yields $b_k(m)=0$. The complete step functions $k\mapsto b_k(m)$ for $1\le m\le 10$ are recorded in \code{rank/data/m1.txt} through \code{m10.txt}; each line lists the mass, the starting window length for that step, the minimum value, the entry time of a witness, and its coordinates, with the final line valid for all larger window lengths. Table~\ref{rk:min} excerpts the short-window values.
+
+\begin{table}[htbp]\centering\small
+\caption{Cost $c_t(k)$ of a distant departure using at most $t$ additional black cells; all entries are zero for $k\le 6$.}\label{rk:cost}
+\begin{tabular}{@{}ccccccc@{}}\toprule
+ $k\backslash t$ & 1 & 2 to 7 & 8 & 9 & 10 & 11\\\midrule
+ 7 & 4 & 2 & 1 & 0 & 0 & 0\\
+ 8 & 8 & 4 & 2 & 2 & 1 & 0\\
+ 9 & 11 & 6 & 6 & 5 & 2 & 1\\\bottomrule
+\end{tabular}
+\end{table}
+
+For $k\ge 9$, apart from the single exceptional entry $c_9(9)=5$ tabulated in Table~\ref{rk:cost}, we have
+\begin{equation}\label{rk:long}
+\begin{aligned}
+ c_1(k) &= \begin{cases} 3k-16, & 9\le k\le 12,\\ \min\{2k-4,\,k+35\}, & k\ge 13,\end{cases}\\
+ c_t(k) &= \begin{cases} k-3, & 9\le k\le 12,\\ 11, & k=13,\\ k-1, & k\ge 14,\end{cases}
+ && 2\le t\le 9,\\
+ c_{10}(k) &= k-7,\qquad c_{11}(k) = k-8.
+\end{aligned}
+\end{equation}
+For example, $b_9(16)=0$, whereas $d_9(16)=4$. Increasing the mass bound to $21$ and $22$ cells lowers the delay threshold $d_9$ to $2$ and $1$, respectively. For all $m\ge 22$ and all $k\ge 9$, we have $d_k(m)=k-8$ directly.
+
+\subsection{How upper and lower bounds in the minima table are independently verified}
+
+Given a physically feasible infinite word $w$, let $F(w)$ denote the set of lattice cells that are black when first visited along $w$. Any board realizing $w$ must contain $F(w)$; conversely, placing black cells solely at $F(w)$ realizes $w$ step by step. The same holds for finite prefixes. When branching over prefixes, one branches on both colours only upon the first visit to a cell, charging one unit of mass when choosing black, while every revisit must obey colour alternation. In this way one covers initial states of arbitrarily large diameter without guessing coordinates in advance.
+
+For a prefix of length $n$, let $L_n$ denote the length of its longest suffix belonging to the periodic factor language of $W^\infty$. The starting positions already certain to fail the $k$-letter test include not only every complete bad $k$-letter window, but also every terminal suffix shorter than $k$ that is already illegal at its own length: no continuation can ever make such a suffix legal.
+
+\paragraph{Generating candidate upper bounds.}
+The program \code{minima.cpp} exploits $20$-letter phase uniqueness to store the longest-suffix state capped at length~$20$ inside a finite automaton while tracking the exact suffix length $L_n$ separately. Once a phase is locked, a successful extension increments $L_n$ by~$1$, while a failure drops $L_n$ to at most~$20$. Exactly $n-L_n$ starts have already failed at some length. Whenever the suffix length drops from $x$ to $y\le x$, exactly $x+1-y$ starts fail for the first time, with pre-failure matching lengths $y,y+1,\ldots,x$. Letting $C(k)$ be the cumulative count of starts whose pre-failure matching length was at least~$k$, the current forced $k$-defect count is precisely $n-L_n-C(k)$. Whenever a branch can no longer improve the incumbent upper bound for any target length, it is pruned.
+
+Witnesses are recorded directly when a standard continuation is certified. If $0<E<\infty$, then the $21$-letter window starting at $E-1$ must be bad; otherwise the unique phase of the following $20$ letters would allow permanent entry to begin one step earlier. Hence $N_k\ge \min(E,k-20)$ for all $k\ge 21$, while if $E=\infty$ there are infinitely many bad $21$-starts. Thus once a witness with entry time $A$ is known, it suffices to search window lengths up to $A+20$.
+
+\paragraph{Independently excluding lower values.}
+The program \code{lower.cpp} takes only the candidate minimum step function as input. Let $H(j)$ be the number of complete legal $j$-letter windows seen so far, that is, the number of indices $i\le n$ with $L_i\ge j$. For target length $j$, the forced defect count is
+\[
+ n - H(j) - \min(j-1,L_n).
+\]
+Along each branch, the program maintains the smallest window length $j$ that could still be improved, advancing $j$ rightward once ruled out. The cumulative counts needed for larger $j$ have already been updated from the root of the branch, because the current target never exceeded them. Search terminates only when no window length up through the final row can be improved. This verification uses neither a standard-tail stopping criterion nor any candidate coordinates. For masses $1$ through $10$, the last window lengths requiring exclusion are, respectively,
+\[
+ 97,\quad 43,\quad 45,\quad 38,\quad 40,\quad 32,\quad 37,\quad 36,\quad 22,\quad 25.
+\]
+In addition, \code{verify.py} replays all $40$ distinct witness boards cell by cell and checks every intermediate window length between steps. The final row attains $N_k=E$; by monotonicity of $k\mapsto N_k$ and $N_k\le E$, the minimum value never changes thereafter, and that final row simultaneously gives $\min E$.
+
+\subsection{Cost of a first distant departure}\label{rk:depart}
+
+\subsubsection{Reducing the common prefix to a fixed strip}
+
+Take distinct readings $w_j\in X_{m,B}$ converging on arbitrarily long prefixes to an eventually standard reading $w\in\mathcal{U}$. Let $d_j\to\infty$ be the time of first disagreement between $w_j$ and $w$. For sufficiently large $j$, every first-visit black cell of $w$ has already been visited before $d_j$. Because revisit colours are completely determined by prior history, the first disagreement must occur at a fresh cell where $w$ reads white and $w_j$ reads black. Hence $F(w)\subseteq F(w_j)$, with mass increment $u_j=|F(w_j)|-|F(w)|\ge 1$. All bad windows of the limit word $w$ have already ended before $d_j$. New bad windows in $w_j$ must be counted by \textbf{ending position at or after $d_j$}, so as not to omit bad windows that begin inside the shared prefix and straddle the divergence time~$d_j$.
+
+Shift the last standard phase-$0$ time not later than $d_j$ to local time~$0$, translate that position to the origin, and rotate so that the ant faces north. One standard period displaces the ant by $v=(-2,2)$, which increases the diagonal coordinate $f=-x+y$ by~$4$. The $32$ preceding complete standard periods start at $-32v=(64,-64)$. Any complete period earlier than those $32$ has height at most $-33\cdot 4+13<-116$. The fixed finite pre-entry prefix and the initial incomplete period of $w$ likewise eventually drop below $-116$ as $d_j\to\infty$. Consequently, all earlier contacts in the half-plane $f\ge -116$ are completely determined by those $32$ standard periods together with the shared initial portion of the next period.
+
+\subsubsection{Lower-bound exclusions}
+
+Within one standard period there are $22$ fresh cells that can serve as the first point of divergence. In \code{rank/audit/}, the script \code{exclude.py} forces a black read at the chosen fresh cell, tracks the next required colour at each visited cell, branches on both colours only at fresh cells (charging mass when choosing black), appends one bit per step, and counts new bad windows by their ending position. When only a single new black cell is added ($t=1$), the motion is completely deterministic until the trajectory would return to the discarded region $f<-116$. For $7\le k\le 39$, all $22$ deterministic trajectories reach the claimed lower bound within $187$ reads, with the lowest queried height equal to~$-2$.
+
+\begin{table}[htbp]\centering\small
+\caption{Exclusion trees for multi-cell departures. Node counts include pruned branches.}\label{rk:trees}
+\begin{tabular}{@{}ccrr@{}}\toprule
+ $k$ & Added mass budget & Node count & Max unclosed depth\\\midrule
+ 7 & 2 to 8 & 4641603 & 267\\
+ 8 & 2 to 10 & 23373107 & 272\\
+ 9 & 2 to 10 & 2920675 & 187\\
+ 10 & 2 to 9 & 240537 & 163\\
+ 13 & 2 to 9 & 56143 & 127\\
+ 14 & 2 to 9 & 75373 & 126\\\bottomrule
+\end{tabular}
+\end{table}
+
+Each tree in Table~\ref{rk:trees} handles several added-mass budgets simultaneously. After $a$ new black cells have been spent, the active defect lower bound is set to $c_{\max(2,a)}(k)$. Because this lower bound is nonincreasing in $a$, reaching it immediately covers every admissible larger final mass budget. Any branch exceeding the tree's upper mass limit is also pruned. Any unclosed branch reaching depth $2500$ or descending to $f<-116$ would cause the verification to fail; the actual lowest queried height across all runs is $-14$. The six trees contain $31307438$ nodes in total.
+
+Whenever $b\ge 1$ new bad $h$-letter windows have been forced, for any $k\ge h$ a sufficiently distant departure forces at least $b+k-h$ new bad $k$-letter windows: keep all $b$ original bad $h$-starts and adjoin the $k-h$ starts obtained by shifting the earliest one left by $1$ through $k-h$ steps; every resulting $k$-letter window still contains the original bad $h$-letter word and still ends at or after the divergence point. This extends the $t=1$ bound at $k=39$ to all larger $k$; the $2\le t\le 9$ bound at $k=10$ to $k=11,12$ and at $k=14$ to all $k\ge 14$; and the $t=10$ bound at $k=9$ to all $k\ge 9$.
+
+Finally, when $u_j\ge 11$ and $k\ge 9$, it suffices to prove that at least one new bad $9$-letter window must occur (and then extend it to length~$k$ to obtain $1+(k-9)=k-8$). Restart both trajectories at the fixed entry time $E$ of the limit word $w$. At time $E$, the board of $w_j$ contains at most $m+E$ black cells. If $w_j$ had no bad $9$-letter window at all after time~$E$, then the uniform nine-letter entry bound of Chapter~9 of~\cite{qunxingbook} (Paper~II) would force all such readings $w_j$ to become standard before a single finite time horizon depending only on $m+E$. Once the shared prefix extends $104$ steps past that horizon, the two trajectories are forced to agree forever, contradicting the existence of a divergence. Hence there must exist a bad $9$-letter window ending at or after the divergence point, and extending it leftward yields $k-8$ new bad $k$-windows. Notice that this exclusion applies even if $w_j$ itself never enters the highway.

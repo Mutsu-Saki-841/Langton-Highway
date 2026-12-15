@@ -1,0 +1,53 @@
+\newpage
+\sect{What the formal calculation checks}\label{formal}
+The extra files below are relative to the \texttt{advance} directory.
+The Lean exclusion uses neither the C++ branch table nor a list of
+winners as an exclusion certificate. It proves coverage of the catalogue,
+the reduction from an infinite translation to a representative and
+the correctness of a second physical simulation. It separately invokes
+the 18 positive families to finish the classification.
+
+\sub{Why the two census totals differ}
+The Lean enumeration uses the height $h(b)$ of the anchor. It generates
+anchors $p=z_i-u$ with $i<17465$ on the blank path. Keep $h(p)<272$
+as a point. Otherwise subtract $\lfloor(h(p)-272)/4\rfloor v$ to get a
+root. A later blank-path contact folds into the last 104 positions of
+this prefix, all of height at least 284. Subtracting a normalized shape
+cell can only increase that height. This proves the covering property.
+The C++ boundary uses the minimum height of an actual cell instead.
+\tab{lrr}{
+Enumeration&Finite placements before ray tests&Geometric rays\\\midrule
+Minimum cell height below 256&249,776,830&2,192,508\\
+Anchor height below 272&255,403,993&2,192,508}
+The nine additional certified branches in Table~\ref{tab:p7-catalogue} split a single ray by
+its ten residues. The two arithmetic checks therefore agree on the
+geometric count prior to subdivision.
+
+\sub{Trust and reproduction}
+In \texttt{lean-exclusion/MainExclusion.lean}, \texttt{classification} quantifies
+over finite input lists, translations, lengths and defect budgets.
+The conclusion \texttt{all\_enter} concerns the infinite future.
+\texttt{MainConnected.lean} gives a smaller route to the connected
+lower bound. The proof covers noncanonical lists with repeated points.
+For the full exclusion the 67 ray batches and 265 near batches are
+combined by proofs about slices of lists. An exhausted counter or an
+invalid board address produces a failure.
+
+The file \texttt{lean-exclusion/RECORD.tsv} lists 474 modules for the staged
+build and \texttt{AXIOMS.tsv} gives the dependencies of 109 declarations.
+The fresh proof replay checks the proof terms. The closed evaluations
+also require the Lean compiler and runtime. In particular the
+classification uses 334 new and 16 earlier native evaluation declarations.
+The small kernel check in \texttt{AUDIT.md} isolates the general arguments.
+A separate development in \texttt{lean-radius/} proves the onset and joint
+cutoffs 864 and 1664, and the exact five-bit budget optima for widths
+6 to 10. Its proof records distinguish kernel arguments from compiled
+evaluation. The all-length budget comparisons in Sections~\ref{threshold}--\ref{million}
+use the arithmetic and program checks cited there.
+
+\lead{Origin of two questions}
+Comments on the earlier Chinese draft proposed using \hx{453A} and
+the finite ten-letter maximum to obtain a sufficient budget 3814, and
+asked for an explicit choice of the first departure of a cycle.
+Sections~\ref{tree}, \ref{threshold} and \ref{exact} address these two points.
+The continuation to arbitrary finite initial configurations is open.

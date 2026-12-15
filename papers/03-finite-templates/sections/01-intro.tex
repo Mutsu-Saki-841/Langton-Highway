@@ -1,0 +1,25 @@
+\section{Introduction, scope, and mathematical boundaries}\label{p3:intro}
+
+This paper is the complete, unabridged English presentation of Chapters~15 and~27 of~\cite{qunxingbook} (backed by \code{research/advance/normal/} and \code{research/advance/rank/}). Unlike compact-box classifications (Paper~VII), where all initial black cells lie inside a fixed small bounding box, here we allow finitely many initial black cells $S\subset\ZZ^2$ to be placed at \emph{arbitrarily large coordinates and arbitrary mutual separations} on the square lattice, with the ant starting at $(0,0)$ facing north. We follow the standard period-$104$ word $W$, zero-indexed time, and $P_t$ for the ant's position before its $t$-th colour read; $E=E(S)$ denotes the earliest permanent entry time into a cyclic shift of $W^\infty$, and $N_r=N_r(S)$ denotes the number of bad $r$-letter windows (windows not occurring as cyclic factors of $W$).
+
+The paper addresses two complementary questions on the unrestricted plane $\ZZ^2$:
+\begin{enumerate}
+\item \textbf{Finite templates and Presburger definability (Part~I, Sections~\ref{p3:ch15}--\ref{cnorm:check}).} Fix nonnegative integers $m,B$ and a window length $k\ge 9$. Does the unbounded coordinate family of all initial black-cell sets $S\subset\ZZ^2$ satisfying $|S|\le m$ and $N_k(S)\le B$ admit an effective finite combinatorial description, a terminating decision algorithm without assuming highway entry in advance, and a Presburger-definable representation of $E$ and the entire defect profile $r\mapsto N_r$ with both $k$ and $r$ treated as free variables? We prove this in full in Theorem~\ref{cnorm:main} via the reversible gap transformation (Lemma~\ref{cnorm:change}), the finite-prefix quadratic and linear bounds (Theorem~\ref{cnorm:prefix}), and the linear-radius covering theorem (Theorem~\ref{cnorm:box}), and deduce eventual affineness of extremal defect curves (Corollary~\ref{cnorm:affine}) and a sharp dichotomy for affine lattice motion (Proposition~\ref{cnorm:ray}).
+\item \textbf{Global delay thresholds and Cantor--Bendixson derivatives (Part~II, Sections~\ref{rk:rank}--\ref{rk:short}).} Across all window lengths $k\ge 1$ and mass bounds $m\ge 0$, what is the exact minimum defect budget $b_k(m)=\min_{|S|\le m} N_k(S)$ admitting any trajectory, and what is the exact delay threshold $d_k(m)$ at which the entry time $E(S)$ ceases to be uniformly bounded over all placements on $\ZZ^2$? We establish the exact formula $d_k(m)=\min_{1\le t\le \min(m,11)}(b_k(m-t)+c_t(k))$ for $m\ge 1$ and $d_k(0)=\infty$ in Theorem~\ref{rk:th} and determine the exact Cantor--Bendixson derivative $X_{m,B}'\cap\mathcal{U}=D(U_{m,B})=\bigcup_{t=1}^{11}U_{m-t,B-c_t(k)}$ together with its arbitrary-$j$ iteration formula in Theorem~\ref{rk:derivative}, including the complete short-window finite exclusions and zero-defect classifications at $k\in\{5,6,7,8\}$.
+\end{enumerate}
+
+\lead{Cross-paper dependencies and prior-art boundary}
+Part~I invokes three results proved in Paper~II (Chapters~9 and~10 of~\cite{qunxingbook}):
+\begin{itemize}
+\item the \emph{two suffix criteria} (Chapter~9 of~\cite{qunxingbook}, Theorem~\code{ni:suffix}): for any finite initial black-cell set $S$, $N_9(S)<\infty$ implies $E(S)<\infty$, and $N_{13}(S)=0$ implies $E(S)=0$;
+\item the \emph{exact latest entry time bound} (Chapter~9 of~\cite{qunxingbook}, Theorem~\code{ni:entry}): for $9\le s\le12$, any initial configuration of mass at most $m$ satisfying $N_s=0$ obeys $E\le \max(0,12m-97)$;
+\item the \emph{finite-prefix nine-letter linear control} (Chapter~9 of~\cite{qunxingbook}, equation~\code{ni:control}): for any trajectory prefix starting from $m$ initial black cells and every integer $r\ge 1$,
+\[
+ N_r(T)\le 217m + (351000+r-1)(N_9(T)+1),
+\]
+and at $r=21$ specifically $N_{21}(T)\le 217m + 351020(N_9(T)+1)$, together with the \emph{finite-horizon stopping cost} (Chapter~10 of~\cite{qunxingbook}, Theorem~\code{sh:finitecost}) giving $N_{21}(T)\le 9N_{14}(T)+3$ on every physically feasible finite prefix.
+\end{itemize}
+Part~II uses the uniform nine-letter entry bound of Chapter~9 of~\cite{qunxingbook} (Paper~II, \code{MainNine.lean}) for $k\ge 9$ and $u_j\ge 11$, and draws on the $16$-cell eight-legal classification of Chapter~14 of~\cite{qunxingbook} (Paper~II) for the $k=8$ catalogue. Earlier semilinear descriptions of seed sets for fixed targets appear in Ke~\cite{count,kesource}; the connection between Presburger arithmetic, rational generating functions, and quasi-polynomials follows Woods~\cite{woods}; finite-seed complexity is from~\cite{gmg}; and one-black/two-black highway convergence on unrestricted coordinates is from Ke~\cite{one} and imfinn~\cite{two}.
+
+\lead{Essential hypotheses}
+Both the initial mass bound $m$ and the defect budget $N_k\le B$ ($k\ge 9$) are essential hypotheses of Theorem~\ref{cnorm:main}. When a decision check fails, one can conclude only that the given defect budget is exceeded, never that the orbit fails to enter the highway. Removing the defect budget hypothesis remains open (Section~\ref{p3:boundaries}).

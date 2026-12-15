@@ -1,0 +1,56 @@
+% Paper VII: Translation Classification and Sharp Extremal Bounds
+\newcommand{\PaperNumber}{PAPER VII}
+\newcommand{\ShortTitle}{Translation Classification and Extremal Bounds}
+\input{../common/monograph}
+\numberwithin{equation}{section}
+
+% Harmonize local helper macros used in translation.tex and tr-*.tex
+\renewcommand{\hx}[1]{\texttt{#1}}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\sub}[1]{\subsection*{#1}}
+\newcommand{\note}[1]{\par\begingroup\small\color{muted}#1\par\endgroup}
+\renewcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{#1.pdf}\caption{#3}\label{fig:p7-auto-#1}\end{figure}}
+\newcommand{\tab}[2]{\par\begingroup\small\centering\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}#2\end{tabular*}\par\endgroup\medskip}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\vct}{v}
+\newcommand{\standard}{W^\infty}
+\newcommand{\smalllink}[2]{\href{#1}{#2}}
+\newcommand{\costmenu}{\mathcal{P}}
+\newcommand{\resid}{H_r^{\circ}}
+\newcommand{\bfact}{\mathrm{val}}
+\newcommand{\ufac}{\mathrm{uniq}}
+\newcommand{\supp}[1]{\texttt{#1}}
+
+\hypersetup{pdftitle={Mathematical Studies of Langton's Ant, Paper VII: Translation Classification and Sharp Extremal Bounds}}
+
+\begin{document}
+\monographtitle{PAPER VII}{Translation Classification\\and Sharp Extremal Bounds}{Chapters 1--8 and Appendix D (\code{book/src/intro.tex}--\code{random.tex}, \code{addD.tex}; prior draft \sourcepath{research/advance/paper/translation.tex})}{%
+We classify all translations $b+S$ ($b\in\ZZ^2$) of finite shapes $S$ belonging to the union $\mathcal{S}$ of three geometric domains: shapes fitting inside a $4\times 4$ square ($57{,}856$ nonempty translation classes), shapes fitting inside a rectangle of area at most~$12$, and $4$-connected shapes of at most~$7$ cells ($67{,}766$ distinct shapes in total). Every placement $b+S$ ($S\in\mathcal{S}$, $b\in\ZZ^2$) enters the standard period-$104$ highway. For every fixed window length $r\ge 5$, precisely $18$ translation classes in $\mathcal{S}$ have unbounded defect count $N_r$ over $b\in\ZZ^2$ ($17$ short-return classes with a $116$-bit loop and the single five-cell long-return class \hx{0x4238} with a $2{,}752$-bit loop). This yields four sharp geometric thresholds for unbounded translated defects: minimum bounding square side~$4$, minimum bounding rectangle area~$12$, minimum mass~$5$ inside $4\times 4$, and minimum $4$-connected mass~$7$ (uniquely attained by \hx{0x1176}). Inside $4\times 4$ with anchor radius $\max(|b_x|,|b_y|)\le R$, the formula placement of \hx{0x4238} uniquely maximizes entry time from $R=864$ onward and simultaneously maximizes $E$ and every $N_r$ ($r\ge 5$) from $R=1{,}664$ onward. We further determine the exact five-defect budget extrema (with $H(198)=12{,}065$ and $H(199)=\infty$, $M_{10}(B)=47B-5463$ for $B\ge 281$), the joint $(B,R,r)$ uniform asymptotics with sharp window-by-window errors $[-1114952/7, +1500919/5]$, high-cost initial-state inversion and $6$-window common-maximizer tests, transfer to the three-domain union, and random-translation contact probabilities and moments.}{Langton's ant, translated patches, strip splicing, 4x4 classification, Lean 4 formalization, extremal thresholds, budget bounds, random translations}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+
+\input{sections/01-core-translation}
+\input{sections/02-order}
+\input{sections/01b-model-add3}
+\input{sections/03-budget}
+\input{sections/04-envelope}
+\input{sections/03b-add6-budget-cutoff}
+\input{sections/05-joint}
+\input{sections/05c-addD-per-window}
+\input{sections/06-inverse}
+\input{sections/07-exact}
+\input{sections/07b-joint-add7-random}
+\input{sections/08-extension}
+\input{sections/09-audit}
+\input{sections/10-boundaries}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

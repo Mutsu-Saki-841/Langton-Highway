@@ -7,25 +7,25 @@ The key calculation is a one-dimensional transport identity. In the two-arm path
 ## 1. Theorem
 
 Fix one of the two coordinate axes, taken as horizontal by rotation. With $e=(1,0)$ and an integer $m\ge2$, let
-$$
+```math
  {\cal S}_m=\{S\subseteq\{0,\ldots,m\}:0\in S,\ |S|\ge3\text{ odd}\}.
-$$
+```
 Use the spin convention and general even interactions of [EVEN.md](EVEN.md), §1. Add to that clock
-$$
+```math
  \tfrac12\sum_{p\in\mathbb Z^2,\ S\in{\cal S}_m}
  C_S(p)\bigg(\prod_{i\in S}r_{p+ie}-\prod_{i\in S}r^0_{p+ie}\bigg).
-$$
+```
 All coefficients are arbitrary fixed functions of the two coordinates. Expansion in square-free products shows that this includes the sum of arbitrary real functions of the spins on horizontal windows of length $m+1$. Terms with just one spin are collected into $F$, and each odd product is collected at its leftmost site. As before, each even interaction is on a finite set, each site occurs in only finitely many interaction sets, and the correction is bounded at each fixed ant position uniformly over all boards and histories.
 
 Suppose this clock increases by at least one per step from every finite-support initial board at every starting site and heading compatible with a chosen invariant $\kappa$. For $u,v>0$ and $D_R=[-uR,uR]\times[-vR,vR]\cap\mathbb Z^2$,
-$$
+```math
  \liminf_{R\to\infty}\frac1R\log
  \sum_{p\in D_R}\bigg(1+|F(p)|+\sum_{S\in{\cal S}_m}|C_S(p)|\bigg)
  \ \ge\ \Lambda(u,v),
  \qquad
  \Lambda(u,v)=\min_{\substack{a,b>1\\(a-1)(b-1)(a+b+3)=4}}
                     (u\log a+v\log b). \tag{1}
-$$
+```
 With uniformly bounded diameters of the even interactions, the same rate lower-bounds the range over initial boards supported in $D_R$ at a fixed central pose. The pure [product clocks](CRITICAL.md) attain the rate. The range argument of [LINES.md](LINES.md), §1, works unchanged using one shape at a time and taking residues modulo $2m+3$. In particular the uniform law on a selected set with prescribed product has zero expectation on every nonempty proper subproduct, including subproducts with gaps.
 
 ## 2. Initial positive growth
@@ -35,20 +35,20 @@ Use the simple-path inequality (2) of [LINES.md](LINES.md) for the shapes here. 
 Use the snake of that note, §3, with tile width $w=2m+12$ and height $h=2m+11$. The eastward baseline is the same shortest path `111100011` at tile origin $(0,2)$, followed by the regular tail to $(w-1,2)$. All its sites have heights between 0 and 4. **Change the westward baseline.** Reverse the order of the eastward reads and reverse all steps, then reflect the heights by $y\mapsto4-y$ inside the tile. It enters at $(w-1,2)$ facing west and ends by leaving $(0,2)$ westward. As previously, if necessary reverse the entire completed path to have the chosen $\kappa$. Reversal preserves every sign product, and the height reflection negates it. Therefore the periodic interior has zero signed sum for each horizontal odd shape individually under independent uniform free spins. Indeed the transformation $(x,y)\mapsto(x,4+h-y)$ modulo the period $(w,2h)$ preserves the occupied set and negates the products without reversing the order in a row.
 
 For each $S\in{\cal S}_m$ perform a separate experiment. In each eastward tile the visits on row 4 are at columns 1 and 2. At the right visit $p=(2,4)$ give the free spins on
-$$
+```math
  p+(S\setminus\{0\})e
-$$
+```
 uniform signs conditional on a chosen total product. All other free spins are independent uniform signs, with the prescribed sets independent of one another. These sets are disjoint and more than $m$ apart along a row. A new score term must contain the entire prescribed free set, no other free site, and exactly one of the two visits. Thus it is either the desired shape at $p$, or the shape
-$$
+```math
  S^+=\{0\}\cup\{1+i:i\in S\setminus\{0\}\} \tag{2}
-$$
+```
 at the preceding visit if $\max S<m$. Its span $\max S^+$ is one larger. Choose the product sign to gain the absolute value of the combined score, at least the target absolute coefficient minus the possible larger-span absolute coefficient.
 
 Over all residue translations and with the extra copy translated one global east step as in [LINES.md](LINES.md), §3, this gives the following estimate. With $G(z)=F(z)+F(z+e)$ and $M_*(B)$ the mass in (1) on $B$ using $G$ in place of $F$, the sum in the common interior $I$ of the absolute coefficients of any given span $j$ is at most
-$$
+```math
  O(1)+O(M_*(O\setminus I))+
  O\bigg(\sum_{p\in I,\ \max S=j+1}|C_S(p)|\bigg)
-$$
+```
 where $O$ denotes the outer square of that construction. Use margin $4(w+2h+m)$ for the anchor shifts. Reflections of the whole square permute shapes of each span, and the extra copy replaces the signed linear boundary residual by the same residual on $G$. Induct down from $j=m$. This bounds the entire nonlinear odd mass on $I$ by the first two terms.
 
 For the separate experiment maximizing linear scores, use the original horizontal mirrors of the four alternatives of [EVEN.md](EVEN.md), including the fixed tails as in [LINES.md](LINES.md). Their linear baseline cancels. Bound all other odd terms by their absolute mass on $O$. The preceding estimate absorbs the interior part. The same length count and placement argument now give strictly positive lower exponential growth.
@@ -71,14 +71,14 @@ $$
 with **signs** $s_i=\pm1$ in this formula. The sum has finite support in $n$. Translating the entire event and its free signs by $z$ multiplies the response by $a^z$. For a singleton these responses are $1-a$, $(1+a)(1-a^{2j})$ and $(1+a)(1+a^{2k+1})$ in the listed order.
 
 **Lemma.** Suppose finitely many event types have nonnegative masses $p,q_j,r_k$, with $p,r_1>0$, and their singleton responses sum to zero with these masses. There are probability laws of the free signs conditional on each positive-mass type such that
-$$
+```math
  p\,\mathbb E H_S(P)+\sum_j q_j\,\mathbb E H_S(Q_j)
       +\sum_k r_k\,\mathbb E H_S(R_k)=0 \tag{4}
-$$
+```
 for every odd shape of span at most $m$. Each law may be taken invariant under simultaneous negation of its free signs. The law at $P$ gives positive probability to every assignment on
-$$
+```math
  U=\{-m,\ldots,-1,\ 2,\ldots,m+1\}. \tag{5}
-$$
+```
 
 ### Moving pairs from the left
 
@@ -92,14 +92,14 @@ The middle equality is precisely singleton cancellation. For a clearing $R_k$ at
 $$
  \Pr(L_i=l)=c_l a^l/D.
 $$
-The $n$th backward step identifies the move of a pair from $z-L_1-\cdots-L_n$ to a position $L_n$ farther right. Interpret the moves in the forward direction. A length $2j$ is a single $Q_j$. A unit move from $i,i+1$ to $i+1,i+2$ consists of $P$ at $i+1$ and then $P$ at $i$, of total weight $(1+a)a^i$. The moving sites are disjoint from the already delivered right pair on the second leg.
+The $`n`$th backward step identifies the move of a pair from $z-L_1-\cdots-L_n$ to a position $L_n$ farther right. Interpret the moves in the forward direction. A length $2j$ is a single $Q_j$. A unit move from $i,i+1$ to $i+1,i+2$ consists of $P$ at $i+1$ and then $P$ at $i$, of total weight $(1+a)a^i$. The moving sites are disjoint from the already delivered right pair on the second leg.
 
 Let $\gamma=\mathbb E a^{-L_i}=\sum_l c_l/D<1$. The expected total weight of pair moves of length $l$ on one leg is
-$$
+```math
  \sum_{n\ge1}\mathbb E
  \big[{\bf1}_{L_n=l}a^{z-L_1-\cdots-L_n}\big]
  =a^z\,\frac{c_l/D}{1-\gamma}=a^z c_l/B .
-$$
+```
 After adding the two targets of each clearing, with weights $r_k$, this gives pair-move masses $c_l$, hence exactly $p$ and $q_j$ for the individual events. The clearing masses themselves are $r_k$.
 
 For each event take its free signs relative to its own anchor and weight its occurrence by the exponential of the anchor, including the clearing weight $r_k$ once. More explicitly the event at anchor $i$ in the construction for $R_k$ has measure $r_k a^i$ before averaging over lengths. Aggregate these finite measures separately by type and divide by their respective total masses. They give the laws in (4).
@@ -108,7 +108,7 @@ To see the cancellation, use the weighted sum of the row monomial with the all-n
 
 ### Full support at the single move
 
-For each prescribed assignment of (5) choose a finite set of positive sites agreeing with it, containing 0 and excluding 1. Add at most three further sites outside the prescribed region to make the count a multiple of four. Starting from the negative background supply these signs one at a time by $P$ moves from minus infinity, placing the rightmost first. Now execute $P$ at zero with the required free signs. Using only $P$, move the positive signs to the right in decreasing order of their current positions, to fill disjoint translates of $\{0,1,3,4\}$ with anchors beyond the current rightmost positive site and spaced by five. Clear each group by $R_1$. The weighted masses are finite and every shape response telescopes to zero as before.
+For each prescribed assignment of (5) choose a finite set of positive sites agreeing with it, containing 0 and excluding 1. Add at most three further sites outside the prescribed region to make the count a multiple of four. Starting from the negative background supply these signs one at a time by $P$ moves from minus infinity, placing the rightmost first. Now execute $P$ at zero with the required free signs. Using only $P$, move the positive signs to the right in decreasing order of their current positions, to fill disjoint translates of $`\{0,1,3,4\}`$ with anchors beyond the current rightmost positive site and spaced by five. Clear each group by $R_1$. The weighted masses are finite and every shape response telescopes to zero as before.
 
 Give a sufficiently small positive weight to each of these finitely many constructions. Subtract their aggregate $P$ and $R_1$ masses from $p,r_1$, leaving both strictly positive. The remaining masses still have zero singleton response. Apply the pair construction to them and add back the reserved measures. Each required assignment at $P$ now has strictly positive probability.
 
@@ -136,16 +136,16 @@ At an axis choose the first local coordinate along the direction, so $a>1,b=1$ a
 
 If the interaction axis is the first local coordinate, take independent uniform free spins. The two orientations have identical row responses apart from $\omega$ at the central direction. They therefore cancel for every shape and the $P$ law has full support.
 
-If the interaction axis is the second local coordinate, read the event list on columns instead. The reflection $(i,j)\mapsto(1+j,i-1)$ exchanges rows and columns while preserving the width-one path and local signs. The ratio **along** the events is now 1 and the ratio in the transverse direction is $a$. The two orientations use opposite orders on the interaction axis. For $P$ take independent uniform free signs. Its expected odd responses vanish because there are only two touched sites and the singleton also has zero response at ratio 1. For $Q_1$ use all-negative free signs, symmetrized with all-positive signs. The before and after rows for the all-negative choice are translates of one another, so their difference sum (3) at ratio 1 is zero. Symmetrization preserves it. For $R_1$ take independent uniform free signs. Its touched set $\{0,1,3,4\}$ is symmetric under order reversal and all its touched signs are positive. Hence its responses at ratio 1 are identical in the two orders. The common transverse weights are unchanged and $\omega$ reverses, so every remaining response cancels. Again the $P$ law has full support.
+If the interaction axis is the second local coordinate, read the event list on columns instead. The reflection $(i,j)\mapsto(1+j,i-1)$ exchanges rows and columns while preserving the width-one path and local signs. The ratio **along** the events is now 1 and the ratio in the transverse direction is $a$. The two orientations use opposite orders on the interaction axis. For $P$ take independent uniform free signs. Its expected odd responses vanish because there are only two touched sites and the singleton also has zero response at ratio 1. For $Q_1$ use all-negative free signs, symmetrized with all-positive signs. The before and after rows for the all-negative choice are translates of one another, so their difference sum (3) at ratio 1 is zero. Symmetrization preserves it. For $R_1$ take independent uniform free signs. Its touched set $`\{0,1,3,4\}`$ is symmetric under order reversal and all its touched signs are positive. Hence its responses at ratio 1 are identical in the two orders. The common transverse weights are unchanged and $\omega$ reverses, so every remaining response cancels. Again the $P$ law has full support.
 
 ## 5. From a central cancellation to absolute mass
 
 It remains to justify using the exact cancellation on a whole angular neighborhood. It is enough to have built the transport laws at **one** central direction. Hold the free laws fixed at first and vary the angle with the continuous linear mixture just defined. Every residual nonlinear symbol depends continuously on direction. Each row type uses a finite set of signs near its touched sites. The infinite arms contribute geometric tails with ratio $1/(ab)<1$ uniformly in a sufficiently small neighborhood.
 
-Fix one constituent of the mixture with positive weight and its $P$ event. In the coordinates **along this event** index the free sites by (5). For each shape $S$ in those coordinates define $J_S=\{1+i:i\in S\setminus\{0\}\}$ and change the probability at assignment $s$ by
-$$
+Fix one constituent of the mixture with positive weight and its $P$ event. In the coordinates **along this event** index the free sites by (5). For each shape $S$ in those coordinates define $`J_S=\{1+i:i\in S\setminus\{0\}\}`$ and change the probability at assignment $s$ by
+```math
  2^{-|U|}\,\delta_S\prod_{i\in J_S}s_i . \tag{7}
-$$
+```
 The changes for different $S$ can be added. Every $J_S$ is nonempty and even, so this preserves total probability and simultaneous-negation symmetry. For sufficiently small changes all assignment probabilities remain positive by the full support condition. Only the marginal on $U$ matters. The remaining free sites of the event line can be taken independently uniform.
 
 By orthogonality of the sign products, (7) changes only the moment for $J_S$, by $\delta_S$. A contributing odd shape using exactly that free set has just one of the two visits. The right visit gives shape $S$ and the left gives only the larger-span possibility $S^+$ of (2). This includes all tested shapes because (5) contains every possible free site of a shape meeting the event. The matrix taking the perturbations to changes of signed nonlinear symbols is therefore triangular in order of span, after indexing the original shapes in the orientation of this event. Its diagonal entries are nonzero. Each is a visit sign times a positive translation multiplier and the positive normalized mixture weight. Reversing an axis just permutes shapes within a span and reanchors them.
@@ -157,11 +157,11 @@ Solve this finite triangular system to cancel all residual signed nonlinear symb
 Use $K$ pairs of reads on each arm and the bounded-endpoint completions of [FIELD.md](FIELD.md), §5. Keep the specified free-spin laws only on sites within sup distance $K/2$ of the core start, by their finite marginal. Use independent uniform free signs outside. Each event line is sampled independently and the total law is symmetric. The completion avoids the smaller box for large $K$. Only finitely many spins are required, since we may take all other sites outside the interactions meeting the completed path to be white.
 
 Let $Y_K$ be the normalized mixture of signed scores without length. For nonnegative continuous angular tests $\phi$ supported in the neighborhood,
-$$
+```math
  \limsup_j\langle\phi (Y_K)_+\rangle_j\le C_\phi e^{-cK},
  \qquad
  \lim_{K\to\infty}\limsup_j|\langle\phi Y_K\rangle_j|=0 . \tag{8}
-$$
+```
 The first estimate is the argument of [LINES.md](LINES.md), §4, because changes on completing the path are within fixed distance $m$ of extra reads. It holds uniformly over all the free laws. For the second estimate first take the angular translation limit at fixed $K$. All coefficient multipliers in the unperturbed mixture are continuous. The finite symbols converge uniformly to the zero symbols just constructed as $K$ grows, since only geometric tails and terms a bounded distance from the cuts are missing.
 
 Now vary one moment in (7) up or down by a fixed small amount at each start, choosing the sign giving the larger score. At maximal span the gain is the absolute target coefficient at a fixed translated anchor, times a factor bounded below by a positive constant. The unperturbed signed estimate and the perturbed positive-part estimate of (8) therefore prove vanishing absolute angular means for the maximal-span fields. Undoing the fixed anchor shift is legitimate by the positive translation multiplier. At each successive smaller span the only interfering term is a larger-span coefficient whose absolute mean is already negligible. Induct down to remove all nonlinear odd fields in absolute mean. This perturbation argument needs no continuity of the maximizing sign.

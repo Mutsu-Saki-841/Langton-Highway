@@ -1,0 +1,110 @@
+\section{A finite score that rules out two recurrent components}\label{sec:attract}
+\lead{Physical words}
+A prescribed finite reading fixes its entire path. At a given cell consecutive visits must have opposite bits. This condition is sufficient as well. Prescribe the first color at each visited cell, leave the rest white and induct on time. The same argument applies to infinite readings if one allows infinitely many black first visits.
+
+\lead{The graph}
+Generate every physically possible 150-letter word that is 9-legal. At an unvisited point branch on both colors. At a revisit use only the forced bit. Reject a branch exactly when it completes an illegal nine-letter suffix. A word gives a directed edge from its length-149 prefix to its length-149 suffix, labeled with the last letter of the word. A physical 9-legal stream is a path after its first 149 letters. This implication does not require every infinite path to be physical.
+
+\begin{lem}[Finite graph certificate]\label{l:graph}
+The graph has $157\,114$ vertices, $164\,283$ edges and $122\,277$ strongly connected components. The maximum path length in the graph of components is 362 edges. The only components containing directed cycles are
+\[
+\begin{array}{lrrl}
+\toprule
+ &\text{vertices}&\text{internal edges}&\text{description}\\
+\midrule
+\mathcal W&104&104&\text{one cycle of }W\\
+\mathcal T&24&24&\text{one cycle of }T=\texttt{000011011000011000011011}\\
+\mathcal H&34\,712&36\,277&\text{a branching component}\\
+\bottomrule
+\end{array}
+\]
+\end{lem}
+\begin{proof}
+The branching recursion above is exhaustive by the first-visit criterion. The verifier computes the strongly connected components, compares the internal edge sets of the first two cycles with the complete cyclic factors of length 150, and checks the remaining components for internal edges. A topological sweep computes the depth. The Python and C++ implementations are listed in Section~\ref{sec:audit}.
+\end{proof}
+
+\lead{Scoring an actual board}
+For each $4\times4$ square with lower-left corner $(x,y)$ use parity $p=(x+y)\bmod 2$. Encode the black cells by the bits $2^{4i+j}$, where $0\le i,j<4$ are local horizontal and vertical coordinates. Take the minimum code $b$ over the four rotations. Assign the nonnegative integer $f_p(b)$ from \code{nine-linear-scores.txt}, zero if absent. The file is part of the certificate. There are $2033$ nonzero even classes and $607$ nonzero odd classes, with maxima $2044$ and $995$. Each all-white square has score zero. The sum $\Phi$ over all anchors is finite whenever the current board has finite black support. On an arbitrary background a change $\Delta\Phi$ over finitely many steps means the finite sum of changes on affected squares.
+
+The scores are compatible with normalizing any intermediate pose. After $t$ steps the coordinate sum and the quarter-turn count both have parity $t$. Translating the current position to the origin changes anchor parity by this amount. Each quarter rotation changes it once more, since the lower-left anchor of the rotated square differs from the rotated old anchor by an odd displacement of three units. The two changes cancel. Thus replaying any factor from the origin facing north preserves the parity classes used on the actual board.
+
+\lead{Charging the last visit of a group}
+For a fixed square group its visits in chronological order, joining neighboring visits separated by at most 20 time steps, transitively. Charge the net score change of each group to its last visit. A sum of charges over groups internal to a segment, with the grouping made \emph{within that segment}, gives its exact score change.
+
+On each internal edge of $\mathcal T$ or $\mathcal H$, use the 150-letter word in its own normalized frame and time 125, starting at zero. Examine each of the sixteen squares containing the cell flipped then. If there is another visit to the square during times 126 through 145, it receives no charge now. Otherwise trace back the entire group ending at 125. In all cases the first time of that group is at least 20. Hence a visit outside the edge cannot extend it. For each visited cell the readings determine its colors just before and just after the group. For cells not visited in the word, take the maximum increase over all assignments, keeping the same color before and after. Sum the resulting sixteen upper bounds, allowing different assignments in different squares. Denote the sum by $c(v,u)$ on the edge $v\to u$.
+
+\begin{lem}[Descent]\label{l:descent}
+For $C=\mathcal T,\mathcal H$ respectively put $G_C=2129,15593$. A physically realized segment of $h$ successive edge labels internal to $C$ satisfies
+\begin{equation}\label{eq:cone}
+ \Delta\Phi\le -63h+149(24312+63)+G_C.
+\end{equation}
+\end{lem}
+\begin{proof}
+There are respectively 15 and 654 distinct nontrivial square transition types in the computation. The finite certificate verifies a height $g$ in $[0,G_C]$ at every vertex with
+\[
+ g(u)-g(v)\ge c(v,u)+63.
+\]
+One can obtain heights by starting at zero and raising each target to the larger of its present height and $g(v)+c(v,u)+63$. Only the final inequalities and height ranges are needed. The verifiers check them on all internal edges.
+
+Any 150 consecutive internal labels themselves form an internal edge, by the prefix and suffix overlaps. For $h\ge150$ their central positions cover times 125 through $h-25$, whose total charges are at most $G_C-63(h-149)$ by telescoping. At each remaining time at most eight squares of each parity can finish a group. Their total increase is at most $8(2044+995)=24312$. The same estimate per time proves the claim directly when $h<150$.
+\end{proof}
+
+\begin{cor}[Nine-letter attraction on finite support]\label{ni:attract}
+If the entire future of a trajectory starting from a finite initial black set is $9$-legal, then it eventually enters the standard period-$104$ cycle.
+\end{cor}
+\begin{proof}
+Any infinite path in the finite graph must eventually remain inside a single strongly connected component containing directed cycles. If it remained in $\mathcal T$ or $\mathcal H$, the board score $\Phi$ upon entering that component would be finite; letting $h\to\infty$ in~\eqref{eq:cone} would then drive the nonnegative score $\Phi$ strictly below zero, a contradiction. The sole remaining cyclic component $\mathcal W$ is the single cycle of the standard word~$W$.
+\end{proof}
+
+On an infinite-support background, the initial total score $\Phi$ may be infinite and the final contradiction disappears. This boundary explains why Corollary~\ref{ni:attract} coexists with the known infinite-colouring counterexample~\cite{mass,kesource}.
+
+\section{Many interruptions of a legal reading}\label{sec:control}
+For arbitrary prefixes the score must also be controlled along a long standard excursion on an old board. Unvisited cells just outside that excursion can have either color. The next estimate accounts for them.
+
+\begin{lem}[Standard passage]\label{l:standardpass}
+A physical copy of $W^n$ increases $\Phi$ by at most $506140$, uniformly in the board and $n$.
+\end{lem}
+\begin{proof}
+In the normalized frame let $u=x+y$ and $l=-x$. The shift per period is $(-2,2)$ and the read positions lie in $-7\le u\le3$, $0\le l\le8$ in a single period. The 22 classes $(u,l\bmod 2)$ are all visited. For $7\le l\le2n-1$, every visit prescribed by the bi-infinite band at that position is present. Indeed $l=l_0+2j$ with $0\le l_0\le8$ forces $0\le j<n$. The largest local $l_0$ gives the earliest period of visits, and the smallest the last. Direct replay gives first color white in each class and determines the final color.
+
+An anchor whose square meets the band has $-13\le u\le3$. A square with all four columns in the interior has $10\le l\le2n-1$ at its anchor. For these squares check the 17 possible values of $u$ and the two parities of $l$. Assign all outside-band cells arbitrarily, held fixed over the passage. In the resulting $168\,242$ tests the greatest increase is zero. For the other affected anchors the full range is $0\le l\le2n+9$, leaving at most 20 boundary values. Of the 17 values of $u$, eight are even and nine are odd. This gives $20(8\cdot2044+9\cdot995)=506140$.
+\end{proof}
+
+\begin{thm}[Linear control]\label{t:global}
+For any finite prefix of a trajectory starting with $m$ black cells, and every $r\ge1$,
+\begin{equation}\label{eq:linear}
+ N_r\le217m+(351000+r-1)(N_9+1).
+\end{equation}
+The constants are sufficient. The same estimate holds for complete readings in the extended sense.
+\end{thm}
+
+\begin{proof}
+The initial score is at most $13632m$. To see this, the sixteen offsets in order $4i+j$ have rotation classes
+\[
+ 0,1,2,0,\quad2,3,3,1,\quad1,3,3,2,\quad0,2,1,0.
+\]
+Give a black cell in these four classes charges $(1064,1632,980,917)$ at even anchors and $(0,741,741,741)$ at odd anchors. Direct evaluation on all $2^{16}$ masks at both parities bounds the score by the sum of charges. Each black cell contributes twice at each class and parity. For a single flip, maximize the increase at each offset over the other 15 bits before summing over offsets. The bounds are $17340$ for turning white to black and $19818$ for the reverse flip, for either cell parity.
+
+Separate the final letter of every bad nine-block. There remain at most $s=N_9+1$ legal segments. Each can pass through the three cyclic components at most once apiece. Set aside the first 149 letters and at most 362 intercomponent edges. Trim at most 103 letters at either end of the standard portion to obtain a power of $W$. Including the separated final letters, this leaves at most $718s$ individual letters outside the three pieces. Let $M'$ be the total length of the $\mathcal H$ and $\mathcal T$ pieces. Nonnegativity of the final score and Lemmas~\ref{l:descent}--\ref{l:standardpass} give
+\begin{align*}
+63M' &\le13632m+
+ \bigl(718\cdot19818+506140+2\cdot149(24312+63)\\
+ &\hspace{43mm}{}+2129+15593\bigr)s
+ =13632m+22016936s.
+\end{align*}
+A bad start must be in an individual letter, in a nonstandard piece, or in the last $r-1$ places of a standard power. Thus $N_r\le M'+(718+r-1)s$, which yields \eqref{eq:linear}. Increasing the prefix gives the infinite version.
+\end{proof}
+
+\begin{cor}\label{ni:family}
+In any family of complete trajectories with a uniform upper bound on the initial black population, a uniform bound on $N_k$ for one fixed $k\ge 9$ is equivalent to a uniform bound on $N_r$ for every fixed $r\ge 1$. In particular, this applies to all translates of any fixed finite initial pattern.
+\end{cor}
+\begin{proof}
+On a complete trajectory, every bad $9$-window extends rightward to a bad $k$-window at the same start, so $N_9\le N_k$. Applying Theorem~\ref{t:global} yields the forward implication; the converse holds immediately by specializing to the chosen~$k$.
+\end{proof}
+
+\begin{cor}\label{ni:freq}
+If a trajectory from finite black support satisfies $N_9=o(t)$ in its first $t$ readings, then every fixed binary factor approaches its limiting frequency in the standard period~$W$, and the black population $m_t$ satisfies $m_t/t\to 3/26$.
+\end{cor}
+\begin{proof}
+Use the same segmentation as in the proof of Theorem~\ref{t:global}. Outside $o(t)$ positions, the prefix consists of at most $o(t)+1$ blocks of complete standard periods. For any fixed word length, each block boundary affects only a bounded number of starting positions. One standard period~$W$ contains $58$ zeros and $46$ ones, giving a net black increment of $12$, so $m_t/t\to 12/104=3/26$.
+\end{proof}

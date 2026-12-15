@@ -1,0 +1,151 @@
+\newpage
+\sect{A five-letter budget}\label{cost}
+For $B\in\NN$ define $M_r(B)=\max_{N_5\le B}N_r$ over all translates of the
+nonempty square shapes. Ke \cite{count} treats a target count as an input
+to a reachability problem. Here one constraint is fixed and a second
+count is optimized for \emph{every} value of both parameters. Later we
+bound the anchor as well and examine the converse problem of inference.
+An origin example with $N_5=0$ is \hx{21EF}. The proof below gives existence
+of the maximum despite the unbounded translation domain.
+
+\sub{The branches with positive five-letter increment}
+On a short branch the base match of length $L_i\ge104$ is unique among
+the finite matches of that size or larger. There is one growing interval.
+On the long branch we have four, as in Section~\ref{simultaneous}.
+Let $(k,C)=(1,V)$ or $(10,G)$ respectively, and write $\ell_j$ for the
+initial growing lengths. On ordinary branches take $(k,C)=(1,W)$.
+Counting from the relevant root or the indicated long residue, we have
+\[
+ N_r(n)=N_r(0)+n d_r(C)+
+ \sum_j\min\{104kn,(r-\ell_j-1)_+\}.                                      \tag{6}
+\]
+For ordinary branches subtract (5) at 0. On the positive branches, at
+$r\ge104$ subtract the corresponding match counts. Through length 104
+only the cyclic increment occurs. As for the long residues, the short
+identities are checked for indices 0 through 6, then extended by inserting
+a turn between full turns. Here $d_{25}(V)=116$ excludes any length-104
+match across the nonstandard insertion. The complete positive check
+also replays 60 preceding points on \hx{453A} and the isolated point $j=7$.
+Include these in the positive set $\costmenu$.
+
+\begin{thm}[Common positive optimum]\label{X}
+For $B\ge225$, put $X_B=(\hx{453A},425-2B,454-2B)$. It uniquely maximizes
+each $N_r$ for $r\ge6$ on $\costmenu$ at cost at most $B$. Its cost is $B$,
+its onset is $220B-37653$, and its count is
+\[
+ A_r(B)=\begin{cases}
+ d_r(V)B+C_r &6\le r\le104,\\
+ \min(220B-37653,116B+r-14489)&r\ge104 .
+ \end{cases}                                                              \tag{7}
+\]
+Here $C_r=N_r(X_{285})-285d_r(V)$. Both expressions agree at 104.
+\end{thm}
+\begin{proof}
+The farthest affordable short point has index $B-f_i$. For $6\le r\le104$
+compare $N_r(i,0)-f_i d_r(V)$ on all 17 branches. The least margin over
+the runner-up is 3. For a long residue of cost $f'_j+63q$, $d_r(G)<63d_r(V)$.
+Thus its intercept is bounded by $I_j(r)-f'_j d_r(V)$, at least 6946 below
+$C_r$ over these 99 lengths. The comparisons are tabulated in
+\texttt{strips/budget-coefficients.csv}. For $r\ge104$ the two short intercepts
+$e_i-220f_i$ and $e_i-L_i-1-116 f_i$ both have strict maxima at \hx{453A}.
+Every long point has $N_r\le E\le(6912B-9606024)/63$, below both lines.
+The 60 earlier counts obey the very same formulas.
+\end{proof}
+
+\newpage
+\sect{The exact budget surface}\label{surface}
+\begin{thm}\label{tworays}
+For all $B\ge3823$ and $r\ge104$,
+\[
+ \boxed{\quad M_r(B)=\max\{116B+r-14489,\ 6r+149078\}.\quad}                \tag{8}
+\]
+When the first line wins strictly, $X_B$ is the unique optimum. When the
+second wins strictly, all optima are
+\[
+ Y_n=(\hx{597F},-140-2n,-123-2n),\qquad
+ n\ge\max\{0,\lceil(r-1888)/104\rceil\}.
+\]
+At equality take their union. The common budget threshold 3823 is sharp.
+\end{thm}
+\begin{proof}
+The only ordinary root with six pre-onset cycles has cost 3823 and onset
+$174156$. Its six growing lengths are $1887,3078,3792,4949,4951,6415$.
+The only other finite length at least 104 is 104. By (5) its plateau is
+$6r+149078-(105-r)_+$. At $r=104$ the first line dominates strictly.
+The intersection $t=(116B-163567)/5$ lies strictly between 105 and
+$104B-23164$, the saturation point of $X_B$. Thus (7) gives exactly the
+needed first line up to the intersection, and at most that line above it.
+
+The remaining ordinary groups have at most $U_p+p(r-672)_+$ by (6).
+Here $U_p$ is the largest root onset of that type. The following more
+generous bounds $U_p+p(1456+r)$ already suffice. Their distance below
+the larger line is smallest at $r=t$ and increases there with $B$.
+The bottom row gives five times this minimum at $B=3823$.
+\tab{lrrrrr}{
+$p$ &1&2&3&4&5\\\midrule
+Roots &1,740,216&84,866&7,435&410&14\\
+$U_p$ &267,238&180,936&303,350&248,584&195,472\\
+Five times margin&801,425&945,754&46,503&33,152&11,531}
+Isolated cases have $E\le320197$. At $B=3822$ the six-cycle ray is
+unavailable, so the growth rate in $r$ is at most five. This proves sharpness.
+\end{proof}
+
+\sub{Every smaller budget}
+At $r\le4$ all counts vanish. At $r=5$ the answer is $B$, using a table of
+witnesses through 224 and $X_B$ thereafter. Put $\resid(B)$ for the residual
+maximum after setting aside the positive rays and the 60 preceding points.
+One may leave the isolated $j=7$ point in both comparisons. For $r\ge6$,
+\[
+ M_r(B)=\max\{\resid(B),A_r(B)\},
+\]
+omitting the second term for $B<225$. For each ordinary ray take the plateau
+in (5), and for isolated points use the finite match list with $p=0$.
+The counts at $6\le r<20$ are stored separately. Every residual curve is
+attainable at a finite index, which completes the existence argument.
+
+\newpage
+\sect{How early is the linear law exact?}\label{threshold}
+For lengths from 20 on, each residual candidate has a cost $f$ and a curve
+\[
+       Q(r)=a+pr-\sum_{t\in K}(t+1-r)_+,\qquad 0\le p\le6.                  \tag{9}
+\]
+Keep an upper envelope in order of nondecreasing cost. Split two curves
+at the union of their integer breakpoints and, on each affine piece, at
+the first integer where the winner changes. Preference for the old curve
+on ties preserves every value with one explicit witness. A curve dominated
+at its own cost remains dispensable at every higher cost. Of 179,994 local
+candidates including the blank orbit, 1,268 suffice. The 1,061 changes in
+the budget index require 4,718 length intervals altogether. A separate
+table records 7,999 improvements for the 14 short lengths.
+
+\sub{Last obstructions}
+Let $T_r$ be the first budget from which $X_B$ always wins uniquely, and
+$T'_r$ the corresponding threshold for merely attaining the maximum.
+Set $\delta=0$ or 1 respectively. A competing value $v$ of cost $f$ obstructs
+the claim at budgets $\max(225,f)\le B\le h$, with
+\[
+ h=\begin{cases}
+ \lfloor(v-\delta-C_r)/d_r(V)\rfloor &6\le r<104,\\
+ \max\{\lfloor(v-\delta+37653)/220\rfloor,
+        \lfloor(v-\delta-r+14489)/116\rfloor\}&r\ge104.
+ \end{cases}
+\]
+Discard empty intervals. The answer is one plus the largest surviving $h$,
+including 224 as a default. It suffices to use the retained curves, since
+the competing value may be replaced by the residual maximum at that budget.
+The first thresholds coincide for the lengths below.
+\tab{lrrrrrrrrrrr}{
+$r$&6&7&8&9&10&11&12&13&14&15&16\\\midrule
+$T_r=T'_r$&285&282&300&284&281&266&261&256&255&255&255}
+In particular $M_{10}(B)=47B-5463$ from \textbf{281}. At 280 the point
+\hx{BD9F} at $(-11,6)$ costs 279 and scores 7701 against 7697.
+
+\fig{budget}{8}{Gap between $X_B$ and its best competitor. A loss by four
+can mark the last failure (left) or an isolated reversal (right).}
+
+The two thresholds can differ. At $r=702$ they are 244 and 243.
+For $r\ge55981$ both are $1+\lfloor(5r+163567-\delta)/116\rfloor$ by (8).
+The last failure still costs at least 3823. At $55980$ both thresholds are
+2984, but one more letter raises them to 3824. The data give 50 ranges
+per criterion for all $r\ge104$, including that infinite last interval.
+

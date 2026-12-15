@@ -1,0 +1,193 @@
+\section{Stacking the crossing graphs and restoring time order}\label{sec:front-product}
+
+\subsection{Pruning, products and quotients}
+
+A physical interval of consecutive cuts gives a path through the
+one-epoch graph. Delete simultaneously all vertices with no incoming
+edge or no outgoing edge, and repeat until stable. In a real finite
+path one such round can lose at most one cut at each end. Indeed every
+interior vertex has its two neighbours on the path before that round.
+The statement remains valid for paths that revisit a vertex. All
+one-epoch graphs may be trimmed simultaneously at the cost of the
+largest number of rounds.
+
+Begin the stack with four vertices for parity and side. Edges alternate
+parity, preserve side and allow any odd-epoch starting mask as output.
+At each stage form the following product of the preceding graph with
+the graph for the new epoch.
+\begin{enumerate}
+\item Match vertices at the same cut parity, requiring the previous end
+side to be the new start side. Form an edge from two edges with matching
+previous output and new input masks. Its output is the new output.
+\item Trim the product simultaneously, as above. Before any compression
+record the number of vertices with a nonempty new crossing word.
+At the terminal stages also retain those words and the actual new input
+masks on the edges for inspection.
+\item For the next multiplication forget the words, preserving parity,
+end side and the image of every edge with its output. To reduce the size
+of the resulting graph quotient by classes as explained below.
+\end{enumerate}
+The only price in cuts is from the simultaneous deletions. A quotient
+retaining all edge images may admit paths formed from unrelated
+representatives. This causes no loss of an actual path. Inductively,
+the observed interval after removing the accumulated margins is still
+represented, with the true new crossing words before each quotient.
+
+For reproducibility the quotient starts with classes by parity and end
+side. Repeatedly refine by the set of pairs consisting of the outgoing
+edge label and the class of its target, retaining the former class.
+At stability identify each class, retaining all images and removing
+duplicate edges. Repeat in the reverse direction on the resulting graph,
+now using incoming labels and sources. Use at most twelve such pairs of
+quotients, stopping when a pair leaves the size unchanged. Reaching
+this cap would only limit the compression.
+
+In the larger \(B=8\) products there may be more than a billion candidate
+vertex pairs. The four possible new start and end side combinations
+are disconnected, so trim them separately and use the largest number of
+rounds. Maintain two bit arrays on candidate pairs. The first round tests
+for a compatible pair of incoming labels and a compatible pair of
+outgoing labels. Each further round requires the other endpoints of
+both choices to be live in the \emph{preceding} array. Once stable,
+build the graph on the surviving pairs with all compatible edges between
+them, checking that no vertex still lacks an incoming or outgoing edge.
+This is simultaneous pruning, without a change to the endpoint budget.
+
+\begin{table}[htbp]\centering
+\caption{One-epoch graphs before and after trimming. The depth column
+gives the largest crossing prefix tried, including unsuccessful prefixes.}
+\label{tab:front-tiles}
+\begin{tabular}{@{}ccrrrrrr@{}}
+\toprule
+\(B\)&Record&Depth&Vertices&Edges&Rounds&Vertices left&Edges left\\
+\midrule
+7&Odd&35&9\,545&23\,114&12&3\,544&10\,517\\
+7&Even&31&4\,878&15\,020&10&2\,506&9\,244\\
+8&Odd&52&615\,516&1\,468\,642&19&76\,784&257\,137\\
+8&Even&44&268\,162&720\,616&14&49\,770&198\,316\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The numbers in Table~\ref{tab:front-tiles} and the stack counts below
+are computational results. For \(B=7\) the successive numbers of
+pruning rounds and surviving nonempty vertices are
+\[
+\begin{array}{c|rrrrrrrrr}
+\text{Stage}&1&2&3&4&5&6&7&8&9\\ \hline
+\text{Rounds}&0&17&28&18&22&13&17&7&10\\
+\text{Nonempty}&3540&1871&3959&1299&884&92&71&0&0 .
+\end{array}
+\]
+The total cost including the one-epoch graphs is 144. At stages 8 and
+9 the central cut can have no crossing, contradicting the chosen step.
+This proves part 1 of Lemma~\ref{lem:front-cuts}.
+
+For \(B=8\) the successive maximum numbers of rounds are
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+\text{Stage}&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+\text{Rounds}&1&45&55&35&45&43&42&28&34&19&18&15\\[2pt]
+\text{Stage}&13&14&15&16&17&18&19&20&21&22&23\\ \hline
+\text{Rounds}&20&10&18&9&12&9&10&9&10&9&10
+\end{array}
+\]
+Including the initial 19 rounds gives 525. After trimming, but before
+quotienting, stages 22 and 23 have respectively 76 and 92 vertices,
+as many edges, and both degrees one at every vertex. Each has 68
+empty-word vertices. The nonempty words form one eight-cycle at stage
+22 and three eight-cycles at stage 23, separate from the empty vertices.
+Thus on the observed interval, still extended by 38 cuts at each end,
+the last epoch is confined to one such cycle or to empty words.
+
+\subsection{The four terminal cycles}
+
+For independent checking we give all nonempty terminal data. Root each
+cycle at its lexicographically least crossing word on an even cut. The
+rows of Table~\ref{tab:front-eight} give crossing words in increasing
+cut order, beginning at this root. In parentheses is the input mask
+of the row on the right of the cut. The first and fourth lists of
+digits agree, but have different masks and record parity.
+
+\begin{table}[htbp]\centering\small
+\caption{Terminal words with row inputs. The column headings give
+stage and start side. Outputs follow from the row recurrence.}\label{tab:front-eight}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rllll@{}}
+\toprule
+Cut&\(22,1\)&\(23,0\)&\(23,1\)&\(23,1\)\\
+\midrule
+0&\code{4} (0)&\code{3} (4)&\code{2} (0)&\code{4} (1)\\
+1&\code{3} (6)&\code{232} (6)&\code{1} (2)&\code{3} (6)\\
+2&\code{894} (4)&\code{323438967} (0)&\code{672} (2)&\code{894} (4)\\
+3&\code{7876543} (2)&\code{2127876567654} (4)&\code{5654321} (0)&\code{7876543} (2)\\
+4&\code{898} (4)&\code{323898785} (4)&\code{676} (2)&\code{898} (5)\\
+5&\code{5478767} (0)&\code{232125478767432} (6)&\code{3256545} (0)&\code{5478767} (0)\\
+6&\code{4567656789878} (4)&\code{3432345676567898783} (6)&\code{2345434567656} (2)&\code{4567656789878} (4)\\
+7&\code{36587} (6)&\code{2165872} (0)&\code{14365} (2)&\code{36587} (6)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A directed spatial cycle alone need not imply a unique temporal orbit.
+To check this point, index an event by \((c\bmod8,j)\), where \(j\)
+is the position in its crossing word, starting at zero. For each pair
+of consecutive lists, including lists 7 and 0, run the cursor procedure
+of Section~\ref{sec:front-pairing} with the given mask. Draw an arrow
+from the consumed arrival event to the corresponding departure event,
+labelling it by the reading at the arrival and the drawdown there. The
+drawdown is \(10-g\) at stage 22 and \(9-g\) at stage 23. Each crossing
+has exactly one landing, giving one outgoing arrow. Start at \((0,0)\)
+and follow arrows until a repetition. The finite checks give
+\begin{center}
+\begin{tabular}{@{}cccrrrc@{}}
+\toprule
+Stage&Start&First \(g\)&Events&Visited before return&Net \(\Delta D\)&Word\\
+\midrule
+22&1&4&40&40&\(-8\)&\(Q_1^*\)\\
+23&0&3&76&76&\(8\)&\(P^*\)\\
+23&1&2&40&40&\(-8\)&\(Q_2^*\)\\
+23&1&4&40&40&\(-8\)&\(Q_0^*\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case the repeated event is the starting one and no event has
+been missed. The first outward landing points east on an odd row, the
+return landings north on even rows. Their heights yield the initial
+drawdowns used in the definitions. All eight words in each column
+have odd length, so the signed displacement can alternatively be read
+from the eight crossing imbalances.
+
+Every eight consecutive cuts of the actual interval contain exactly one
+representative of each event of the corresponding cycle. The events are
+a set of time indices, with no assumption that the set is consecutive.
+Successive events in real time use cuts at distance at most one. Thus
+the reserved 38 cuts in both directions guarantee the indicated next
+38 readings from each landing. The recorded endpoint of the epoch
+lies outside the extended region, including at a truncated epoch, so
+these time blocks cannot run past that endpoint. Taking any finite
+subinterval proves the assertion also for an unbounded interval.
+A nonempty periodic pattern on an unbounded interval is impossible
+in a finite prefix. This finishes Lemma~\ref{lem:front-cuts}.
+
+\begin{proof}[Proof of \eqref{eq:front-seven}]
+In epoch \(I_q\) let \(z_q\) denote its charge in \(Z_7\), setting
+missing charges to zero. There are at most ten distinct endpoint marks
+from nine consecutive epochs since successive endpoints coincide.
+Part 1 of Lemma~\ref{lem:front-cuts} and parity allow
+\[
+                 A=161\left(10+\sum_{i=0}^8 z_{q-i}\right)
+\]
+in \eqref{eq:front-local7}. Each charge occurs in at most nine such
+estimates. By \eqref{eq:front-both-h},
+\[
+ T\le361\,536 h+324\,917Z_7(T)
+   \le1\,866\,610\,368+1\,935\,627\,125Z_7(T).
+\]
+\end{proof}
+
+In particular an eventually translating period of length \(p\) with
+positive \(F\)-increment and \(M(T)=o(T)\) satisfies
+\(p\le1\,935\,627\,125 j_7\), using the settled per-period drawdown
+count \(j_7\). This follows by division over many periods and controls
+the time, even when the diagonal increment is very small relative to it.

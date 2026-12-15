@@ -113,7 +113,7 @@ h(end)-4-9>=c+1. No right visit is lost, since the first period is at heights
 at most h(start)+4+9<=c+2 and the right source cells have height at least c+4.
 Reverse these assignments for negative drift. The same check works with one
 endpoint for an infinite crossing. Again all cell lists are preserved.
-Initial colours agree because a<c and b>=c+4. No claim that the *old* cut is
+Initial colours agree because `a<c` and `b>=c+4`. No claim that the *old* cut is
 still clear after contraction is needed.
 
 Every changed finite piece retains at least 21 letters. Its first 20 and last

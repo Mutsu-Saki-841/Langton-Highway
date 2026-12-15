@@ -1,0 +1,12 @@
+\section{Open problems and evidence boundaries}\label{p4:boundaries}
+
+\lead{Scope and evidence tiers}
+All results in this paper combine ordinary analytic/combinatorial proofs (Tier~T4) with exact integer, automaton, and C++17/Python finite certificates (Tier~T3) stored in \sourcepath{research/advance/language/}, \sourcepath{research/advance/profiles/}, and \sourcepath{research/advance/profiles/nine/}. Where nine-letter attraction or $14$-letter guard properties are invoked, they rest on the pure-kernel Lean~4 theorems (Tier~T1) of Paper~II.
+
+\begin{openprob}[Growth constants for $k\le8$ and the correction at nine]
+Determine whether the exponential growth rate of $k$-legal physical finite words for $k\le 8$ (and the unconstrained physical language of Paper~V) admits a closed-form algebraic or analytic characterization, and tighten the subexponential factor $\exp(\Theta(n^{1/3}(\log n)^{4/3}))$ of Part~IV to a sharp leading constant.
+\end{openprob}
+
+\begin{openprob}[Removing the finite-entry condition for $k\le 8$ profiles]
+The profile counts $P_{k,B}(e)$ in Part~II fix a finite entry time $E=e$. Understanding the full space of infinite $8$-legal profiles without presupposing $E<\infty$ remains open (see Paper~II, discussion of eight-letter legality).
+\end{openprob}

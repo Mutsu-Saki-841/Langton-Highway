@@ -1,0 +1,156 @@
+\section{How many initial patterns can the same observations describe?}
+\label{sec:front-intro}
+
+Suppose we know the number of black squares on an initially white
+board and the exact time at which the ant first settles into its
+usual periodic motion. We are also given one statistic for each
+window length, counting the departures from standard behaviour. How
+much ambiguity remains? A useful upper bound comes from recording
+\emph{when} the ant first discovers each initially black square. The
+main result shows that, on the logarithmic scale, the entire collection
+of departure counts may leave nearly all of this information unknown.
+
+One example uses \(b=1200\) and \(e=10^{12}+2\). More than
+\(5.8\cdot10^{6058}\) different seeds agree on the complete defect
+profile, on their convex hull, and even on the frequency of each binary
+word of length at most \(10^8\). Section~\ref{sec:front-clusters} gives
+the spacing formula and exact count for this example. No simulation of
+a trillion steps is necessary.
+
+
+\subsection{Counting conventions and statements}
+
+Let \(K(e,b)\) be the largest number of fully visited seeds of mass
+\emph{exactly} \(b\), with \(E=e<\infty\) and one common defect profile.
+The maximum over an empty collection is zero. For \(k\ge0\) let
+\(\KS_k(e,b)\) additionally require a common convex hull of the initial
+black squares, a common phase at entry and, for each \(1\le r\le k\)
+and \(u\in\{0,1\}^r\), common values of
+\[
+             \#\{0\le t<e:w_{[t,t+r)}=u\}.
+\]
+These counts include blocks crossing the entry time. All the results
+below also hold if only blocks wholly before \(e\) are counted, or if
+both conventions are required. The hull determines the radius. The
+fully visited condition makes the initial pattern recoverable from
+the infinite word by Section~\ref{sec:front-check}. Without it,
+unseen extra squares would make the counting question quite different.
+
+\begin{thm}[Exact mass and time]\label{thm:front-exact}
+Along all integer sequences with \(b\to\infty,\ b=o(e)\),
+\begin{equation}\label{eq:front-exact}
+             \log K(e,b)\sim\log\KS_0(e,b)\sim b\log(e/b).
+\end{equation}
+For each fixed integer \(b\ge111\) one also has
+\(K(e,b)=\Omega_b(e^{b-110})\) at every sufficiently large integer \(e\).
+\end{thm}
+
+\begin{thm}[Revealing longer blocks]\label{thm:front-reveal}
+Let \(b\to\infty,\ b=o(e)\), \(1\le k=o(e)\), and write
+\[
+ \la=\frac{1020}{3932},\qquad
+ H=\min\{b\log(e/b),(e/k)\log e\},\qquad
+ D_0=\left\lceil\frac{\log e}{\log(e/b)}\right\rceil.
+\]
+Then
+\begin{align}
+ \log\KS_k(e,b)
+   &\ge (1-o(1))\min\{b/D_0,\la e/k\}\log e,\label{eq:front-d0}\\
+ (\la-o(1))H &\le\log\KS_k(e,b)\le(1+o(1))H .
+ \label{eq:front-universal}
+\end{align}
+If a fixed integer \(d\ge0\) satisfies
+\begin{equation}\label{eq:front-d}
+ \liminf\frac{\log b}{\log e}\ \ge\ \frac d{d+1},\qquad
+ \limsup\frac{kb}e\ \le\ (d+1)\la ,
+\end{equation}
+then \(\log\KS_k(e,b)\sim b\log(e/b)\).
+\end{thm}
+
+For instance at \(b=o(\sqrt e)\), \(k\sim e/(4b)\) fits the case
+\(d=0\). At \(b\sim\sqrt e\) the case \(d=1\) permits \(k\sim e/(2b)\).
+The numerical constant \(\la\) comes from the fraction of the long
+construction available for independent changes. We do not know an
+optimal constant for the lower bound in \eqref{eq:front-universal}.
+The estimates concern the logarithm of the largest class. They do
+not estimate the number of classes.
+
+\begin{thm}[Small radius]\label{thm:front-compact}
+In each of the following ranges restrict to seeds of radius at most
+\(0.7\sqrt e\) for which \(J_8(E)=0\) in a common diagonal direction.
+All lower bounds apply to \(\KS_{68}(e,b)\) within the restriction.
+\begin{enumerate}
+\item For \(\sqrt e=o(b),\ b=o(e)\) the logarithm is asymptotic to
+\(b\log(e/b)\).
+\item For \(b/\sqrt e\to c\) with
+\(\sqrt{159/58}<c<\infty\) it has order \(\sqrt e\log e\).
+\item For \(b/e\to\beta\in(0,1/108)\) it has order \(e\), with
+\[
+ \liminf\frac{\log\KS_{68}(e,b)}{e}
+   \ \ge\ \frac{1+8\beta}{116}\,
+         h\!\left(\frac{116\beta}{1+8\beta}\right),\quad
+ h(p)=-p\log p-(1-p)\log(1-p).
+\]
+\end{enumerate}
+\end{thm}
+
+The estimates include every integer pair in the indicated asymptotic
+ranges. In particular there is no implicit parity subsequence. In the
+small-radius theorem the stated direction may be fixed after
+normalizing the starting heading separately for the two parities,
+and is common to all members at any given pair. All the asymptotic
+lower bounds remain valid up to translation. A nonempty bounded convex
+hull cannot be invariant under a nonzero translation.
+
+\subsection{Prior work and organization}
+
+The symbolic projection of the ant was studied by Gajardo
+\cite{gajardo}, and local highway factors and finite targets by
+Ke \cite{mass,count}. Equality of the counts of all words through
+length \(k\) in a finite string is \(k\)-abelian equivalence
+\cite{cfkab,cfcard}. Fixing a terminal continuation lets us study
+windows that extend past the string as well. For context, a three-site
+construction in \cite{wave} produces arbitrarily many repetitions
+of a nonstandard word before a standard tail. Our first construction
+uses a different repeated word for which a single extra black square
+can independently shorten any chosen copy.
+
+The companion profile paper \cite{profiles} counts possible profiles.
+The reconstruction paper \cite{reconstruct} treats reconstruction without
+an exact prescribed initial mass, and the sparse spiral paper
+\cite{sparse} imposes vanishing six-bit defects. Our results allow
+nonstandard six-bit readings, with both the mass and entry time prescribed.
+The constructions below include an elementary derivation of the
+outward and return sweeps used also in \cite{front}. We use that
+paper's computer-assisted time bound only for a separate consequence
+without a radius limit. The three theorems above require finite word
+checks, all specified here, and no large enumeration of trajectories.
+
+Sections~\ref{sec:front-seven} and \ref{sec:front-clusters} handle sparse
+mass by writing seven long standard lanes and returning over the
+resulting board. Sections~\ref{sec:front-pass}--\ref{sec:front-compact-proof}
+instead place many changes in a square. For that construction the
+outward and return words are
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\(P\)&\code{0100001111010111100001000010100001111010000100001111010000100001111011001101}\\
+\(Q\)&\code{1001000011110100001000011110100001010010}.
+\end{tabular}
+\end{center}
+
+\subsection{Two upper bounds}\label{sec:front-upper}
+
+By Lemma~\ref{lem:front-lag} the times of the \(b\) black discoveries
+form a subset of \(\{0,\ldots,e+115\}\) determining the seed. Hence
+\begin{equation}\label{eq:front-comb}
+                 \KS_k(e,b)\le K(e,b)\le\binom{e+116}{b}.
+\end{equation}
+At \(b=o(e)\) the logarithm of the last expression is at most
+\(b\log(e/b)+O(b)\). With word frequencies through length \(k\ge1\)
+known, divide the first \(e\) readings into \(\lceil e/k\rceil\)
+consecutive blocks of length \(k\), the last possibly shorter.
+The given counts offer at most \(e\) possibilities for each block,
+under either convention. The common phase determines the continuation,
+so \(\log\KS_k(e,b)\le\lceil e/k\rceil\log e\) whenever the class is
+nonempty. This proves the upper estimate in \eqref{eq:front-universal}.
+

@@ -7,9 +7,9 @@ Conversely every site in $A_0$ is required by that reading. Thus $A_0$
 is its unique minimal seed.
 
 For entry $E=n$ consider the six integers
-\[
+```math
                   (m,v,x_-,x_+,y_-,y_+),                              \tag{1}
-\]
+```
 where $m=|A_0|$, $v$ is the number of distinct sites read at times
 $0,\ldots,n-1$, and the other four entries are the signed coordinate
 extrema of $A_0$ in that order. We will only use nonempty $A_0$.
@@ -22,9 +22,9 @@ $\epsilon>0$ and every sufficiently large integer $n$ there is **one**
 complete profile at $N_9=b$, $E=n$, in the indicated stratum, with
 at least $c_{\epsilon,b} n^6$ different six-tuples (1).
 Each of these tuples occurs for at least
-\[
+```math
                          \exp((\log\lambda-\epsilon)n)                 \tag{2}
-\]
+```
 different minimal finite seeds. All the chosen readings can share the
 same multiset of length-149 words starting before $n$, and the same
 entire tail from $n$.
@@ -81,22 +81,22 @@ heights $-1$ to 3. These rules are checked in [box.py](box.py).
 ## 2. A program with six parameters
 
 Take $g=128$ and $N$ a large integer. Choose
-\[
+```math
         N/4\le f,q\le N/3,\qquad
                  N/100\le a,h,k,t\le N/50                           \tag{3}
-\]
+```
 independently as integers. Put $U=8N+k$, $G=BBBCAB$. Define the
 following token word, where $V$ is any complete word on $B,C$.
-\[
+```math
 \begin{aligned}
  Z={}& C^g B^f AA B^N C^{g+a} B^{9N-f-2t}\\
     & C^N G\
       C^{U-g}B^t C^g G\
       C^{13N+h}G\
       C^{U-g}B^{t+1}C^g G\\
-    & C^{12N+h+q} B^g C^{2N-q+g-2k-2h-a}\ V C^{16}.                 \tag{4}
-\end{aligned}
-\]
+    & C^{12N+h+q} B^g C^{2N-q+g-2k-2h-a}\ V C^{16}.
+\end{aligned} \tag{4}
+```
 The two $A$ letters in the first line form the fold giving the
 first contact. The four $G$ bends in the second line enclose that
 fold in a larger rectangle. The last line passes alongside its first
@@ -104,10 +104,10 @@ northbound side, producing the second contact.
 
 If $d=b$, prepend $W^{16}J$. Otherwise prepend nothing. In both cases
 append
-\[
+```math
      S(T')^{16}I\,(WP)^{b-1-u}(W^{16}P)^u W^\infty,
                     \qquad u=\min(d,b-1).                           \tag{5}
-\]
+```
 All literals are as in [NINE §6](NINE.md). As there, remove $s=0$ or 1
 leading bits to adjust parity. Before this deletion the heading at
 the first $C^g$ is north. If there is an initial $W^{16}J$ it starts
@@ -115,12 +115,12 @@ facing east. Rigid motion restores the prescribed pose after deletion.
 
 The first permanent letter is at the displayed final $W^\infty$ for
 $b=1$, or seven letters earlier for $b>1$. The resulting entry is
-\[
+```math
  \begin{split}
  n={}&1412N+1362+102g+|V|_{\rm bits}-s\\
-    &\quad +1725\,1_{d=b}+118(b-1)+1560u-7\,1_{b>1}.                \tag{6}
- \end{split}
-\]
+    &\quad +1725\,1_{d=b}+118(b-1)+1560u-7\,1_{b>1}.
+ \end{split} \tag{6}
+```
 In particular none of (3) occurs on the right. The total token counts
 in (4), excluding $V$ and the four $G$ words, are
 $10N+g+1$ copies of $B$, $44N+3g+16$ copies of $C$, and two $A$.
@@ -137,9 +137,9 @@ $(f-1,4g+3(f-1))$ and passes precisely along the first contact line
 of §1. Its last endpoint has coordinates
 $(f-1-N,4g+3(f-1-N))$. The interior contacts are exactly those
 listed there. At the ends use the local replay
-\[
+```math
                      C^g B^{2g} AA B^{4g} C^g .
-\]
+```
 It covers the fold and the passage by the old $C^g,B$ joint.
 Indeed any shared site between the reversed line and the initial
 $C^g$ is close to horizontal coordinate 0 and hence within a bounded
@@ -155,21 +155,21 @@ line the further $C^{g+a},B^{9N-f-2t}$ move away from the fold.
 Take as new origin the beginning of the first $C^N$ on line two of
 (4), turning the axes by a half turn to make that side northbound.
 The coordinates of this origin in the earlier frame are
-\[
+```math
                       X=2f-10N-1+2t,\qquad Y=3X-4a.                 \tag{7}
-\]
+```
 In the new frame the preceding folded part, with the approach to
 this origin, lies in
-\[
+```math
                       [-12N,4]\times[-36N,4]                         \tag{8}
-\]
+```
 for large $N$. This follows from the positions in §3.1 and the
 monotonicity of the last two straight runs. Apart from the final
 approach by $B$, its horizontal coordinate is less than $-7N$.
 
 In the new coordinates the four true positions just after the
 successive $G$ words are
-\[
+```math
 \begin{array}{c|rr|c}
       &x&y&\text{heading}\\\hline
    1& -2& 4N+13 &\text{west}\\
@@ -177,7 +177,7 @@ successive $G$ words are
    3& -4U-3t-13&-48N+t-4h-2&\text{east}\\
    4& 3&-48N-4h-1&\text{north}.
 \end{array}
-\]
+```
 Indeed $G$ moves by $(-2,13)$ and turns left. The west, south and
 east sides respectively lie above, to the left of, and below (8)
 by linear margins. These three sides have only the incident contacts
@@ -201,9 +201,9 @@ at least 3, beyond the old $C$ sites. This also explains why no
 additional contacts arise as the overlap is lengthened.
 
 After this $B^g$, the remaining long $C$ run ends at
-\[
+```math
                    (3+g,\ 8N+7g-8k-8h-4a-1).
-\]
+```
 It is well to the right of the old northbound line, and ends above
 all earlier turns by a linear margin. Every choice of $V$ can now
 be used. The suffix in (5) has only the contacts of
@@ -227,32 +227,32 @@ The short $WP$ runs give none. This proves (6).
 For now fix the length, the $B,C$ counts and the end neighborhoods
 of $V$. Let $B_0,C_0$ be the corresponding total $B,C$ counts of
 (4). Let $V_x,V_y$ denote the displacement of $V$ in the northbound
-frame, so $V_x=\#B(V)$ and $V_y=3\#B(V)+4\#C(V)$.
+frame, so $`V_x=\#B(V)`$ and $`V_y=3\#B(V)+4\#C(V)`$.
 
 Isolating the straight runs would give $2B_0+5C_0$ black first
 visits and $10B_0+14C_0$ distinct sites up to bounded errors.
 There are only a bounded number of nonstraight pieces. By §§1 and 3
 the only unbounded corrections are the two contacts, so
-\[
+```math
  \begin{split}
              m &= 2B_0+5C_0-f-2q+O_b(1),\\
-             v &= 10B_0+14C_0-3f-2q+O_b(1).                         \tag{9}
- \end{split}
-\]
+             v &= 10B_0+14C_0-3f-2q+O_b(1).
+ \end{split} \tag{9}
+```
 The end deletion, the finite exterior and the black first reads of
 the permanent tail affect only the error. The two coefficients have
 determinant $-4$. Thus $m,v$ fix $f,q$ up to boundedly many choices.
 
 In the original first $C^g$ frame the extrema of the necessary
 initial black sites satisfy
-\[
+```math
  \begin{split}
         x_- &= X-3-g-V_x+O_b(1),\\
         x_+ &= X+4U+3t+O_b(1),\\
         y_+ &= Y+48N+4h+O_b(1),\\
-        y_- &= Y-8N-7g+8k+8h+4a-V_y+O_b(1).                          \tag{10}
- \end{split}
-\]
+        y_- &= Y-8N-7g+8k+8h+4a-V_y+O_b(1).
+ \end{split} \tag{10}
+```
 The signs here use the half turn between frames. Indeed the local
 horizontal maximum is reached at the far end of $V$, the minimum on
 the long south side, the vertical minimum at the end of the east

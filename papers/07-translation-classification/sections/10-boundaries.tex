@@ -1,0 +1,20 @@
+\section{Prior-art boundaries, Lean~4 axiom accounting, and open problems}\label{p7:boundaries}
+
+\lead{Prior-art boundaries (checked through 13 December 2026)}
+\begin{itemize}
+\item \textbf{One- and two-black-cell unrestricted placement:} Ke~\cite{one} proved highway attraction for every single-black-cell placement (Lean~4, 22 affine frontier channels, including the 116-bit reverse loop $V$), and imfinn~\cite{two} proved attraction and minimal period~$104$ for at most two black cells at arbitrary spacing.
+\item \textbf{Arbitrary-translation $3\times 3$ and same-box $4\times 4$:} Blaumueller~\cite{blaum} (November 2026) proved uniform highway attraction and boundedness across all translations of $3\times 3$ shapes ($400$ shapes, $11{,}168$ rays, $\max N_{10}=124{,}042$), covering all translated $3$-cell connected shapes. Independently, oliverboersma~\cite{box} verified same-box $4\times 4$ placements where head and black cells share one $4\times 4$ box (reproducing the same-box maximum onset $152{,}597$ at \hx{0x5E41}, $(-2,0)$).
+\item \textbf{Long wave and forbidden words:} The $2{,}752$-step wave and scattered three-cell unbounded defect construction are due to imfinn~\cite{wave}, and the $36$ minimal forbidden words up to length~$10$ appear in~\cite{markers}. Consequently, the five-cell mass lower bound of Theorem~\ref{main} applies specifically to shapes fitting inside $4\times 4$, whereas the area-$12$ and $4$-connected $7$-cell minima apply without a square box restriction.
+\end{itemize}
+
+\lead{Strict Lean~4 trust-boundary accounting}
+We separate pure-kernel declarations from those relying on \code{native_decide}:
+\begin{itemize}
+\item In \sourcepath{research/advance/lean-exclusion/}: the pure-kernel build verifies $28$ audited declarations (dynamics, full blank replay to $9977$, seven-cell positive family, coverage framework, simulator soundness) using zero \code{native_decide}. The full classification main theorems depend on \code{native_decide} over finite near/ray partitions: \code{all_enter} cites $349$ native declarations ($334$ supplementary + $15$ base) and \code{classification} cites $350$ ($334 + 16$).
+\item In \sourcepath{research/advance/lean-radius/}: in the merged audit (\code{FULL-AXIOMS.tsv}), $593$ of $981$ audited declarations are pure kernel and $388$ cite \code{native_decide} ($1{,}589$ distinct native checks across the full merged suite). At single-theorem granularity, \code{Radius.onset} and \code{Radius.joint} each depend on $304$ native checks, and \code{Radius.time_threshold} and \code{Radius.joint_threshold} each depend on $305$.
+\item All $251{,}972{,}862$ finite representatives ($249{,}776{,}830$ near placements, $3{,}515$ pre-induction ray points, $2{,}192{,}517$ induction roots; $4{,}056{,}474{,}277{,}912$ aligned steps) were independently replayed by a stand-alone C++17 verifier (\code{research/review/AUDIT.md} \S2).
+\end{itemize}
+
+\begin{openprob}[Beyond the three compact domains]
+Extend complete arbitrary-translation classification to $5\times 5$ boxes or $4$-connected shapes of $8$ cells, or develop a shape-independent proof of the general finite-seed highway conjecture that avoids case-by-case near/ray enumeration.
+\end{openprob}

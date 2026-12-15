@@ -1,0 +1,121 @@
+\section{Counting finite readings}\label{sec:finite}
+
+\subsection{Upper bound and fixed-budget lower bound}
+Use independent token probabilities $p=p_*=\lambda^{-18}$ and
+$q=q_*=\lambda^{-28}$. For fixed $b$ let $f_{b,K}(n)$ count
+the words of $\Adm_b$ with the indicated $K$ in the deterministic
+decomposition. Lemma~\ref{lem:cost} gives
+\begin{equation}\label{eq:fk}
+ f_{b,K}(n)\le
+           \lambda^n\exp\big(C_b(K+1)\log(n+1)-c_b K^4/n\big).
+\end{equation}
+Indeed a compatible assignment of total straight length $L$
+has probability $\lambda^{-L}\ge\lambda^{-n}$. We can sum
+the probability bound over the records. For bounded $K$ enlarge
+$C_b$. Since
+\[
+             K^4/n=(K/a_n)^4 F_n,\qquad K\log n=(K/a_n)F_n,
+\]
+summing over at most $n+1$ values of $K$ gives a logarithmic
+upper correction $O_b(F_n)$. Every pre-entry word of cost $b$
+is in $\Adm_b$ and there are at most 104 extensions at a given
+entry, so the other upper bounds follow.
+
+For the lower bound take $j=4\lfloor\delta a_n/4\rfloor$ in
+Section~\ref{sec:steer}. The free weight per word is
+$\lambda^{-n}\exp(O_b(j+1))$, since the omitted fixed length
+is $O_b(j+1)$. Thus~\eqref{eq:sumweight} gives the positive
+correction $\Omega_b(F_n)$ at every sufficiently large integer
+$n$, for the finite language and each prescribed pre-entry stratum.
+At fixed budget there are at most $(n+1)^{149}(n+149)^b$
+profiles, using~\eqref{eq:hist} and Section~\ref{sec:long}.
+Division by this bound loses only $O_b(\log n)$ in the logarithm
+and proves the largest-class assertions.
+
+For perspective, a direct lower bound without the correction
+can already be obtained on $\Ent_{b,0}$ from
+\[
+                C^{16}V C^{16} S(T')^{16} I(WP)^{b-1}W^\infty
+\]
+with any complete straight $V$. The entry is
+$1302+|V|+118(b-1)-7\ind_{\{b>1\}}$ before the optional
+one-bit deletion. The recurrence alone then gives $\gg_b\lambda^n$
+different pre-entry words. Adding a fixed number of corners to
+such a construction would still give only a polynomial times
+$\lambda^n$.
+
+\subsection{Growing the budget}
+For $K>C_0(1+b)$ Lemma~\ref{lem:cost} gives the same proof
+with exponent $C K\log(n+1)-cK^4/n$ and absolute constants.
+For $K\le C_0(1+b)$ a coarser record suffices. Split the word
+into $O(1+b)$ pieces, each a straight arm, a periodic piece
+of known phase, a turn or a specified exceptional bit. At $i$
+pieces the positive bit lengths and fixed-alphabet types cost
+at most $\binom{n-1}{i-1}C^i$ choices. Summing these gives
+\[
+       \exp\big(O((1+b)\log(\mathrm e(n+1)/(1+b)))\big)
+\]
+by the binomial bound, using a full exponential bound if $1+b$
+is comparable to $n$. The straight pieces of fixed bit length
+cost at most $\lambda^n$ together by~\eqref{eq:renewal}.
+This proves the uniform upper estimate in~\eqref{eq:f}.
+
+For a matching lower bound introduce
+\[
+                         X=\texttt{111100001001000010}.
+\]
+The three tokens $B,C,X$ are prefix-free and preserve heading.
+For $X$ the displacement is $(-1,3)$ and the read heights are
+$[-1,2]$. All 27 triples are physical, with exactly one bad
+nine-start at offset 9 in each $X$ and no other bad start.
+Non-neighbours have disjoint height ranges, so the statement
+holds for arbitrary concatenations. In the nine possible pairs
+the marker starts only at the suffix of the first token.
+The marker gaps are 18 or 28. Every standard 149-word includes
+two markers 15 apart, from phases 53 and 68 of $W$.
+Thus these arrays contain no long match.
+
+Use the preceding spiral at zero cost in the finite case and
+at $b=1,d=0$ in the pre-entry case. Insert another independent
+straight array $U_0$ of $m=\lfloor n/200\rfloor$ tokens immediately
+before the filling word $V$. At most $28m$ additional bits
+are needed, leaving a linear even remainder. Require at least
+$p_*m/2$ occurrences of $B$ in $U_0$, an event of probability
+at least $1/2$ by Chebyshev's inequality for large $n$.
+The filling recurrence still gives a uniform positive lower
+bound for the remaining weight. Thus at least
+$\lambda^n\exp(cF_n)$ words remain.
+
+Of the first $h=\lfloor p_*n/1000\rfloor$ copies of $B$ in $U_0$,
+replace any $a$ by $X$. Each replacement has zero length cost
+and adds precisely one bad start. The array is beyond the spiral
+and preserves vertical progress, so horizontal drift affects
+neither clearance nor the final local joins. At both interfaces
+there are long straight buffers separating the new alphabet
+from the turns and from $S$. The marker test above and the fixed
+join tests preserve $d=0$. The code $A,B,C,X$ is prefix-free,
+and the fixed token count of $U_0$ identifies it after parsing the
+bends and exit. Replacing its $X$ back by $B$ recovers the old
+word and substitution positions. Hence the factor is $\binom ha$.
+
+For $\Adm_b$ take $a=\min(b,\lfloor h/2\rfloor)$.
+The bound $\binom ha\ge(h/a)^a$ for $a>0$ gives
+$\exp(\Omega(J_b(n)))$ throughout $b\le n$, using
+$J_b(n)\le n$ when $b>h/2$. For exact pre-entry cost take $a=b-1$
+and $1\le b\le p_* n/4000$. The same estimate applies at $b\ge2$,
+while $J_1(n)=O(\log n)$ is absorbed by $F_n$. On $d=0$ the number
+of profiles is at most $(n+1)^{149}$ even for growing $b$. Thus
+the lower bounds hold in a largest class, both with $d=0$
+imposed and with $d$ free.
+
+\subsection{Ordinary generating functions}
+For each of the fixed-budget counts of Theorem~\ref{thm:finite}
+the ordinary generating function has radius $z_0=1/\lambda$.
+If it were algebraic, a polynomial equation would bound its
+value by a power of $1/(z_0-z)$ on the real axis just below $z_0$.
+Indeed the leading coefficient in the unknown function can have
+only a finite order of vanishing there. Divide by the next-to-highest
+power of the function when its value is at least one.
+But at $z=z_0(1-1/n)$ the $n$th term alone grows faster than
+any power of $n$ by the positive correction. The coefficients
+are nonnegative. This completes Theorem~\ref{thm:finite}.

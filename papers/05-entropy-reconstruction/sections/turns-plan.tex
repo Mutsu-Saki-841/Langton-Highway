@@ -1,0 +1,84 @@
+\section{Laying all the lanes with a single ant}
+
+\lead{Local turns}
+Use the words $A,Z,P,Q,R,L$ printed in the appendix. A connector begins at the phase-zero end of a standard lane. Multiply both coordinate differences from its origin by $s$, rotating by a half-turn for $s=-1$, so its first heading becomes east. Table~\ref{tu:turns} is in this frame. Both $P$ and $Y\in\{Q,R\}$ turn the frame a quarter-turn counterclockwise. Write
+\[
+ YY_j=Y W^j Y,\qquad PY_j=P W^jY .
+\]
+Every occurrence of $Y$ is independently selectable. Since the new frame maps $(F,D)$ to $(D,-F)$, these two words end respectively at $(6,-16-4j,3)$ and $(4,-20-4j,3)$.
+
+\begin{table}[htbp]\centering\small
+\caption{Finite word tests. Cost counts additional initial black sites including the next standard run. The two last columns give the extension of the incoming and outgoing standard matches into the word.}\label{tu:turns}
+\begin{tabular}{@{}cccrrrrr@{}}
+\toprule
+Word&End pose&Read box $F\times D$&Cost&$(N_5,N_6,N_{10})$&In&Out\\\midrule
+$A$&$(4,-16,3)$&$[-2,10]\times[-19,3]$&13&$(3,8,25)$&89&104\\
+$Z$&$(0,8,3)$&$[-6,4]\times[-3,15]$&14&$(0,2,22)$&15&88\\
+$P$&$(9,-9,0)$&$[0,12]\times[-15,3]$&9&$(0,1,7)$&75&104\\
+$Q$&$(11,-5,0)$&$[0,14]\times[-11,3]$&9&$(0,1,16)$&47&104\\
+$R$&$(11,-5,0)$&$[0,14]\times[-11,3]$&8&$(1,4,22)$&47&104\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lem}\label{tu:connect}
+These connectors between sufficiently long standard runs are physical, with the costs and counts in the table. For $YY_j$ use $j=3$ or $j\ge11$, and for $PY_j$ use $j=5$ or $j\ge13$. The two costs and counts add. Changing $Q$ to $R$ deletes only $(11,-1)$ in that local frame.
+\end{lem}
+\begin{proof}
+For a word $T$ in the table use $W^4 T W^4$ starting at $(-16,0,1)$. At each site check alternation, and record every first 1 on a new site after the initial 416 steps. Count the nonstandard windows in $WTW$. These operations give the middle columns. The check for $Q$ gives
+\[
+ (7,-7),(7,-5),(7,-1),(9,-7),(10,-6),(10,-4),(10,0),(11,-1),(13,-3).
+\]
+The list for $R$ omits only $(11,-1)$. Their bits agree outside the half-open interval $[59,70)$. At 59 they occupy $(11,-1,0)$ and at 70 they have returned to the common pose $(10,0,1)$.
+
+For a pair of turns, do the same test for the two short cases $j=3,5$, including both choices of each variable word. For longer horizontal runs, the first and last four periods suffice separately. Indeed the first elbow reaches at most six rows beyond its terminal $D$ in the outgoing direction, and the second reads only from seven rows before its starting row onward in that direction. Four periods advance 16 rows. Standard copies differ in their starting coordinates by four and have directed span ten. Thus neither corner can change the events needed by the other. The whole connector lies in $-6\le F\le14$, including the horizontal part. The incoming copies earlier than the last four reach at most $-10$. The outgoing copies after the first four start at most at $6-16=-10$ and move inward. This proves extension for the two outer runs. For the last columns, enumerate the starts of good 45-windows in $W^4TW^4$. They form the two intervals of starts belonging to the stated extended runs. Overlapping consecutive windows agree in phase because 20 bits suffice. This gives a finite verification of all assertions.
+\end{proof}
+
+\fig{switch11}{The eleven steps at which $Q$ and $R$ differ, drawn on the ordinary square grid. A filled or hollow circle marks the site that is black or white at the decision. Both routes end at the same green point with the same heading. Parallel arrows are offset for legibility.}{tu:gate}
+
+\lead{Global order}
+Set $m=h-1$. Use the following list of lane indices in chronological order:
+\begin{equation}\label{tu:order}
+ \big(1-j,\,2+j\big)_{j=0}^{h},\quad h+3,\ h+5,\ h+4 .
+\end{equation}
+Every lane occurs once. The signs alternate starting with a negative lane. The two base levels are
+\[
+ l=-24-2h-2\epsilon,\qquad H=40+16n+8m .
+\]
+The first lane begins at $(H+1,21,3)$ and the last ends at $B_h$. For successive indices $i,j$, end lane $i$ at
+\[
+ \big(T+s_i32|j-i|+\rho_i,\ d_i,\ 2-s_i\big),\qquad
+ T=\begin{cases}H&s_i=1,\\ l&s_i=-1.\end{cases}
+\]
+From there use the next connector in this list:
+\begin{equation}\label{tu:arcs}
+ A,\ YY_3,\ PY_5,\quad
+ \big(YY_{11+6j},\,PY_{13+6j}\big)_{0\le j<h-1},\quad
+ Z,\ YY_3,\ A .
+\end{equation}
+Its endpoint starts lane $j$. To verify the rows, the values of $s_i(d_j-d_i)$ are respectively
+\[
+ -16,-28,-40,\quad (-60-24j,-72-24j)_{0\le j<h-1},\quad 8,-28,-16 .
+\]
+The normalized $F$ changes are $4,6,4$, followed by pairs $6,4$, and finally $0,6,4$. They agree modulo four with $s_i(\rho_j-\rho_i)$ by~\eqref{tu:lane}. The lane between two specified ends is therefore an integral power of $W$ in its required direction.
+
+Use $L$ before the first lane. Its start is $(H+1,23,1)$ and its end is the prescribed start of lane 1. The test $LW^4$ gives three initial black sites, with extra counts $(3,6,33)$ relative to standard runs. The short path lies in $[H-5,H+5]\times[18,28]$. The entry and exit away from this start are as in Section~\ref{tu:body}.
+
+\fig{twocaps}{Placement before normalization for $h=4,n=4$ and all choices $Q$. The green band marks the part of the old lanes needed for the return and exit. Each transverse line follows the actual connector at compressed vertical scale. The horizontal direction is increasing $D$.}{tu:layout}
+
+\begin{lem}\label{tu:seed}
+The specified readings occur on a finite seed of the form~\eqref{tu:family}. All the local initial-site contributions add without duplication.
+\end{lem}
+\begin{proof}
+The row intervals of the lanes are disjoint, and every connector stays inside the interval from the least row of its two lanes to the greatest. Indeed in the normalized frame its row range is contained in
+\[
+ [\min(-7,\delta-3),\,\max(3,\delta+7)],\qquad
+ \delta=s_i(d_j-d_i),
+\]
+using Table~\ref{tu:turns} and the transverse standard range. At either end, the intervals between paired lane indices in~\eqref{tu:order} are disjoint or nested. The growing sequence links successively larger nested intervals at alternate ends. The final three links use the last indices and enclose no crossing link. Strict inclusion increases the index span by at least two and moves the source outward by at least $64-2=62$ levels. Thus the outer turn is beyond the entire inner turn and its two longitudinal lanes. Any lane in the interior of an interval belongs to an inner pair at that end, except for the first or last free endpoint. The first lies below the upper turn $2\to0$. The last stops well above the lower turn $h+3\to h+5$. These separations include $L$. Hence each end needs only the local checks already made.
+
+The target lanes, except for the stated interruption, are complete with at least ten levels to spare on either side of $[-5-2h,23+16n]$. At the auxiliary lanes the upper limit needed by $X^m$ is at most $19+16n+6m$ when $m>0$. The old colors in the return and crossings are therefore exact. Their prescribed extra initial sites are untouched by the completed parts of the lanes or turns. The tail is on the empty side of the leftmost lane. The construction now prescribes the first-black set of the whole reading.
+
+Before normalization every contribution near or above the upper end, including the exit, shifts by $(16n,0)$ in $(F,D)$, while the lower contributions and the entry stay put. At $n=0$ the two sets are separated by $F=0$. The initial pose is at the upper end facing east. Subtract its position and turn the plane counterclockwise by a quarter-turn. This puts the ant at the origin facing north, fixes the upper patch, and sends the lower one by $(8n,-8n)$ in Cartesian coordinates. Both patches are nonempty.
+\end{proof}
+

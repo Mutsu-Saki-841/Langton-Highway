@@ -1,0 +1,97 @@
+\section{Isoprofile families from weak compositions}\label{p5:link}
+
+This part presents Chapter~34 of~\cite{qunxingbook} (\code{book/src/link.tex}, \code{link-plan.tex}, \code{link-count.tex}, \code{link-words.tex}, and \code{add34.tex}; code in \code{research/advance/link/} and \sourcepath{five-other/narrow/cycles/}). In Part~IV (Chapter~33), the reading words of the various boards differed only at short corner turns. Here we alter the arrangement of the old standard stripes themselves, so that even the full laps read during the return phase are distinct. By \emph{isoprofile} we mean having the same defect count $N_r$ for every positive integer $r\ge 1$, without requiring any one-to-one correspondence between defective starting positions.
+
+\begin{thm}[Weak-composition isoprofile families]\label{p5:lk:main}
+Given integers $k,H\ge 0$, for every ordered weak composition
+\[
+ \mathbf{h}=(h_0,\ldots,h_k),\qquad h_i\ge 0,\qquad \sum_{i=0}^k h_i = H,
+\]
+one can choose two nonempty finite subsets $U_{\mathbf{h}},V_{\mathbf{h}}\subset\ZZ^2$ such that for every integer $n\ge 0$, setting
+\[
+ S_{\mathbf{h},n} = U_{\mathbf{h}} \cup \bigl(V_{\mathbf{h}} + n(-12,12)\bigr),
+\]
+the two parts are always disjoint. Starting from the origin facing north, the resulting $\binom{k+H}{k}$ initial configurations have pairwise distinct pre-entry reading words, while sharing the same total number of first-visit black sites, the same initial radius, the same earliest permanent entry time, the same entry phase, and the same defect count $N_r$ for every length $r\ge 1$. Each point set consists exclusively of first-visit black sites.
+\end{thm}
+
+Below we give the complete proof and all exact numerical formulas. Throughout this part, $\nu_r$ denotes the number of bad $r$-windows counted over cyclic starting positions. For brevity we write
+\[
+ d = 3k+H,\qquad q = k+H,\qquad m = \min(k,H),\qquad N = 22+d+q.
+\]
+For example, taking $k=H=1$ and $n=2$, the two boards each have $3946$ initial black sites, radius $401$, $E=247333$, $N_5=3623$, and $N_6=7731$. The plotted sites in Figure~\ref{p5:lk:boards} specify the complete initial configurations.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth]{twinboard.pdf}
+\caption{Initial boards for the two ordered weak compositions $(0,1)$ and $(1,0)$ at $n=2$, shown in pre-rotation coordinates. The thin line is $F=0$. The central white region is traversed repeatedly during the stripe-laying stage.}\label{p5:lk:boards}
+\end{figure}
+
+\section{Row verification of the return word}\label{p5:lk:rowcheck}
+
+We retain the $(F,D)$ coordinates and row masks from~\eqref{tu:lane}. Arrange $16+d$ target standard stripes in increasing order of first row $a_i=8+12i$, numbered starting from $0$. Their directions and flags are specified in the table below, where $\oplus e$ denotes taking the bitwise XOR of every flag with $e\bmod 2$, and $p_j=\sum_{i<j} h_i$:
+\[
+\begin{array}{@{}ccl@{}}\toprule
+\text{Section} & \text{Directions} & \text{Flags}\\\midrule
+\text{Left end} & +--+++- & \texttt{0011010}\\
+j=0,\ldots,k & +^{h_j+2}- &
+ \bigl((i\bmod 2)_{i=0}^{h_j+1},\, 1\oplus h_j\bigr)\oplus(j+p_j)\\
+\text{Right end} & +----+ & \texttt{101010}\oplus q\\\bottomrule
+\end{array}
+\]
+Every cell is initially assigned the residual colour of its old stripe, while all other rows remain white. In the present section we temporarily extend each old stripe to infinity along $F$; Section~\ref{p5:lk:plan} explains how to lay them from a finite initial configuration.
+
+When $k=H=0$, running the ant from $(-23,175,3)$ under the true rules for $2512$ steps and cutting at the lengths listed in Table~\ref{p5:lk:pieces} produces five segments. The raw words and masks are stored in \sourcepath{research/advance/five-other/narrow/cycles/seven-pieces.txt}, and can also be recovered directly from the given initial configuration.
+
+\begin{table}[htbp]\centering\small
+\caption{Base return word ($k=H=0$). The rightmost two columns assign each bad window to the segment containing its starting position, including boundary-crossing windows.}\label{p5:lk:pieces}
+\begin{tabular}{@{}cccrcrr@{}}\toprule
+Segment & Start & End & Length & $F$ read & $5$-bit & $6$-bit\\\midrule
+$R_1$ & $(-23,175,3)$ & $(0,126,0)$ & 191 & $-23$ to $0$ & 9 & 32\\
+$B$ & $(0,126,0)$ & $(10,90,0)$ & 146 & $-1$ to $10$ & 4 & 18\\
+$L$ & $(10,90,0)$ & $(17,91,1)$ & 1379 & $9$ to $49$ & 27 & 129\\
+$G$ & $(17,91,1)$ & $(7,127,1)$ & 242 & $2$ to $17$ & 3 & 32\\
+$R_2$ & $(7,127,1)$ & $(1,175,3)$ & 554 & $-17$ to $7$ & 12 & 53\\\bottomrule
+\end{tabular}
+\end{table}
+
+Split $B$ into $B_0,B_1$ of lengths $100,46$, and split $G$ into $G_0,G_1,G_2$ of lengths $88,54,100$. Set
+\[
+ B(h) = B_0 B_1^{1+h},\qquad G(h) = G_0 G_1^{1+h} G_2.
+\]
+
+\begin{lem}[Row-verified return cycle across rearranged stripes]\label{p5:lk:cycle}
+Set $f=-10k-2H$. Starting from $O=(-23+f,175+12d,3)$ on the infinite stripe background, the ant permanently reads repetitions of
+\[
+ C = R_1\, B(h_k)\cdots B(h_0)\, L\, G(h_0)\cdots G(h_k)\, R_2.
+\]
+Each lap displaces by $(24,0)$, has length $p=2512+388k+100H$, and satisfies
+\[
+ \nu_5(C) = 55+7k+H,\qquad \nu_6(C) = 264+50k+10H.
+\]
+\end{lem}
+
+\begin{proof}
+We first describe the finite check that certifies infinite repetition. On each row, group all visits within one lap by $F\bmod 24$, and sort the events in each group by decreasing $F$, breaking ties at equal $F$ by increasing chronological time. This is the exact order in which a distant lattice site receives visits across successive laps. For each group, verify item by item that the first colour equals the background row mask, that subsequent colours alternate, and that whenever the list is cut between two distinct $F$-values, the removed prefix has even length. This last condition ensures that sites near the starting region also begin at their prescribed initial colour. For Table~\ref{p5:lk:pieces}, the left rows $0$ to $90$ use only $L$, the middle rows $91$ to $126$ use $B$ followed by $G$, and the right rows $127$ to $204$ use $R_1$ followed by $R_2$. All three regions pass this check.
+
+Now let $v=(-10,36)$ and $u=(-2,12)$. The base point of block~$j$ is $jv+p_j u$, and the right end is translated by $kv+Hu$. Within block~$j$, let $h=h_j$; translate $B_0$ and $G_2$ by an extra $hu$, leave $G_0$ unshifted, translate the copies of $B_1$ in order by $hu,\ldots,0$, and translate the copies of $G_1$ in reverse order $0,\ldots,hu$. By direct replay, the base read-row ranges of the five short segments $B_0,B_1,G_0,G_1,G_2$ are respectively
+\[
+ [103,126],\quad [91,104],\quad [91,102],\quad [100,114],\quad [112,126].
+\]
+All consecutive endpoints join. Every shift by $v$ or $u$ flips the parity of $y$, matching the flags specified in the table above.
+
+Starting from base row~$91$ of block~$j$, partition the rows into groups of $12$, writing in parentheses the number of extra $u$-shifts applied to a copy. The possible event sources in each group, listed in actual chronological order, are:
+\[
+\begin{array}{@{}cl@{}}\toprule
+\text{Group index} & \text{Event sources}\\\midrule
+0 & B_1(0),\, G_0,\, G_1(0)\\
+1\le i\le h & B_1(i),\, B_1(i-1),\, G_1(i-1),\, G_1(i)\\
+h+1 & B_0,\, B_1(h),\, G_1(h),\, G_2\\
+h+2 & B_0,\, G_2\\\bottomrule
+\end{array}
+\]
+Every case except the middle family is a translate of the base check. The middle family reduces to checking the second group, indexed by $i=1$ at $h=1$ (base rows $103$ through $114$). Since the read-row ranges of distinct blocks are disjoint, this establishes the infinite-repetition check in full generality. For the five- and six-bit defect counts, $B$ and $L$ share their first five bits, and $G$ and $R_2$ share their first five bits; hence each additional base block adds $(7,50)$ to $(\nu_5,\nu_6)$. Repeating $B_1$ and $G_1$ once more adds their respective cyclic contributions $(1,5)$ and $(0,5)$.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{lap.pdf}
+\caption{Read sites of one lap for the composition $(1,0)$. When traversing the same group of old stripes leftward and rightward, the reading order must be checked jointly.}\label{p5:lk:lap}
+\end{figure}

@@ -1,0 +1,59 @@
+\section{The questions, main theorems, and scope}\label{ee:intro}
+
+On $\ZZ^2$ the classical two-colour Langton's ant reads the colour of its current site, turns right on white ($0$) and left on black ($1$), inverts the colour just read, and advances one lattice step in its new cardinal heading. The incoming heading at step~$0$ is part of the initial state. Write $S(N,H)$ for the maximum number of updates before leaving the rectangle $[0,N-1]\times[0,H-1]$, where the initial position is any site of the rectangle, the heading is any cardinal direction, and the colouring is an arbitrary assignment of colours on $\ZZ^2$. Our convention counts the update that first steps outside. Equivalently, $S(N,H)$ bounds the length of any segment of consecutive reads confined to the rectangle in any orbit. No assumption of finite initial support, sparsity, local factor legality, or eventual highway motion enters the upper bounds of this paper.
+
+\begin{thm}[Unconditional residence-time bounds]\label{ee:residence}
+For arbitrary initial data on $\ZZ^2$ as above, the following estimates hold.
+\begin{enumerate}
+\item For $\alpha=(3+\sqrt{17})/4=1.7807764064\ldots$,
+\[
+ S(n,n)\le 18\alpha^n,\qquad
+ \limsup_{n\to\infty}\frac{S(n,n)}{\alpha^n}
+     \le\frac{6\alpha}{(\alpha-1)^2}<17.53.
+\]
+There is also an independent hand proof giving $5400\,\alpha^n$ in place of $18\alpha^n$ (Appendices~\ref{ee:hand}--\ref{ee:sharp}).
+\item For every fixed height $H\ge 1$,
+\[
+ S(N,H)=O_H\!\bigl(N^{1+\lfloor(H+2)/4\rfloor}\bigr).
+\]
+\item Let $a,b>1$ satisfy $(a-1)(b-1)(a+b+3)=4$. For any nonempty finite set $D\subset\ZZ^2$, the length of every segment of consecutive reads confined to $D$ is at most
+\[
+ C_{a,b}\sqrt{\bigg(\sum_{(x,y)\in D} a^x b^y\bigg)
+                   \bigg(\sum_{(x,y)\in D}a^{-x} b^{-y}\bigg)}.
+\]
+In particular, $S(N,H)=O_{a,b}\bigl(a^{(N-1)/2}b^{(H-1)/2}\bigr)$, with no extra polynomial factor in $N$ or $H$. The axes may be interchanged and their signs chosen independently.
+\end{enumerate}
+\end{thm}
+
+\lead{Related results on first exit}
+Unconditional unboundedness of every orbit goes back to the classical parity/reversibility arguments (Cohen--Kong; Bunimovich--Troubetzkoy). For quantitative bounds we compare the following results.
+\begin{itemize}
+\item Etse~\cite[Theorems~7, 8, and 12]{etse} proved asymptotically optimal linear bounds for heights $H=2,3$, polynomial bounds of degree $H-1$ (even $H$) and $H-2$ (odd $H$) for fixed-height rectangles, and factorial upper bounds for squares, analyzing repeated column crossings of a two-row strip in~\cite[Section~4.3.1, Lemma~6, Figure~9]{etse}.
+\item Ke~\cite[Theorems~1.1 and 2.1]{keclock} introduced an integer-valued weighted checkerboard clock yielding the square bound $(13/6)3^n$ and the general rectangle bound $\tfrac92(NH+16)(4N+1)^{\lfloor H/2\rfloor}+3$, and in~\cite[Theorem~1]{kefourrows} obtained the exact four-row maxima $S(N,4)=34N-150$ for $N\ge 13$.
+\item For the same maximum over initial poses and colours, imfinn~\cite{imfinnfirstexit} gives $S(n,n)=O(\alpha^n)$ with the same base, $\liminf S(n,n)/n^3\ge5/16$, and the sharper five-row result $S(N,5)=N^2/2+\Theta(N)$.
+\end{itemize}
+Both square arguments exploit parity and forbidden direction strings. The two-rate certificate of~\cite{imfinnfirstexit} pairs the critical weight with a slower weight. Here we give an explicit bound $18\alpha^n$ for every side length, a two-parameter estimate on arbitrary finite regions, and a barrier for fixed clocks. The polynomial degree improves on the general fixed-height bounds of~\cite{etse,keclock} for $H\ge5$. At height five it gives the order only. Since $C_{a,b}$ in Theorem~\ref{ee:residence}(3) need not stay bounded as either parameter approaches one, part~(2) uses a separate restriction on returns through a two-row strip (Section~\ref{ee:rect:s2}).
+
+\subsection{The extremal rate problem for fixed clocks}
+
+A \emph{clock} is a real-valued state functional that increases by at least $1$ at every update; any bound on its range over a domain immediately bounds residence times in that domain. To determine the exact limits of this proof technique, fix a real field $F:\ZZ^2\to\RR$. At a read at $(x,y)$ with incoming heading $h$, the parity $\kappa=x+y+|h_x|\bmod 2$ is conserved along every orbit. Writing $Q$ for the black set, consider for either fixed $\kappa$ a functional of the form
+\[
+ \Phi=-(-1)^\kappa\sum_{(x,y)\in Q}(-1)^{x+y}F(x,y)+J.
+\]
+For the lower-bound obstruction we require the unit-gain condition on all finite-support initial boards and all starting poses compatible with $\kappa$, where the correction $J$ may depend on the board and history subject to a site-uniform bound $|J|\le C_P$ at each head position $P$ (with $C_P$ allowed to grow arbitrarily with $P$).
+
+\begin{thm}[Sharp rate for any fixed additive field]\label{ee:optimal}
+For fixed $u,v>0$, set
+\[
+ D_R=[-uR,uR]\times[-vR,vR]\cap\ZZ^2,\qquad
+ \Lambda(u,v)=\min_{\substack{a,b>1\\(a-1)(b-1)(a+b+3)=4}}(u\log a+v\log b).
+\]
+Then every fixed additive clock as above satisfies
+\[
+ \liminf_{R\to\infty}\frac{1}{R}\log\sum_{P\in D_R}\bigl(1+|F(P)|\bigr)\ \ge\ \Lambda(u,v).
+\]
+The same exponential lower rate holds for the range of $\Phi$ on initial boards supported inside $D_R$, even with a fixed central starting pose. Conversely, a fixed clock from Theorem~\ref{ee:residence}(3) attains $\Lambda(u,v)$ for each aspect ratio; in particular, $\Lambda(1,1)=2\log\alpha$.
+\end{thm}
+
+\lead{Organisation and reading guide}
+Section~\ref{ee:rect} proves the strip recurrence (Theorem~\ref{ee:residence}(2)) by hand. Sections~\ref{ee:curve} and~\ref{ee:square} establish the certified curve and square bounds (Theorem~\ref{ee:residence}(3) and (1)). Section~\ref{ee:profile} gives an independent obstruction for scalar-coordinate weights (including irrational slopes). Section~\ref{ee:field} proves Theorem~\ref{ee:optimal}. Section~\ref{ee:depend} surveys the nonlinear clock extensions and verification files, and Section~\ref{ee:boundaries} records the exact mathematical boundaries and open problems. Appendices~\ref{ee:hand}--\ref{ee:sharp} give the purely hand-proved square bound, and Appendices~\ref{ee:even}--\ref{ee:rigid} prove the nonlinear obstructions for even spin interactions, consecutive axial odd products, unit-square plaquette clocks, and combined/rigid classes. All logarithms are natural.

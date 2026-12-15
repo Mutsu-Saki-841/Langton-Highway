@@ -1,0 +1,82 @@
+\section{Spatial and temporal upper bounds before entry}\label{cnorm:time}
+
+A decision procedure can count bad windows while simulating the ant and stop as soon as the budget is exceeded. If the budget is not exceeded, however, it needs a finite certificate of permanent highway entry. To equip this procedure with an a priori computable stopping step count, we first bound how much a walk that has not yet entered the highway can enlarge the bounding rectangle of the initial configuration.
+
+\begin{thm}[Quadratic bound for finite prefixes]\label{cnorm:prefix}
+Let $m_0=|S|$ be the actual number of initial black cells, and let $B_T$ be the set of black cells at time~$T$. Combine $S$ and $P_0,\ldots,P_T$, and let $d_T$ be the sum of the $x$-span (maximum minus minimum of the $x$-coordinate) and the $y$-span (maximum minus minimum of the $y$-coordinate) of $S\cup\{P_0,\ldots,P_T\}$. Let $N_r(T)$ denote the number of bad $r$-letter windows contained completely within the first $T$ reads. For any finite $T\le E$ (including the case $E=\infty$), writing $n=N_{21}(T)$, we have
+\begin{align}
+ d_T &\le d_0 + 7n + 20,\label{cnorm:d}\\
+ 3T - 26(|B_T|-m_0) &\le 237n + 580,\label{cnorm:mt}\\
+ 6T &\le 13(d_0+7n+22)^2 - 52m_0 + 474n + 1160.\label{cnorm:t}
+\end{align}
+If the hypothesis is relaxed to $T\le E+104$, it suffices to add $624$ to the right-hand side of~\eqref{cnorm:t}.
+\end{thm}
+
+\begin{proof}
+Starting from any time $a<E$, let $L$ be the length of the longest initial match between the actual infinite suffix of the reading starting at $a$ and any standard phase of $W^\infty$. Since the orbit has not yet entered the highway, $L$ is finite. Fix a phase achieving this length~$L$. The actual read at step $a+L$ is the opposite of the predicted standard letter, while the ant's position immediately before that read still agrees with the prediction. This mismatch cell cannot have been visited earlier during the preceding $L$ steps; otherwise its earlier read and subsequent flips would force the predicted colour.
+
+Let $A$ be the set of all positions visited during this segment, including the mismatch position. Let $H$ consist of the starting position of this segment together with every cell whose \emph{first visit among the $L$ matched reads} is black; if the mismatch position is predicted white and actually read black on this first visit, include it in $H$ as well. Any cell that is black at time~$a$ was either initially black or visited before time~$a$, so $H$ is contained in the bounding rectangle at time~$a$. Writing $d(A)$ for the sum of the $x$-span and $y$-span of a finite set $A$, this segment enlarges the bounding rectangle's span sum by at most
+\begin{equation}\label{cnorm:incr}
+ d(A)-d(H).
+\end{equation}
+The same quantity~\eqref{cnorm:incr} also bounds the enlargement produced by any truncated prefix of this segment. Notice that the proof is allowed to invoke the future mismatch cell, whereas the algorithm itself never needs to know the mismatch position in advance.
+
+\textbf{Proof that~\eqref{cnorm:incr} is at most~$7$.}
+Rotate and translate the segment so that it lies on the standard two-sided trajectory $p_i$ starting at phase~$0$ facing north. All read cells of a single period lie inside $[-8,0]\times[-1,4]$, and $p_{i+104}=p_i+v$ with $v=(-2,2)$. For a cell with abscissa $x$, only periods $j$ satisfying $-8\le x+2j\le 0$ can reach it. Checking back over four periods confirms that consecutive visits to the same cell always have opposite reads, and that every black read along the standard trajectory was preceded by an earlier visit to the same cell at most $116$ steps earlier.
+
+Let $0\le i<104$ be the starting phase. If $L\ge 624$, then every first black visit among the matched reads (a black read on a cell new to this segment) occurs at an offset smaller than $116$, and together with the starting position satisfies $x\ge -12$ and $y\le 8$. Since the mismatch cell is fresh relative to this segment, its predicted read must be white, and its position $p_{i+L}$ satisfies $x\le -12$ and $y\ge 11$. When $L\ge 728$, deleting the final $104$ steps leaves the new mismatch cell $p_{i+L-104}$ still fresh relative to the shorter segment: if $p_{i+L-104}$ had been visited earlier in the shorter segment, translating by $v$ would produce an earlier visit to the original mismatch cell $p_{i+L}$ in the longer segment. Both segments have length at least $624$. When we restore the deleted final period, the first-visit black cells among the matched reads do not move, while the mismatch position, counted separately in $H$, translates by $v$, so $d(H)$ increases by~$4$. Simultaneously, $d(A)$ also increases by~$4$, because the maximum $x$ and minimum $y$ are already attained within the first period, while the minimum $x$ and maximum $y$ translate with the far end. Hence the difference~\eqref{cnorm:incr} is unchanged.
+
+It therefore suffices to inspect all $104$ phases and all lengths $1\le L<728$, retaining those pairs whose mismatch position is fresh relative to the segment. The script \code{compact-eight/escape.py} computes the frequencies of values $0$ through $7$ for~\eqref{cnorm:incr} as
+\[
+ 1242,\ 3176,\ 4185,\ 3329,\ 2607,\ 2670,\ 1063,\ 20.
+\]
+In this local check, phase $13$ and length $63$ achieve~$7$. This shows that the local estimate genuinely uses~$7$, though it does not imply that the coefficients in~\eqref{cnorm:t} are sharp.
+
+\textbf{Charging a bad window to each unfinished prediction.}
+Starting at time~$0$, if the remaining length up to $T$ is at most~$20$, take it directly as the final segment. Otherwise advance by the longest standard match described above. If the match reaches or passes $T$, truncate it at $T$ and stop; otherwise keep the $L$ matched letters and make the mismatch position the starting time of the next segment. If $L<20$, then the $21$-letter window starting at $a$ is necessarily bad. If $L\ge 20$, then the $21$-letter window starting at $a+L-20$ ends at the mismatch letter while its first $20$ letters lock the standard phase, so it is also necessarily bad. These bad starts belong to disjoint segments, and every corresponding $21$-letter window lies completely within the observed prefix of length~$T$. Hence there are at most $n$ segments before the final segment, each increasing the span sum by at most~$7$. The final segment increases the span sum by at most~$7$ if it is a truncated match, or by at most~$20$ if it is an arbitrary segment of length at most~$20$. Summing gives~\eqref{cnorm:d}.
+
+For any standard matching word $u$, the deficit $3|u|-26(\#0-\#1)$ is at most~$237$. Indeed, a full period of length $104$ has a net gain of $12$ black cells ($58$ white reads and $46$ black reads), hence zero deficit, so it suffices to check all remainders modulo~$104$ across all $104$ phases. An arbitrary final segment of length at most~$20$ has deficit at most $29\cdot 20=580$ (each read can contribute at most $3+26=29$). Summing over all segments gives~\eqref{cnorm:mt}. Every black cell at time~$T$ lies inside the bounding rectangle, so the arithmetic--geometric mean inequality yields $|B_T|\le (d_T+2)^2/4$. Substituting~\eqref{cnorm:d} into~\eqref{cnorm:mt} gives~\eqref{cnorm:t}. Finally, for $T\le E+104$, applying~\eqref{cnorm:t} at $\min(T,E)$, using monotonicity of $N_{21}(\cdot)$, and adding $6\cdot 104=624$ yields the stated remainder.
+\end{proof}
+
+Put $D=d_0+7n+20$. The exact same segmentation also yields a bound that is linear in the initial span:
+\begin{equation}\label{cnorm:linear}
+ T\le (n+1)(26D+337)\qquad (T\le E).
+\end{equation}
+Indeed, every standard segment possesses a signed diagonal axis along which one period increases the height by~$4$, while any remainder drops by at most~$9$. Since the diagonal height can vary by at most $D$, such a segment has at most $104\lfloor(D+9)/4\rfloor+103\le 26D+337$ letters. There are at most $n+1$ segments, and an arbitrary final segment of length at most~$20$ likewise satisfies this bound.
+
+As a corollary depending purely on prefixes, if a fixed finite initial state has $E=\infty$, then with $c=\sqrt{6/13}/7$ we have
+\[
+ \liminf_{T\to\infty}\frac{N_{21}(T)}{\sqrt{T}}\ge c,\qquad
+ \liminf_{T\to\infty}\frac{N_{14}(T)}{\sqrt{T}}\ge \frac{c}{9},\qquad
+ \liminf_{T\to\infty}\frac{N_9(T)}{\sqrt{T}}\ge \frac{c}{351020}.
+\]
+The first inequality follows immediately from~\eqref{cnorm:t}, while the second and third follow from the finite-horizon stopping cost at $r=21$ ($N_{21}(T)\le 9N_{14}(T)+3$, Chapter~10 of~\cite{qunxingbook}, Theorem~\code{sh:finitecost}) and the finite-prefix nine-letter linear control bound (Chapter~9 of~\cite{qunxingbook}, equation~\code{ni:control}). Consequently, even $N_9(T)=o(\sqrt{T})$ along a single sequence of prefix lengths tending to infinity already suffices to guarantee highway entry.
+
+\subsection{Finite-terminating simulation}\label{cnorm:stop}
+
+Given the representative initial state, reject immediately as soon as $B+1$ defects of the initial-screen window length $s$ have occurred. Otherwise, whenever the last $104$ reads form a cyclic shift of $W$, test the entire predicted infinite tail starting from the next step. Relative to the period displacement $v$, group the $104$ contacts of one period into equivalence classes modulo $\ZZ v$. In each class pick a representative cell $a$, and write the relative positions within the class as $a+jv$ with within-period times $i$. At an actual cell $a+nv$, the predicted contact times are
+\[
+ 104(n-j)+i,\qquad j\le n.
+\]
+Hence the visit list at that cell is ordered by decreasing $j$, and by increasing $i$ for equal $j$. The complete visit list alternates in colour starting with white, and every truncated visit list (when $n$ is smaller than the largest $j$ in the class) is a suffix of the complete list. Only finitely many values of $n$ require the cell $a+nv$ to be read black on its first visit. It therefore suffices to check these finitely many mandatory black cells one by one, and then check whether any currently black cell on the board falls at a position predicted to be read white on its first visit. If no discrepancy exists, the entire infinite tail is certified; extending that phase backward to the earliest matching step then gives the exact entry time~$E$.
+
+If a discrepancy is found, we immediately compute the earliest time at which the prediction will fail. No re-testing of the tail is needed before that predicted error step is reached, although every actual read and every budget window must still be updated. In this way, a permanent tail is guaranteed to be detected no later than time $E+104$. Indeed, an earlier prediction cannot claim a mismatch at a time strictly later than $E+104$, because it already shares a phase-identifying word with the true standard tail and therefore cannot disagree with it.
+
+Set
+\begin{equation}\label{cnorm:A}
+ A=\begin{cases}
+ B, & s=21,\\
+ 9B+3, & 14\le s<21,\\
+ 217m+351020(B+1), & 9\le s\le 13.
+ \end{cases}
+\end{equation}
+On every prefix in which the initial-screen budget has not yet been exceeded, we have $N_{21}(T)\le A$. Note that one must use the finite-prefix versions of these conversions here, not merely bounds proved for orbits already known to enter the highway. Let $d_0$ be the sum of the two ordinary coordinate spans of the representative initial state (still including the origin), and set $D=d_0+7A+20$. By~\eqref{cnorm:t} and~\eqref{cnorm:linear}, the simulation requires at most
+\begin{equation}\label{cnorm:steps}
+ 105 + \min\left\{
+  \left\lfloor\frac{13(D+2)^2-52m_0+474A+1160}{6}\right\rfloor,\ 
+  (A+1)(26D+337)
+ \right\}
+\end{equation}
+steps. Indeed, if neither a budget excess nor a permanent-tail certificate has occurred by that step, then after dropping the final $104$ steps the ant would still not have reached entry time~$E$, contradicting the smaller of the two time bounds.
+
+Since the representative initial state has radius at most $m(U+3)$, we have $d_0=O((m+B+1)^2)$. By the second term in~\eqref{cnorm:steps}, the number of updates required is $O((m+B+1)^3)$, uniformly independent of the absolute values of the original coordinates and of the window length~$k$. Here we count walking steps first, separating out data-structure, tail-check, and input/output overhead. When the coordinates are given in binary and the budget $B$ is given in unary, sorting and compression run in polynomial time; during simulation, even searching a plain list for cell lookups keeps the board size and the number of tail checks polynomially bounded. Thus the decision procedure for a single input runs in polynomial time. This result does not yield a polynomial bound in the binary bit-length of $B$, nor does it give a polynomial bound on the total number of templates.

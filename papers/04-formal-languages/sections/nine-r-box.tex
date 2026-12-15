@@ -1,0 +1,256 @@
+\section{Six independent coordinates inside one profile}\label{sec:box}
+
+We return to exact entry $n$ with $b\ge1$ and $0\le d\le b$.
+This section gives a direct construction at any fixed exponential
+rate strictly below $\log\lstar$. Its first part will also be
+used to prove the uniform lower bound in Theorem~\ref{thm:many}.
+
+\begin{prop}\label{prop:box}
+For any fixed $\epsilon>0$ and fixed $r\ge149$, for all sufficiently
+large $n$, a single profile at $n,b,d$ admits
+$\gg_{\epsilon,b,r}n^6$ different tuples $z$. Each occurs for
+at least $\exp((\log\lstar-\epsilon)n)$ minimal seeds. All these
+readings can share one multiset of length-$r$ words starting
+before entry and one standard phase from entry onwards.
+\end{prop}
+
+\subsection{Two ways to save resources}\label{sec:savings}
+Use true sites and headings, with the earlier token facing north
+from $(0,0)$. If a later token revisits one of its sites,
+the earlier post-colour must agree with the later first request
+when no other visit intervenes. The following are the complete
+intersection lists for two pairs of infinite straight arrays.
+\begin{enumerate}
+\item Earlier $B$, later southbound $B$ with true origins
+$(j,3j)$ for $j\in\ZZ$. At $j=0$ the shared site is $(0,0)$
+with common colour zero. At $j=1$ the shared sites are $(0,1)$
+and $(1,2)$ with common colours zero and one. No other $j$
+gives contact. The sites belong to just one token on each arm.
+Thus the saving per earlier interior token in $(m,v)$ is $(1,3)$.
+\item Earlier $C$, later northbound $C$ with origins
+$(3,4j-1)$ for $j\in\ZZ$. The shared sites are $(2,2)$
+and $(2,3)$ for $j=1$, both with common colour one.
+There are no other contacts and each site belongs to just
+one copy on each arm. The saving per earlier token is $(2,2)$.
+\end{enumerate}
+These facts use only replay of $B,C$. The height ranges restrict
+the tests to $|j|\le2$, including the neighbouring copies
+whose absence from the shared sites is being checked.
+The mass saving counts the black first requests on the
+\emph{later} arm at those previously visited sites.
+
+\fig{nine-savings}{Shared sites in true Cartesian coordinates.
+The earlier token starts at the origin. The highlighted sites
+are those visited again on the second arm. A dark centre
+indicates a black first request on that arm. The two contacts
+save different numbers of sites per black first request.}
+{fig:savings}
+
+\subsection{The six parameters}
+Take $g=128$, $G=BBBCAB$ and a large integer $N$.
+Choose independently
+\begin{equation}\label{eq:six}
+       N/4\le f,q_0\le N/3,\qquad
+                  N/100\le a,h,k,t_0\le N/50
+\end{equation}
+as integers, and set $R=8N+k$. For any complete straight
+word $V$ define the token part
+\begin{align}
+ U={}& C^g B^f AA B^N C^{g+a}B^{9N-f-2t_0}\notag\\
+     & C^N G\ C^{R-g}B^{t_0} C^g G\
+           C^{13N+h}G\ C^{R-g}B^{t_0+1} C^g G\notag\\
+     & C^{12N+h+q_0} B^g C^{2N-q_0+g-2k-2h-a}\ V C^{16}.
+                                                     \label{eq:box}
+\end{align}
+The first line folds a $B$ line back onto itself. The second
+places a large rectangle around that fold. The third passes
+alongside the first side of the rectangle, then leaves it.
+
+Use~\eqref{eq:ends} and delete $s=0$ or 1 leading bits.
+Excluding $V$ and the four $G$ bends the counts are
+\[
+            \#B=10N+g+1,\qquad
+            \#C=44N+3g+16,\qquad \#A=2.
+\]
+Hence with the indicated joins the entry time is
+\begin{equation}\label{eq:boxlength}
+        n=1412N+1362+102g+|V|-s+
+            1725\alpha+118(b-1)+1560u-7\ind_{\{b>1\}} .
+\end{equation}
+All six parameters have disappeared from the length.
+
+\subsection{The fold}
+Use the true start of the first $C^g$ as origin with initial
+heading north there. The true displacement of $AA$ is $(-1,-3)$
+in its entering frame, with a reversal. Thus $B^f$ starts at
+$(0,4g)$ and the reversed $B^N$ starts at
+$(f-1,4g+3(f-1))$. It ends at
+$(f-1-N,4g+3(f-1-N))$. The first rule of
+Section~\ref{sec:savings} applies over $f+O(1)$ old copies.
+At the two ends use the direct local test
+\[
+                          C^g B^{2g} AA B^{4g} C^g .
+\]
+This is physical and nine-legal. It includes the reversal and
+the passage by the old $C^g,B$ join. Indeed shared sites with
+the initial $C^g$ must be within a bounded horizontal distance
+of zero and therefore within a bounded number of $B$ copies of
+that join. The optional $W^{16}J$ stays within 64 of the origin.
+When the returning line is that low its horizontal coordinate
+is already less than $-100$. The initial standard join is
+the one tested in Section~\ref{sec:ports}. After the returning
+line the further $C^{g+a},B^{9N-f-2t_0}$ continue southward.
+
+\subsection{The rectangle and its return}
+Take the beginning of the first $C^N$ on line two
+of~\eqref{eq:box} as new origin and rotate both axes by a half
+turn to make that side northbound. The new origin in the previous
+frame is
+\begin{equation}\label{eq:XY}
+          X=2f-10N-1+2t_0,\qquad Y=3X-4a .
+\end{equation}
+The earlier folded part, including the approach to this origin,
+lies in the new rectangle
+\begin{equation}\label{eq:old}
+                         [-12N,4]\times[-36N,4]
+\end{equation}
+for large $N$. Indeed the preceding endpoints were just computed
+and the final two straight runs are monotone. Apart from the
+last approaching $B$ run the earlier part is in $x<-7N$.
+
+In the new coordinates the true positions after the four $G$
+bends are
+\[
+\begin{array}{@{}crrc@{}}
+     &x&y&\text{Heading}\\\midrule
+  1&-2&4N+13&\mathrm W\\
+  2&-4R-3t_0-15&4N+t_0+11&\mathrm S\\
+  3&-4R-3t_0-13&-48N+t_0-4h-2&\mathrm E\\
+  4&3&-48N-4h-1&\mathrm N .
+\end{array}
+\]
+Here $G$ moves by $(-2,13)$ and turns left in its entering
+frame. The west, south and east sides are above, to the left
+of, and below~\eqref{eq:old}, respectively, by linear margins.
+The first northbound side starts above the final approach.
+At each corner monotonicity gives the same separation as in
+Section~\ref{sec:steer}. Use $C^g G C^g$ for the local contacts.
+The fourth corner lies a linear distance below the beginning
+of the first side.
+
+\fig{nine-box}{Geometry of the six-parameter construction.
+The left panel uses the first northbound frame. The return
+over the incoming $B$ line uses the first saving rule.
+The right panel is rotated by a half turn and centred at the
+start of $C^N$. The line from the fourth bend passes the first
+northbound side at a separation of three lattice units.
+Widths and the separation of parallel paths are enlarged.}
+{fig:box}
+
+From the fourth corner $C^{12N+h+q_0}$ goes north at $x=3$
+to height $4q_0-1$. Beyond its incident corner it can meet only
+the first $C^N$ and the last few incoming $B$ blocks. Those
+blocks start at $(-j,-3j)$ with $j\ge1$, so only bounded $j$
+can matter. Over $q_0+O(1)$ old $C$ tokens the second rule of
+Section~\ref{sec:savings} applies. To cover both ends of this
+overlap, replay on one board first $B^g C^{4g}$ from $(-g,-3g)$
+north, then $C^{2g} B^g C^g$ from $(3,-4g-1)$ north.
+The second path's first requests agree with the first path's
+post-colours on every shared site. This finite test separates
+the two ends by $g$ periods of overlap. Increasing the overlap
+changes only the interior, because the outgoing $B$ reads have
+horizontal coordinate at least 3, beyond the old $C$ reads.
+
+After $B^g$ the next long $C$ string ends at
+\[
+                (3+g,\ 8N+7g-8k-8h-4a-1).
+\]
+Its column is to the right of the previous parallel path and
+its end is above all earlier turns by a linear margin.
+Every $V$ can now be used. The joins in~\eqref{eq:ends}
+are the tested ones, and all token triples
+in~\eqref{eq:box} obey~\eqref{eq:triples}.
+This proves physicality, the entry formula~\eqref{eq:boxlength},
+exactly $b$ failures and exactly $d$ finite lengths by
+Lemma~\ref{lem:account}.
+
+\subsection{Inverting the parameters}
+Fix the $B,C$ counts of $V$ and write $B_0,C_0$ for the total
+counts in~\eqref{eq:box}. Write $V_x,V_y$ for the two displacement
+coordinates of $V$ in its northbound frame. They are also fixed.
+The bounded number of bends and exterior pieces costs $O_b(1)$
+in the straight charges. The only unbounded savings are the two
+just analysed. Thus
+\begin{align}
+             m &= 2B_0+5C_0-f-2q_0+O_b(1),\notag\\
+             v &= 10B_0+14C_0-3f-2q_0+O_b(1).            \label{eq:save}
+\end{align}
+The two coefficients have determinant $-4$, so $m,v$ recover
+$f,q_0$ up to boundedly many choices.
+
+Returning to the frame of the first $C^g$ by the half turn, the
+extrema of the minimal seed are
+\begin{align}
+           x_- &= X-3-g-V_x+O_b(1),&
+           x_+ &= X+4R+3t_0+O_b(1),\notag\\
+           y_+ &= Y+48N+4h+O_b(1),&
+           y_- &= Y-8N-7g+8k+8h+4a-V_y+O_b(1).
+                                                    \label{eq:boxbounds}
+\end{align}
+Indeed in the new rectangle frame, the largest horizontal
+coordinate is reached at the far end of $V$, the smallest
+on the long south side, the lowest height near the end of
+the east side and the highest above the exit. Each statement
+is up to a bounded end error for the relevant sites.
+The extrema of the \emph{required black sites} are that close
+too. For the extremum on the south side use interior $C$ tokens
+there. Near the end of the east side use the $C^g$ buffer, and
+at the far end of $V$ use its following $C^{16}$. Each offers
+isolated straight tokens with black first visits, by the charge
+table. The unbounded standard tail has no late black first
+visits.
+
+Once $f,q_0$ are fixed, $x_-$ gives $X$ and then $t_0$
+by~\eqref{eq:XY}. Next $x_+$ gives $k$. Substitution of
+\eqref{eq:XY} into $y_-$ eliminates $a$ and gives $h$.
+Finally $y_+$ gives $a$. Each step has bounded integer ambiguity.
+For fixed exterior and deletion, restoring the original initial
+pose is a known translation and signed permutation of axes.
+This preserves the conclusion for the specified frame.
+
+\subsection{One profile for all six choices}
+Choose $N=\lfloor\delta n\rfloor$ with $\delta>0$ sufficiently
+small in terms of $\epsilon$. The deletion in~\eqref{eq:boxlength}
+can make the target length of $V$ even. This target is
+$L=n-1412N+O_b(1)$. There are $\gg\lstar^L$ choices.
+Group them by their $B,C$ counts, first and last $r$ bits
+and the multiset of their internal $r$-words. There are at most
+$(n+1)^{O_r(1)}$ groups, since $r$ is fixed. A largest group
+therefore has at least $\exp((\log\lstar-\epsilon/2)n)$ members
+for large $n$ and small enough $\delta$.
+
+Vary all six parameters and $V$ within this group. Every variable
+power outside $V$ is longer than $r$ for large $N$. The
+neighbourhoods of the joins are fixed, even if a window sees
+several intervening fixed pieces. Within a long token power,
+adding a copy adds the cyclic counts of one copy to the internal
+window multiset. The total exponents by token type are fixed,
+so the whole multiset of $r$-words starting before $n$ is
+fixed. This determines the shorter histograms by taking prefixes.
+The long standard intervals and final phase are fixed by
+Lemma~\ref{lem:account}. Hence the complete profile is the same.
+
+The readings are distinct. Undo the fixed initial deletion
+and remove the known exterior. The code $A,B,C$ is prefix-free.
+The positions of $AA$ and the four isolated $A$ letters
+identify the fold and bends. The first powers determine $f,a,t_0$,
+the west and south sides give $k,h$, and the length before
+the $B^g$ drift gives $q_0$. The remaining $V$ is then known.
+Each different reading requires its own minimal seed.
+
+For each of the $\gg_\epsilon n^6$ parameter lists,
+\eqref{eq:save} and~\eqref{eq:boxbounds} allow only $O_b(1)$
+different integer tuples as $V$ varies within the group. Some
+one tuple has at least $\exp((\log\lstar-\epsilon)n)$ realizations.
+Conversely each tuple comes from $O_b(1)$ parameter lists by
+the inversion. This proves Proposition~\ref{prop:box}.

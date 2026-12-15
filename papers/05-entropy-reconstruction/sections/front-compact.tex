@@ -1,0 +1,137 @@
+\section{Prescribing mass and entry in a small square}\label{sec:front-compact-proof}
+
+We prove Theorem~\ref{thm:front-compact} by varying the pass widths
+slightly. This variation solves both integer constraints without
+discarding a substantial fraction of the available sites.
+
+\subsection{Interpolation of widths}
+
+Put \(\epsilon=e\bmod2\). The mass and entry equations after the parity
+adjustment become
+\begin{equation}\label{eq:front-coupled}
+  e=116S+18m-2-8t-\epsilon,\qquad
+  b=8n_m+10m-l+12+t+\epsilon.
+\end{equation}
+Set
+\[
+ X=e+8b-7\epsilon,\qquad l=\lfloor\sqrt{X/9222}\rfloor,\qquad
+ n_1=9l,\quad n_m=10l,\quad m=8l+u .
+\]
+There is a unique \(16\le u\le73\) for which
+\begin{equation}\label{eq:front-interpolate}
+ S=\frac{X-1416l-98u-94}{116},\qquad
+ t=b-159l-10u-12-\epsilon
+\end{equation}
+are integers, since \(X\) is even and \(\gcd(98,116)=2\).
+These choices give \eqref{eq:front-coupled}.
+
+Let the \(l\) unit increases occur after passes
+\(1\le p_1<\cdots<p_l\le m-1\). Then
+\(S=10lm-\sum_j p_j\). With
+\[
+             A=10lm-l(l+1)/2-S
+\]
+it suffices that \(0\le A\le l(m-1-l)\). Indeed writing \(A=lq+r\),
+\(0\le r<l\), take \(p_j=j+q+\ind_{j>l-r}\).
+Substitution in \eqref{eq:front-interpolate} gives
+\[
+        116A=9222l^2+(1160u+1358)l+98u+94-X.
+\]
+Since \(9222l^2\le X<9222(l+1)^2\),
+\[
+              1474l-7560<116A\le86\,038l+7248 .
+\]
+For \(l\ge110\) the lower bound is positive and the upper bound
+is less than \(116l(7l+15)\le116l(m-1-l)\). Thus, for large parameters,
+the remaining condition is just \(0\le t\le N=S-9l-m+1\).
+Whenever it holds,
+\begin{equation}\label{eq:front-compactbin}
+                         \KS_{68}(e,b)\ge\binom Nt .
+\end{equation}
+All seeds have \(J_8(E)=0\) and radius
+\(\max\{5m+6,4n_m+3m+1\}+O(1)=64l+O(1)\).
+For \(b/e\) tending to a value in \([0,1/108]\) we therefore have
+\[
+ \limsup\frac{\rho}{\sqrt e}
+    \le64\sqrt{\frac{1+8/108}{9222}}
+    =\frac{64}{\sqrt{8586}}<0.7 .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:front-compact}]
+Since \(9222=58\cdot159\), for \(b=O(e)\) we have
+\begin{equation}\label{eq:front-scale}
+ N=\frac{e+8b}{116}+O(\sqrt e),\qquad
+ t=b-\sqrt{\frac{159}{58}}\sqrt{e+8b}+O(1).
+\end{equation}
+When \(\sqrt e=o(b)\), \(b=o(e)\), this gives \(t\sim b,\ N\sim e/116\).
+Apply \eqref{eq:front-compactbin} and \eqref{eq:front-comb}.
+When \(b/\sqrt e\to c>\sqrt{159/58}\) with \(c\) finite,
+\(t\sim(c-\sqrt{159/58})\sqrt e\). The same binomial estimates give
+order \(\sqrt e\log e\). Finally for \(b/e\to\beta\in(0,1/108)\),
+\[
+          t/N\ \longrightarrow\ \frac{116\beta}{1+8\beta}\in(0,1).
+\]
+In all three cases \(0<t<N\) eventually. Stirling's formula in the last
+case gives the asserted entropy lower bound. The logarithmic upper
+bound is \(O(e)\) by \eqref{eq:front-comb}.
+\end{proof}
+
+The threshold \(\sqrt{159/58}\) is the point where this choice of
+widths starts to leave order \(\sqrt e\) additional squares for
+alterations. The theorem does not exclude other constructions below it.
+
+\subsection{Fixing just one of the two integers}
+
+\begin{cor}\label{cor:front-entry}
+At each sufficiently large \(e\), the largest number \(K_e\) of fully
+visited seeds sharing \(E=e\) and one defect profile satisfies
+\[
+                2^{\,e/112-O(\sqrt e)}\le K_e\le104\cdot2^e .
+\]
+The lower bound is possible with a common mass, a common hull of
+radius \(O(\sqrt e)\), common word counts for every length \(r\le68\)
+(under both window-counting conventions), and \(J_8(E)=0\).
+\end{cor}
+\begin{proof}
+For the lower bound take \(b=\lfloor e/224\rfloor\) in
+\eqref{eq:front-scale}. Then \(N=e/112+O(\sqrt e)\) and
+\(t=N/2+O(\sqrt N)\). Stirling's formula gives
+\(\log_2\binom Nt=N-O(\log N)\). For the upper bound the first \(e\)
+bits and one of 104 phases determine the infinite word and hence the
+fully visited seed.
+\end{proof}
+
+\begin{cor}\label{cor:front-mass}
+For exact mass \(b\), consider fully visited seeds with finite entry
+and \(J_8(E)=0\) in some directed diagonal. Let \(H_b\) be the
+largest number sharing a complete profile. Then
+\[
+                              \log H_b\sim b\log b .
+\]
+The same conclusion holds if we require radius at most \(C b\) for
+any fixed \(C>0\). For the unrestricted radius, only the upper bound
+uses the computer-assisted drawdown theorem of \cite{front}.
+\end{cor}
+\begin{proof}
+Take \(n_i=m=\lfloor b/\log b\rfloor\) for every pass and
+\(t=b-18m-12\) in Proposition~\ref{prop:front-switch}. Then
+\(t\sim b\) and there are \((m-1)^2\) available positions. Hence
+\[
+      \log H_b\ge b\log b-2b\log\log b-O(b).
+\]
+All examples have a common hull and radius \(o(b)\). For the bounded
+radius case there are only \(O_C(b^2)\) possible sites, giving a
+logarithmic upper bound \(b\log b+O_C(b)\). With no radius restriction
+one can instead use \cite[Theorem 2]{front} in the form
+\(E\le47\,220\,942(b+3)^2\) when \(J_8(E)=0\).
+Indeed the underlying theorem counts at most \(b\) first black
+discoveries before entry. The common profile fixes \(E=\lim_r N_r\),
+so \eqref{eq:front-comb} gives the same logarithmic upper bound.
+\end{proof}
+
+For any fixed required block length the last lower bound still holds.
+Leave at least \(\lceil k/76\rceil+1\) unchanged groups between possible
+alterations and at both ends of each pass. There are still
+\(\Omega_k(m^2)\) choices of location. Each alteration has a common
+context of length at least \(k\) on both sides, so the corrections to
+the word counts add as in Lemma~\ref{lem:front-cluster}.

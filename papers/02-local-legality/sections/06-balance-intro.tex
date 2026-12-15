@@ -1,0 +1,21 @@
+\section{Black-population bounds and the unique exceptional window \texorpdfstring{$k=15$}{k=15}}\label{p2:balance}
+
+We now turn to Chapter~12 of~\cite{qunxingbook} (prior draft \code{balance.tex}), comparing global physical realizability against bounded-length subword consistency in bounds on the black-population deficit. For any finite physical record $w$ of length $n$, define the shortfall from the standard rate ($+12$ black cells per $104$ steps) by
+\[
+ D(w)=3n-26\Delta(w)=29\#1-23\#0,\qquad \Delta(w)=\#0-\#1.
+\]
+Fix $a\ge 0$ and define $b_k(a)=\sup_w(D(w)-aN_k(w))$ over all physical finite words $w$, and let $b_{k,s}(a)$ be the corresponding supremum requiring only that every factor of length at most $s$ be physical (possibly on different boards). Set $\bloc_k(a)=\inf_{s\ge k} b_{k,s}(a)\ge b_k(a)$.
+
+\begin{thm}[Unique exceptional window $k=15$]\label{b:gap}
+For every $k\ne 15$ there exists a finite $s=s(k)$ such that
+\[
+ b_k(a)=\bloc_k(a)=b_{k,s}(a)\qquad\text{for all }a\ge 0.
+\]
+For $k=15$, throughout the interval $693/43\le a<661/41$,
+\[
+ b_{15}(a)=2921-160a,\qquad \bloc_{15}(a)=+\infty.
+\]
+In particular, $43D(w)-693N_{15}(w)\le 14723$ holds on every physical finite word $w$, with equality at length~$809$, yet no fixed subword-consistency length $s$ can prove a finite upper bound on $43D-693N_{15}$.
+\end{thm}
+
+\fig{turns}{Three paths in the coordinates $(x-y,x+y)$. In A a single half-turn joins disjoint straight runs. In B the two indicated time indices read the same colour at one site; lengthening the two straight runs separates these visits arbitrarily far. C realizes equality in Theorem~\ref{b:gap}.}{b:turnfig}

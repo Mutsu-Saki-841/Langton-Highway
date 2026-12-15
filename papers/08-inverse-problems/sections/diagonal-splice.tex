@@ -1,0 +1,75 @@
+\section{How much can a good block hide?}\label{d:splice}
+Suppose $N_r<E$. Let $s,j$ be the first and last good starts before $E$. Necessarily
+\begin{equation}\label{d:lastgood}
+ N_r\ge s+E-j-1.
+\end{equation}
+If $j+r\le E$, this already gives $N_r\ge s+r-1$. Otherwise match a standard phase at $j$ and continue it formally. The first later disagreement $T$ is finite, by the definition of $E$, and satisfies $T\ge j+r$. Write $L=T-j$, $\ell=T-E$, and denote the formal and actual phases at $T$ by $a,b$ respectively. The last $\ell$ letters before $T$ agree. The two phases disagree at both $T$ and $E-1$. Agreement at the latter would extend the permanent tail one step earlier. The distinct 20-letter phases imply $\ell\le19$. Thus
+\begin{equation}\label{d:overlap}
+ N_r\ge s+L-\ell-1\ge s+r-\ell-1.
+\end{equation}
+
+\lead{A local physical check}
+For any ordered phase pair and integer $R>0$, let $\cutword(a,b,R)$ consist of the $R$ letters ending just before phase $a$, followed by the periodic tail starting at $b$. In particular $T$ in the previous argument is the cut between the two parts when the full left part begins at zero. A proposed word fixes the relative path. It is physically possible as a finite segment precisely when the reads at each site alternate. Necessity follows from flipping. For sufficiency give each visited site its first bit as initial color. The test commutes with translation and quarter turns, so a failure at a short cut excludes every longer cut with that same subword.
+
+Here is the complete overlap calculation, also implemented in \code{diagonal.py}. Enumerate $0\le a,b<104$ satisfying
+\[
+ W_a\ne W_b,\qquad W_{a-\ell-1}\ne W_{b-\ell-1},\qquad
+ W_{a-i}=W_{b-i}\quad(1\le i\le\ell),
+\]
+with all subscripts cyclic. The only nonzero counts for $\ell\ge7$ are
+\[
+\begin{array}{@{}lrrrrrr@{}}
+\toprule
+\ell&7&8&10&11&12&19\\
+\text{ordered pairs}&52&2&6&8&2&2\\
+\bottomrule
+\end{array}
+\]
+For each test use the specified left letters and 81 right letters. Start with position $(0,0)$ and direction $(0,1)$. At a read $t$ reject if the last stored bit there equals $t$. Otherwise store $t$ and replace the direction $(x,y)$ by $((1-2t)y,(2t-1)x)$, then advance. At $R=\ell+1$ every case $\ell\ge12$ fails. At $R=59$ every case $\ell\ge8$ fails. In our application $L\ge\ell+1$ and $L\ge r$, so \eqref{d:overlap} gives exactly the asserted lower bounds. The number 81 only supplies a finite failure test. Passing this test will require separate positive certificates.
+
+\begin{prop}[All readings attaining the positive boundary]\label{d:classify}
+For $r\ge13$ the following rows are exactly the readings with $N_r=a(r)<E$. Each row describes $\cutword(a,b,R)$.
+\[
+\begin{array}{@{}lllll@{}}
+\toprule
+r&(a,b)&R&E&\text{entry phase}\\\midrule
+13\text{--}58&(12,27)&r\le R\le58&R-11&16\\
+13\text{--}19&(20,11)&r\le R\le19&R-11&0\\
+59\text{ and above}&(14,0)&R\ge r&R-7&97\\
+59\text{--}63&(50,32)&r\le R\le63&R-7&25\\\bottomrule
+\end{array}
+\]
+For $r\ge59$ the least mass on this boundary is 22. At every such fixed $r$, entry is unbounded even at that mass.
+\end{prop}
+
+\begin{proof}
+Equality in \eqref{d:overlap} forces $s=0$, $L=r$, and $\ell=11$ or 7 according to $r$. All starts up to $j$ are good, and $R=T=j+r$. At $\ell=11$, the 13 left letters ending at the cut and the 81 right letters leave just $(12,27)$ and $(20,11)$. Every 13-letter subword in the left part is good since it belongs to a good $r$-window. To extend backwards try each bit in front, requiring the new initial 13 letters to be good and the entire extended word through the same 81 right letters to be physical. In the first case only the preceding $W$-bit survives until the left length reaches 58, in the second until 19. Neither extends beyond its endpoint. The check takes $2(46+7)$ individual trials, and avoids assuming that short phases are unique.
+
+At $\ell=7$, taking 59 left letters leaves exactly $(14,0)$ and $(50,32)$. Consecutive good windows overlap in at least 20 letters and force one phase progression in the whole left part. The latter pair fails at length 64. These tests prove necessity.
+
+\lead{Finite left lengths}
+For the three bounded rows, prescribe the left part and three right periods. At first visits take the indicated bits. Check the resulting finite black set on the whole future by the following test. At time $e$ suppose 104 readings match a phase of $W$ with displacement $d=(\pm2,\pm2)$ and unchanged heading. Write $B_t$ for the black set just before step $t$ and $P$ for the 104 sites read. Verify
+\begin{equation}\label{d:tail}
+ \Delta_e=(B_{e+104}\diff(B_e+d)),\qquad
+ \Delta_e\cap\bigcup_{i\ge1}(P+id)=\varnothing .
+\end{equation}
+After $j$ copies the difference from $B_e+jd$ is contained in $\bigcup_{h<j}(\Delta_e+hd)$, so the next copy has the same reads by induction. Membership of a point in one of the forward rays is an integer test. The preceding bit at the proposed entry differs from the cyclic predecessor. Any earlier eventual tail would have the same phase on the overlapping infinite suffix, a contradiction. The checks of \eqref{d:tail}, the preceding bit and the literal factor counts succeed at every listed length. At $(12,27,12)$ they give $E=1,N_{12}=0$, covering $1\le r\le12$ by monotonicity.
+
+\fig{lastgood}{The splice $\cutword(14,0,59)$. Equal bits in the middle allow the permanent phase to start at time 52. The first 59-letter block is good. Exactly the starts $1,\ldots,51$ are bad.}{d:lastfig}
+
+\lead{The infinite row}
+Align blocks of 104 letters at the cut and orient the heading there north. On both sides the full blocks restore that heading with displacement $d=(-2,2)$. In the coordinate $f(x,y)=-x+y$, their respective read ranges from their own starts are $[-4,6]$ and $[0,10]$. The increment of $f$ is four. Blocks three or more apart on one side cannot meet. Relative to the cut, the last left block ranges from $-8$ to 2, the previous one only up to $-2$. The right ranges begin at 0 and then 4. Only the two immediately adjacent blocks can meet across the cut.
+
+Three full blocks on each side pass the alternating-read test. Translating triples on either side checks every possible repeated read, including the intervening visits. In the third right block, each site unseen in the preceding two has a white first read. This remains true forever. Retaining an arbitrary finite left suffix and reorienting its start gives a physical reading on a finite seed.
+
+The exact seven-letter agreement gives $E=R-7$. The starts through $R-r$ are good. At $R-r<i<E$ the overlaps with the two prescribed parts, counting their common seven letters twice, sum to $r+7$. At least one overlap has length 20 or more. A good phase would then be fixed by that side and fail at the opposite mismatch. Hence precisely $r-8$ starts are bad.
+
+\lead{Mass}
+The number of first-black sites is the least mass for a prescribed reading. In the third full left block no such new site occurs, by the same six-block calculation. When $R\ge312$ one can insert another left block next to the cut. There are no new first-black sites in it, and the only possible interactions on the right are with the most recent full block. Thus mass has period 104 there. For $59\le R\le415$ direct evaluation gives masses from 22 to 33, with minimum exactly at residues 10 and 81 modulo 104. The five cases on the $(50,32)$ branch have masses $25,25,26,27,26$. This proves the claim.
+\end{proof}
+
+The construction also returns actual sites for any $R\ge312$. Use $R'=312+(R\bmod104)$. Keep the first-black sites strictly before its cut and translate those first encountered on the right by $(R-R')/104$ copies of the drift in the normalized initial frame. At most 727 prescribed bits are required, independent of how late entry occurs.
+
+\begin{proof}[Proof of Theorem~\ref{d:edge}]
+The overlap bound and Proposition~\ref{d:classify} prove the formula for $a$. Taking $R=r$ gives $E=a(r)+1$ for all $r\ge13$ in the first and third rows as appropriate. The least $r$ with $a(r)>n$ is the claimed $h(n)$. An anomaly with either $E=n$ or $N_r=n$ would have $N_r\le n$, impossible there and above. At width $h(n)-1$ take $R=r$ in the first or third row for $1\le n\le46$ or $n\ge51$. For $n=0$ use the length-12 example. For $47\le n\le50$ prepend $0^{n-47}1$ to $\cutword(12,27,58)$. The same finite checks give $N_{58}=n$ and $E=n+1$ in all four cases. Replacing $n$ by $n-1$ proves sharpness for the one-way test. For $E=0$ every width works.
+\end{proof}

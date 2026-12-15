@@ -1,0 +1,85 @@
+\section{Bounded budgets and a sharp degree}\label{sec:budget}
+
+\subsection{A separation cost}
+
+Fix $k\ge14$ and let $L=\max(12000,k+300)$. In this section call a finite maximal standard interval long if its length is at least $L$. A first discrepancy after such an interval always exists.
+
+\begin{lem}\label{l:price}
+Let $t$ be the first discrepant position after a long interval. At least $k-8$ length-$k$ defects start in
+\[
+ [\,t-k+1,\ t+256-\min(k,21)\,].
+\]
+These ranges are disjoint for different long intervals. If the charge is exactly $k-8$, then $t$ is a departure at phase 14, the next 256 bits starting at $t$ are the first 256 bits of $W^\infty$, and the charged starts are exactly $t-k+1,\ldots,t-8$.
+\end{lem}
+
+\begin{proof}
+For $14\le j\le21$ start at each of the 22 forward fresh phases, with the preceding $W^8W[:a]$ as in Section~\ref{sec:prof-ports}. Force a discrepancy. Try all continuations to length 256, counting bad $j$-windows by their \emph{end} from the discrepancy onwards. Enforce site alternation and cut a branch as soon as the cost exceeds $j-8$. The following are the tree sizes, including each root and only prefixes surviving the bound.
+\[
+\begin{array}{c|rrrrrrrr}
+ j&14&15&16&17&18&19&20&21\\\midrule
+ \#&4961&3518&3843&5007&7020&10291&15964&23969
+\end{array}
+\]
+Each row has one leaf reaching 256. Its phase is 14, its extension is the stated prefix of $W^\infty$, and its bad starts are $t-j+1,\ldots,t-8$. These small enumerations are implemented in \code{price.py}.
+
+For $k>21$ retain the 21-window starts and extend those windows to the right. Every additional start from $t-k+1$ to $t-21$ has the last 20 bits before $t$ and the discrepancy in its window. The phase is forced, so these $k-21$ starts are bad. The equality statement follows as well. Finally two long right ends are separated by at least $L-19$, which exceeds the width of a charged range.
+\end{proof}
+
+\begin{lem}\label{l:guard}
+Every physical 93-letter word with all 14-blocks standard has a standard initial 21-block. Consequently $N_{21}\le80N_k$ for $k\ge14$, on any infinite reading.
+\end{lem}
+\begin{proof}
+Branch on the next bit, enforcing alternation, and from length 14 check the newest 14-block. At length 93 the tree has 202 survivors, all with standard initial 21-blocks. The total number of retained prefixes is 18151, including the empty prefix. Hence a bad 21-start forces some bad 14-start among that start and the next 79. Each such start is also bad at $k$.
+\end{proof}
+
+\subsection{Counting at fixed cost}
+
+\begin{proof}[Proof of Theorem~\ref{t:poly}]
+By Lemma~\ref{l:price} at most $d=\lfloor B/(k-8)\rfloor$ finite intervals are long. The total number of intervals of length at least 20 is $N_{21}-N_{20}$, by~\eqref{eq:lengths}. Both numbers are bounded by $80B$. Every shorter count through 19, and the multiplicity of every length below $L$, have boundedly many choices. With these fixed, the sum of long lengths is fixed by $e$ and~\eqref{eq:lengths}. Thus $j$ long intervals, if $j>0$, give $O_{k,B}(e^{j-1})$ possibilities. With no long interval $e$ is bounded. This proves the upper bound.
+
+\lead{Eventual quasipolynomiality}
+There are finitely many templates, depending on $B$. Split the length-$e$ prefix into bad 21-starts and runs of good 21-starts. At most $80B$ bad starts occur. Within each good run the letters follow a phase of $W$, since the overlapping 20 bits force the phase. Fix the starting phase and length modulo 104 of every run, all separate bits, and the terminal phase. Each template thus has fixed pieces, variable powers of standard phases and an infinite standard end.
+
+For clarity we describe a Presburger formula for the \emph{set of profiles}, avoiding any weighting by the number of realizations. In a standard power a time determines the repetition number and phase by division by 104. Its position, heading and bit are given by finite cases and affine functions of the exponents and repetition number, since a period restores heading. The same description applies to the infinite end. Require that two visits to the same site with no intermediate visit read opposite bits. This is a first-order formula over integers with addition and order, with a universal test over the intermediate times. The finite-support conclusion follows from alternation as before.
+
+For $e>0$ require the preceding bit to disagree with the backward extension of the final phase. For $e=0$ this test is empty. A window of variable length matches if for one of the 104 phases all offsets smaller than its length carry the required bit, tested by residues. Hence maximality, including absence of the extension on the left when the start is positive, is definable. List all finite maximal intervals of length at least 20, requiring that this list be exhaustive. Its length is bounded by $80B$. Keep their lengths sorted with repetitions. Keep also the 19 short counts, each at most $80B$, and test the budget by listing at most $B$ exceptional starts. Bounded lists may be padded with zeros. Existentially remove all template, location and exponent data. By~\eqref{eq:lengths} the remaining tuple is a unique encoding of a profile, even if different templates produce it. The finite-fiber Presburger counting theorem~\cite{woods} now gives an eventual quasipolynomial in $e$.
+
+\lead{The top layer}
+First set $B=d(k-8)$ and assume $d>0$. With exactly $d$ long intervals every charge is tight. At the discrepancy times $t_i$ in increasing order the bad $k$-starts are precisely
+\[
+ \bigcup_{i=1}^d [t_i-k+1,t_i-8]\cap\ZZ .
+\]
+Between charges the reading is standard up to the corresponding next discrepancy. To see this, before $t_1$ every 14-window wholly in the prefix is good. Its start either precedes the first charge, or the window lies in the known long interval. Apply Lemma~\ref{l:guard} to successive 93-letter subwords and use the known last $L$ letters to cover the right edge. Overlapping standard 21-blocks then give a single standard phase. The same reasoning applies from $t_i-7$ to $t_{i+1}$, using the next long interval for the right edge. Beyond $t_d-7$ all 14-windows are good. The forced phase at $t_i$ is zero by Lemma~\ref{l:price}. The preceding seven letters match its backward extension and the eighth does not, a direct comparison of $W[:14]$ with $W$.
+
+It follows that $e=t_d-7$ and, with $h=L-7$, the complete profile is
+\begin{equation}\label{eq:formula}
+ N_r=\sum_{i=1}^d\min\{(r-8)_+,g_i\},\quad
+ \sum_i g_i=e,\quad g_i\ge h,\quad g_i\equiv14\pmod{104}\quad(i\ge2),
+\end{equation}
+where $g_1=t_1-7$ and $g_i=t_i-t_{i-1}$ for $i\ge2$. Each finite long interval has length $g_i+7$. Conversely any such list is realized by~\eqref{eq:tiles}, deleting up to 103 leading letters of the initial standard run to adjust $g_1$. This deletion shifts all bad starts and preserves the full length of each charged interval since $g_1\ge h$. Formula~\eqref{eq:formula} applies to all lengths by Proposition~\ref{p:tile}. There is no other long interval since these $d$ already exhaust the budget.
+
+Put $a=h+(14-h\bmod104)$ and $b=h+(e-14(d-1)-h\bmod104)$, taking residues of the entire parenthesized differences. Let $n=(e-(d-1)a-b)/104$. The multiset in~\eqref{eq:formula} determines the profile and is recovered by differences. If $a=b$ all $d$ entries are interchangeable. Otherwise the exceptional first entry is recognizable by its residue. The number of top-layer profiles is precisely the coefficient of $z^n$ in
+\begin{equation}\label{eq:top}
+ \begin{cases}
+ \displaystyle\prod_{i=1}^d(1-z^i)^{-1}&a=b,\\[4pt]
+ \displaystyle(1-z)^{-1}\prod_{i=1}^{d-1}(1-z^i)^{-1}&a\ne b .
+ \end{cases}
+\end{equation}
+A negative index gives zero. This follows by sorting the interchangeable entries after removal of their minima and division by 104. The pole at 1 has order $d$. Every other pole has smaller order. Taking the leading term with $n=e/104+O_{k,d}(1)$ gives the claimed coefficients. Lower layers have strictly smaller order, with the empty layer absent for large $e$. For $B>d(k-8)$ these same families give the lower bound of order $e^{d-1}$ on every residue. This proves the degree statement.
+\end{proof}
+
+\subsection{A varying budget}
+
+\begin{cor}\label{c:budgetgrowth}
+For fixed $k\ge14$, as $B\to\infty$ with $B=o(\sqrt e)$,
+\[
+ \log P_{k,B}(e)\ \sim\
+ \frac{B}{k-8}\log\frac{e}{B^2}.
+\]
+For $B\ge c\sqrt e$ with fixed $c>0$ one has $\log P_{k,B}(e)=\Theta_{c,k}(\sqrt e)$.
+\end{cor}
+\begin{proof}
+Put $d=\lfloor B/(k-8)\rfloor$. The short data through the fixed cutoff $L$ give $O_k(\log(B+2))$ in the logarithm. Sort and pad the long $v_i$ with zeros up to $d$ terms. Adding $0,1,\ldots,d-1$ makes them strictly increasing. Their $d!$ permutations lie among the nonnegative ordered lists of sum at most $e+\binom d2$. Thus the count for these data is at most $\binom{e+\binom d2+d}{d}/d!$. In the sparse regime its logarithm is at most $d\log(e/d^2)+O(d)$.
+
+For a lower bound take $d-1$ ordered nonnegative entries with sum at most $\lfloor e/208\rfloor$, scale by 104 and add $a$ to each as above. Use the remaining weight for $g_1$, at least $h$ for large $e$. At most $d!$ orders collapse to one profile. The logarithmic bound is $(d-1)\log(e/d^2)-O(d)$ from below. This proves the equivalent. For the second assertion the same lower construction with $\lfloor\epsilon\sqrt e\rfloor$ terms and sufficiently small $\epsilon>0$ gives a positive constant times $\sqrt e$ by the binomial bound. Use Theorem~\ref{t:entropy} at $k=4$ for the upper bound.
+\end{proof}

@@ -1,0 +1,193 @@
+\section{The fourth supporting line and exact maxima at fixed \texorpdfstring{$N_{14}$}{N14}}\label{sh:fourth}
+
+Continue with $K=N_{14}<\infty$, $X_r=N_r-28K$, and $d=r-174$. Throughout this section we consider complete one-sided infinite readings ending in a genuine standard tail; stopping a finite word at a favourable moment changes the conclusions (Appendix~\ref{sec:finite}).
+
+\begin{thm}[Next-segment intercepts for the four transition lengths]\label{sh:four}
+Every complete physical trajectory with $K<\infty$ satisfies
+\[
+\begin{array}{@{}ll@{}}
+ 21X_r \le d(K+23) & (r=175,176),\\
+ 11X_{177} - 2K \le 20, &\\
+ 44X_{178} - 15K \le 40. &
+\end{array}
+\]
+Consequently, the intercept function $\beta(s)$ of~\eqref{sh:intercept} extends leftward across the next segment as
+\[
+\begin{array}{@{}lll@{}}
+ r & \text{Interval} & \beta(s)\\\hline
+ 175,176 & d/21 \le s \le d/17 & 3d-40s\\
+ 177     & 2/11 \le s \le 1/5  & 6-23s\\
+ 178     & 15/44 \le s \le 14/41 & 20-56s.
+\end{array}
+\]
+None of these lines remains exact to the left of its stated interval. Moreover, letting $a(K)$ denote the number of integers in $\{10,23,40,61\}$ not exceeding~$K$,
+\[
+ \max_{N_{14}=K} X_r = d\,a(K)
+\]
+holds for all $10\le K\le 81$ at $r=175$ and for all $10\le K\le 71$ at $r=176$.
+\end{thm}
+
+\subsection{Per-piece costs and local verification inputs}
+
+We describe the finite verification steps and how all remaining lengths reduce to finite checks; full first-return classifications and derivations appear in \sourcepath{sharp/baseline/BASELINE.md}. Set $J_i=G\odot T_i$, and let $V=(R^2)[:180]$ be the mandatory standard right context at a first-return boundary. Define an auxiliary sum~$U$ by adding each complete first-return word's $X_{176}$, and adding~$2$ for the initial fragment solely when its $X_{176}>0$. The classification yields $2X_{175}\le U$ and $X_{176}\le U$. Form the three target cost functionals
+\[
+ F_a = \frac{21}{2}U - K,\qquad F_b = 11X_{177} - 2K,\qquad F_c = 44X_{178} - 15K,
+\]
+with target upper bounds $23$, $20$, and $40$, respectively. Designate all complete first-return words whose cost is at most $-44$, $-39$, and $-78$ respectively as \emph{generic cuts}; the only remaining first-return words are listed in Table~\ref{sh:fourcost}, showing each cost followed in parentheses by the maximum surviving index. The surviving words of families $B,C,J$ are also treated as cuts, keeping track of their distinct (smaller) negative costs.
+
+\begin{table}[htbp]\centering\small
+\caption{First-return words remaining after generic cuts are removed (maximum index in parentheses; a dash indicates the entire family is absorbed into generic cuts).}\label{sh:fourcost}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Block & $F_a$ & $F_b$ & $F_c$\\
+\midrule
+$R$   & $0$             & $0$             & $0$\\
+$G$   & $-6$            & $-1$            & $-2$\\
+$T_i$ & $11-i\ (54)$    & $13-2i\ (25)$   & $26-15i\ (6)$\\
+$B_i$ & $-39/2-i\ (24)$ & $-18-2i\ (10)$  & ---\\
+$C_i$ & $-29-i\ (14)$   & $-27-2i\ (5)$   & ---\\
+$J_i$ & $-53/2-i\ (17)$ & $-32-2i\ (3)$   & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Positive-cost initial fragments are truncated turns~$T_i$: in the first column ($F_a$), at most $79$ leading letters are deleted; in the second column ($F_b$), $i\le 6$ with at most $77$ letters deleted, together with $T_0[78:]$; in the third column ($F_c$), $i\in\{0,1\}$ with at most $76$ letters deleted. While proving each cost upper bound, any nonpositive-cost initial fragment may be discarded. In the second column, $T_0[78:]$ has exact cost~$2$, strictly below the full turn cost~$13$. Call the sequence between consecutive cuts a \emph{chain}. Combine each turn $T_j$ with all straight blocks ($R$ and $G$) between it and the next turn or cut, letting $g$ be the number of copies of~$G$. Retaining $Y=2j+g$ and letting $p$ be the preceding turn's score, the combined costs in the three columns are bounded above by
+\[
+ 11-j-6g,\qquad 13-Y,\qquad 26-11j-2Y,
+\]
+respectively. Any initial straight run preceding the first turn has nonpositive cost. As before, an \emph{interior turn} is one with a preceding turn in the same chain and either an ordinary succeeding turn or the final infinite tail.
+
+\subsection{Restoring cell colours when returning to deleted rows}
+
+The two-sided scan of Lemma~\ref{sh:guard2} discards all cells more than four rows below the lower end as both sides ascend. When a subsequent turn sends the ant back down into discarded rows, soundness is preserved by retaining all incoming edges of every ascending state. Whenever the next block could read below the current floor, branch over all incoming edges of the current ascending state, replay the join, check consistency on the overlap, and restore the strip discarded along that edge (at the initial state, also allow restoring the bottom of the central turn). Cells already modified by the descending walk keep their updated colours; the restored strip is disjoint from the retained region, using earliest read colours when joining backward into the past and latest flipped colours when joining forward into the future. Every true history is preserved, while extra candidates only relax the necessary condition.
+
+The descending scan shifts the moving head to the origin. In forward time, $R$ and $G$ displace by $(2,-2)$ and $(5,-7)$ in Cartesian coordinates; if $d'$ copies of~$G$ are still required, all future reads lie inside
+\[
+ (i+2m+5n,\ j-2m-7n),\qquad m\ge 0,\quad 0\le n<d',
+\]
+as $(i,j)$ ranges over the footprints of $R$ and~$G$, expanding the last copy's footprint whenever $V$ or a prefix of $V$ must follow. Stepping backward in time to remove~$R$ from a southbound pose also displaces by $(2,-2)$, taking $n=0$ with the reverse-read footprint. Fixing $x+y$ and $x\bmod 2$, storing only the minimum $x$ on each ray represents all potentially reachable sites, and this future-reachable region shrinks monotonically at every step. Merging states that agree on the ascending vertex, relative left-origin offset, remaining demand, and colour table on the required region keeps the state space finite; once the initial layer is restored, the historical origin is dropped.
+
+\subsection{Accounting at \texorpdfstring{$r=178$}{r=178}}
+
+In the third column ($F_c$), the first turn of a chain contributes at most~$26$, and the second (if interior) at most~$14$. From the third turn onward, any interior turn has $p\ge 6$ and $Y\ge 7$; positive cost requires either $j=0$ with $7\le Y\le 12$, or $j=1$ with $Y=7$. The range $j=0, 7\le Y\le 11$ is already ruled out as an interior turn with an infinite tail or interior successor by Lemma~\ref{sh:descent}.
+
+For the two remaining pairs $(1,7)$ and $(0,12)$, exhaust all predecessor and successor turn indices $0$ through~$6$, advancing the lower end first. At a left stop we require $p\ge 6$. In all cases of $(1,7)$, and in $(0,12)$ with $p\ge 7$, testing up to two further blocks on the right never reaches a successor or infinite continuation. When $(0,12)$ is preceded by $T_0$ with $p=6$, that $T_0$ itself has a predecessor of score~$0$, so the left end must attach to $T_0[79:]R^a$ ($a\ge 0$); only $42$ states first reach score~$12$, and backward restoration fails for all of them. At a right stop, only $T_k$ with $k\le 2$ can attach; for $T_k$ to be interior, $7-2k$ copies of~$G$ must follow, and forward restoration fails to place the final required copy in every case. An infinite right tail necessarily hits a left stop first under the lower-end-first rule.
+\[
+\begin{array}{@{}crrrrr@{}}
+\toprule
+(j,Y) & \text{Ascending} & \text{Right stops} & \text{Forward restore} & \text{Earlier pred.} & \text{Backward restore}\\
+\midrule
+(1,7)  & 1809 & 24  & 379   & 0  & 0\\
+(0,12) & 5468 & 420 & 42517 & 42 & 4658\\
+\bottomrule
+\end{array}
+\]
+
+The sole surviving exception is $(0,12)$ with $p=6$ and a predecessor of positive index ($j_{\mathrm{prev}}\ge 1$). Because the turn before that predecessor must have score~$0$, $(0,12)$ can occur only as the third turn of the chain; meanwhile the second turn's positive index drops its cost from at most~$14$ to at most~$3$, easily absorbing the $+2$ from $(0,12)$. Hence the final infinite chain totals at most $26+14=40$. A finite chain can add at most $12+26$ at its last two turns, totaling at most~$78$, which every generic cut cancels. Repeating the check with $5$ retained rows and right-first tie-breaking confirms the identical exclusion.
+
+\subsection{Cuts at \texorpdfstring{$r=177$}{r=177}}
+
+In the second column ($F_b$), from the third turn onward, any positive-cost interior turn must have an ordinary successor whose score is at most~$6$. It suffices to check $p\ge 6$, $7\le Y\le 12$, and $0\le j\le 6$. At a left stop with $p\ge 7$, extend the right side to the next turn $T_k$ (by the previous supporting line, only $k\le 2$ needs checking). At $p=6$, the earlier zero-score turn provides $T_0[79:]R^a$: attach $V$ for scores $7$--$11$, and at score~$12$ cover the common prefix $PM^2$ of continuing with $RV$ or immediately entering an ordinary turn; backward restoration fails in every case. At a right stop, all successors with $k\ge 3$ are ruled out; for $k\le 2$, test $7-2k$ copies of~$G$ with $V$ appended to the final copy (omitting that mandatory future leaves spurious unextendable candidates). In total, $24{,}182$ ascending states, $28{,}207$ backward-restoration states, and $495{,}217$ forward-restoration states are checked.
+
+Separate two-sided checks govern boundaries adjacent to cuts. Before $B_i$ or $C_i$, a final turn with a predecessor satisfies $Y\ge 6+\ind_{\{p>0\}}$; before $J_i$, it satisfies $Y\ge 6$. After a left cut in $\{B_0,\ldots,B_3\}$, a first turn with a successor or infinite tail satisfies $Y\ge 7$; after $J_0$, it satisfies $Y\ge 6$. Arbitrary straight runs are allowed between the cut and the first turn. Both checks examine only scores $\le 6$, retaining $8$ lower rows when attaching a right cut plus $V$ and $4$ rows when attaching a left-cut suffix, with deterministic $R$-cycles checking one-sided infinite tails.
+
+Allow an incoming carry-over cost bound $D'$ at the start of a chain: $D'=0$ initially, $D'=8$ after $B_0,\ldots,B_3$, $D'=1$ after $J_0$, and $D'=0$ after all other cuts. The table below bounds the chain's internal cost (excluding $D'$ and the closing cut):
+\[
+\begin{array}{@{}crrrr@{}}
+\toprule
+D' & \text{Infinite tail} & \text{Before generic cut} & \text{Before } B,C & \text{Before } J\\
+\midrule
+0 & 20 & 39 & 26 & 33\\
+8 & 12 & 31 & 18 & 25\\
+1 & 13 & 32 & 19 & 26\\
+\bottomrule
+\end{array}
+\]
+Across the three rows, a first turn with a successor or infinite tail contributes at most $13,6,7$, and a second such turn at most $7,6,6$; from the third turn onward, positive cost and an interior successor cannot coexist. Before a generic cut, the last two turns add at most $6+13$; before $B,C$ at most~$6$; before $J$ at most $6+7$. Chains with fewer than three turns are compared directly. Adding $D'$ back gives totals at most $20,39,26,33$ in the four columns, and deducting each closing cut's cost from Table~\ref{sh:fourcost} restores the required $D'$ for the next chain. Therefore $F_b\le 20$.
+
+\subsection{Local constraints at \texorpdfstring{$r=175$}{r=175} and \texorpdfstring{$r=176$}{r=176}}
+
+In the first column ($F_a$), turn indices can be larger, requiring dedicated checks when the right run contains only~$R$. Call a right straight run consisting solely of copies of~$R$ (possibly empty or infinite) a \emph{pure straight run}. All checks live in \code{sharp/fourth/}. We state the four verified local constraint groups and then derive the global bound.
+
+\paragraph{1. Entry and exit cuts.}
+A turn with a predecessor and either an ordinary successor, the final infinite tail, or a following $B_i,C_i$ satisfies $Y\ge 6+\ind_{\{p>0\}}$. Before $J_i$, borrow the leading~$G$ of $J_i$ into the current straight run so the left-hand side becomes $Y+1$ (keeping the original cost). For a first turn with a successor or infinite tail, the first score is at least~$7$ after $B_0,\ldots,B_{13}$ or $J_1,\ldots,J_8$, at least~$6$ after $J_0$, and at least~$5$ after $C_0,\ldots,C_3$.
+
+The program \code{shortguard.py} need only examine $Y\le 6$. For ordinary turns with index $\ge 10$, use the common suffix $M^{10}Z$ on the left and common prefix $PM^{10}$ on the right; for left cuts $J_i$, use suffix $T_i[104:]$. Each truncation is checked explicitly. Exit and entry checks explore $5{,}359$ and $1{,}649$ open two-sided states, and $29{,}032$ and $14{,}580$ single-stop states; pure-$R$ infinite tails are checked via deterministic cycle detection.
+
+\paragraph{2. Scores $7$ through $12$.}
+Suppose the preceding turn is complete with $p\ge 6$, and if $p=6$ it can be preceded by $T_0[81:]R^a$ ($a\ge 0$). If the current turn has an ordinary successor or final infinite tail and $7\le Y\le 12$, then it must have an ordinary successor whose score is at most~$6$ (including the borrowed~$+1$ when that successor precedes~$J_i$).
+
+Compared with $r=177$, a left stop with $p\ge 7$ tests all successors directly, and a right stop eliminates $k\ge 3$ across all scores. Large-index successors use prefix $PM^{10}$ and large-index predecessors use suffix $M^8 Z$. At $p=6$, backward restoration recovers $T_0[81:]$, which also applies when $J_0$ is separated only by copies of~$R$. After a right stop, test the $7-2k$ copies of~$G$ required by the successor, appending only $V[:149]$ to the final~$G$ (since every $J_i$ begins with $G\,V[:149]$). The ascending and restoration state counts match the corresponding counts for $r=177$.
+
+\paragraph{3. High-score pure straight runs.}
+Suppose $7\le j\le 10$, $T_j$ is followed by a pure straight run and either an ordinary successor or the final infinite tail, and its predecessor is complete. Any of the following three conditions forces an ordinary successor with $k\le j-4$:
+\begin{enumerate}
+\item $p\ge 2j-5$;
+\item $j=10$, the predecessor is $T_7$, and both $T_7$ and the turn before it are followed by pure straight runs;
+\item $j=10$, the predecessor is $T_6$ followed by one~$G$, and the turn before it is $T_{10}$ followed by a pure straight run.
+\end{enumerate}
+
+The program \code{straight.py} appends only~$R$ on the right while trying $R$ and~$G$ on the left, using common suffix $M^{16}Z$ and prefix $PM^{16}$ for indices $\ge 16$. For $j=7,8,9,10$ it visits $209,234,259,284$ ascending states; right stops allow successor indices at most $3,4,5,6$, respectively. Under condition~(1), a left stop extends by at most two blocks on the right without attaching. Under conditions~(2) and~(3), a left stop attaches $RV$ or $PM^2$ on the right and restores backward from the predecessor's start to $ZR^a$ or $T_{10}[79:]R^a$, checking $47$ states from $12$ starts and $82$ states from $8$ starts respectively, with zero surviving attachments.
+
+\paragraph{4. Marked special cuts.}
+Whenever a chain ends with $T_4$ followed by a pure straight run, with a complete predecessor of score $p\ge 6$, \emph{mark} an immediately following cut $B_0$ or~$B_1$. After a marked cut, if the next chain contains an ordinary turn, at least one~$G$ must precede that turn. Starting from $T_4$ produces $134$ two-sided states. A left stop advances by at most one~$R$ on the right and attaches to neither cut. Right stops produce $40$ and $7$ attachments respectively; restoring from the end of the cut and trying arbitrary copies of~$R$ followed by the common prefix $T_0[:295]$ of all ordinary turns visits $268$ states with zero attachments.
+
+\subsection{Cost induction and exact integer maxima at fixed \texorpdfstring{$K$}{K}}
+
+The table below gives the maximum internal chain cost for each incoming carry-over bound~$D'$. Here $B_{0,1}$ denotes $B_0$ or~$B_1$ (indices $\ge 2$ fall under the $B,C$ column). The first-score lower bound applies only when the first turn has a successor or infinite tail; the third row ($D'=9$) additionally assumes only copies of~$R$ precede the first turn after left cut~$J_0$.
+\[
+\begin{array}{@{}crrrrrrr@{}}
+\toprule
+D' & \text{Min.\ 1st score} & \text{Inf.\ tail} & \text{Generic cut} & B,C & \text{Unmarked } B_{0,1} & J & \text{States}\\
+\midrule
+0  & 0 & 23 & 44 & 33 & 31 & 35 & 75\\
+12 & 7 & 11 & 32 & 21 & 19 & 23 & 54\\
+9  & 6 & 12 & 33 & 22 & 20 & 24 & 56\\
+4  & 5 & 19 & 40 & 29 & 27 & 31 & 66\\
+\bottomrule
+\end{array}
+\]
+The verifier \code{fees175176.py} checks every transition edge. Each state records the previous score, turn count (capped at~$2$), restriction imposed by the previous turn, flags for the two $j=10$ exceptions, and whether the previous leg was a pure straight run; indices are capped at~$11$, and $g$ and historical scores at~$21$ (capping only increases cost without altering any threshold or exception test). From each state one may exit before an eligible cut or advance to an eligible next turn or infinite tail. The score-$7$--$12$ and pure-straight-run constraints activate from the third turn onward (at $p=6$, the turn before the predecessor has score~$0$, supplying $T_0[81:]R^a$); in rows $2$ and~$3$ they activate from the second turn onward (with $J_0$ supplying the missing suffix in row~$3$). Starting with label~$0$, every edge satisfies source label plus edge cost $\le$ target label (or exit bound), controlling arbitrary repetitions by telescoping.
+
+Adding $D'$ back yields at most $23,44,33,31,35$ across the five exit columns. Generic cuts reset to row~$1$. After an unmarked $B_0$ or $B_1$, the carry-over is at most $31-19.5=11.5\le 12$, and after $B_2,\ldots,B_{13}$ at most $33-21.5=11.5\le 12$, both entering row~$2$. After a marked $B_0,B_1$, the carry-over is at most $33-19.5=13.5$; if the next chain has a turn, a mandatory~$G$ deducts~$6$ before entering row~$2$, and if it has no turn it either enters the infinite tail (total $\le 13.5<23$) or hits another cut deducting at least $19.5$ and resets to row~$1$. After $C_0,\ldots,C_3$, the carry-over is at most $33-29=4$, entering row~$4$. After $J_0$, the carry-over is at most $35-26.5=8.5\le 9$: if only~$R$ precedes the first turn, enter row~$3$; if a~$G$ precedes it, deduct~$6$ and enter row~$4$; if no turn follows, handle directly. After $J_1,\ldots,J_8$, enter row~$2$ ($35-27.5\le 12$). All other cuts reset to row~$1$. Since every nonstandard complete return consumes positive~$K$, the induction terminates in finitely many steps, proving $\frac{21}{2}U - K \le 23$.
+
+Now suppose $K\le 60$, so every complete $T_i$ lies in the retained range. Return to the original definition of~$U$ and let $P_*$ be the total number of turns, counting any initial fragment with $X_{176}>0$ even if its contribution to~$F_a$ is nonpositive. Each turn adds~$2$ to~$U$, while every other piece contributes $\le 0$. Each turn together with its following straight run consumes at least $10+j+6g\ge 10+\lceil Y/2\rceil$ units of~$K$. With no cuts, $U=2P_*$ and hence $K\ge 21P_*-23$.
+\begin{enumerate}
+\item If $K<23$ and $U\ge 3$, then $P_*\ge 2$. There is no budget for any cut ($K\le 22$), so both turns lie in one chain; the second has $Y\ge 6$, requiring at least $3$ extra units of~$K$ ($20+3=23$), contradiction.
+\item If $K<40$ and $U\ge 5$, then $P_*=3$ (since $P_*\ge 4$ requires $K\ge 40$). Without a cut, $K\ge 21\cdot 3-23=40$, contradiction. With cuts, their total contribution to~$U$ is at least~$-1$, permitting only one $B_i$ or~$J_i$. The budget $K\le 39$ leaves only $K=39$ with cut~$B_0$ ($K=9$) and three zero-score turns; two turns must share a chain, forcing the later one to have $Y\ge 6$, contradiction.
+\item If $K<61$ and $U\ge 7$, then $P_*\ge 4$ and at least one cut must appear. If $P_*=5$, at most $10$ units of~$K$ remain; since $U\ge 7$, the cuts contribute at least~$-3$ to~$U$, so each cut belongs to $B,C,J$ and costs at least $8$ units of~$K$, forcing exactly one cut. Then some chain contains at least $3$ turns, so its second turn has $Y\ge 6$ (costing $\ge 3$ extra units), impossible with at most $2$ units left. Six or more turns leave no budget at all.
+\end{enumerate}
+
+The only remaining case for $K<61, U\ge 7$ is $P_*=4$ with a single cut $B_i$ or~$J_i$. A cut $J_i$ costs at least $16$ units of~$K$, leaving at most~$4$; across the two chains, at least two non-first turns each have score $\ge 5$, requiring at least $6$ extra units of~$K$, contradiction. For a cut $B_i$, we need $9+i\le 20$, so $i\le 11$, triggering the first-score $\ge 7$ entry constraint with at most $11$ spare units of~$K$. Let $a$ be the number of turns before~$B_i$. If $a\in\{0,1\}$, at least three turns after~$B_i$ each have score $\ge 7$, requiring at least $12$ extra units of~$K$. If $a\in\{2,3,4\}$, the three turns other than the very first require scores at least $(6,7,7)$, hence $3+4+4=11$ extra units of~$K$. Thus all $11$ units are exhausted, forcing $B_0$ and pure straight runs with turn indices $(0,3,4,4)$. If $a=2$, the second turn after~$B_0$ has score~$8$, which cannot attach to the infinite tail (by the $7$--$12$ constraint). If $a=3$, $B_0$ is marked after $T_4$, contradicting the absence of~$G$ after~$B_0$. If $a=4$, the third turn $T_4$ has score~$8$, contradicting a successor $T_4$ of score~$8>6$. Every case is ruled out.
+
+Thus $U\le 2,4,6$ for $K<23,40,61$ respectively. Applying $21U\le 2(K+23)$ gives $U\le 8$ for $K\le 71$ and $U\le 9$ for $K\le 81$ (the latter still forces $X_{175}\le\lfloor 9/2\rfloor=4$).
+
+\subsection{All attaining witnesses and extension of the intercept}
+
+Each prefix below is followed by $R^\infty$ and initialized by first-visit colouring. The initial black count is given for the minimum~$K$ in each row, increasing by~$5$ per unit increase in~$K$; all $72$ witnesses are checked cell by cell. The last row provides a lower bound for $r=176$ when $K>71$.
+\[
+\begin{array}{@{}llrrr@{}}
+\toprule
+K & \text{Prefix} & \text{Initial mass} & X_{175} & X_{176}\\
+\midrule
+10\text{ to }22 & T_{K-10} & 53 & 1 & 2\\
+23\text{ to }39 & T_0 R^3 T_{K-20} & 107 & 2 & 4\\
+40\text{ to }60 & T_0 T_3 R^2 T_{K-33} & 181 & 3 & 6\\
+61\text{ to }81 & T_0 T_3 R^2 T_7 R^4 T_{K-50} & 275 & 4 & 8\\
+\bottomrule
+\end{array}
+\]
+For $r=177$ and $r=178$, combine the $K=23$ and $K=56$ rows of Table~\ref{tab:turns} with
+\[
+ T_0 R^{25} T_0 G^6 R^{48} T_0 G^{13} R^\infty,
+\]
+which uses $340$ initial black cells, has $K=144$, and achieves defect counts $4016$, $4038$, $4060$, and $4082$ at $r=175,176,177,178$. Together these yield the attaining points
+\[
+\begin{array}{@{}ll@{}}
+ r=177: & (K,X_r)=(23,6),\ (56,12),\ (144,28),\\
+ r=178: & (K,X_r)=(56,20),\ (144,50),
+\end{array}
+\]
+verified by cell-by-cell simulation in \code{sharp/fourth/}.
+
+Taking convex combinations of the three newly proved bounds with~\eqref{sh:line3}, the shared attaining points at the right endpoints of the three intervals are $K=40,23,56$ respectively, establishing the exact intercept formulas. At the left endpoints, the witnesses at $K=61,144,144$ also attain equality, so decreasing the slope any further strictly exceeds the corresponding line. This completes the proof of Theorem~\ref{sh:four}. (These finite segments do not yet determine the ultimate asymptotic slope.)

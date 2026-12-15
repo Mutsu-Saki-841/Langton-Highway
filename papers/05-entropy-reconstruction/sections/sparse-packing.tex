@@ -1,0 +1,75 @@
+\section{Prescribing the two integers and the word frequencies}\label{sp:pack}
+
+\subsection{Fitting the spiral}
+
+Assume for now $m\to\infty$, $m=o(e)$ and $k=o(e)$. Take an arm count $a$ tending to infinity with
+\begin{equation}\label{sp:arms}
+ a=o(\min\{m,\sqrt e,e/k\}),\qquad
+ 11a\equiv e-32m-16\pmod {104}.
+\end{equation}
+This is possible since 11 is invertible. Set
+\[
+ t=m-13-31a,\qquad N=(e+88-171a-32t)/104.
+\]
+Then $t\sim m$ and $N\sim e/104$ are positive integers. Distribute $N$ by writing
+\[
+ N-16a(a-1)=a u+v,\qquad 0\le v<a,\qquad
+ n_i=u+32i+\ind_{i\ge a-v}.
+\]
+These lengths satisfy~\eqref{sp:sep}, uniformly $n_i\sim N/a$. In particular an arm has room for many intervals of $k$ letters. The equations of Lemma~\ref{sp:real} hold exactly. The arm count can be chosen just above a fixed multiple of $\min\{m,\sqrt e,e/k\}/\omega_0(e)$ with $\omega_0$ tending to infinity as slowly as necessary. This gives the advertised radius by taking $\omega_0=o(\omega)$. For the fixed-constant assertion take $a\sim c\sqrt e$ for a small constant $c>0$. The arm lengths are then comparable to $N/a$, which suffices in what follows.
+
+\lead{Allocation observation}
+We will distribute $q\to\infty$ variable objects over the arms, with $a=o(q)$. Their total occupied length in ordinary slots, including upper allowances on the gaps between them, will be at most $(1-\delta/2)N$. Here $\delta>0$ tends to zero sufficiently slowly. We may reserve $O(m)$ slots for a fixed train of unused marks at separation nine slots, $O(a(k+1))$ for guards, and the last six arms, with $O(N/a)$ slots, for the hull. These costs are $o(\delta N)$. To place the train, fill successive arms leaving the end guards and split at arm ends. Use the remaining part of the last such arm after another guard. All objects in one construction below have a common upper allowance $O(N/q)$ per object. Greedily allocating by this allowance wastes $O(aN/q)=o(\delta N)$ more slots at the ends of the arms. Thus one obtains fixed numbers of objects on fixed intervals, leaving the positions within each interval free. The reasoning uses only arm lengths comparable to $N/a$ and $a=o(q)$. It also applies when no unused marks are required.
+
+\subsection{Choosing independent gaps}
+
+\begin{proof}[Proof of Theorem~\ref{sp:more}]
+Fix $d$, let $b$ be as in the theorem, and set
+\[
+ q=\lfloor(1-\delta)b\rfloor,\qquad
+ w=\left\lfloor \frac{\delta}{1000}\min\{e/q,q^{1/d}\}\right\rfloor.
+\]
+Choose $\delta\to0$ slowly enough that $q\le t$, the allocation inequalities hold, $w\to\infty$ and $\log w\sim\log\min\{e/b,b^{1/d}\}$. This is possible since the minimum diverges, $a=o(b)$, and the costs listed above are $o(N)$. Take $q$ of the $t$ marks as variable and use the rest in the fixed train. In the variable intervals allow every internal gap to be chosen independently among
+\[
+ g,g+1,\ldots,g+w-1,\qquad
+ g=\max\{8,\lceil k/(104(d+1))\rceil\}.
+\]
+No $k$-window meets $d+2$ marks there, since separated marks require at least $d+1$ whole gaps and a positive number of other letters. Use a guard of at least $\max\{8,\lceil k/104\rceil\}$ slots. Charging each mark one slot and at most $g+w$ gap slots uses at most
+\[
+ (1-\delta)e/104+\delta e/1000+O(q)\le (1-\delta/2)N
+\]
+by slow choice of $\delta$. This proves that the described choices fit.
+
+Fix the first position in every active interval. There are $w^{q-O(a)}$ assignments. For each interval with $q_i$ variable marks there are at most $1+q_iw$ residual lengths after its last mark. Fixing all the residual lengths by retaining a largest class costs at most
+\[
+ a\log(1+qw/a)=o(q\log w)
+\]
+in the logarithm. Next fix all the tuple histograms through order $d$. There are $\sum_{j=1}^d w^j=O_d(q)$ types and at most $dq$ entries in total counting repetitions. The number of histograms is $\exp(O_d(q))$, by counting weak compositions. Lemma~\ref{sp:deck} and the matching formula give a common deck and complete profile. Lemma~\ref{sp:real} gives a common convex hull and phase. The remaining logarithm is at least $(1-o(1))q\log w$, proving the result.
+\end{proof}
+
+\subsection{Orders of short groups for longer observations}
+
+One more construction is needed when the observations are much longer than the mean number of steps per black site. Let $D$ be a fixed positive integer and suppose
+\begin{equation}\label{sp:long}
+ m=e^{D/(D+1)+o(1)},\qquad
+ e^{1/(D+1)+\eta}\le k\le e^{1/2+o(1)}
+\end{equation}
+for a fixed $\eta>0$. Set $q=\lfloor(1-\delta)e/k\rfloor$. We have $q=o(m)$ and $a=o(q)$. A variable object will now be a distinct short group of $J$ marks. Build each group from $p+1$ marks with $p=D+2$ internal gaps of at least eight slots. Choose all internal lengths from $8$ through $8+\lfloor k/(\log k)^2\rfloor$. There are more than $q$ distinct groups even at a single common total length. Indeed the count before grouping is at least $(k/(\log k)^2)^p$ and the number of lengths is $O_D(k)$. Since $(D+1)\log k>\log e$ by a fixed fractional margin, the claim follows. Fix $q$ such distinct groups, all of slot length $o(k)$. They use $o(m)$ marks. Put the other marks in the fixed train.
+
+Separate successive groups by at least $\lceil k/104\rceil$ ordinary slots. Allow
+\[
+ w=\left\lfloor\frac{\delta}{1000}\min\{k,q\}\right\rfloor
+\]
+consecutive choices for each such gap, starting at this minimum. Then $\log w\sim\log k$ by~\eqref{sp:long}. Allot the common upper length of a group and its following gap as in the allocation observation. Their sum fits with margin by choosing $\delta$ slowly enough. No $k$-window meets two groups. The group order is arbitrary and is recoverable from the mark set, since internal gaps are shorter than separating gaps.
+
+The same residual-length bound and the one-gap histogram bound give
+\[
+ \log(q!)+(q-O(a))\log w-o(q\log e)
+   \ \sim\ (e/k)\log e
+\]
+for the logarithm of the number retained. Here gaps in the histogram are the external ones separating groups. The individual groups appear with fixed multiplicity and the same ordinary context out to length $k$. This fixes the deck. The matching lengths across the groups also agree by~\eqref{sp:length}: all marks are $J$, all internal gaps are retained as a multiset and the external lengths have just been fixed. This proves the lower bound under~\eqref{sp:long}.
+
+\begin{proof}[Proof of Theorem~\ref{sp:main}]
+For $m=e^{d/(d+1)+o(1)}$ and $k\le e^{1/(d+1)+o(1)}$, Theorem~\ref{sp:more} gives $b=e^{d/(d+1)+o(1)}$ and a logarithmic factor asymptotic to $\log e/(d+1)$. This yields exactly the leading term in~\eqref{sp:first}. In the remaining range use~\eqref{sp:long} with $D=d$. Formally, pass on any subsequence to a further one on which $\log(1+k)/\log e$ converges. The two arguments cover every possible limit. For the final mass regime in Theorem~\ref{sp:main}, take $d=1$ in Theorem~\ref{sp:more}. Then $b\sim m$ and $\log\min(e/b,b)\sim\log(e/m)$. The upper bounds in Section 1 finish both assertions.
+\end{proof}
+

@@ -1,0 +1,135 @@
+\subsection{Seven realizable bridges}
+
+The matching upper bounds for $c_t(k)$ are uniformly attained by seven short bridges. Following $32$ known standard periods, each bridge reads
+\[
+ W[:p]\,A\,W[q:]\,W^\infty.
+\]
+Table~\ref{rk:seam} lists their parameters in the order used in \code{rank/audit/seams.py}; the bit-by-bit strings $A$ and the coordinates of the newly added black cells are given in \code{BRIDGES} of that script and in \code{seams.txt} in the same directory. Here $b$ denotes the earliest permanent entry position obtained by extending the right-hand standard phase leftward as far as it matches; note that $b<p$ is possible when the two phases happen to agree on a short segment.
+
+\begin{table}[htbp]\centering\small
+\caption{First divergence position $p$, actual added mass $t$, bridge parameters, and short-window costs of the seven realizable bridges.}\label{rk:seam}
+\begin{tabular}{@{}rrrrrrrrrr@{}}\toprule
+ $t$ & $p$ & $|A|$ & $q$ & $b-p$ & $k=6$ & $k=7$ & $k=8$ & $k=9$ & $k=10$\\\midrule
+ 11 & 14 & 0 & 0 & $-7$ & 0 & 0 & 0 & 1 & 2\\
+ 10 & 28 & 0 & 2 & $-6$ & 0 & 0 & 1 & 2 & 3\\
+ 9 & 32 & 2 & 0 & 2 & 1 & 2 & 3 & 5 & 7\\
+ 2 & 27 & 0 & 31 & 0 & 1 & 2 & 4 & 6 & 7\\
+ 1 & 89 & 36 & 93 & 36 & 0 & 4 & 8 & 11 & 14\\
+ 9 & 15 & 93 & 16 & 93 & 0 & 0 & 5 & 10 & 15\\
+ 8 & 60 & 72 & 0 & 72 & 0 & 1 & 2 & 7 & 13\\\bottomrule
+\end{tabular}
+\end{table}
+
+To certify the infinite standard continuation $W^\infty$, define the region
+\[
+ R = \{(x,y) : x\le 0,\ y\ge 0\} \cup \{(-3,-1),\,(-2,-1)\}.
+\]
+Starting from the origin facing north, one period of $W$ reads exclusively cells in $R$ and requires $13$ black cells on first visit. Its terminal board state on $v+R$ restores precisely the translate by $v$ of those same $13$ black cells. Since $v+R\subset R$, whenever a board carries this input pattern on $R$, the colouring outside $R$ has no effect on $W^\infty$. For each of the seven bridges, we replay $32$ shared periods, the bridge segment, and $6$ subsequent complete periods, and verify this exact invariant pattern at the final pose.
+
+The $13$ black-cell requirements at the start of the shared history are already supplied by the prior standard motion and are not charged to the newly added seed. For all seven rows of Table~\ref{rk:seam}, none of the newly added black cells was visited during the shared history; after divergence the trajectory starting from local phase~$0$ never drops below $f=-2$; and at the end the ant faces north with the translated copy of $R$ lying entirely in $f\ge 0$. Thus the discarded earlier history cannot interfere. This check is applied at a distant period: for any given window length $k$, we place the seam far enough out that all old defect windows have already ended and sufficiently many standard letters precede the seam.
+
+To count the new defects, pad the left side with a two-sided standard word. Any new bad $k$-letter window must start between $p-k+1$ and $b-1$ inclusive. Whenever $k\ge b-p+39$, every one of these windows is bad: if a start is at most $p-20$, the $20$ standard letters preceding $p$ uniquely force the next letter, which conflicts at $p$; every remaining start produces a window containing both the conflict at $b-1$ and the $20$ subsequent standard letters, which uniquely force the preceding letter. Hence the eventual cost is exactly $k+b-p-1$. Checking every start directly up to $k=133$ and taking the minimum over all bridges within each mass budget gives the upper bounds. Since the largest entry in Table~\ref{rk:seam} is $b-p=93$, all seven cost functions are affine of slope~$1$ from $k=132$ onward, covering all window lengths. This achieves every lower bound in Table~\ref{rk:cost} and equation~\eqref{rk:long}.
+
+\section{Cantor--Bendixson derivative formula and iteration}\label{rk:iteration}
+
+Equip the space $\{0,1\}^{\NN}$ of infinite binary words with the prefix topology (convergence defined by the length of the common prefix). Write $X'$ for the derived set (set of limit points) of $X$ in the ambient space $\{0,1\}^{\NN}$, and write $D(Y)=Y'\cap\mathcal{U}$ for the derived-set operation taken inside the subspace $\mathcal{U}$ of eventually standard words. Violations of physical alternation, of the first-visit black-cell bound~$m$, or of the defect budget $N_k\le B$ are all witnessed on finite prefixes; hence $X_{m,B}$ is closed in $\{0,1\}^{\NN}$ and therefore compact. Even if a limit word $w\in X_{m,B}'$ is not eventually standard, a sufficiently long common prefix already contains all of its first-visit black cells, and the first disagreement requires at least one additional fresh black cell; thus $X_{m,B}'\subseteq X_{m-1,B}$.
+
+\begin{thm}[Budget required for one Cantor--Bendixson derivative]\label{rk:derivative}
+We have
+\begin{equation}\label{rk:der}
+ X_{m,B}'\cap\mathcal{U}
+ = D(U_{m,B})
+ = \bigcup_{t=1}^{11} U_{m-t,\,B-c_t(k)}.
+\end{equation}
+The minimum budget $B$ for which the $j$-th iterated derived set $D^j(U_{m,B})$ inside $\mathcal{U}$ is nonempty is
+\[
+ P(k,m,j) =
+ \min_{\substack{1\le t_i\le 11\\ \sum_{i=1}^j t_i\le m}}
+ \left\{ b_k\!\left(m-\sum_{i=1}^j t_i\right) + \sum_{i=1}^j c_{t_i}(k) \right\},
+\]
+with $P(k,m,0)=b_k(m)$ and $P(k,m,j)=\infty$ whenever $j>m$.
+\end{thm}
+
+\begin{proof}
+Let $w\in X_{m,B}'\cap\mathcal{U}$. Taking $t=\min(11,u_j)$ along a subsequence in the lower-bound exclusion of Section~\ref{rk:depart}, we see that $w$ has at most $m-t$ first-visit black cells and at most $B-c_t(k)$ bad $k$-windows, so $w\in U_{m-t,B-c_t(k)}$. Conversely, given any $w\in U_{m-t,B-c_t(k)}$ with $1\le t\le 11$, first realize $w$ using its minimal initial state $F(w)$, and then use a bridge of cost $c_t(k)$, placing its at most $t$ additional black cells at arbitrarily distant standard periods of $w$. The resulting readings all lie in $U_{m,B}$, and their first disagreement times with $w$ tend strictly to infinity; hence $w\in D(U_{m,B})$. The inclusion $D(U_{m,B})\subseteq X_{m,B}'\cap\mathcal{U}$ is immediate.
+
+Since the derived set of a finite union in a topological space equals the union of the derived sets, we may iterate~\eqref{rk:der} $j$ times directly. For each mass budget the witnesses constructed for $b_k(\cdot)$ include an eventually standard reading attaining that minimum. Hence restriction to $\mathcal{U}$ preserves the minima, giving the formula for $P(k,m,j)$.
+\end{proof}
+
+When $k\ge 9$, finiteness of $N_k$ guarantees that from some time onward every $9$-letter window is legal, and restarting at that time leaves finitely many black cells; hence $X_{m,B}=U_{m,B}$, so the iteration above gives all limit points in the ambient space as well. When $k\le 6$, we have $c_1(k)=0$, so mass descent alone already determines the intersection of every ambient iterated derivative with $\mathcal{U}$. When $k\in\{7,8\}$, the iterated conclusion is restricted to $\mathcal{U}$ and does not rule out additional non-standard limit points in the ambient space.
+
+\paragraph{Large-integer computation.}
+To evaluate $P(k,m,j)$ for huge integers, first allocate mass to the base word; allocating more than $11$ cells never improves $b_k$. Let $a$ be the remaining mass to be spent across $j$ departures. If $k\le 6$, it suffices that $a\ge j$. Otherwise set $L=9$ for $k=7$ and $L=11$ for $k\ge 8$; no larger index $t$ need be considered. Direct inspection of the cost table shows that the cost drop from $t=1$ to $t=2$ is at least as large as every subsequent single-step drop, and that every cost $c_t(k)$ for $2\le t\le L$ lies on or above the chord joining $(2,c_2(k))$ and $(L,c_L(k))$.
+
+If $j\le a<2j$, replacing a pair $(1,t)$ with $t\ge 3$ by $(2,t-1)$ never increases the total cost; hence an optimal multiset consists of $a-j$ copies of $t=2$ and $2j-a$ copies of $t=1$. If $a\ge 2j$, all copies of $t=1$ may be eliminated. Among interior indices $2<t<L$ sharing the same price, keep only the smallest mass. If at least $L-2$ interior terms remain, then the partial sums of $t_i-2$ (together with~$0$) repeat modulo $L-2$, producing a nonempty subset whose total excess $\sum(t_i-2)$ is a multiple of $L-2$. Replacing this subset by endpoint terms $2$ and $L$ of the same cardinality and the same total mass never increases the cost by the chord inequality.
+
+Iterating this reduction leaves strictly fewer than $L-2$ interior terms, with the remaining slots filled greedily by $L$ and then~$2$. The number of cases to enumerate is bounded independently of the magnitudes of $m,k,j$. Binary search over $j$ then finds the highest nonempty Cantor--Bendixson rank. The verification program compares this constant-case routine against direct dynamic-programming convolution across $46529$ parameter triples.
+
+\section{Short-window finite exclusions and threshold classifications}\label{rk:short}
+
+\subsection{Why entry is forced below the threshold}
+
+Equation~\eqref{rk:der} and the seven bridges immediately show that $B=P(k,m,1)$ suffices for unbounded entry times: take a base word and a bridge attaining the minimum, pick the first sufficiently distant usable period, and shift the seam outward one period at a time. Both the old defects and the newly added defects remain constant; the permanent right-hand phase start shifts rigidly with the bridge while the left-hand mismatch translates with it, so the earliest entry time increases by exactly~$104$ per period. For $k\ge 9$, if $B<P(k,m,1)$, then the compact space $X_{m,B}$ has no limit points, hence is finite and consists solely of eventually standard readings. For $k\le 4$, mass~$0$ admits only the blank board, and the delay threshold for every positive mass is~$0$.
+
+It remains to handle $5\le k\le 8$, where non-entering readings could a priori exist. For positive mass $m$, take the subcritical cap $P(k,m,1)-1$; listing all nonnegative caps starting from $m=1$ yields:
+\[
+\begin{array}{@{}cl@{}}\toprule
+ k & \text{Admissible subcritical defect caps by mass } m=1,2,\ldots\\\midrule
+ 5 & 198,\ 1,\ 0\\
+ 6 & 884,\ 11,\ 4,\ 2,\ 1\\
+ 7 & 1721,\ 25,\ 11,\ 8,\ 6,\ 3,\ 1,\ 1,\ 1,\ 1,\ 1,\ 1,\ 0\\
+ 8 & 2857,\ 39,\ 18,\ 14,\ 11,\ 7,\ 3,\ 3,\ 3,\ 3,\ 3,\ 3,\ 1,\ 1,\ 0\\\bottomrule
+\end{array}
+\]
+During prefix expansion, the program \code{subcritical.cpp} enforces the cap corresponding to the number of black cells first-visited so far (using the $m=1$ cap before the first black read, with the blank board treated separately). Because the admissible cap is nonincreasing as mass grows, exceeding the current cap immediately excludes every larger final mass. To terminate an extendable branch, however, one must also prove that no future departure can stay within the tabulated caps.
+
+In canonical pose, all cells read during a single period of $W$ have heights in $0\le f\le 10$. Whenever the current pose is preceded by three complete periods of $W$ and all earlier visits lie in $f<0$, continuing with all fresh cells white reproduces standard motion forever; replaying four periods verifies this, and at the next period boundary every old period outside the last three has height at most $-16+10<0$, regenerating the condition.
+
+Actual termination uses a stronger condition: seven complete preceding periods of $W$, with all earlier visits lying in $f<-20$. If the first future disagreement occurs after some additional number of complete periods, the seven periods immediately preceding it still satisfy the same condition, since every omitted complete period lies at height at most $-32+10=-22$. For short windows, the program \code{depart.cpp} queries only positions with $f\ge -16$; starting from a $7$-period history, it re-checks all $22$ first-visit phases. At depth $624$, the only four surviving zero-defect bridges exhaust their added mass at their respective minimal budgets and match the certified seams bit for bit; every other branch is excluded by mass or defect count. Notice that the depth check here certifies known deterministic continuations rather than pruning unresolved branches.
+
+If a terminal branch has current mass $a$ and its free standard continuation has defect count $b$, then $b\ge b_k(a)$. Any subsequent departure using $t\ge 1$ additional cells costs at least $b+c_{\min(t,11)}(k)\ge P(k,a+t,1)$, which strictly exceeds the subcritical cap in the table above. Therefore every terminal leaf represents a single complete reading, and distinct leaves represent distinct readings. The four compressed tables \code{f5.txt.gz} through \code{f8.txt.gz} record, indexed by actual minimal mass and actual defect count, the number of words, the maximum entry time, and a maximizing word. For any subcritical budget pair $(m,B)$, taking the downward rectangle, summing the word counts, and taking the maximum entry time gives the exact values. This finite exclusion completes necessity.
+
+Equation~\eqref{rk:formula} is now proved in full. Every witness attaining $b_k(m)$ or the unbounded delay threshold $d_k(m)$ has a permanent standard tail and therefore leaves infinitely many lattice cells unvisited; placing additional black cells on unvisited cells achieves exactly $m$ black cells without changing the trajectory or either threshold. This completes the proof of Theorem~\ref{rk:th}.
+
+\subsection{First unbounded examples under everywhere-local legality}
+
+In the zero-defect regime $B=0$, the first mass $M$ at which a uniform entry-time bound ceases to exist is $M=4,6,14,16$ for $k=5,6,7,8$, respectively (whereas $M=1$ for $k\le 4$, and no such finite $M$ exists for $k\ge 9$). The left half of Table~\ref{rk:finite} records the complete counts strictly below the critical mass $M$, while the right half records the sporadic readings remaining at mass $M$ after removing the infinite parametric families; note that sporadic readings may include limit points of parametric families.
+
+\begin{table}[htbp]\centering\small
+\caption{Critical mass $M$ at zero defects ($B=0$). The rightmost column is taken over both parametric families and sporadic readings.}\label{rk:finite}
+\begin{tabular}{@{}ccrrrrr@{}}\toprule
+ & & \multicolumn{2}{c}{At most $M-1$ cells} & \multicolumn{2}{c}{Sporadic at $\le M$ cells} & All\\
+ $k$ & $M$ & Words & Max $E$ & Words & Max $E$ & Max $N_9$\\\midrule
+ 5 & 4 & 1 & 451 & 36 & 771 & 184\\
+ 6 & 6 & 4 & 276 & 32 & 308 & 44\\
+ 7 & 14 & 13617 & 377 & 47098 & 485 & 41\\
+ 8 & 16 & 7318 & 282 & 21619 & 294 & 14\\\bottomrule
+\end{tabular}
+\end{table}
+
+For the $5$-letter test at mass at most~$3$, the unique reading is realized by $\{(-2,-4),\allowbreak(0,-6),\allowbreak(1,-5)\}$ and has $N_9=54$. If only $2$ black cells are allowed together with one $5$-letter defect, the unique reading comes from $\{(0,1),(1,1)\}$ and has $E=276$.
+
+For a base reading, let $P$ denote its prefix strictly preceding the first phase-$0$ time at or after entry (allowing entry itself to occur at phase~$0$). Every reading at mass $M$ outside the sporadic set of Table~\ref{rk:finite} has the form
+\[
+ P\,W^n\,W[:p]\,A\,W[q:]\,W^\infty,\qquad n\ge 0,
+\]
+where $p$ uniquely identifies the corresponding bridge in Table~\ref{rk:seam}. In each row below, the entry time is the listed intercept plus $104n$, while $N_9$ is independent of~$n$:
+\[
+\begin{array}{@{}ccrrr@{}}\toprule
+ k & p & \text{Base } E & \text{Intercept} & N_9\\\midrule
+ 5 & 89 & 451 & 577 & 65\\
+ 6 & 89 & 71 & 196 & 14\\
+ 6 & 89 & 255 & 381 & 44\\
+ 6 & 89 & 259 & 385 & 44\\
+ 6 & 89 & 276 & 402 & 38\\
+ 7 & 15 & 71 & 179 & 13\\
+ 8 & 14 & 71 & 78 & 4\\\bottomrule
+\end{array}
+\]
+
+For $5\le k\le 7$, the program \code{first.cpp} explores zero-defect branches up to the first qualifying $7$-period boundary and stores the leaves in \code{z5.txt.gz} through \code{z7.txt.gz}; for $k=8$, it uses the catalogue of Chapter~14 of~\cite{qunxingbook} (Paper~II). The minimum feasible masses for $k=5,6,7,8$ are $3,5,5,5$, respectively. Any terminal leaf of strictly larger mass lacks enough remaining mass budget to depart with zero defects, whereas at the minimum mass the remaining budget is just enough: taking the last phase-$0$ time before the first disagreement, the unique surviving branch in the $7$-period check exhausts the remaining mass budget, making the continuation completely deterministic.
+
+For every base word, the recorded leaf lies exactly $7$ periods past the first phase-$0$ time at or after entry, so all $n\ge 7$ are covered by induction. The earlier indices $n=0,\ldots,6$ already appear in the finite leaf tables; \code{verify.py} identifies each of them, moves them into the corresponding parametric family, and checks their $N_9$ values separately. At larger $n$, the non-standard seams are completely separated and contribute the bridge cost additively. For $k=6$, the four entry-time intercepts are pairwise distinct modulo~$104$, so the four parametric families are disjoint.
+
+\paragraph{Verification scope.}
+The query script \code{rank/law.py} takes the three positional arguments $k,m,B$; passing \code{--order} queries the minimum budget for a given Cantor--Bendixson rank, and passing \code{--periods} outputs explicit initial configurations whenever the threshold is met. Checking the tables and constructions, running the independent distant-bridge exclusions, and rebuilding all full search trees are three separate verification steps; the first two do not re-run the long subcritical trees from scratch. The companion offline tool \sourcepath{rank/lab/langton-thresholds.html} allows interactive inspection of budgets and sharp witnesses.

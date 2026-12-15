@@ -1,0 +1,400 @@
+\newpage
+\sect{Formal model foundations, periodic extension, and crossing-order enumeration}\label{p7:model-add3}
+
+This section records the complete formal definitions and foundational lemmas
+underlying Chapters~2--5 of the monograph (\code{model.tex}, \code{proof.tex},
+\code{order.tex}, \code{add3.tex}, \code{families.tex}, and \code{extrema.tex})
+that were summarized informally in Section~1--5 above.
+
+\sub{Lattice dynamics, normalized shapes, and the blank highway}
+Let the lattice be $\ZZ^2$ with east and north as the positive $x$- and
+$y$-axes. Denote by $Q_t\subset\ZZ^2$ the finite set of black cells at time
+$t\in\NN$, namely immediately after $t$ moves and just before the $(t+1)$-st
+read; all cells outside $Q_t$ are white. Label the four headings north, east,
+south, and west by $0,1,2,3$ with unit vectors
+\[
+ e_0=(0,1),\qquad e_1=(1,0),\qquad e_2=(0,-1),\qquad e_3=(-1,0).
+\]
+Writing $p_t\in\ZZ^2$ for the position, $\theta_t\in\{0,1,2,3\}$ for the
+heading, and $b_t=\ind_{Q_t}(p_t)\in\{0,1\}$ for the colour read at time $t$,
+one step of Langton's ant is given by
+\begin{equation}\label{p7:model-step}
+\begin{aligned}
+ \theta_{t+1}&=(\theta_t+1-2b_t)\bmod 4,\\
+ Q_{t+1}&=Q_t\mathbin{\triangle}\{p_t\},\\
+ p_{t+1}&=p_t+e_{\theta_{t+1}},
+\end{aligned}
+\end{equation}
+where $\triangle$ denotes symmetric difference. The initial head state is fixed
+at $p_0=(0,0)$ and $\theta_0=0$. Global translations and quarter-turn rotations
+about lattice points preserve the turning rules, reducing any initial position
+and heading to this convention; rotating the black cells while keeping the head
+direction fixed changes their relative orientation and must be counted
+separately. On the initially white lattice ($Q_0=\varnothing$), the first four
+reads are all $0$, visiting $(1,0)$, $(1,-1)$, $(0,-1)$, and $(0,0)$, returning
+to the origin facing north with $(0,0)$ now black so that $b_4=1$ and
+$p_5=(-1,0)$. Thus simultaneously recovering position and heading does not by
+itself certify periodicity.
+
+For any nonempty finite initial set $Q_0$, its anchor and normalized shape are
+\[
+ b=\bigl(\min_{(x,y)\in Q_0} x,\;\min_{(x,y)\in Q_0} y\bigr),\qquad S=Q_0-b.
+\]
+The two minima may occur at different cells, so $b$ can be white. Every
+translation class has a unique normalized representative $S$. Its tight
+bounding rectangle has width $w=1+\max_S x$, height $l=1+\max_S y$, and area
+$wl$. A shape is $4$-connected (edge-connected) if any two of its cells are
+joined by a path of black cells sharing edges; corner contact alone does not
+count as adjacency. A shape fitting inside a $4\times 4$ box is encoded in
+hexadecimal by $m_S=\sum_{(x,y)\in S} 2^{x+4y}$, indexing cells from bottom-left
+row by row. For instance, \hx{1176} has hexadecimal digits $6,7,1,1$ from
+lowest to highest, corresponding to columns $\{1,2\}$ on row $0$, $\{0,1,2\}$ on
+row $1$, and $\{0\}$ on rows $2$ and $3$, giving a $3\times 4$ connected
+seven-cell shape whose anchor $(0,0)$ is white.
+
+Starting at $t=9977$ on the all-white orbit, the $104$ consecutive reads form
+the standard word $W=W_0\cdots W_{103}$ displayed in Section~1. Extending $W$
+cyclically, the shifts preserving $W$ form a subgroup of $\ZZ/104\ZZ$, so its
+least positive period divides $104=2^3\cdot 13$. Every proper divisor divides
+$52$ or $8$, yet $W_3\ne W_{55}$ and $W_1\ne W_9$; hence the least period of
+$W$ is exactly $104$. Figure~\ref{fig:p7-blank} illustrates the all-white
+trajectory and two consecutive highway blocks after entry, shifted by
+$v=(-2,-2)$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{blank.pdf}
+\caption{The all-white trajectory (left, grey before highway entry) and a close-up of two consecutive highway periods (right, overlapping paths shifted by $(-2,-2)$).}\label{fig:p7-blank}
+\end{figure}
+
+\begin{defn}[Permanent entry time]\label{p7:model-entry}
+If there exist $e\in\NN$ and a phase $j\in\{0,\ldots,103\}$ such that
+\[
+ b_{e+t}=W_{(j+t)\bmod 104}\qquad\text{for all }t\in\NN,
+\]
+we say that the orbit follows the standard highway from time $e$ onward. The
+least such $e$ is denoted by $E$ and called the permanent entry time; if no
+such $e$ exists, we set $E=\infty$.
+\end{defn}
+
+By \eqref{p7:model-step}, the read sequence and initial heading uniquely
+determine all subsequent headings and relative displacements. A direct sum over
+$W$ shows that the net turn over one period is $0\pmod{2\pi}$ and both
+displacement components have absolute value $2$. Changing the starting phase
+simply chooses a different base point on the closed heading cycle and rotates
+the displacement vector according to the heading at entry; thus
+Definition~\ref{p7:model-entry} guarantees translational repetition of the path
+while allowing distant black cells left behind earlier to remain undisturbed.
+
+\begin{defn}[Standard factors and defect count]\label{p7:model-nr}
+For each integer $r\ge 1$, let $\FF_r$ be the set of all length-$r$ contiguous
+factors of $\standard$. Given an initial configuration $Q_0$, define the
+length-$r$ window defect count by
+\begin{equation}\label{p7:eq-nr}
+ N_r(Q_0)=\#\{i\in\NN : b_i b_{i+1}\cdots b_{i+r-1}\notin\FF_r\}.
+\end{equation}
+Each counted index $i$ is called a length-$r$ defect start; overlapping windows
+are counted separately.
+\end{defn}
+
+Constructing $\FF_r$ requires inspecting only the $104$ starting phases in
+$\standard$, including windows wrapping past the end of $W$. Whenever $E<\infty$,
+every defect start satisfies $i<E$, although the window starting at $E-1$ reads
+up to index $E+r-2$, so truncating the read word at $E$ would miss
+boundary-crossing windows. Because any prefix of a standard factor is again a
+standard factor, we have the immediate monotonicity chain
+\[
+ 0\le N_r\le N_{r+1}\le E.
+\]
+
+\begin{lem}[Physical realizability]\label{p7:model-feasible}
+A finite binary word can be read along an orbit starting from some finite black
+initial set if and only if, along the lattice path determined by that word,
+consecutive reads at every repeatedly visited lattice cell alternate in value.
+\end{lem}
+\begin{proof}
+Each departure from a cell flips only that cell's colour, and its colour
+remains unchanged until the ant returns to it; hence alternation of consecutive
+reads at every revisited cell is necessary. Conversely, for a word of length $m$,
+set the colour of each cell in $\{p_t:0\le t<m\}$ to its first prescribed
+read and leave all other cells white. The terminal arrival at $p_m$ imposes
+no further condition. This gives a finite initial black set. By induction on the step
+index, every step reads the prescribed colour and therefore turns and moves
+along the prescribed path.
+\end{proof}
+
+\begin{prop}[Shortest physically realizable forbidden word]\label{p7:model-key}
+For $1\le r\le 4$, every physical orbit satisfies $N_r=0$. For $r=5$, $N_5$
+equals the number of occurrences of \key{} in the read sequence.
+\end{prop}
+\begin{proof}
+Scanning all $104$ starting phases of $W$ yields all $16$ four-bit words.
+Among the $32$ five-bit words, the missing words in $\{0,1\}^5\setminus\FF_5$
+are precisely
+\[
+ \texttt{00000},\qquad \texttt{01110},\qquad \texttt{10001},\qquad
+ \texttt{11111},\qquad \texttt{01010}.
+\]
+In the first four words, the middle three bits are equal. After the first move,
+three consecutive turns in the same direction trace a unit square, so the fifth
+read returns to the first cell. Because all four words have equal first and
+fifth bits, they violate Lemma~\ref{p7:model-feasible}. The remaining word
+\key{} is realized along a staircase alternating east and north whose first
+five visited cells are pairwise distinct. Hence \key{} is the unique
+physically realizable length-$5$ defect word.
+\end{proof}
+
+This agrees with the shortest forbidden marker in~\cite{markers}. On the
+all-white orbit, \key{} occurs at starts $271$ and $273$, sharing three bits
+and contributing $2$ to $N_5$. Table~\ref{tab:p7-words} separates binary
+words, physically realizable words, standard factors, and realizable defect
+words for $1\le r\le 10$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Binary words of lengths $1$ through $10$ classified by physical realizability and presence in $\standard$.}\label{tab:p7-words}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+Length $r$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+All binary words & 2 & 4 & 8 & 16 & 32 & 64 & 128 & 256 & 512 & 1024\\
+Physically realizable & 2 & 4 & 8 & 16 & 28 & 50 & 88 & 154 & 262 & 448\\
+Standard factors $|\FF_r|$ & 2 & 4 & 8 & 16 & 27 & 42 & 59 & 73 & 79 & 84\\
+Realizable defect words & 0 & 0 & 0 & 0 & 1 & 8 & 29 & 81 & 183 & 364\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\sub{Periodic extension, crossing table, and boundedness criterion}
+We next state and prove the finite certification lemma for infinite highway
+suffixes (following Blaumueller~\cite{blaum}) and the resulting translation-family
+boundedness criterion from Chapter~3 (\code{proof.tex}).
+
+\begin{lem}[Periodic extension]\label{p7:proof-tail}
+Suppose $b_s\cdots b_{s+103}=W$, the headings at times $s$ and $s+104$ agree,
+and the displacement $d=p_{s+104}-p_s$ satisfies $|d_x|=|d_y|=2$. Denote the
+black-cell sets at times $s$ and $s+104$ by $A$ and $B$ (writing each set also
+for its indicator function), and put
+\[
+ X=\{p_{s+i}:0\le i<104\},\qquad U=\bigcup_{j\in\NN}(X+jd).
+\]
+If
+\begin{equation}\label{p7:proof-field}
+ A(z)=B(z+d)\qquad\text{for all }z\in U,
+\end{equation}
+then for every $j\in\NN$ and $0\le i<104$,
+\[
+ p_{s+104j+i}=p_{s+i}+jd,\qquad b_{s+104j+i}=W_i.
+\]
+\end{lem}
+\begin{proof}
+Align the block starting from $A$ with the block starting from $B$, shifting
+the positions of the latter by $-d$. At the first step, the headings agree and
+\eqref{p7:proof-field} guarantees equal reads, so both blocks make the same
+turn, flip corresponding cells (preserving the colour equality), and step to
+positions still differing by $d$. Repeating this comparison step by step
+completes all $104$ steps of the block, including multiple visits to the same
+cell within the block.
+
+Let $B'$ be the black-cell set at the start of the third block (time $s+208$).
+The synchronized flips above imply $B(z)=B'(z+d)$ for all $z\in U$. The region
+required for the next block comparison is $U+d\subseteq U$, so
+\eqref{p7:proof-field} holds for $(B,B')$, and the displacement and heading
+alignment are unchanged. Induction on the block index $j$ yields the claim.
+\end{proof}
+
+Although $U$ is infinite, \eqref{p7:proof-field} can fail only on the finite
+symmetric difference $D=A\mathbin{\triangle}(B-d)$. Testing $D\cap U=\varnothing$
+reduces to checking, for each $z\in D$ and $x\in X$, whether $z-x$ is a
+nonnegative integer multiple of $d$; equivalently, one stores $B$, reconstructs
+$A$ from visit parities in the block, partitions $X$ modulo $\ZZ d$, picks the
+minimal element $z$ in each class ($z-nd\notin X$ for all $n\ge 1$), and scans
+along $z+\NN d$ until passing both finite supports. Lemma~\ref{p7:proof-tail}
+certifies $E\le s$. Initializing $e=s$ and decrementing $e$ while $e>0$ and
+$b_{e-1}=b_{e+103}$ yields the exact entry time $E=e$: every step extends the
+known period-$104$ suffix backward by one, whereas stopping at $e>0$ exhibits a
+mismatch $b_{e-1}\ne b_{e+103}$ that rules out any earlier period-$104$ start,
+regardless of phase.
+
+In the strip-insertion construction of Lemma~\ref{splice} (which applies with
+$N_r(n)=N_r(0)+nD_r$ simultaneously for all $1\le r\le 10$, since the crossing
+record stores the preceding nine reads together with their actual length),
+Table~\ref{tab:p7-record} illustrates why absolute arrival times are omitted:
+for \hx{1176} at $(-42,-15)$ with cuts $h=22$ and $h=26$, crossings $1$--$4$
+reach the upper cut $104$ steps later than the lower cut, whereas crossings
+$59$--$60$ reach it $116$ steps earlier, yet all $60$ pairs agree identically in
+$(u,\theta,\text{history},\phi)$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Partial crossing record for \hx{1176} at anchor $(-42,-15)$ on cuts $h=22$ and $h=26$.}\label{tab:p7-record}
+\begin{tabular}{rrrrccc}
+\toprule
+Ordinal & Arrival at $22$ & Arrival at $26$ & $u$ & Heading & History (9 bits) & Phase $\phi$\\
+\midrule
+1 & 10240 & 10344 & $-22$ & S & \texttt{000111101} & $\bot$\\
+2 & 10243 & 10347 & $-23$ & E & \texttt{111101000} & $\bot$\\
+3 & 10244 & 10348 & $-22$ & S & \texttt{111010000} & $\bot$\\
+4 & 10245 & 10349 & $-21$ & E & \texttt{110100001} & $\bot$\\
+\multicolumn{7}{c}{$\cdots$}\\
+59 & 21874 & 21758 & $-24$ & S & \texttt{100001101} & $\bot$\\
+60 & 21887 & 21771 & $-27$ & E & \texttt{110000110} & $\bot$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cor}[Boundedness criterion for translation families]\label{p7:proof-criterion}
+Suppose the active anchors of a shape $S$ are partitioned into finitely many
+individually certified placements with finite $E$ together with finitely many
+branches satisfying the hypotheses of Lemma~\ref{splice}. For any fixed integer
+$r\ge 1$, the defect count $N_r$ is unbounded over $b\in\ZZ^2$ if and only if
+at least one branch contains an excursion cycle $C$ with $d_r(C)>0$.
+\end{cor}
+\begin{proof}
+If some branch contains a cycle $C$ with $d_r(C)>0$, then since all other cycle
+contributions are nonnegative, Theorem~\ref{rings} implies that $N_r(n)$
+eventually grows by a positive integer constant at each insertion along that
+branch, so $\sup_{b\in\ZZ^2} N_r(b+S)=\infty$. Conversely, if $d_r(C)=0$ for
+every cycle of every branch, then by Theorem~\ref{rings} each branch becomes
+constant in $N_r$ after finitely many placements. Taking the maximum over these
+eventual constants, the finitely many initial placements on each branch, the
+finitely many individually certified placements, and the all-white orbit yields
+a uniform upper bound on $N_r(b+S)$ over all $b\in\ZZ^2$.
+\end{proof}
+
+\sub{Computing cycle span without rebuilding the permutation}
+Within a like-sign segment of Theorem~\ref{tree-thm}, set
+$A_i=\min(L_i,R_i)$ and $B_i=\max(L_i,R_i)$ (re-indexing the segment from $1$).
+Starting at $i=1$, repeatedly replace $i$ by the largest index $j$ satisfying
+$A_j<B_i$ until the last ordinal of the segment is reached. The number of
+replacements equals the tree height $D$ exactly. Indeed, when vertex $v_s$ is
+processed in queue order and $z$ children have been created so far, time
+$B_{2s+1}$ occurs immediately after $1+2z$ occurrences of $A$, so the jump
+replaces $2s+1$ by $2z+1$; finishing one tree level thus advances precisely to
+the end of the next level, and the number of iterations equals the height of
+the tree. Because both endpoint lists are increasing, two monotone pointers
+compute $D$ in linear time. On the five-cell long branch of Section~\ref{long},
+the five cycles have $19,31,33,31,31$ entries and read lengths
+$1040,1040,1040,1040,2752$, and all five trees have height $D=1$ (whereas an
+arbitrary cyclic shift of a cycle word can yield span $2$).
+
+\sub{How many crossing orders exist? (\code{add3.tex})}
+Suppose two parallel cuts are each crossed $n$ times. Retaining only the
+left--right arrival order (starting from the lower side, comparing arrival
+times only without step durations, and treating reversals as distinct), how
+many abstract crossing records exist, and how many yield exactly $p$ excursion
+cycles? The ordered-tree bijection of Theorem~\ref{tree-thm} answers this
+exactly.
+
+\begin{prop}[Counting crossing orders by cycle count]\label{p7:add-ordercount}
+When each cut has $n\ge 1$ crossings, the number of abstract crossing records
+producing exactly $p$ cycles is
+\[
+ c_{n,p}=\frac{p}{n}\binom{n}{(n-p)/2}
+ \qquad (1\le p\le n,\quad n-p\text{ even}),
+\]
+and $0$ otherwise. The total number of abstract crossing records is
+$\binom{n-1}{\lfloor(n-1)/2\rfloor}$.
+\end{prop}
+\begin{proof}
+Fix the sign of a like-sign segment and track the number of crossing ordinals
+per side with the indeterminate $x$. A rooted ordered tree with $m$ edges
+corresponds to $2m+1$ ordinals and contributes $x^{2m+1}$. Conversely, scanning
+a rooted ordered tree in breadth-first order and writing $d(v)$ copies of $A$
+followed by one $B$ for each vertex $v$ (then deleting the final $B$) recovers
+the Dyck word $P$; doubling each letter of $P$ and bracketing with $A$ and $B$
+uniquely reconstructs the crossing order of the segment.
+
+Let $T(x)$ be the generating function for a single like-sign segment. If the
+root has $j$ children, each child subtree already carries one starting factor
+$x$, attaching the $j$ child edges contributes $j$ further factors of $x$, and
+the root itself contributes one factor of $x$; therefore
+\[
+ T=x\sum_{j\ge 0}(xT)^j=\frac{x}{1-xT},\qquad\text{so}\qquad T=x(1+T^2).
+\]
+The first segment has positive sign and subsequent segments alternate in sign.
+The last side of each segment coincides with the first side of the next, so
+the junction always satisfies the rule that each exit is followed by an entry
+on the same side. Consequently $c_{n,p}=[x^n]T^p$, with no additional factor
+for sign choices.
+
+Multiplying $T=x(1+T^2)$ by $T^{p-1}$ and extracting $[x^n]$ gives the
+recurrence $c_{n,p}=c_{n-1,p-1}+c_{n-1,p+1}$, with boundary values $c_{0,0}=1$
+and $c_{n,0}=0$ for $n>0$. Setting $k=(n-p)/2$ and adopting the convention that
+out-of-range binomial coefficients vanish, Pascal's identity gives
+\[
+ \binom{n-1}{k}-\binom{n-1}{k-1}=\frac{n-2k}{n}\binom{n}{k},
+\]
+which satisfies the exact same recurrence and boundary conditions, proving the
+closed form for $c_{n,p}$. Summing over $k=0,\ldots,\lfloor(n-1)/2\rfloor$
+telescopes the left-hand side to $\binom{n-1}{\lfloor(n-1)/2\rfloor}$.
+\end{proof}
+
+For $n=5$, the counts for $1,3,5$ cycles are $2,3,1$ respectively, totalling
+$6$ (equivalently, choosing $2$ of the $4$ doubled-letter slots between the
+initial $L$ and final $R$ to be $LL$ and the remaining $2$ to be $RR$). This
+enumeration uses only arrival order; realizing an actual spliced strip still
+requires matching transverse coordinates, headings, histories, and phases.
+Running \code{python -B check_winding.py} in \code{advance/strips} independently
+enumerates all $26\,365$ abstract records for $1\le n\le 17$ and verifies every
+cycle count, span, and breakdown.
+
+\sub{Supplementary classification and screening tables}
+Figure~\ref{fig:p7-patches} displays the two pairs of extremal shapes from
+Corollary~\ref{smallest}: the area-$12$ minimizers \hx{1176} (connected) and
+\hx{1437} (disconnected) on the left, and the five-cell $4\times 4$ minimizers
+\hx{9602} and \hx{4238} on the right.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{patches.pdf}
+\caption{The two minimum-area unbounded shapes \hx{1176} and \hx{1437} (left) and the two minimum-cardinality five-cell unbounded shapes inside $4\times 4$, \hx{9602} and \hx{4238} (right).}\label{fig:p7-patches}
+\end{figure}
+
+Table~\ref{tab:p7-fam-types} gives the complete length-$5$ through length-$10$
+classification of realizable defect words according to occurrence in the
+primitive cycles $V$ and $G$ (from \code{families.tex}). In addition, the
+numbers of physically realizable minimal forbidden words (defect words whose
+proper contiguous factors all belong to $\FF$) of lengths $5$ through $10$ are
+$1,4,7,13,9,2$, totalling $36$ as in~\cite{markers}; $V$ contains $17$ of them
+and $G$ contains all $36$, yet $V$ still contains two ten-bit defect words
+(\texttt{0001001010} and \texttt{0100101011}) absent from $G$, and $46$
+distinct ten-bit defect types appear in $V$ with total multiplicity $47$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Realizable defect words of lengths $5$ through $10$ classified by presence in $V$ and $G$.}\label{tab:p7-fam-types}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Length $r$ & Defect types & Both $V,G$ & Only $V$ & Only $G$ & Neither & Unbounded types\\
+\midrule
+5 & 1 & 1 & 0 & 0 & 0 & 1\\
+6 & 8 & 6 & 0 & 2 & 0 & 8\\
+7 & 29 & 14 & 0 & 15 & 0 & 29\\
+8 & 81 & 24 & 0 & 57 & 0 & 81\\
+9 & 183 & 35 & 0 & 142 & 6 & 177\\
+10 & 364 & 44 & 2 & 258 & 60 & 304\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Finally, Table~\ref{tab:p7-ex-middle} records the full screening maxima $T_r$
+for lengths $11\le r\le 21$ from the proof of Theorem~\ref{sharp}
+(\code{extrema.tex}), showing that $L_r(75)-T_r\ge 9260$ at every length.
+
+\begin{table}[htbp]
+\centering\small
+\caption{High-onset screening maxima $T_r$ versus $L_r(75)$ for window lengths $11\le r\le 21$.}\label{tab:p7-ex-middle}
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+\toprule
+$r$ & $T_r$ & $L_r(75)$ & $r$ & $T_r$ & $L_r(75)$\\
+\midrule
+11 & 196\,778 & 206\,038 & 17 & 273\,958 & 297\,319\\
+12 & 216\,939 & 229\,014 & 18 & 279\,510 & 304\,612\\
+13 & 234\,978 & 249\,078 & 19 & 284\,069 & 310\,122\\
+14 & 248\,580 & 265\,262 & 20 & 287\,815 & 315\,122\\
+15 & 259\,451 & 278\,500 & 21 & 291\,063 & 320\,015\\
+16 & 267\,644 & 289\,131 & & &\\
+\bottomrule
+\end{tabular}
+\end{table}

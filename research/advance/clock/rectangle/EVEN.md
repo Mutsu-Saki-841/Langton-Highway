@@ -78,9 +78,9 @@ Proceed with the averaging of §4 of [FIELD.md](FIELD.md) using $F$. Both signs 
 For the absolute-mass argument, take the four simple paths with the original arms. To use their horizontal mirrors while keeping both long arms in the same directions as before, add the following fixed detour to each mirror. Reflect the path by $x\mapsto-x$ so it starts at the origin facing west. Start the detour instead at $(-6,6)$ facing east. Travel seven columns to the right by seven pairs, each consisting of a vertical step and an east step. Alternate between heights 6 and 7, starting north. From $(1,7)$ descend seven steps separated by six horizontal steps between columns 1 and 2. From $(1,0)$ step west into the reflected path. Its last read is at $(-2,0)$ with departure south. There are no intersections.
 
 With the detour origin as reference the mirror starts at $(0,0)$ and finishes at $(4,-6)$. Its sites have $x\ge0$ and $y\ge-6$. It therefore admits the disjoint arms and completion of §5 of [FIELD.md](FIELD.md) with $k=4,l=6$. For the original four and separately for the four with the detour, each completed path has the positive-part estimate (12) and the signed limit zero in (14). The absolute-value estimate of §7 there follows for all eight. In the indicated coefficient combinations the arms and the detours cancel. Align the stencil anchors by a fixed translation, permitted by the same change-of-variable argument as (9) applied to the absolute values of the finite stencil sums. The latter involve only finitely many fixed translates of $|F|$, so the errors at the radial cutoff remain negligible. Hence in local coordinates, for every nonnegative continuous $\phi$ supported in the angular neighborhood,
-$$
+```math
  \frac1{Z_j}\sum_z w_j(z)\phi_z\, |F(z)+F(z+Pe_1)|\ \longrightarrow\ 0 .
-$$
+```
 But (9) of [FIELD.md](FIELD.md) applied to $|F|$ and the reverse triangle inequality show that this expression is at least
 $$
  \frac1{Z_j}\sum_z w_j(z)\phi_z

@@ -1,0 +1,126 @@
+\section{Two cells. A sharp lower bound and all minimal lists}
+\label{et:two-sec}
+
+For $0\le n\le B$ let $F_n=\{r\ge5:n\notin A_2(r)\}$.
+In the clipped table use one symbol 610 for all widths from 610
+onward. The rows with $F_n=\varnothing$ give exactly 3,354 totals
+from 395 to 7501. Their set equals the intersection already obtained
+at widths 5 through 125. To control larger totals and arbitrary lists
+observe that
+\[
+ F_{2951}=\{5\},\qquad F_{2258}=\{95\}.
+\]
+Every valid list must therefore contain 5 and 95. The first of these
+excludes all $n>B$, so validity is equivalent to meeting every nonempty
+$F_n$ in the clipped table. The same test works for every subset of a
+list, which will be needed for minimality.
+
+\subsection{All shortest lists}
+The singleton rows force the 42 widths in the set
+\begin{equation}\label{et:forced}
+\begin{split}
+ D={}&\{5\}\cup[21,41]\cup
+ \{43,45,46,47,49,51,52,54,56,57,59,62,\\
+ &\hspace{43mm}64,65,66,69,70,72,77,95\}.
+\end{split}
+\end{equation}
+Eight further rows are disjoint from $D$ and pairwise disjoint. Here
+are their full failure sets.
+\[
+\begin{array}{@{}rl@{\qquad\qquad}rl@{}}
+\toprule
+ n&F_n&n&F_n\\
+\midrule
+906 &\{71,96\}&1058&\{61,81,91\}\\
+1022&\{73,76\}&1094&\{80,97,98,101\}\\
+1039&\{50,53\}&1126&\{44,68\}\\
+1046&\{79,86,93\}&1225&\{67,88\}\\
+\bottomrule
+\end{array}
+\]
+The lower bound is $42+8=50$. Equality forces one choice in each of
+the eight rows and allows nothing else. Of the $2^5\cdot3^2\cdot4=1152$
+choices, intersecting the corresponding columns together with those
+of $D$ accepts exactly the 20 rows of Figure~\ref{et:shortfig}.
+In particular 71 and 53 occur in every shortest list even though
+neither belongs to $D$.
+
+\fig{tests-two}{All shortest two-cell tests. Take the eight widths
+to the right of the maximum in any row, add them to $D$
+in~\eqref{et:forced} and sort. The column headings name the totals
+to exclude. The two highlighted columns are constant.}{et:shortfig}
+
+\lead{Simultaneous tests}
+The rows $F_{394}=\{21\}$ and $F_{433}=\{22\}$ imply that every valid
+two-cell list contains $5,21,22$. At budget one their three columns
+have empty intersection. This is exact since $\max A_1(5)=2850$.
+The same holds at budget zero by inclusion. Requiring a list to be
+valid separately at all three budgets thus gives the very same
+family of valid lists, including its shortest and minimal members.
+
+\subsection{Counting all minimal lists}
+Keep only the distinct inclusion-minimal nonempty $F_n$. One can
+take the lexicographically greatest remaining success vector and
+delete every row containing its failure set. A strict subset of the
+chosen failure set would have a greater success vector. A previously
+deleted strict subset is also impossible, since the row that caused
+its deletion would have eliminated the current row. Iteration leaves
+59 constraints. Compared with the short-column calculation, the
+three additional totals requiring individual long-column checks are
+\[
+\begin{array}{@{}rrrr@{}}
+\toprule
+ n&\#\{r\in[126,1527]: n\in A_2(r)\}&
+ \text{stable from}&\text{attainable thereafter}\\
+\midrule
+786&22&442&\text{no}\\
+954&42&610&\text{no}\\
+1506&1385&152&\text{yes}\\
+\bottomrule
+\end{array}
+\]
+
+Discard widths meeting no constraint. Group the rest into 75 classes
+according to which of the 59 constraints they meet. A minimal list
+uses at most one width in any class. Conversely, every minimal set of
+classes meeting the constraints gives minimal lists by arbitrary
+choice of one representative in each class.
+
+For completeness, at each node choose an unmet row with the fewest
+available classes. Branch over the classes of this row in order.
+On selecting a class forbid the earlier ones in that row for the
+rest of this branch. Any final solution has a unique first selected
+class in this row. A selected class needs a private row, one met
+only by it among the selected classes. Failure of this condition
+persists under extension. Once all constraints are met the condition
+also suffices for minimality. The recursion visits 9,055 nodes and
+gives 6,374 minimal sets of classes.
+
+If $\mathcal H_k$ denotes those sets of size $k$, then
+\[
+ M_{2,k}(R)=\sum_{H\in\mathcal H_k}\prod_{C\in H}|C\cap[5,R]|.
+\]
+Only the class containing 610 is unbounded. For $R\ge609$ its factor
+grows by one at each step, while all other factors are constant.
+Table~\ref{et:count2} gives the result. The total increment from
+608 to 609 is 1,522, smaller than 2,437. At $R=95$ there are 96
+minimal lists, numbering $2,28,44,20,2$ at sizes 50 through 54.
+This proves Theorem~\ref{et:main2}.
+
+\begin{table}[htbp]\centering
+\caption{Minimal two-cell lists. For $R\ge609$ the count at size $k$
+is $a_k+b_k(R-609)$.}\label{et:count2}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$&$a_k$&$b_k$&$M_{2,k}(1527)$\\
+\midrule
+50&20&0&20\\
+51&22\,423&46&64\,651\\
+52&150\,297&291&417\,435\\
+53&336\,994&701&980\,512\\
+54&349\,253&729&1\,018\,475\\
+55&265\,276&590&806\,896\\
+56&34\,720&80&108\,160\\
+\bottomrule
+\end{tabular}
+\end{table}

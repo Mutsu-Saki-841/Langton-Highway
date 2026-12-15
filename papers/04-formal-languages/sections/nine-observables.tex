@@ -1,0 +1,41 @@
+\subsection{Reading turns from five entries}\label{sec:observables}
+For an entire reading at $E=n$ and $N_9\le b$ put
+\begin{equation}\label{eq:stats-obs}
+       \turn=h_{20}-h_{21}+h_{28}-h_{35}+2h_{54},
+                    \qquad \sigma=h_{27}-h_{28}.
+\end{equation}
+If $n_B,n_C$ count the two straight token types and $n_T$ the
+complete axial periods in the decomposition of the first $n$ bits,
+then
+\begin{equation}\label{eq:observables}
+ \begin{pmatrix}\turn\\\sigma\\h_9\\h_{18}-h_{12}+h_{54}\end{pmatrix}
+        =
+ \begin{pmatrix} K\\ n_T\\ n_B\\ n_C\end{pmatrix}
+          +O(1+b)
+\end{equation}
+coordinatewise. The same holds using the decomposition on the
+infinite reading.
+
+Here is a short finite check. For a triple $abc$ in~\eqref{eq:triples},
+expand its tokens and append a zero if $c=A$. This bit is forced
+whenever a next token exists, since only $A,B$ can follow $A$.
+For each bit start in $a$, the first failing standard length
+is found within these bits, between 10 and 60 inclusive. Use the
+preceding length as its histogram index. Form the left column
+of~\eqref{eq:observables} for those starts and subtract the
+right column of counts for the single token $a$.
+On the 31 triples the result is $z(bc)-z(ab)$ with
+\[
+\begin{array}{@{}lr@{\qquad}lr@{}}
+ \text{Pair}&z&\text{Pair}&z\\\midrule
+ AA&(0,0,-1,0)& BB,BD&(0,0,0,0)\\
+ AB&(1,0,-1,1)& CA&(0,0,-1,1)\\
+ BA,BC&(-1,0,0,0)& CB,CC,CD&(-1,0,-1,1)\\
+ DB,DC&(2,0,-1,1)&&
+\end{array}
+\]
+Summing telescopes. One complete cyclic $T$ gives $(0,1,0,0)$
+and standard interiors contribute zero. Bounded ends of the
+$O(1+b)$ pieces give the only errors. In a finite pre-entry
+decomposition one can charge the final 148 starts to the
+end error. This also handles any choice of admissible phase.

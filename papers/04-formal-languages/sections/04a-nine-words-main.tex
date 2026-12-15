@@ -1,0 +1,132 @@
+\section{Three ways to count a reading}
+
+
+
+\subsection{Finite, two-sided and pre-entry words}
+The following spaces have different boundary conditions.
+\begin{itemize}
+\item $\Adm_b$ is the language of physical finite words with at most
+$b$ bad starts, counted only internally. Write $f_b(n)$ for its
+number of words of length $n$.
+\item $X_b$ is the shift of two-sided sequences all of whose finite
+factors are in $\Adm_b$. This specifies at most $b$ bad starts
+in total. Take arbitrary backgrounds. To realize such a sequence
+at time zero, fix a pose and reconstruct the path both ways.
+At each site prescribe the first nonnegative read, or the
+complement of the last negative read if there is no later read.
+Alternation proves consistency. Write $\Lang_n(X)$ for the set of
+length-$n$ factors of a shift and $\Lang(X)$ for the full factor
+language.
+\item $\Ent_{b,d}$ consists of the finite words $w[0:E]$ of readings
+from finite seeds with $E<\infty$, \emph{exactly} $N_9=b$, and
+$d$ finite runs of consecutive standard 149-window starts.
+There is also a final infinite run. A finite run of $s$ starts
+has length $s+148$ in letters. These lengths and $d$ are profile
+statistics, and $d\le b$ as shown in Section~\ref{sec:long}.
+We write $\Ent_b$ for the union over $d$.
+\end{itemize}
+A \emph{pre-entry word} is counted once even if it has several
+admissible continuations. When counting entire readings with
+$E=n$, include the periodic phase as part of the observation.
+There are at most 104 continuations of any pre-entry word.
+Multiplicity of seeds is ignored in both conventions.
+
+\begin{thm}[Two-sided sequences]\label{thm:shifts}
+Let $\lambda>1$ solve $\lambda^{-18}+\lambda^{-28}=1$.
+The finite graph of Section~\ref{sec:graph} singles out a shift
+$X_H\subset X_0$ by requiring every 149-window to be a vertex of
+its component $H$. At most two token quarter turns occur in a whole
+sequence in $X_H$, and two are possible. For each fixed $b\ge0$,
+\[
+ |\Lang_n(X_H)|\asymp n^2\lambda^n,\qquad
+ |\Lang_n(X_H)|\le |\Lang_n(X_b)|\le(n+1)^{O_b(1)}\lambda^n .
+\]
+All these shifts have the same unique invariant probability of
+maximal entropy $\log\lambda$. It has period two.
+\end{thm}
+
+\begin{thm}[Finite readings]\label{thm:finite}
+Write
+\[
+ a_n=(n\log n)^{1/3},\qquad F_n=a_n\log n,\qquad
+ J_b(n)=b\log(\mathrm e n/b),\qquad J_0(n)=0 .
+\]
+Uniformly for $0\le b\le n$,
+\begin{equation}\label{eq:f}
+             \log f_b(n)=n\log\lambda+\Theta(F_n+J_b(n)).
+\end{equation}
+For every fixed $b\ge1$ and $0\le d\le b$, let $Z(n)$ count
+length-$n$ words of $\Ent_{b,d}$ or entire readings in this
+stratum with entry $n$. In either convention one may also take
+the largest count at a \emph{single} complete profile. Then
+\begin{equation}\label{eq:Z}
+                 \log Z(n)=n\log\lambda+\Theta_b(F_n).
+\end{equation}
+For $d=0$ or with $d$ unrestricted the uniform form~\eqref{eq:f}
+holds for these counts at exact cost $1\le b\le c_0 n$, for some
+absolute $c_0>0$. Every estimate holds for all sufficiently large
+integers $n$. At fixed budget the ordinary generating functions
+of the counts in~\eqref{eq:f} and~\eqref{eq:Z} are transcendental.
+\end{thm}
+
+Thus sublinear budgets preserve the entropy of the finite language.
+The first correction at fixed budget is faster than logarithmic.
+It reflects a choice of the durations of many straight pieces.
+If there are too many turns, the path is forced into a crowded
+region. The loss in independent token choices is exponential
+in the fourth power of the number of turns divided by $n$.
+Balancing this loss against the available durations gives the
+scale $a_n$.
+
+\begin{thm}[Recognition]\label{thm:recognition}
+The following languages are not context-free. For every sufficiently
+large length $n$, recognizing them in $p$ left-to-right passes
+with worst-case error at most $\epsilon<1/2$ requires
+$\Omega_\epsilon(n/p)$ bits of memory, even with public randomness.
+\begin{enumerate}
+\item Any binary language consisting only of physical words and
+containing $\Lang(X_H)$. This includes $\Adm_b$, $\Lang(X_b)$,
+$\Lang(X_H)$ and the unrestricted finite physical language.
+\item For fixed $b\ge1$ and any $0\le d\le b$, the language
+$\Ent_{b,d}$. One may take any nonempty union of these strata,
+or an upper budget $b$ with any such permitted $d$.
+\item For any fixed word length $r\ge1$ and fixed $b,d$ as in
+item 2, there exist at each sufficiently large $n$ a profile
+$\pi_n$ and a histogram $D_n$ of $r$-letter words such that
+the same two conclusions hold for the language of pre-entry
+words in $\Ent_{b,d}$ realizing both. The histogram counts
+windows starting before $n$ with the continuation included.
+\end{enumerate}
+In item 3 the space bound holds even under the promise that all
+candidates have these formal observations when extended by the
+same prescribed standard phase. Its implicit constant can depend
+on $r$. In items 1 and 2 it can be taken independent of the fixed
+budget.
+\end{thm}
+
+For finite physicality, $\Adm_b$ and the pre-entry tests, we also
+give deterministic upper bounds $O_b(n/p+\log(n+1))$ at fixed
+budget, allowing dependence on $r$ when its histogram is specified.
+The bound on memory makes no assumption of a short running time.
+For two-sided extendibility we give a lower bound only.
+
+\lead{Context and organization}
+Gajardo studied the symbolic projection of ant paths and its
+forbidden words~\cite{gajardo}. Ke studied physical factor graphs,
+including the 164283 length-150 words in the nine-letter mass
+argument and a nonperiodic nine-legal future on an infinite
+background~\cite{mass}. His finite-memory prediction problem starts
+from a supplied board~\cite{memory}. The input here is the proposed
+reading. Our companion~\cite{language} gives coarser bounds for
+finite words at nine and treats other window lengths. The geometry
+in Sections~\ref{sec:graph}--\ref{sec:ports} is shared with
+\cite{nineprofiles} and included here so that the word counts can
+be checked independently.
+
+We first identify the two-sided entropy and invariant measures,
+then prove the finite-word upper and lower estimates. We give
+turn and frequency estimates in Section~\ref{sec:statistics}.
+The recognition proof from Section~\ref{sec:fold} onwards needs
+no spectral bound or placement tables. It uses a single encounter
+of two long arms with no intervening visit to a particular site.
+

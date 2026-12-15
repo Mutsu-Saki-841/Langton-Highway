@@ -1,0 +1,43 @@
+% Paper I: Escape Times and the Limits of Fixed Clocks
+\newcommand{\PaperNumber}{PAPER I}
+\newcommand{\ShortTitle}{Escape Times and Fixed Clocks}
+\input{../common/monograph}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Mathematical Studies of Langton's Ant, Paper I: Escape Times and the Limits of Fixed Clocks}}
+
+\begin{document}
+\monographtitle{PAPER I}{Escape Times and the Limits of Fixed Clocks}{Chapter 36 (\code{book/src/escape.tex}; prior draft \sourcepath{research/advance/paper/escape.tex})}{%
+Start the ordinary two-colour Langton's ant anywhere inside a square of $n$ by $n$ lattice sites, with any heading and any colouring (finite or infinite). Including the exit move, the ant leaves within $18\alpha^n$ updates, where $\alpha=(3+\sqrt{17})/4=1.7807764064\ldots$. For a strip of fixed height $H$ and length $N$ we obtain $O_H(N^{1+\lfloor(H+2)/4\rfloor})$, improving the polynomial degree over the general bounds of Etse and Ke for every $H\ge 5$. For any fixed $a,b>1$ satisfying the critical curve $(a-1)(b-1)(a+b+3)=4$, we obtain $O_{a,b}(a^{N/2}b^{H/2})$ on rectangles via an exact finite certificate valid along the entire curve. Minimizing this exponential rate at each fixed aspect ratio yields the exact optimal exponential rate of the range of any fixed additive clock with site-bounded correction, and the obstruction persists across even spin interactions, consecutive axial odd products, and unit-square plaquette clocks. Crucially, these barriers characterize the capability limits of the corresponding clock proof methods; the true growth order (polynomial versus exponential) of the worst-case exit time $S(n,n)$ remains open.}{Langton's ant, first exit time, finite regions, weighted clocks, critical curve, proof barriers, finite certificates}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+
+\input{sections/01-intro}
+\input{sections/02-rect}
+\input{sections/03-curve}
+\input{sections/04-square}
+\input{sections/05-profile}
+\input{sections/06-field}
+\input{sections/07-depend}
+\input{sections/08-boundaries}
+
+\appendix
+\input{sections/A01-hand}
+\input{sections/A02-sharp}
+\input{sections/A03-even}
+\input{sections/A04-lines}
+\input{sections/A05-plaquette}
+\input{sections/A06-triples}
+\input{sections/A07-mixed}
+\input{sections/A08-rows}
+\input{sections/A09-cross}
+\input{sections/A10-rigid}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
