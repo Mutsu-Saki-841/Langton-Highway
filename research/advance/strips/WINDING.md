@@ -107,7 +107,7 @@ Orient $W$ to move by $(2,2)$ with the starting heading east, using $x+y$ as the
 | 55 | even | 8 | 31 | 2 |
 | 56 | odd | 9 | 33 | 3 |
 
-The fall of the next $k$ turns equals the fall of the first, since subsequent turns start higher. The span is exactly $\lceil f/(4k)\rceil$. To count the crossings at arbitrary $k$, take each move and its translates by $4j$ in oriented height, $0\le j<k$. A move crosses a width-four copy boundary precisely when one of these translates crosses a width-$4k$ boundary. Thus the crossing count is independent of $k$. In particular all standard cycles at $k\ge3$ have span 1.
+The fall of the next $k$ turns equals the fall of the first, since subsequent turns start higher. The span is exactly $\lceil f/(4k)\rceil$. To count the crossings at arbitrary $k$, take each move and its translates by $4j$ in oriented height, $0\le j<k$. A move crosses a width-four copy boundary precisely when one of these translates crosses a width $4k$ boundary. Thus the crossing count is independent of $k$. In particular all standard cycles at $k\ge3$ have span 1.
 
 ### Recovering the histogram without new trajectories
 

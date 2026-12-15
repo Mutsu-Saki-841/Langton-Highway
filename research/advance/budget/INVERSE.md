@@ -6,7 +6,7 @@ The companion [high-cost inventory](HIGH.md) treats recovery from the entire rea
 
 The finite input is the exact-cost census in [THEOREM.md](THEOREM.md). The infinite input is the [strip calculation](../strips/STRIPS.md), especially its equations (3) and (4). The scope is every nonempty finite set of black cells whose horizontal and vertical spans are at most three. The ant starts at the origin facing north, turns right on white and left on black, flips the cell and steps. Coordinates increase eastward and northward. Each set is specified once by its normalized hexadecimal mask and its anchor. Bit $x+4y$ places a black cell at the anchor plus $(x,y)$, and the mask has minimum $x$ and minimum $y$ both zero. Orientations are distinct.
 
-Let $W$ be the 104 reads of the blank path starting at time 9977. Let $E$ be the least time from which the reads forever follow some phase of $W^\infty$. Let $N_r$ count all starting positions of length-$r$ words absent from $W^\infty$, with overlaps. In this note $b$ is **exactly** $N_5$. Write $F_b$ for the set of such initial placements.
+Let $W$ be the 104 reads of the blank path starting at time 9977. Let $E$ be the least time from which the reads forever follow some phase of $W^\infty$. Let $N_r$ count all starting positions of length $r$ words absent from $W^\infty$, with overlaps. In this note $b$ is **exactly** $N_5$. Write $F_b$ for the set of such initial placements.
 
 ## Statement
 
@@ -112,10 +112,10 @@ $$
 $$
 
 The strip formula gives
-$$
+```math
  N_r(i,b)=\min(220b+u_i,\ 116b+r+c_i)
          =220b+\min(u_i,x+c_i),\qquad x=r-104b.
-$$
+```
 
 The [17 pairs of intercepts](../strips/short-roots.csv) are strictly ordered in each column. A pair ordered in the same direction in both columns stays strictly ordered under the minimum. Among the 136 pairs of rows there is precisely one reversal.
 

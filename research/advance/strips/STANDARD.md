@@ -11,15 +11,15 @@ The following lemma works for every certified array of width four whose cycles c
 **Proof.** Extend a single cycle to the infinite array and choose its first phase to be phase zero of $W$. The copy label changes by signed unit winding over a turn. Each pair of event and copy is therefore reached once in the lift. The actual heights of these events change by the unit steps prescribed by the headings. At a seam this uses the matched arrival coordinate and heading. Write $u$ for height $h=-x-y$ relative to the lower cut. The strip array retains exactly $0\le u<4M$.
 
 When the winding is negative replace $u$ by $4M-1-u$. This reverses the two exterior names and makes the height gain positive. Its unit steps are realized by rotating the headings by two quarter turns, which preserves the binary turning rule. In either case one period has net height gain 4. At phase zero the four starting headings north, east, south, west give net heights $0,-4,0,4$, so the normalized heading is west. Let $H(t)$ be the height from that heading and $H(0)=0$ for $0\le t<104$. After shifting the lift by whole periods we have
-$$
+```math
  u(t+104k)=s+H(t)+4k,\qquad s\in\{0,1,2,3\},\quad k\in\mathbb Z .
-$$
+```
 The residue $s$ does not depend on $M$. A whole-period shift does not change any excursion label.
 
 Put
-$$
+```math
  i=1+\max\{t:u(t)<0\},\qquad j_M=\min\{t:u(t)\ge4M\}.
-$$
+```
 The two extrema exist by the positive drift. Taking the last or first solution in each of the 104 phase classes gives the complete four-row table.
 
 | $s$ | $i$ | $j_3$ | $j_3-i$ |
@@ -40,29 +40,29 @@ The lower bound on $M$ is needed by this particular argument. For $s=2$ one has 
 Every pre-onset passage lies in one finite maximal interval matching $W^\infty$. It cannot share 20 letters with the permanent tail because phase is unique and there is a mismatch at $E-1$. The 29-letter margins ensure that every old or new match of length at least 20 meeting an insertion shares at least 20 letters with that same passage. Its phase is thereby fixed. The maximal interval containing the passage is extended by 104, with its endpoint mismatches unchanged. The same conclusion holds at a boundary of the one-sided word with the obvious one-sided maximality condition. Insertions in periodic passages leave the infinite suffix unchanged as a sequence from the new onset.
 
 If one finite maximal interval contains $m$ distinct pre-onset passages, it grows by $104m$ in total. No other finite maximal interval changes length or chronological rank. In particular the number of growing maximal intervals need not be assumed to equal the number $p$ of pre-onset cycles. Through length 19 the corresponding old windows are unchanged and all inserted starts are standard. For $r\ge20$, if $A_\ell$ are the lengths of the finite maximal matches at $n=2$ and $m_\ell$ their numbers of passages, then
-$$
+```math
  N_r(n)=E(2)+104p(n-2)-
  \sum_\ell (A_\ell+104m_\ell(n-2)-r+1)_+,\qquad n\ge2. \tag{1}
-$$
+```
 Here the indices are in chronological order, including intervals with zero passages. The observed lengths at $n=2,3$ determine the $m_\ell$ by subtraction. Equally well one may use any pair of successive indices starting at $n\ge2$.
 
 For example, the uniform choice
-$$
+```math
  n\ge 2+\max(0,\lceil(r-59)/104\rceil)
-$$
+```
 is sufficient to reach the eventual upper plateau at length $r$. Indeed every growing interval then has length at least $r-1$. Until that plateau the value is nondecreasing in $n$, since each added period can subtract at most 104 covered starts. A further consequence valid even for $n=0,1$ is
-$$
+```math
  N_r(n)\le E(0)+p\min(104n,149+r).
-$$
+```
 For $n\ge2$ use $p$ disjoint passages of length at least $104n-150$ and count the contained windows. For the first two indices $104n\le149+r$ suffices. The earlier supplements used a looser bound that remains valid independently.
 
 
 ## 2. A certificate applicable already at the root
 
 A second argument can avoid replaying the early insertions. It uses a cut chosen anew at each root. Suppose the initial head lies below the strip $c\le h<c+4$, all initial black cells lie above it, and **every departure inside that strip**, at time $t$, is centered in a matching 249-letter window
-$$
+```math
  [t-124,t+125).
-$$
+```
 Here and below, interval endpoints denote times and the right endpoint is excluded. The condition applies also to the permanent orbit, where it holds automatically from $E+124$. It excludes visits at $E-1$ and at $E$.
 
 Every strip departure belongs to a unique maximal match with at least 124 surrounding letters on either side. Distinct maximal matches overlap in at most 19 letters. In particular any match overlapping a strip departure and containing at least 20 letters must be the assigned one. This yields the following stronger form of the insertion rule.
@@ -119,11 +119,11 @@ At a successful cut the finite matching intervals that visit the strip are exact
 ## 4. A single expression on every ray
 
 **Root law.** For every square branch there are $p$ designated matching lengths $\ell_1,\ldots,\ell_p$ at its base, and the common formula
-$$
+```math
  N_r(n)=N_r(0)+n\,d_r(C)+
  \sum_{i=1}^{p}\min\!\bigl(104kn,(r-\ell_i-1)_+\bigr)
  \qquad(n\ge0,\ r\ge1). \tag{2}
-$$
+```
 Use the following parameters.
 
 | Branch | $k$ | $C$ | $p$ | Designated lengths |
@@ -135,22 +135,22 @@ Use the following parameters.
 The growing intervals are distinct, but repeated numerical lengths are counted with multiplicity. For the long family $n$ means $q$ and the base is taken at $q=0$, including the directly checked point of residue 7. For a certified start at $q=1$ one instead adds 1040 to the designated lengths and resets the index there. For the extended short 453A branch one may likewise start at $(-25,4)$ with length 235. The ordinary increment $d_r(W)$ vanishes. The fixed match of length 104 on the ordinary 597F ray and the fixed match of length 241 at long residue 2 have no term in the sum, because they are already accounted for by $N_r(0)$ and do not grow.
 
 To derive (2) for ordinary branches at $r\ge20$, subtract the maximal-match formula at the base from that at the new index. Each growing length $\ell_i$ gains $104n$ and all other lengths stay fixed. Use
-$$
+```math
  x-(u+x)_++u_+=\min(x,(-u)_+)\qquad(x\ge0)
-$$
+```
 with $x=104n$ and $u=\ell_i+1-r$. At $r<20$ the finite or direct insertion checks give constancy, and all correction terms vanish. The same subtraction in (3) and (4) of [STRIPS.md](STRIPS.md) proves the formula for the positive families from length 104 onward, where the cyclic increments equal 116 and 2752. Through length 104 the corrections vanish and the direct cyclic formulas apply. All four-letter words occur, so the shorter cases also follow.
 
 In particular **every window count on every square branch is nondecreasing from its root**. The nonstandard branches increase strictly from length five onward. For an ordinary branch let $\ell_{\min}=\min_i\ell_i$. The first index on its infinite plateau at length $r$ is
-$$
+```math
  n_{\mathrm{flat}}(r)=
  \max\{0,\lceil(r-\ell_{\min}-1)/104\rceil\}.
-$$
+```
 The count increases strictly up to this index. Under a finite radius, if $n_{\max}$ is the largest allowed index and the root is feasible, all and only the indices $\min(n_{\max},n_{\mathrm{flat}})\le n\le n_{\max}$ maximize on this branch. For 597F the minimum length is 1887, giving the cutoff $r-1888$ in the ceiling. The expression vanishes at $r=1888$ and first increases at $r=1889$.
 
 For every ordinary branch, $N_r(n)=N_r(0)$ through length **672**, and for every length
-$$
+```math
  N_r(n)\le N_r(0)+p\min(104n,(r-672)_+).
-$$
+```
 The common length threshold is sharp. At length 673 the unique exceptional ordinary root is EF75 at $(-141,-123)$, where the first insertion increases the count by one. These conclusions include the branches with a post-onset strip cycle. Equation (2) also shows that the consecutive increments in $n$ never increase on any of the square branches, since each truncated linear term is concave.
 
 ## Reproducing the checks

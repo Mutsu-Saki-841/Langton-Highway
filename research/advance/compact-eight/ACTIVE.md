@@ -1,9 +1,9 @@
 # Bounded active support up to 61 and a reduction to translating periods
 
 Use the conventions and word $W$ in [escape.py](escape.py). A word is eight-legal if every factor of length eight occurs in $W^\infty$. A standard tail is an exact cyclic phase of $W^\infty$ forever. At time $t$ put
-$$
+```math
 \mu(t)=\#\{z:z\text{ is black at }t\text{ and is visited at some }j\ge t\}.
-$$
+```
 This is the minimum possible black support for the suffix starting at $t$. It can be much smaller than the total black population.
 
 **Theorem.** For each integer $0\le M\le61$ the following are equivalent.
@@ -24,9 +24,9 @@ We use two consequences of convergence of distinct words of $X_m$. For each limi
 Suppose 1 holds and 2 fails for some budget at most 61. Choose the **least** budget $M$ for which this happens. Discard a finite prefix to obtain a nonstandard $w\in X_M$. Every word of $X_{M-1}$ has a standard tail, since there is no periodic counterexample at any smaller budget. A periodic physical reading indeed has nonzero translation over a heading-restoring period. Otherwise it would visit only finitely many sites. At a recurrent site maximising $x+y$, all sufficiently late entries and exits must be from and to smaller levels. Heading parity fixes the entering axis and hence the required turn, contradicting alternating colours. An eventually periodic nonstandard reading would itself give a periodic counterexample by discarding its transient. In particular, the shifts of $w$ are distinct.
 
 Call a nonstandard 21-letter start a defect. There are infinitely many defects in $w$, because the 104 cyclic 20-letter factors are distinct. Take two-sided limits of $w$ centred at defect starts tending to infinity, using agreement on every fixed finite interval. Write $\mathcal D$ for this nonempty compact set. For any $v\in\mathcal D$ every fixed right suffix is a limit of distinct shifts of $w$. First its cost is at most $M-1$. Applying this to every right suffix shows that all of them belong to $X_{M-1}$ and hence have standard tails. Applying the stronger convergence bound now gives
-$$
+```math
 v_{[j,\infty)}\in X_{M-11}\quad\text{for all integers }j. \tag{1}
-$$
+```
 
 Let $C=W[64:]\ W^{20}$, where the phase index starts at zero. Direct replay gives cost 22. A two-sided word whose right suffixes are all in $X_m$, with $m<M$ and $m\le32$, must be completely standard. All its right suffixes eventually agree with $W$ and contain $C$. Compactness of $X_m$ gives a uniform distance to an occurrence of $C$, by taking a finite subcover of the corresponding open cylinders. Thus $C$ occurs arbitrarily far to the left. After such an occurrence the remaining ten units are insufficient to depart from the standard prediction, by the same remote perturbation lemma applied from the start of $C$. This proves the assertion, and already excludes $M\le43$ by (1).
 
@@ -39,9 +39,9 @@ Call a two-sided word with a nonempty finite defect set a connection. Here the w
 Define $q$ as the number of sites first read black in the entire two-sided connection. Call these sites imports. Every site has only finitely many visits since both ends are translating rays. Every black read on the two-sided standard path has an earlier visit within 116 steps by [escape.py](escape.py). Therefore all imports occur from the first difference to at most 116 steps into the final standard ray. Start at a sufficiently early phase-64 cut on the incoming ray. Its 22 initial first black sites and the $q$ imports are distinct. At such an early start the cost is exactly $22+q$. For each non-imported black read between the first difference and the end of the first 116 standard outgoing steps, include at least one earlier visit to its site by taking this cut far enough back. Every later black read already has an earlier outgoing visit. On the incoming part itself the phase-64 cut gives exactly 22. The perturbation lemma gives $q\ge11$.
 
 The following finite-test bounds are proved in Sections 5 and 6. Use a frame in which the incoming phase-zero boundary at or immediately before the first difference is at $(0,0)$ facing north. Write $f=-x+y$, $d=x+y$. The incoming band consists of the eleven transverse rows
-$$
+```math
 J=[-7,3].
-$$
+```
 
 * Every reversal has $q\ge15$.
 * For a reversal with $q\le19$ the outgoing band is $J+\lambda$ with $\lambda$ even and $-20\le\lambda\le-12$. Let $I=[-7+\lambda,3]$ be the interval spanning the two bands.
@@ -50,25 +50,25 @@ $$
 ### Charges for several connections
 
 In a sequence of orbit segments, suppose a fixed number of consecutive groups of defects each form the fixed finite defect set of a connection and the intervening gaps tend to infinity. Assume the readings converge at each group to its connection, on every bounded interval, with the outer standard pieces also growing unboundedly. Take a subsequence fixing the finitely many orientations. Writing $P_i$ for the group centres, we then have
-$$
+```math
 P_{i+1}-P_i=n_i v_i+O(1),\qquad n_i\longrightarrow\infty,
-$$
+```
 where $v_i$ is the outgoing period displacement of connection $i$, also the incoming one of $i+1$. The path between centres stays at bounded distance from this straight segment. This follows from the finite 20-letter decoding between the fixed nonstandard pieces. The actual path need only agree with each connection in a sufficiently large fixed interval to account for its finite middle and all its imports.
 
 Suppose each suffix of the path under consideration costs at most $m$. Cut at the start of $C$ immediately before the first connection, with its end at the incoming phase-zero boundary. In this suffix we count the 22 sites of $C$, the imports of the first connection and those of the second. The latter are far from the first bounded piece and were never visited on the entire predicted incoming ray of the second connection. Hence
-$$
+```math
 m\ \ge\ 22+q_1+q_2. \tag{2}
-$$
+```
 
 If the middle of three connections is not a reversal, the third imports are also fresh relative to this cut. Projection along $v_2$ puts the third centre an unbounded distance ahead of the first segment because $v_1\cdot v_2\ge0$. Thus
-$$
+```math
 m\ \ge\ 22+q_1+q_2+q_3. \tag{3}
-$$
+```
 
 If both inner connections of four are non-reversals, the same conclusion holds with all four costs. For the fourth imports it remains to check distance from the first segment. If $v_3\cdot v_1\ge0$ use projection along $v_3$. Otherwise $v_3=-v_1$ and $v_2$ is perpendicular to both. The second segment gives an unbounded separation along $v_2$. Consequently
-$$
+```math
 m\ \ge\ 22+q_1+q_2+q_3+q_4. \tag{4}
-$$
+```
 
 ## 3. From late defects to successive reversals
 
@@ -163,11 +163,11 @@ minimum imports in each margin 15 15 14 14 13 10 9 7 4 2 0
 At a reversal the old band and the outgoing one are disjoint. In the region $g\ge g(Z)-20\ge2$ the old incoming ray has its final periodic wake. Indeed the phase-zero period containing the difference and all later predicted periods have $f\ge0$, so they do not visit this region. All earlier incoming visits have been completed there. The only later changes there are within the seven specified outgoing periods by the clearance condition.
 
 Set $Z$ as origin and rotate by a half turn so the new heading is north. For a local site $(u,v)$ the old transverse row and vertical parity are
-$$
+```math
 d_{\rm old}=Z_x+Z_y-u-v,\qquad y_{\rm old}\bmod 2=(Z_y-v)\bmod 2.
-$$
+```
 
-For an incoming visit $(x,y)$ at phase $j$ put $a=y\bmod2$. The representative $(x+y-a,a)$ is visited at $j+104(a-y)/2$. Sorting by this index gives initial white and the final colour at each of the 22 classes. The row masks with the even-$y$ bit in the low position are `32201121123`. Both boundary rows are solid black.
+For an incoming visit $(x,y)$ at phase $j$ put $a=y\bmod2$. The representative $(x+y-a,a)$ is visited at $j+104(a-y)/2$. Sorting by this index gives initial white and the final colour at each of the 22 classes. The row masks with the even $y$ bit in the low position are `32201121123`. Both boundary rows are solid black.
 
 Without another import the standard prediction persists. It stays beyond the clearance threshold and its band is disjoint from the earlier wake. At a first change after any number of predicted periods the read must be a new black site. Shift the boundary forward by those whole periods. The wake formulas and parities are unchanged, and the last seven periods suffice since all earlier outgoing periods have relative longitudinal coordinate at most $-8\cdot4+10<-20$.
 

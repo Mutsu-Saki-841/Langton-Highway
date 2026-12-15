@@ -2,7 +2,7 @@
 
 This note addresses a restricted form of the open eight-window question. It gives an obstruction to constructing a counterexample by joining arbitrarily many fixed periodic tracks. The argument applies to patterns of any finite size. The $4\times4$ census is not used.
 
-Use the ant starting north, with read 0 turning right and read 1 turning left, then flipping and moving one square. Let $W$ be its 104-bit repeating word from step 9977 on the white background. A word is $k$-legal when all its length-$k$ factors occur in the cyclic $W$. For a nonempty finite word $C$, write $d_k(C)$ for the number of illegal starts in one period of $C^\infty$. We call a period exceptional here if $d_8(C)=0$ and $d_9(C)>0$.
+Use the ant starting north, with read 0 turning right and read 1 turning left, then flipping and moving one square. Let $W$ be its 104-bit repeating word from step 9977 on the white background. A word is $k$-legal when all its length $k$ factors occur in the cyclic $W$. For a nonempty finite word $C$, write $d_k(C)$ for the number of illegal starts in one period of $C^\infty$. We call a period exceptional here if $d_8(C)=0$ and $d_9(C)>0$.
 
 ## 1. A conditional reduction for translated finite patterns
 

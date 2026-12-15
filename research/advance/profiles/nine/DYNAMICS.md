@@ -17,7 +17,7 @@ the desired configuration at time zero.
 Let $X_H\subset X_0$ consist of sequences whose length-149 windows all
 belong to the component $H$ in [NINE §1](NINE.md). Let $Y$ consist
 of bi-infinite concatenations of $B,C$ with arbitrary phase. Write
-$\mathcal L_n(X)$ for the length-$n$ factors of a shift $X$.
+$\mathcal L_n(X)$ for the length $n$ factors of a shift $X$.
 Finally let $\mathcal E_b$ be the language of finite **pre-entry**
 words $w[0:E]$ over finite seeds with finite $E$ and **exactly**
 $N_9=b$. Here one counts readings, ignoring how many seeds realize them.
@@ -253,7 +253,7 @@ More generally, the probability is supported on
 where the two orbits consist of periodic sequences.
 In fact any fixed finite pattern absent from that union must meet a
 cut between the boundedly many straight or periodic pieces, a turn,
-or an exceptional position. Its frequency in any length-$n$ segment
+or an exceptional position. Its frequency in any length $n$ segment
 is $O_b(1/n)$ with a constant depending also on the pattern.
 Invariance gives probability zero. Taking the countable union of
 these exclusions proves the claim, since the indicated union is closed.

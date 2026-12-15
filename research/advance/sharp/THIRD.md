@@ -1,14 +1,14 @@
 # A further exact interval for the slope and intercept
 
 This is a continuation of [AFFINE.md](AFFINE.md). The hypotheses, the 69,931-state graph, the phase-16 cut and the words $R,G,T_i,P,M$ are unchanged. In particular these are complete one-sided physical trajectories with finite $K=N_{14}$. Arbitrary initial colorings are allowed. Put $X=N_r-28K$ and $d=r-174$. Then
-$$
+```math
  X\le
  \begin{cases}
  d(K+11)/17 & r=175,176,\\
  (K+7)/5 & r=177,\\
  (14K+36)/41 & r=178.
  \end{cases} \tag{1}
-$$
+```
 Together with the preceding note this determines the smallest intercept in $X\le sK+b$ for every slope $s$ from the displayed slope up to infinity. Write $s_2=d/13$ at $r\le177$ and $s_2=8/23$ at 178. On the **new interval** ending at $s_2$ the answer is $2d-23s$ for $r\le177$ and $20-56s$ for 178. Indeed the witnesses at $K=23$ and 56 give equality at both ends of the respective intervals. Interpolate the two inequalities. For $s_2\le s\le d/10$ the answer is $d-10s$, and for $s\ge d/10$ it is zero.
 
 At 175 and 176 the new line is also tight at $K=40$ by the finite seed generating $T_0T_3R^2T_7R^\infty$. It has mass 181 and counts $N_{175}=1123,N_{176}=1126$. Thus the vertex and the next change of slope in the intercept function are forced there. At 177 and 178 we do not claim a further change precisely at the left endpoints. The strict lower obstruction from the growing constructions in AFFINE.md continues to apply.
@@ -16,9 +16,9 @@ At 175 and 176 the new line is also tight at $K=40$ by the finite seed generatin
 ## 1. Enumeration of near returns
 
 In chronological order a full return may be followed immediately by the first 180 bits of $R^\infty$ because those bits are the exact word stored at the hub. In particular every return or initial piece $s$ must pass the physical replay of $s(RR)[:180]$. A new candidate in these tests is
-$$
+```math
  B_i=P M^{3+i} \mathtt{110100001011001111001100001100101101011000011011000}.
-$$
+```
 Use the charge $aX-bK$. In the table let $c=ad-10b$, $e=6b-a(r-176)$ and split at returns of charge $\le-\theta$. The numbers show raw/accepted counts, including the replay test.
 
 | $r$ | $a$ | $b$ | $\theta$ | $c$ | $e$ | full returns above cutoff | positive initial pieces |
@@ -44,25 +44,25 @@ For any interior turn let $p$ be the score of its predecessor, and write $k$ for
 Here $0\le k\le27$ for a finite neighbor, and no left index exceeds 27. To verify these statements grow both legs by the frontier rule in [gate.py](gate.py) and Section 3 of AFFINE.md. Record in addition the number of left $G$'s truncated at 7. A left stop at $T_i[79:]$ supplies $2i$ more for $p$. This suffix is shared by the actual initial turn if it is incomplete. Using the suffix is valid by invariance of the reading under rotation about its end.
 
 A counterexample has $Y$ at most both of the following allowances.
-$$
+```math
  L(p)=\begin{cases}5&p=0\\6&1\le p\le5\\10&p=6\\12&p\ge7,\end{cases}
  \qquad
  A(k)=\begin{cases}5&B_i\\6&k=0,1\\10&k=2\\12&k\ge3\text{ or } \infty.\end{cases}
-$$
+```
 When the first side stops fix its allowance. If the right side is still growing use that bound on the growing score. At a second stop impose the other allowance as well. There are 5,663 unfinished states with both sides open. After a first stop the numbers with multiplicity at depths 0 through 3 are 34,971, 24,220, 406 and 255. There is no further extension or admissible second stop. If only the right leg is infinite the lower-tip rule eventually chooses the finite left stop. This proves the test.
 
 ## 3. A third turn at score twelve
 
 The following suffix cannot occur:
-$$
+```math
  T_0[79:] R^a T_3 R^b T_6 R^c T_k,\qquad a,b,c\ge0,\quad k\ge3.
-$$
+```
 The alternative with $R^\infty$ after $T_6$ is also impossible. For $k\ge9$ use just $PM^9$ in place of $T_k$.
 
 Here is the finite reduction checked by **check_tower**. Use the pose at the start of the unshortened $T_0$ as the origin and omit its first 79 reads. The four integer anchors are
-$$
+```math
  0,\ a,\ a-b,\ a-b+c .
-$$
+```
 For each fixed piece use its anchor $t$. For each copy of $R$ use the consecutive integers from the preceding anchor towards the following one, including the former and excluding the latter. In coordinates $(u,y)=(x+y,y)$ the reads of a piece have fixed $u$ values and heights $2t+\delta$ with $-6\le\delta\le8$. This follows from the displacements $(0,-2)$ for $R$ and $(20+4i,2)$ for north-facing $T_i$ and directly checked read ranges. Signs alternate at the turns.
 
 Clip each gap between successive distinct **sorted** anchors at eight, keeping the first chronological anchor at zero by translation. Lengths remain nonnegative. The visits on any fixed horizontal row in the compressed word involve anchor indices in an integer interval of diameter at most seven. Such an interval can be translated back into the original ordered anchors preserving the comparison of each index with every anchor. Indeed across an enlarged gap it meets at most one endpoint, and if it lies strictly inside the gap it still fits. The translated interval is kept intact, so the corresponding row in the original has exactly the same visits, in the same order and with the same colors. Thus compressing cannot introduce a conflict. This argument preserves the order of copies even on decreasing legs.
@@ -81,9 +81,9 @@ This is a three-arm test. We give the full reduction because a truncation adequa
 Normalize the left tip to $(0,0)$ as in the two-arm test. Before each transition the frontier stores every visited cell at height at least $l=\min(0,v)-4$ with its first and last colors. Let the new left origin be $(d_x,d_y)$ in the old frame. Store on the transition all **last** colors in the dropped band $[l,d_y+l')$ in the old frame, after applying the new word. Nothing else can later visit that band during the ascent. On the initial node provide a final predecessor that restores the bottom of $T_0$.
 
 After a right stop start the downward scan with the current last colors, tip $(u-20-4k,v-2)$ facing north and $d=6-2k$ copies of $G$ still required. For a downward tip $(U,V)$ it suffices to keep
-$$
+```math
  U-2d-1\le x+y\le U+9,\qquad y\le V+3.
-$$
+```
 Indeed $R,G$ advance respectively $(0,-2),(-2,-7)$ in these coordinates and read within $[-3,9]\times[-8,3]$ about their start. Until and including the last needed $G$, at most $d-1$ of these horizontal shifts have occurred before any letter block. The retained region only shrinks. Before trying a new word, if $V-8<l$, restore one band by following **every** incoming transition as a separate possibility. Translate the coordinates back, adjoin that edge's stored band and repeat. Above $l$ keep the new colors already obtained, without undoing any visit. Below the initial node there are no unrecorded visits.
 
 Otherwise append $R$ or $G$, require color alternation, update last colors and the tip, and decrement $d$ for $G$. A state consists of the current graph node, the tip, $d$ and this restricted last-color table. Identifying identical states preserves every true finite path, since the next choices depend only on these data. The byte encoding stores two integers per cell, its relative horizontal offset and twice its relative height plus the color, with fixed offsets and no truncation. After 156,678 states there is no transition reducing $d$ to zero. This proves the assertion.

@@ -52,6 +52,14 @@ def markup_errors(lines):
                 if len(cells) != width:
                     yield j + 1, f"table has {len(cells)} cells, expected {width}"
 
+    # GitHub treats a display inside a paragraph as ordinary dollar signs.
+    marks = [i for i, l in enumerate(lines) if l == "$$"]
+    if len(marks) % 2:
+        yield marks[-1] + 1, "unpaired display delimiter"
+    for i, j in zip(marks[::2], marks[1::2]):
+        if (i and lines[i-1].strip()) or (j+1 < len(lines) and lines[j+1].strip()):
+            yield i + 1, "use a math fence or separate the display from its paragraph"
+
     text = CODE.sub("", "\n".join(lines))
     # In a<c and b>=c+4 the middle of the inequality is a valid HTML tag.
     for m in re.finditer(r"(?<!\\)<[A-Za-z]\w* +(?:and|or) +[A-Za-z]\w*>", text):
@@ -109,7 +117,10 @@ def main():
             errors.append(f"missing {guide}")
             continue
         for n, line in enumerate(prose(guide), 1):
-            for m in LINK.finditer(CODE.sub("", line)):
+            visible = CODE.sub("", line)
+            if re.search(r"[，。、（　-]\$[^$\n]+\$", visible):
+                errors.append(f"{guide}:{n} separate inline math from punctuation")
+            for m in LINK.finditer(visible):
                 ref = m[1] or m[2]
                 url = urlsplit(ref)
                 if url.scheme or url.netloc:

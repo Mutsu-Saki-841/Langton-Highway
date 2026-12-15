@@ -24,7 +24,7 @@
 
 ## 早期工作与独立实现
 
-首发版在 `research` 中收录了旧版复现包的 2,414 个文件，另收录 162 个不在旧版 173 项复核清单内的文件。本次给历史入口加了版本提示，并修正若干笔记在 Markdown 中被截断的不等式和公式编号。[当前清单](../research/REVIEW-SHA256SUMS)核对修订后的 2,413 个文件，不含清单自身。比对首发字节请用[首发版清单](https://github.com/Mutsu-Saki-841/Langton-Highway/blob/v1.0.0/research/REVIEW-SHA256SUMS)和同一标签下的文件。
+首发版在 `research` 中收录了旧版复现包的 2,414 个文件，另收录 162 个不在旧版 173 项复核清单内的文件。本次给历史入口加了版本提示，并修正笔记中会被 Markdown 吞掉的不等式、公式编号和相邻公式分隔符。公式排版修订保留了研究笔记的原行号。[当前清单](../research/REVIEW-SHA256SUMS)核对修订后的 2,413 个文件，不含清单自身。比对首发字节请用[首发版清单](https://github.com/Mutsu-Saki-841/Langton-Highway/blob/v1.0.0/research/REVIEW-SHA256SUMS)和同一标签下的文件。
 
 | 资料 | 用途 |
 |---|---|

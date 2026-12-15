@@ -36,7 +36,7 @@ respectively $R_n(t)^2$ and $nR_n(t)^2$, with radius taken in maximum
 norm. More generally, retaining any $i$ of the first two coordinates
 and any $j$ of the last four gives order $R_n(t)^i n^j$.
 The lower examples can all be required, for any **fixed** $r\ge149$,
-to have a common multiset of length-$r$ words starting before entry
+to have a common multiset of length $r$ words starting before entry
 and the same entire standard tail. In that version constants and entry
 thresholds may also depend on $r$.
 

@@ -11,7 +11,7 @@ d_T=\operatorname{span}_x(S\cup\{P_0,\ldots,P_T\})
     +\operatorname{span}_y(S\cup\{P_0,\ldots,P_T\}).
 ```
 
-A span is maximum minus minimum. In particular $d_0$ is at most $4R$ when the support lies within $\ell_\infty$ distance $R$ of the initial position. Let $N_r(T)$ count all starts of nonstandard length-$r$ windows contained in the first $T$ readings, including overlaps.
+A span is maximum minus minimum. In particular $d_0$ is at most $4R$ when the support lies within $\ell_\infty$ distance $R$ of the initial position. Let $N_r(T)$ count all starts of nonstandard length $r$ windows contained in the first $T$ readings, including overlaps.
 
 **Theorem.** For every finite $T\le E$, putting $n=N_{21}(T)$ gives
 

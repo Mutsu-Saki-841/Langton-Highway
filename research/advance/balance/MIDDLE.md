@@ -20,9 +20,9 @@ $$ b=\max_{(x,y)\in V}(y-ax)\quad\text{at } a\ge A. $$
 [The checker](middle.py) is independent of the search. For each $k$ it replays every forbidden word supplied in the file named avoid followed by $k$. Each is physically impossible and has physical proper end deletions. Separate checks of a bounded history therefore exclude all of them. Keep a trie with failure links for these words and all good $k$-blocks. For both next bits, mark every forbidden ending and every good ending before dropping the older history. Reject a forbidden ending. All admissible histories start in the empty state. Compute the maximum initial $D$ per state at exactly $k-1$ letters. From there add 29 on 1 and $-23$ on 0, subtracting $a$ on a bad ending. For shorter histories the fixed-length formula in [LONG.md](LONG.md) suffices.
 
 At slope $A$ and at the slopes between successive points of $V$, maximum labels are constructed and rechecked by all the initial and edge inequalities after clearing denominators. The numbers of reachable states after initialization and edges are
-$$
+```math
  (24899,38751),\quad(17946,28027),\quad(86773,139968).
-$$
+```
 Convex interpolation gives the intervening slopes. Above the largest tested slope use $N_k\ge0$. A direct replay of each word in the points files realizes every displayed pair $(N_k,D)$.
 
 ## The thresholds
@@ -59,7 +59,7 @@ so even the full physical problem has infinite intercept at 16.
 ### Separation of nonadjacent arms
 
 For either spiral, write the increment of arm $j$ as $(L_j,c)$ with $c=3$ or $1$ and $L_{j+1}=L_j+40$. For $4h+r>0,\ 0\le r<4$ the beginning of arm $j+4h+r$ in the frame of $j$ is
-$$
+```math
 \begin{array}{c|rr}
  r&u&v\\\hline
  0&-80h&-80h\\
@@ -67,7 +67,7 @@ $$
  2&L_j+80h-c&L_j+40+80h+c\\
  3&-80h-80-c&L_j+40+80h .
 \end{array}
-$$
+```
 Rotate its rectangle counterclockwise by $r$ quarter-turns around this beginning. Compare vertical coordinates in cases 0 and 2 and horizontal coordinates in cases 1 with $h>0$ and 3. The ranges are disjoint in each case.
 
 ## Verification

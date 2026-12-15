@@ -64,10 +64,10 @@ Write a row as signs with $1$ denoting a positive spin and $0$ a negative spin i
 | $R_k$ | $0,1,2k+1,2k+2$, $k\ge1$ | clear both pairs $11$ to zeros |
 
 For an odd shape $S$, including the singleton, and an event at zero with row states $s,s'$ before and after, define its response at ratio $a>1$ by
-$$
+```math
  H_S=\tfrac12\sum_{n\in\mathbb Z}a^n
  \left(\prod_{i\in S}s_{n+i}-\prod_{i\in S}s'_{n+i}\right), \tag{3}
-$$
+```
 with **signs** $s_i=\pm1$ in this formula. The sum has finite support in $n$. Translating the entire event and its free signs by $z$ multiplies the response by $a^z$. For a singleton these responses are $1-a$, $(1+a)(1-a^{2j})$ and $(1+a)(1+a^{2k+1})$ in the listed order.
 
 **Lemma.** Suppose finitely many event types have nonnegative masses $p,q_j,r_k$, with $p,r_1>0$, and their singleton responses sum to zero with these masses. There are probability laws of the free signs conditional on each positive-mass type such that
@@ -83,15 +83,15 @@ for every odd shape of span at most $m$. Each law may be taken invariant under s
 ### Moving pairs from the left
 
 First prove (4) without the last positivity requirement. Define
-$$
+```math
  c_1=p/(1+a),\quad c_{2j}=q_j,\quad
  B=\sum_k r_k(1+a^{2k+1})=\sum_l c_l(a^l-1),\quad
  D=\sum_l c_l a^l .
-$$
+```
 The middle equality is precisely singleton cancellation. For a clearing $R_k$ at zero, first bring a pair of positive signs from arbitrarily far left to $2k+1,2k+2$ on a negative background. Leave that pair fixed and bring another to $0,1$. Clear the four sites. To bring a pair to sites $z,z+1$, work backwards from target $z$. Take independent lengths $L_i$ with
-$$
+```math
  \Pr(L_i=l)=c_l a^l/D.
-$$
+```
 The $`n`$th backward step identifies the move of a pair from $z-L_1-\cdots-L_n$ to a position $L_n$ farther right. Interpret the moves in the forward direction. A length $2j$ is a single $Q_j$. A unit move from $i,i+1$ to $i+1,i+2$ consists of $P$ at $i+1$ and then $P$ at $i$, of total weight $(1+a)a^i$. The moving sites are disjoint from the already delivered right pair on the second leg.
 
 Let $\gamma=\mathbb E a^{-L_i}=\sum_l c_l/D<1$. The expected total weight of pair moves of length $l$ on one leg is
@@ -121,11 +121,11 @@ Assume (1) fails. Use the joint normalization $Z_j$ and angular average $\langle
 At a non-axis direction take the first local axis along the chosen interaction axis and select both coordinate signs so the local translation ratios are $a,b>1$. Put $x=1/a,\ y=1/b,\ q=xy,\ t=a/b,\ T_k=\sum_{i=0}^k t^i$. Choose two widths $1,k$ with opposite signs of the linear symbol $B_k/T_k$ as in [FIELD.md](FIELD.md), §6. This is possible by subcriticality. Use a convex mixture with strictly positive weights $\theta_i$ giving zero linear symbol. In a small angular neighborhood these weights can be chosen continuously with the same property.
 
 For width $i$ the row at height zero has type $P$ with anchor $-1$. At height $-j$ the anchor is $-j-1$. The event there is $Q_j$ for $1\le j\le i$, and $R_i$ for $j>i$. This is exactly the occupied-row list in [PLAQUETTE.md](PLAQUETTE.md), §3. Thus after the spatial translation multipliers and division by $T_i$ the mixture has event masses
-$$
+```math
  p=\sum_i \theta_i x/T_i,\qquad
  q_j=q^j\sum_{i\ge j}\theta_i x/T_i,\qquad
  r_i=\frac{\theta_i x q^{i+1}}{T_i(1-q)}. \tag{6}
-$$
+```
 Here $q_j$ is a mass, while $q$ is the geometric ratio. The zero linear symbol is exactly the hypothesis of the transport lemma, and $p,r_1>0$.
 
 At the central direction use the lemma and choose the free signs on different rows independently using the laws for the row types. The joint law is symmetric under simultaneous negation. It cancels every signed odd symbol by (3)–(6). If the local first axis points in the negative physical direction, a shape is read in the reflected order with a fixed reanchoring translation. All those shapes are included in the lemma, and the reanchoring only contributes a common positive multiplier for each shape.

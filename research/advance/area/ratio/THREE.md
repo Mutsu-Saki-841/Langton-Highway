@@ -1,9 +1,9 @@
 # The sharp ten-to-twelve bound by a three-arm scan
 
 **Theorem.** For the whole one-sided reading from any finite black seed,
-$$
+```math
  \boxed{\quad 5N_{12}\le16N_{10},\qquad 5N_{12}\le9N_{11}.\quad}
-$$
+```
 Both coefficients are sharp and attained. The two examples in
 [SHORT](SHORT.md) use 78 and 36 black sites respectively. For arbitrary
 initial colorings admitting a standard tail the same proof applies.
@@ -23,9 +23,9 @@ Use the literal words $M,B,C,D,T'$ in [FOLDS](FOLDS.md) and
 $A=000111101000010$. The bit convention is white 0, turn right,
 black 1, turn left, then flip and advance. We use north for increasing
 $y$, east for increasing $x$. Let
-$$
+```math
  L\in\{B,C\}^*,\qquad R\in\{B,C,T'\}^*,\qquad S\in\{C,T'\}^*.
-$$
+```
 All displayed concatenations refer to the words themselves. A block
 description is needed only for a forbidden occurrence.
 
@@ -75,9 +75,9 @@ facing south. We do not yet know $s$. Once chosen, replay $Z$ on a
 **second** board, then prepend the blocks of $S$ in reverse order.
 The third anchor $(3,H)$ rises in steps of 2 or 4, starting at $H=s$.
 The required connection to the first board is possible only at
-$$
+```math
              Q_x=7,\qquad Q_y-8=H.                                   \tag{2}
-$$
+```
 
 A site present on both boards need not yet have compatible colors.
 Visits of the as yet unfilled middle part could separate these lists.
@@ -91,9 +91,9 @@ arm, if any, is then a one-board computation.
 
 While the gap between the boards is open, assign the following
 levels to the active arms.
-$$
+```math
        P_y,\qquad Q_y-8,\qquad H .
-$$
+```
 Omit $P_y$ if finished and omit $H$ before the second board is begun.
 Write $f$ for the minimum of the levels. Initially $f=-3$.
 
@@ -169,9 +169,9 @@ For each of the seven choices of $Z$, the verifier enumerates the
 normalized reachable states until no new one appears. No branch can
 connect both boards and finish the left arm. The numbers of states of
 the main scan in table order are
-$$
+```math
          2766,\ 3223,\ 3318,\ 2220,\ 3821,\ 1945,\ 1895 .
-$$
+```
 The smaller initialization closures of Section 4 are run separately.
 There is no imposed coordinate or block-count cutoff.
 
@@ -194,10 +194,10 @@ are ordinary subset updates of a finite automaton.
 
 From the 104 periodic phases the graph has 68,137 vertices and
 124,889 directed edges. For destination weights
-$$
+```math
  5[12\text{ bad}]-16[10\text{ bad}],\qquad
  5[12\text{ bad}]-9[11\text{ bad}]
-$$
+```
 the program constructs integer labels with minima $-86,-51$
 respectively. It checks that every edge has label increase at
 least its weight, that all labels are nonpositive and that every

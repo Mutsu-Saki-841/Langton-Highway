@@ -12,14 +12,14 @@ maximum norm.
 ## 1. Results
 
 **Theorem 2.** For every integer $t\ge2$ a finite seed gives
-$$
+```math
 \begin{aligned}
  m&=92t+13,& R&=12t+71,\\
  N_8&=0,&N_9&=38t-21,\\
  N_{14}&=300t-147,&N_{21}&=460t-158,\\
  E&=2496t^2+9072t+4461.
 \end{aligned}
-$$
+```
 All reads before $E$ lie in $Q_{R+1}=[-R-1,R+1]^2\cap\mathbb Z^2$.
 The least $r$ with $N_r=E$ is $1248t+3687$. In particular $N_5=0$.
 The mass is the smallest possible for this **specific** read word.
@@ -27,9 +27,9 @@ The mass is the smallest possible for this **specific** read word.
 **Theorem 3.** Fix any $\lambda>0$, let $L$ be a sufficiently large
 integer and put $r=\lfloor\lambda L\rfloor$. There are seeds in
 $Q_L$ with $N_8=0$, $m+N_{21}=O_\lambda(L)$ and
-$$
+```math
  N_r=E=\frac{52}{3}L^2+O_\lambda(L).
-$$
+```
 Every bad start here is at a read inside $Q_L$. The coefficient
 matches the [local upper bound](PACKING.md) for all families with
 $N_{21}=O(L)$. No upper bound on starts outside the square is assumed.
@@ -38,7 +38,7 @@ More generally, for $r\to\infty$ the same construction gives
 $m+N_{21}=O(L+L^2/r)$ and
 $N_r=E=(52/3)L^2+O(L+L^2/r)$. For the linear regime the proof gives
 explicit upper coefficients
-$$
+```math
 \begin{array}{c|c}
 \text{quantity divided by }L &\text{upper limit at most}\\\hline
 m&23/3+312/\lambda\\
@@ -46,7 +46,7 @@ N_9&19/6+208/(3\lambda)\\
 N_{14}&25+988/(3\lambda)\\
 N_{21}&115/3+572/\lambda
 \end{array}
-$$
+```
 When $\lambda\ge104$ the terms involving $1/\lambda$ can be omitted.
 The construction allows zero budget through length eight. No
 positive budget at length nine or above is claimed to be minimal.
@@ -61,9 +61,9 @@ See [the single-period table](PACKING.md#1-the-interior-of-a-power-of-w).
 
 For a joint $U$ specify two indices $p,q$ and a core $c$, and use
 the word
-$$
+```math
  U=W[0:p]\ c\ W[q:104],
-$$
+```
 with zero-based half-open indices. These are the exact cores.
 
 ~~~text
@@ -110,15 +110,15 @@ the range bounds together with the single-period table.
 
 **Why the variable row is finite to verify.** Put $X=00100001$ and
 split this local replay into
-$$
+```math
  P=W^3 W[0:14]\,10110000110100001,\qquad X^j,\qquad Q=W[16:104]W^5.
-$$
+```
 $P$ ends at $(3,7,3)$, and each $X$ adds $(2,2)$ without changing
 the heading. Their $d$ ranges, including the two road ends, are
-$$
+```math
  P:\ [-7,5],\qquad X_i:\ [3,7]+2i\ (0\le i<j),\qquad
  Q:\ [1,31]+2j.
-$$
+```
 Thus $X_i$ for $i\ge2$ can meet only the preceding two copies among
 earlier pieces. $Q$ for $j\ge3$ can meet only the previous three
 copies. These relative visits are fixed translations. Checking $j=3$
@@ -133,10 +133,10 @@ For $Y$, twelve marks are in the beginning of the following road.
 Write the recipe as successive pairs $(n,U)$, each meaning $W^nU$,
 with $W^\infty$ at the end. All the full-road gaps of this construction
 have $n\ge8$. The initial seed is
-$$
+```math
  I\ \cup\ \bigcup_U \text{the image of }S_U
            \text{ in the position and heading at the start of }U.       \tag{1}
-$$
+```
 The union is over occurrences. The maps are specified by the final
 poses in the table and the stated rotation rule.
 
@@ -207,9 +207,9 @@ $(-24,-H-64,0)$. The final infinite road starts at
 $(-24t-24,-24,0)$. All these identities follow by adding the
 rotated displacements in Section 2. The number of full periods in
 the pairs, excluding periods inside joint words, is
-$$
+```math
  P=24t^2+78t+45.
-$$
+```
 
 ## 5. Separation, radius and mass
 
@@ -270,15 +270,15 @@ $(H+94)/2=12t+71$ and $(H+96)/2=12t+72$ respectively.
 
 There are $2t$ occurrences of $A$, $2t-1$ of $B$, one $K$ and one
 $J_j$. By (1) the number of black sites is
-$$
+```math
  13+25(2t)+15(2t-1)+15+(18+j)=92t+13.
-$$
+```
 Every marked site is needed on its own first global read. This
 proves the mass assertion for the displayed word.
 
 ## 6. Window counts and exact saturation
 
-Use a local word $WUW$. Count the length-$k$ bad starts in that
+Use a local word $WUW$. Count the length $k$ bad starts in that
 word, which for $k\le45$ can arise only from windows meeting the
 displayed core. The neighbouring cores in the recipe are much
 farther apart. The following counts thus add exactly.
@@ -303,26 +303,26 @@ A longer window meeting a core contains a length-45 window
 meeting it. Every window missing the cores is standard. Consequently
 for $r\ge45$, if $b_i$ are the lengths of the standard gaps before
 the first core and between consecutive cores, we have
-$$
+```math
  N_r=E-\sum_i(b_i+1-r)_+,\qquad (x)_+=\max(x,0).                 \tag{2}
-$$
+```
 Indeed $E$ is immediately after the last core, since the last
 core letter is itself a bad length-45 start. If the pairs are
 $(n_i,U_i)$ then
-$$
+```math
  b_1=104n_1+p_1,\qquad
  b_i=104-q_{i-1}+104n_i+p_i\quad(i>1).
-$$
+```
 The longest gap follows $K$ and precedes the first negative $B$.
 It has length $104(12t+34)+150=1248t+3686$. This also exceeds
 the gap $104\cdot54+93$ before $J_j$ for all $t\ge2$.
 Together with monotonicity of $N_r$ this proves the sharp window
 threshold. The last joint is $A$ with 79 ordinary letters after
 its core. Hence
-$$
+```math
  E=104P+214(2t)+218(2t-1)+103+119+8j-79
    =2496t^2+9072t+4461 .
-$$
+```
 Summing the table proves the remaining formulas of Theorem 2.
 
 ## 7. Any positive linear window length
@@ -336,14 +336,14 @@ is in precisely its old position. In particular the eight-period
 bridge stays intact since its length is below $g+10$.
 The separation and radius checks
 apply unchanged. With $s$ inserted straight joints,
-$$
+```math
 \begin{aligned}
 s&\le P/(g+2),& m&=92t+13+18s,\\
 N_8&=0,& N_9&=38t-21+4s,\\
 N_{14}&=300t-147+19s,& N_{21}&=460t-158+33s,\\
 E&=2496t^2+9072t+4461-172s.
 \end{aligned}
-$$
+```
 Equation (2) still applies. A standard gap has at most 150 letters
 outside the full periods, by the possible adjacent pairs listed
 above, including those with $Y$. Hence $r\ge104(g+9)+151$ suffices

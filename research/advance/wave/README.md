@@ -17,7 +17,7 @@ Only $S_j$ is initially black. Let $w_j$ be the infinite read word. Our phase 0 
 10110000110110000110000110100001011110000100100001111010000100001111010000101100111100110000110010110110
 ~~~
 
-Write $E_j$ for the earliest time from which $w_j$ agrees with some phase of $W^\infty$. Let $N_r(j)$ count starts $t\ge 0$ at which the length-$r$ word fails to occur in $W^\infty$. Overlapping starts count separately. Time intervals and word slices below are half-open.
+Write $E_j$ for the earliest time from which $w_j$ agrees with some phase of $W^\infty$. Let $N_r(j)$ count starts $t\ge 0$ at which the length $r$ word fails to occur in $W^\infty$. Overlapping starts count separately. Time intervals and word slices below are half-open.
 
 ## Statement
 

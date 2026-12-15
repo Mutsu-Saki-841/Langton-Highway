@@ -1,13 +1,13 @@
 # A strict gap at 15
 
 With the conventions of [MIDDLE.md](MIDDLE.md), on the full interval
-$$
+```math
  \frac{693}{43}\le a\le\frac{661}{41}
-$$
+```
 the exact answer on genuine records is
-$$
+```math
  b_{15}(a)=2921-160a.
-$$
+```
 For $a<661/41$ the supremum is infinite under every test of consistency on all subwords of length at most a fixed $s$. At $a=693/43$ the global value is $14723/43$. Thus length 15 differs from every other window length. The smallest possible global slope remains unknown.
 
 The extra test is regular. The separation concerns bounded subword tests, with no lower bound against finite automata in general.
@@ -15,15 +15,15 @@ The extra test is regular. The separation concerns bounded subword tests, with n
 ## An obstruction with two unbounded gaps
 
 Use $P,U$ from [middle.py](middle.py) and $X,Y$ from [turns.py](turns.py). In this note $X,Y$ are unrelated to the shorter witnesses in verify.py. Slice indices start at 0. Set
-$$
+```math
  \mathcal L=\{P[84:],X[41:]\},\qquad
  \mathcal R=\{P[:171],Y[:193]\}.
-$$
+```
 No physical word contains
-$$
+```math
  L U^i P U^j R,\qquad i,j\ge0,\quad
  L\in\mathcal L,\quad R\in\mathcal R.
-$$
+```
 
 Write $F_h=U^h P U^h$. The turn of $P$ is a half-turn. Thus $F_h$ has exactly the same final position and heading as $P$ for every $h$. In coordinates $(u,v)=(x-y,x+y)$, $U$ advances $(4,0)$ without turning and reads in $[-2,8]\times[-1,9]$. The displacement of $P$ is $(18,20)$ with box $[-2,27]\times[-4,24]$. Every $F_h$ therefore stays in $u\ge-2$, since the returning copies reach no lower than $18+4-8=14$.
 

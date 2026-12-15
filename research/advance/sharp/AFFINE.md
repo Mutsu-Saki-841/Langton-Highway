@@ -20,9 +20,9 @@ The first bound was proved in [SHARP14.md](SHARP14.md). The second bound has bot
 Among $K>0$ the largest ratio $X/K$ is attained only at $K=10$. The **second largest** is $d/11$ for $d=1,2,3$, attained only at $K=11$, and $3/8$ for $d=4$, attained only at $K=16$.
 
 A distinct issue is whether the slope can drop as far as the better of the axial and bridge families in the earlier proof. For **every finite intercept** a bound $N_r\le cK+b$ requires
-$$
+```math
  c>\max(28,(r-8)/6).
-$$
+```
 The strict inequality will follow from two expanding families. It does not imply that the infimum of admissible slopes is attained. We do not determine the whole tradeoff below the second displayed slope.
 
 Run the following files with Python 3.10+ and assertions enabled. All tests are exact.
@@ -38,10 +38,10 @@ The first file verifies the old graph, its filters and the original inequalities
 ## 2. Returns to a single phase
 
 Use half-open zero-based slices. For $Q,H$ in [optimal.py](optimal.py) set
-$$
+```math
  R=W_{16},\quad G=R\,R[:93]\,H\,R[93:],\quad
  P=R^2 R[:7],\quad M=Q[32:60],\quad Z=Q[32:177],\quad T_i=PM^iZ.
-$$
+```
 Lengths of $R,G,P,M,Z,T_0$ are $104,222,215,28,145,360$. A turn $T_i$ reverses the heading. The symbols $R,G$ restore it. Here $T_i$ labels a turn and is unrelated to the period 24 in the nine-letter analysis.
 
 Use the reverse graph of 69,931 vertices in the earlier proof. From arbitrarily late on the true terminal tail we can start at phase 16. Cut whenever we visit that same vertex. In chronological order the resulting reading consists of a possibly incomplete initial part, full returns, and an infinite tail of $R$'s. A return word lists the newly added letters in chronological order. Each charge is evaluated using its right-hand continuation, including across a cut.
@@ -63,9 +63,9 @@ The retained returns have a particularly simple description.
 * Every other physical return has charge at most $-2C$. The incomplete part, when positive, is exactly $T_i[s:]$ with $C-bi>0$, $1\le s\le254-r$ and the same charge $C-bi$. A nonpositive incomplete part can be discarded.
 
 To reproduce this finite calculation use destination weights $w(j)=a\mathbf 1_{\text{bad }r}-(28a+b)\mathbf 1_{\text{bad }14}$. On all vertices other than 16 impose upper labels
-$$
+```math
  h(i)\ge w(j)+h(j)\quad(i\to j),\qquad h(16)=0.
-$$
+```
 First use $-\infty$ as an initial label off the hub and allow stopping only on reaching 16. Next start at zero everywhere and allow stopping anywhere, requiring $h\ge0$. Relax incoming edges until stable, always fixing 16. Check the inequalities again. A $-\infty$ vertex has no edge to a finite label. From 16 enumerate paths until the next hit of 16. At vertex $j$ discard a path if its accumulated charge plus $h(j)$ is at most the threshold, respectively $-2C$ or 0. Both enumerations terminate and compare the complete result with the literal descriptions above. In the second enumeration count only nonempty paths that have not returned.
 
 ## 3. A two-ended geometric lemma
@@ -73,9 +73,9 @@ First use $-\infty$ as an initial label off the hub and allow stopping only on r
 Consider any string of retained returns with optional $R,G$ between turns. A first turn may be missing its first 79 or fewer letters. Include the infinite $R$ tail if it belongs to this string.
 
 **Lemma.** For a full turn $T_i$ with a preceding turn in the string, assume that it either has a following turn there or is followed in this string by an infinite leg. If $g$ is the number of $G$'s between this turn and the next turn, or on that infinite leg, then
-$$
+```math
  2i+g\ge6.
-$$
+```
 
 In particular this is not an assertion that the finite graph alone forbids three consecutive turns. The actual lattice positions are used.
 
@@ -110,10 +110,10 @@ For the second ratio, when $K\ge20$ the new line is already strictly below that 
 ## 5. Why neither of the two old asymptotic slopes suffices
 
 Use $n\ge1$ pieces, indexed by $j=0,\ldots,n-1$ in chronological order. In either construction follow $A_j$ by $R^{128(j+1)}$, then continue the final leg by $R^\infty$. The two choices are
-$$
+```math
  \text{I. }A_j=T_{4j},\qquad
  \text{II. }A_j=T_0G^{8j}.
-$$
+```
 Both restore the opposite heading. The following separation argument is included because a single isolated turn need not be repeatable.
 
 In both cases put $u=x+y$, and take $v=y$ in I or $v=-7x-5y$ in II. Use a north-facing local frame for each $A_j$. Write $L_j=20+16j$. The following data are relative to the origin of that piece.
@@ -124,9 +124,9 @@ In both cases put $u=x+y$, and take $v=y$ in I or $v=-7x-5y$ in II. Use a north-
 |II|$(L_j,-136)$|$[-1,L_j+4]$|$[-162,3]$|$376+512j$|
 
 These enclosures follow from the checks in [staircase.py](staircase.py). In I the middle $M$ advances by four in $u$ at constant $y$ after $P$. In II each south-facing $G$ advances by two in $u$ at constant $v$. Write $a+bj$ for the last column. Since the coordinate frames alternate by a half turn, the start coordinates of pieces $2h$ and $2h+1$ in the original frame are
-$$
+```math
  (-16h,-bh),\qquad (20+16h,a+bh).
-$$
+```
 
 The $A_j$'s are disjoint by height. The legs are disjoint by their $u$-coordinates. In fact each leg spans $[-9,1]$ about its fixed $u$ in the local frame. Legs of the same parity are separated by 16 or more, and legs of opposite parity by at least 20. For $A_i$ and the leg after $A_j$ with $j>i$, the latter lies beyond an endpoint of the former in $u$ by at least $16-9-4>0$. For $j\le i-2$, use height. Relative to the two successive starting heights, a finite leg extends by at most 3 in I or 139 in II. All earlier endpoints differ in height from $A_i$ in the inward direction by at least 256 or 376, respectively. This leaves room for the corresponding read margins 6 and 162. Thus only a piece and its immediately adjoining legs can meet. This argument includes the infinite last leg.
 
@@ -138,11 +138,11 @@ It remains to justify the local checks and the counts for unbounded indices.
 * Tests of $R^4 T_i R^4$ and $R^4 T_0 G^i R^4$ through $i=11$ therefore check all possible joins and the first-read differences. For the first turn with no incoming leg, $T_0R^\infty$ was verified separately. In all later pieces the first-read cost is the cost with adjoining legs minus 14. For the window counts all pieces start with at least 180 standard letters, so each contribution can be computed with an $R^\infty$ continuation. The factors starting in an inserted $M$ more than 179 letters from the right boundary see only $M^\infty$. Once there are seven middle copies, inserting an earlier one adds its cyclic counts, since all starts at $P$ see the same future up to length 179. The same argument uses one full $G$ for family II.
 
 Putting $t=n(n-1)/2$, the resulting masses are $14+39n+20t$ and $14+39n+88t$. The counts are
-$$
+```math
 \begin{array}{c|c|c}
 &K&N_r\\ \hline
 \mathrm{I}&10n+4t&28K+(r-174)n\\
 \mathrm{II}&10n+48t&(r+106)n+8(r-8)t.
 \end{array}
-$$
+```
 Family I rules out slope 28. In II one has $6N_r-(r-8)K=4(179-r)n$. Both excesses are unbounded at each of the four lengths, proving the strict claim in Section 1.

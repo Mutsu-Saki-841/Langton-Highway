@@ -50,10 +50,10 @@ If a nonempty finite $A$ is contained in no three-by-three square, then in the c
 The file [strips.txt](strips.txt) has 205 rows. In a row the first field names a period, the second is a hexadecimal integer setting unvisited classes and the third is a positive integer coefficient $w_i$. For an anchor represented by $(x,y)$, inspect the nine sites $(x+i,y+j)$. Take the union of these class lists for all anchors meeting a changed class, remove visited classes, and sort the remaining representative pairs lexicographically. Bit 0 of the hexadecimal field is the value of the first pair. The other unvisited classes may all be white.
 
 The following exact identity is checked by [check.py](check.py) in the 271 independent nonwhite half-turn mask columns.
-$$
+```math
  \sum_{i=1}^{205} w_i\,\Delta_i(\bar f)=\sum_{P} c_P\,E(P),
  \qquad 1\le c_P\le7562.
-$$
+```
 The left coefficients sum to 263961. All 218 right coefficients are positive and sum to 15041. For clarity, the helper function that obtains candidate right coefficients can be replaced entirely. The final check recomputes the full sum for each finite pattern, including all squares meeting its boundary, and verifies the identity coefficient by coefficient. A convenient way to derive the helper is to take the full square, subtract the average pairs obtained by deleting a row or a column at either end, then add the average of the four corner two-by-two squares. For a fixed subpattern of width $a$ and height $b$, the net number of windows containing it is $[(4-a)-(3-a)][(4-b)-(3-b)]=1$. Only the final checked identity is used.
 
 Since $\bar F$ is nonnegative and nonzero, at least one right-hand term is positive. Some strip therefore has strictly positive averaged growth. At least one of its four normalized phases has strictly positive growth for $F$, proving Theorem 1. Signed tables can define an identically zero total by cancellation, so the conclusion concerns the total functional.

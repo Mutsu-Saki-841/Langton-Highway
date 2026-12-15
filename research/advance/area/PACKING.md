@@ -4,7 +4,7 @@ Use the square-grid ant, white read 0 and turn right, black read 1 and
 turn left, flip then advance. In the initial pose put the ant at the
 origin heading north. The board may have infinitely many black cells.
 Use the 104-letter word $W$ in [construct.py](construct.py). In a finite
-time interval, $N_k$ counts the length-$k$ factors wholly in the interval
+time interval, $N_k$ counts the length $k$ factors wholly in the interval
 which do not occur cyclically in $W$. Count overlapping starts separately.
 
 For any finite set $Q$ of sites let $T_Q$ be the number of reads in $Q$
@@ -12,20 +12,20 @@ in that interval. Write $Q^{+a}$ for its closed lattice neighbourhood
 in the maximum norm, of radius $a$.
 
 **Theorem 1.** For every such interval,
-$$
+```math
  \boxed{\quad T_Q\ \le\ \frac{13}{3}|Q^{+7}| + 130935\,(N_{21}+1).\quad}       \tag{1}
-$$
+```
 The same inequality holds on a whole trajectory by taking increasing
 prefixes. The additive coefficient is deliberately loose. The area
 coefficient $13/3$ is optimal even for squares centred at the initial
 ant, finite seeds, $N_8=0$, $N_{21}$ at most linear in the side, and
-only counting visits with a bad length-$r$ window, for any fixed
+only counting visits with a bad length $r$ window, for any fixed
 positive ratio of $r$ to the side. See [the construction](SQUARE.md).
 
 In particular $Q_R=[-R,R]^2\cap\mathbb Z^2$ satisfies
-$$
+```math
  T_{Q_R}\le \frac{13}{3}(2R+15)^2+130935(N_{21}+1).
-$$
+```
 For finite seeds of mass $m$, [the length-nine estimate](../local/NINE-LINEAR.md)
 gives $N_{21}\le217m+351020(N_9+1)$. Thus $m+N_9=O(R)$
 implies $T_{Q_R}\le(52/3)R^2+O(R)$. Alternatively, $N_{21}=O(R)$
@@ -79,13 +79,13 @@ The longitudinal origin is $b$. Write the absolute longitudinal
 coordinate as $b+\varepsilon\ell$, $\varepsilon=\pm1$.
 For $5\le i<n-5$, use the following absolute intervals of four
 consecutive values.
-$$
+```math
  \begin{array}{c|c}
  \varepsilon&\text{interval}\\\hline
  +1 &[b+4i,b+4i+3]\\
  -1 &[b-4i-4,b-4i-1]
  \end{array}
-$$
+```
 Each such interval together with the enlarged transverse interval
 gives one tile. It contains $24$ lattice sites and its part in the
 eleven actual lines accounts for $25+32+27+20=104$ reads. Every point
@@ -151,9 +151,9 @@ one stretch are disjoint. The invariant follows.
 Let $Z$ count exceptional reads. Among tiles meeting $Q$, at most $Z$
 have been discarded over the entire interval, and every survivor
 is contained in $Q^{+7}$. It follows that
-$$
+```math
  T_Q\le104\left(Z+\frac{|Q^{+7}|}{24}\right)+Z .                  \tag{2}
-$$
+```
 In fact the discarded-tile term here only needs exceptional reads in
 $Q^{+7}$.
 
@@ -167,9 +167,9 @@ at each end to keep only full copies of $W$, or discard the whole
 interval if there is no full copy. Short intervals also cost at most
 206 steps each. At most ten periods of reads per retained power are
 outside the tiles by their exact count in Section 2. This gives
-$$
+```math
  Z\le N_{21}+(206+1040)(N_{21}+1)\le1247(N_{21}+1).
-$$
+```
 Substitution in (2) proves (1).
 
 **Scope.** The estimate is local to the specified set $Q$. If the

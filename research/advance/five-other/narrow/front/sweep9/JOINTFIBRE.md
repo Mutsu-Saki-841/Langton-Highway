@@ -4,7 +4,7 @@
 
 ## 一　结论
 
-若整数 $e\to\infty$，$\sqrt e=o(b)$ 且 $b=o(e)$，则
+若整数 $e\to\infty$， $\sqrt e=o(b)$ 且 $b=o(e)$，则
 
 $$
               \boxed{\ \log K(e,b)\sim b\log(e/b).\ }            \tag{1}
@@ -73,7 +73,7 @@ $$
  S_{\max}=10km-k(k+1)/2,\quad D=S_{\max}-S.
 $$
 
-只需 $0\le D\le k(m-1-k)$。写 $D=kq+r$，$0\le r<k$，取 $p_j=j+q+\mathbf1_{j>k-r}$ 即可。由 (4) 直接算得
+只需 $0\le D\le k(m-1-k)$。写 $D=kq+r$， $0\le r<k$，取 $p_j=j+q+\mathbf1_{j>k-r}$ 即可。由 (4) 直接算得
 
 $$
  116D=9222k^2+(1160u+1358)k+98u+94-X .
@@ -100,7 +100,7 @@ $$
  t=b-\sqrt{\frac{159}{58}}\sqrt{e+8b}+O(1).                      \tag{6}
 $$
 
-这里用到 $9222=58\cdot159$。在 (1) 的范围内，$t\sim b$，$N\sim e/116$，故最终 $0<t<N$。由 $\binom Nt\ge(N/t)^t$ 得下界，由 (2) 和 $\log\binom{e+116}b\le b\log((e+116)/b)+b$ 得上界，两者首项相同。
+这里用到 $9222=58\cdot159$。在 (1) 的范围内， $t\sim b$， $N\sim e/116$，故最终 $0<t<N$。由 $\binom Nt\ge(N/t)^t$ 得下界，由 (2) 和 $\log\binom{e+116}b\le b\log((e+116)/b)+b$ 得上界，两者首项相同。
 
 若 $b/\sqrt e\to c>\sqrt{159/58}$，则 $t\sim(c-\sqrt{159/58})\sqrt e$，同一估计给出第一种边缘范围。若 $b/e\to\beta\in(0,1/108)$，则 $t/N\to116\beta/(1+8\beta)\in(0,1)$。写 $h(p)=-p\log p-(1-p)\log(1-p)$，斯特林公式给出
 

@@ -23,11 +23,11 @@ A triple of type $i$ consists of the three corners **other than** $i$. Write $r_
 All fields are fixed. Each $E$ is finite, each site belongs to only finitely many such $E$, and $U_E(-s)=U_E(s)$. The correction $J$ is uniformly bounded at each fixed ant position over all boards and histories. Expanding a function of four spins in the basis of their square-free products gives only even terms, singletons and the four triples above. The linear field here is the total linear coefficient after collecting all singletons.
 
 **Theorem.** Suppose the clock increases by at least one on each update from every finite-support initial board and every initial site and heading compatible with the chosen class. For any $u,v>0$,
-$$
+```math
  \liminf_{R\to\infty}\frac1R\log
  \sum_{p\in D_R}\bigg(1+|F(p)|+\sum_{i\in Q}|C_i(p)|\bigg)
  \ \ge\ \Lambda(u,v), \tag{1}
-$$
+```
 where $D_R=[-uR,uR]\times[-vR,vR]\cap\mathbb Z^2$ and
 ```math
  \Lambda(u,v)=\min_{\substack{a,b>1\\(a-1)(b-1)(a+b+3)=4}}
@@ -53,13 +53,13 @@ In the last sum $p$ denotes the unique read in the triple. This is the argument 
 Use the snake construction in [LINES.md](LINES.md), §3, with width $w=24$ and height $h=9$. It only needs the tile to fit the four paths and the fixed tail. In an eastward tile start at $(0,2)$ facing east, use the shortest choice `111100011` and then continue from $(2,1)$ to $(23,1)$ moving east with vertical steps between horizontal steps, alternating heights 1 and 0. Go north to $(23,2)$ and exit east. In the next row use the horizontal mirror. The interior repeats with period $(24,18)$.
 
 In one period the signed linear coefficient sum is zero by glide reflection. The four sums for fully visited triples, in order $A,B,C,D$, are
-$$
+```math
  (-5,5,5,-5).
-$$
+```
 They are obtained by ranging the anchor through $0\le x<24,0\le y<18$ modulo the period. For each missing corner multiply the other three signed visits, taking zero at an unvisited site. To make this count and the free-pair checks reproducible, the eastward prefix through the last read before the tail has sites
-$$
+```math
  (0,2),(0,3),(1,3),(1,4),(2,4),(2,3),(3,3),(3,2),(2,2)
-$$
+```
 with signs given by the product bits above. The tail and mirror supply all remaining signs by the step rule.
 
 In each eastward tile use the following free pairs for every $x=6,8,10,12,14$. The last column gives the coefficient vector per unit of correlation, summed over the relevant triples.
@@ -97,24 +97,24 @@ The same holds under the fixed translations and coordinate reflections of the pl
 ## 3. The local calculation
 
 Suppose (1) fails. Use [FIELD.md](FIELD.md), §§4–6, with total mass as in (1) and
-$$
+```math
  Z_j=\sum_z w_j(z)\bigg(|F(z)|+\sum_i|C_i(z)|\bigg),
  \qquad \langle H\rangle_j=Z_j^{-1}\sum_z w_j(z)H(z).
-$$
+```
 As in [LINES.md](LINES.md), §4, the translation formula holds for every coefficient and its absolute value. In a small angular neighborhood choose local coordinates given by a signed permutation $P$. Each signed visit picks up the factor $\omega$, the product of the two signs of $P$. Each triple in (2) has an odd number of visits and picks up this same factor. Write $C^P_i(z)$ for the coefficient of the triple $`z+P(Q\setminus\{i\})`$. It is one of the original fields at a fixed translated anchor. The four types are permuted bijectively.
 
 Use local translation ratios $a,b$ of [FIELD.md](FIELD.md), §6. At the central direction $a>1,\ b\ge1$ and $(a-1)(b-1)(a+b+3)<4$. Put
-$$
+```math
  x=1/a,\quad y=1/b,\quad t=y/x,\quad q=xy,\quad S=x+y .
-$$
+```
 Thus a shift by $(m,n)$ in local coordinates multiplies the normalized angular mean by $x^{-m}y^{-n}$ in the sense of (9) there. The neighborhood is small enough that $q<1$ throughout its closure.
 
 Take the negative core from $(0,0)$ to $(k,-k)$, $k\ge1$, and the positive arms of [FIELD.md](FIELD.md), §5. First calculate with infinite arms. Define
-$$
+```math
  T_k=\sum_{i=0}^k t^i,\qquad
  \lambda=1/T_k,\qquad \mu=t^k/T_k,\qquad
  d=x(1-\lambda)=y(1-\mu).
-$$
+```
 All symbols below are divided by $T_k$ and omit $\omega$. We shall mix different $k$ at fixed $x,y$. The resulting formulas are affine in $d$ since $\lambda=1-d/x,\ \mu=1-d/y$.
 
 ### Fully visited triples
@@ -152,9 +152,9 @@ The different interior chains and the exterior graph are independent. Other free
 ## 4. Exact symbols and the choice of correlations
 
 Define the two side weights
-$$
+```math
  L=\frac{\lambda x^2}{1-q},\qquad R_0=\frac{\mu y^2}{1-q}.
-$$
+```
 From the tables, the normalized coefficients of $F,C^P_A,C^P_B,C^P_C,C^P_D$ in the limiting signed score, apart from the common sign $\omega$, are
 ```math
  \begin{array}{c|l}
@@ -186,9 +186,9 @@ using zero for an empty sum. Dividing the last two terms together gives $y^3(1-\
 ### Non-axis directions
 
 Suppose $0<x,y<1$. The value making $f=0$ is
-$$
+```math
  d_0=\frac{S+3q-1}{3+S-q}.
-$$
+```
 It lies strictly between $d_1=q/S$ and $d_\infty=\min(x,y)$. Indeed $f(d_1)>0$ by the subcritical inequality at the center, and for $x\le y$ one has $f(x)=-(1+x)^2(1-y)/(1-q)<0$, with the other case symmetric. As $k$ increases, $d$ increases from $d_1$ to $d_\infty$. Thus a positive mixture of $k=1$ and some **fixed finite** larger $k$ realizes $d_0$ and nearby values, because (4) is affine in $d$ at fixed correlations. Each score is first divided by its own $T_k$.
 
 To cancel the four triple symbols set
@@ -197,15 +197,15 @@ To cancel the four triple symbols set
  v_*=D_0+A_0. \tag{5}
 ```
 We verify that these choices are strictly feasible at $d_0$. First $A_0<L+R_0$ throughout the interval of $d$. By affinity it suffices to check its endpoints. At $d_1$, $A_0=q-q^2/S<q$ while $L+R_0=(x^3+y^3)/(S(1-q))\ge q/(1-q)$. At $d_\infty=x\le y$,
-$$
+```math
  A_0=x(y-x)-x^2(1-x)<y(y-x)/(1-q)=L+R_0 .
-$$
+```
 The remaining case is symmetric.
 
 For positivity and (3) use $U=a-1,\ V=b-1$ and
-$$
+```math
  H=(1+U)^2(1+V)^2(4+4U+4V+3UV).
-$$
+```
 At $d_0$, direct substitution into (4)–(5) gives
 ```math
  \begin{aligned}
@@ -219,10 +219,10 @@ At $d_0$, direct substitution into (4)–(5) gives
  \end{aligned}
 ```
 where
-$$
+```math
  P_0(U,V)=U^2(V^3+2V^2+2V)
  +U(4V^3+11V^2+19V+8)+4V^3+8V^2+12V+4 .
-$$
+```
 All are positive for $U,V>0$. Consequently (5) has $|\rho|<1$ and strict inequalities in (3). By continuity choose a sufficiently small angular neighborhood and a fixed $\varepsilon>0$ so both $d=d_0-\varepsilon$ and $d=d_0+\varepsilon$ remain realizable with both mixture weights positive and with strict feasibility throughout its closure. The mixture weights and correlations are continuous in direction. The four triple symbols vanish for both choices, and the two linear symbols have opposite strict signs.
 
 ### Axis directions
@@ -244,20 +244,20 @@ Let $Y_{k,K}(z)$ denote the signed score in (2) without length for the truncated
 Indeed every triple whose contribution changes on completing the path is within one site in sup distance of an extra read, and its change is at most twice its absolute coefficient. This is exactly the bounded-distance modification of the proof of (12) in [FIELD.md](FIELD.md). It is uniform over the allowed spin laws.
 
 For fixed $K$ and continuous choices of the edge means, the signed angular mean is computed by translating each coefficient to $z$ using the translation formula. As $K$ tends to infinity these finite symbols converge uniformly to (4) after normalization. Only boundedly many terms at the cut ends and geometric tails are omitted, with ratio $q$ uniformly below one. In particular, for a normalized positive mixture $Y_K$ of the scores $Y_{k,K}/T_k$ with the continuous choices of §4,
-$$
+```math
  \lim_{K\to\infty}\limsup_{j\to\infty}
  \left|\langle\phi (Y_K-\omega f F)\rangle_j\right|=0 . \tag{7}
-$$
+```
 The mixture weights may depend on direction. There are finitely many widths and the weights are bounded. Inequality (6) therefore still bounds the positive part of $Y_K$. Applying (6)–(7) to the two tests with opposite strict signs of $\omega f$, and dividing the nonnegative angular test by the respective absolute symbols as in [FIELD.md](FIELD.md), §6, proves
-$$
+```math
  \langle\phi F\rangle_j\longrightarrow0 \tag{8}
-$$
+```
 for every continuous test supported there, by taking positive and negative parts.
 
 Fix either of the two successful tests. The strict margins in (3) allow the correlation on any single edge of the top triangle at $j=0$ to be moved in either direction by a fixed small amount $\delta>0$, keeping its other two correlations fixed. Here the index of the triangle is unrelated to the averaging index. Independently for each start $z$ choose the direction of change to increase the score. The list of contributing pairs in §3 shows that for type $i=B,C$ or $D$ the increase in the normalized mixture is exactly
-$$
+```math
  \delta\bigg(\sum_k\frac{\theta_k}{T_k}\bigg)|C^P_i(z)|,
-$$
+```
 where $\theta_k$ are the mixture weights and the parenthesis is bounded below by a positive constant. Only this edge contribution changes, even though nonadjacent spins in the chain may have changed correlations. The **unperturbed** signed mean vanishes in the iterated limit by (7) and (8). Apply (6) to the perturbed score and let $K$ grow to obtain $\langle\phi |C^P_i|\rangle_j\to0$ for each of these types and every nonnegative continuous test supported there. This step does not require continuity of the perturbation signs.
 
 Now vary the left junction correlation at $f_0v_0$ in the same way. This gains the absolute difference of the $A$ and $B$ coefficients at the common local anchor $(-1,0)$ times the same positive factor. The absolute $B$ mean already tends to zero. Undoing the fixed translation by the positive translation multiplier yields the same limit for $|C^P_A|$. Reanchoring and permutations give the result for every original $|C_i|$.

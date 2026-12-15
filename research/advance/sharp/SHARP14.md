@@ -4,7 +4,7 @@ This note supplies the proof for [optimal.py](optimal.py). It uses the physical 
 
 ## Result
 
-Use the **whole one-sided** reading, allowing an arbitrary initial coloring. Let $F_r$ be the cyclic factors of the standard word $W$. Let $N_r$ count the starting positions outside $F_r$, and let $K=N_{14}$. When $K$ is finite, the reading eventually follows the standard word by the 93-bit lemma. Write $I_r$ for the number of starts with a good length-$r$ window and a bad length-$(r+1)$ window. Thus $I_r=N_{r+1}-N_r$ when the counts are finite. This definition avoids subtracting infinities.
+Use the **whole one-sided** reading, allowing an arbitrary initial coloring. Let $F_r$ be the cyclic factors of the standard word $W$. Let $N_r$ count the starting positions outside $F_r$, and let $K=N_{14}$. When $K$ is finite, the reading eventually follows the standard word by the 93-bit lemma. Write $I_r$ for the number of starts with a good length $r$ window and a bad length $(r+1)$ window. Thus $I_r=N_{r+1}-N_r$ when the counts are finite. This definition avoids subtracting infinities.
 
 The smallest nonnegative multipliers in $N_r\le c_r K$ are
 
@@ -50,10 +50,10 @@ For finite $K$ start in any standard phase arbitrarily far along the terminal ta
 To prepend a bit, normalize the current position and heading to the origin facing north. Its previous cell was $(0,-1)$. If that cell is visited within the retained prefix, the first such reading fixes the prepended bit to its opposite. Otherwise both bits are tried. The test is necessary and can allow spurious paths. This is harmless because every physical path is retained. The latter two memories are initialized on each periodic future by reading full standard copies backwards until the pair stabilizes. The first memory is taken directly from that phase. All 104 phase transitions are checked.
 
 The reachable graph has 69,931 vertices and 102,357 edges. Each inequality is multiplied by its denominator and moved to the left. For instance the charge at a vertex for the 74 test is $11\,\mathbf1_{\text{good }74,\ \text{bad }75}-2\,\mathbf1_{\text{bad }14}$. Each reverse edge $i\to j$ charges only its destination $j$, for the newly included position. For each test the code constructs integer labels with
-$$
+```math
  h(i)=0\quad\text{on the standard phases},\qquad
  h(j)-h(i)\ge\mathrm{charge}(j),\qquad h(j)\le0.
-$$
+```
 The verification checks all vertices and every edge again. The least labels for the six conversion tests in order are $-567,-5691,-5712,-5733,-5754,-5775$, and for the six increment tests $-43,-21,-22,-22,-44,-23$. The inequalities telescope from the standard phases to the actual beginning of the trajectory. How the filters and labels were discovered plays no role in this implication.
 
 ## The infinite forbidden family
@@ -84,13 +84,13 @@ The first prefix begins the full reading with the missing 5-word 01010, followed
 The finite family $U^n W_{23}^\infty$ from [LOCALITY.md](../local/LOCALITY.md) yields $N_r=n\,d_r(U)+O_r(1)$, with $d_{14}(U)=1$ and $d_{39}(U)=28$. Direct cyclic counts give the stated $c_r$ from 14 to 39 and the stated $b_r$ from 14 to 38. The bound for 39–174 follows by monotonicity and the upper bound.
 
 For the four transition lengths take $W_{95}^2 Q W_{95}^\infty$, with the literal 256-bit $Q$ in the script. Its first-read construction uses 56 black cells. The terminal matching phase extends exactly 79 places into $Q$, giving $E=385$. Relative to the start of $Q$ the ten bad 14-starts are
-$$
+```math
  59,87,138,139,140,141,142,143,175,176.
-$$
+```
 For $174\le r\le179$ the count is $r+106$.
 
 For unbounded lengths put $X=W_5$ and $H=00011011010110$. Starting north these words preserve heading and have respective displacements $(2,2),(3,1)$. Both raise $x+y$ by 4. In local coordinates their footprints have $x+y$ ranges $[-3,7]$ and $[-2,4]$. Nonadjacent blocks at distance at least three cannot meet. Replaying the eight triples therefore verifies that **all** concatenations are physically consistent. For $n\ge1$ and $104d\ge r$ use
-$$
+```math
  (X^dH)^n X^\infty .
-$$
-The first-read table in the code gives $12+11n$ black cells. Each $H$ costs three new black cells, the following $X$ eight, with no further cost until the next $H$. A length-$r$ factor for $r\ge9$ is bad precisely when it contains the nine-bit marker $H[1:10]$ (half-open indices). Indeed $H$ has the same first nine and last twelve bits as $X$. Any interval avoiding that marker either ends within the common prefix, starts within the common suffix, or is entirely standard. By separation, each marker gives $r-8$ starts. Hence $K=6n$, $N_r=(r-8)n$ and $I_r=n$ if $d$ is taken large enough also for $r+1$. This realizes both final coefficients.
+```
+The first-read table in the code gives $12+11n$ black cells. Each $H$ costs three new black cells, the following $X$ eight, with no further cost until the next $H$. A length $r$ factor for $r\ge9$ is bad precisely when it contains the nine-bit marker $H[1:10]$ (half-open indices). Indeed $H$ has the same first nine and last twelve bits as $X$. Any interval avoiding that marker either ends within the common prefix, starts within the common suffix, or is entirely standard. By separation, each marker gives $r-8$ starts. Hence $K=6n$, $N_r=(r-8)n$ and $I_r=n$ if $d$ is taken large enough also for $r+1$. This realizes both final coefficients.

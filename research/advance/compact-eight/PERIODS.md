@@ -7,9 +7,9 @@ This supplements the period inequality in [SPEED.md](SPEED.md). Only that small 
 ## Which drift vectors need testing?
 
 Suppose $p<236$. In one period the heading returns, the displacement $v$ is nonzero, and $p$ and $D=\|v\|_1$ are even. The [period inequality](SPEED.md) gives
-$$
+```math
 118\le p\le234,\qquad D\in\{2,4\}.
-$$
+```
 Rotate the coordinates so $v=(a,b)$ with $a\ge0$ and $b>0$. This leaves six cases. Consider the projection $s=x+y$ and the north-facing strict records sufficiently far beyond the original seed. The marked records repeat by translation by $v$ and time shift $p$. There are $D/2$ marks per period. Their types $U,V$ are defined in [SPEED.md](SPEED.md).
 
 * If $D=2$ the unique mark is $U$, since $V$ must be followed by $U$.

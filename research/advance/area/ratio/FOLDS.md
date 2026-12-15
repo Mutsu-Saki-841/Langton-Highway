@@ -3,9 +3,9 @@
 Use the notation of [SHORT](SHORT.md). In particular the counts refer
 to the entire one-sided trajectory and the initial coloring has finite
 support. Then
-$$
+```math
  \boxed{\quad 5N_{12}\le9N_{11}.\quad}
-$$
+```
 This bound is sharp. A realizing seed has 36 black cells, and starts
 with one bad 9-window, three bad 10-windows and five bad 11-windows.
 The word and seed check are in [SHORT](SHORT.md). The hypothesis on
@@ -34,9 +34,9 @@ T' = 110000110110000110000110
 
 A line of [the fold list](finite11-folds.txt) gives $X,p,q,Z$.
 Exclude all words
-$$
+```math
  X\,L\,D\,R\,Z,\qquad L\in\{B,C\}^*,\qquad R\in\{B,C,T'\}^*,
-$$
+```
 where $L$ has precisely $p$ copies of $B$ and $R$ precisely $q$.
 A quota of $-1$ leaves that count unrestricted. Only $X=MD,\ p=-1$
 and $q=0,1$ are needed for the displayed bound. We count letters of

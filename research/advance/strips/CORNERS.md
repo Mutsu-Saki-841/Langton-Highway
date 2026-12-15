@@ -36,9 +36,9 @@ The only possible extra finite equality for these five lengths at $R\ge8885$ is 
 ## High-budget rectangle for all $r\ge5$
 
 If $B\ge8717$ and $R\ge1664$, the long candidate $j=9,q=75$ is always feasible. Its five-letter count is 8717. For $5\le r\le21$ its scores strictly exceed the previous [finite and ordinary maxima](../../SHARP.md). For $22\le r\le103$ its score is at least $N_{22}=324017$ while the omitted cases are bounded by
-$$
+```math
  \max_{0\le p\le5}\{U_p+p(1456+103)\}=320197.
-$$
+```
 Here the $U_p$ are the ordinary and finite upper bounds from [SIX.md](SIX.md).
 
 For $104\le r\le72588$ the long witness has count $359452+4r$ since all four growing losses are still active. This strictly exceeds $U_p+p(1456+r)$ for $0\le p\le5$, as checked at the two endpoints of the interval. For $r>72588$ we have $T=\min(r,52R)>72588$, since $52\cdot1664=86528$. The ordinary 597F endpoint now contributes at least $130164+6T$, strictly above $U_p+p(1456+T)$ for each remaining $p$. This is the same radius estimate as in [JOINT.md](JOINT.md), independent of the higher radius threshold used there. Thus all omitted placements are strictly excluded at every length.

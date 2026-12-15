@@ -35,16 +35,16 @@ More precisely, with $`M_*`$ now including both additional absolute coefficients
 Suppose the claimed bound fails. Use the normalization and small angular neighborhoods of [PLAQUETTE.md](PLAQUETTE.md), §3, including both axial fields in the absolute mass. At a given central direction choose local coordinates so that $a\ge b\ge1$ and $a>1$. This is possible by ordering the two positive or zero directional derivatives. The first local position coordinate is positive and comparable to radius in a neighborhood, as required by [FIELD.md](FIELD.md), §5. The comparison constant can depend on that neighborhood.
 
 Use the definitions
-$$
+```math
  x=1/a,\quad y=1/b,\quad t=y/x,\quad q=xy,\quad S=x+y,
  \qquad T_k=\sum_{j=0}^k t^j,\qquad
  d=x(1-1/T_k)=y(1-t^k/T_k).
-$$
+```
 After normalization by $T_k$ we allow a convex mixture of widths as in [PLAQUETTE.md](PLAQUETTE.md), §4. Write $d$ also for the resulting affine average, and put
-$$
+```math
  \lambda=1-d/x,\qquad \mu=1-d/y,\qquad
  L=\lambda x^2/(1-q),\qquad R_0=\mu y^2/(1-q).
-$$
+```
 Keep the coefficients $A_0,b_0,c_0,D_0$ of (4) in that note. Keep the inner chains, including the common chain for $k=1$, with edge correlations $-1$. Keep both junctions at zero. Set
 ```math
  \rho=-\frac{A_0}{L+R_0},\qquad v_*=D_0+A_0.
@@ -66,18 +66,18 @@ Use the free-site notation $v_j,w_j,f_n,h_n$ and reflection $R$ of [PLAQUETTE.md
 This follows directly from the occupied row pairs in that note. Every run of visits in a row has length at least two for the infinite-arm path. A triple with only one visit must therefore use two consecutive free sites next to a run. The independent inner chains have at most one site in any row or column. The pair from the outer graph on each available side is exactly the one listed.
 
 Set the first top correlation on $v_j,w_j$ equal to a common $b'$ for $1\le j\le k$ and zero at $j=0$. Set the second correlation on $w_j,v_{j+1}$ equal to a common $c'$ for $0\le j<k$ and to $c_{\rm end}$ at $j=k$. The horizontal and vertical symbols then are respectively
-$$
+```math
  \lambda q(1-x)+x(L-R_0)\rho-(1-\mu)b',\qquad
  \mu q(1-y)+y(R_0-L)\rho-(1-\lambda)c'.
-$$
+```
 For instance the two horizontal exterior sums in the table are $x L\rho$ and $-x R_0\rho$. The weight of top indices $1,\ldots,k$ in the horizontal symbol is $\sum_{j=1}^k t^{j-1}/T_k=1-\mu$. The middle correlations of the exterior triangles affect neither axial symbol.
 
 Define
-$$
+```math
  P_B=\lambda y^2(1-x)+y(L-R_0)\rho,\qquad
  P_C=\mu x^2(1-y)+x(R_0-L)\rho,\qquad
  b'=\frac{xP_B}{d},\quad c'=\frac{yP_C}{d}. \tag{1}
-$$
+```
 This annihilates both axial symbols. The averages of the first and second top correlations for the missing-corner symbols are $P_B$ and $P_C+\mu c_{\rm end}$, respectively.
 
 ### Adjusting the exterior triangles
@@ -104,9 +104,9 @@ Indeed $(\rho,-1+s,-\rho)$ is feasible for a spin triangle precisely when $0\le 
 ## 3. Polynomial sign certificate
 
 At the central direction first take
-$$
+```math
  d=d_0=\frac{S+3q-1}{3+S-q},\qquad U=a-1\ge V=b-1\ge0,\qquad U>0.
-$$
+```
 Then $UV(5+U+V)<4$. For a non-axis direction $d_0$ lies strictly between $q/S$ and $\min(x,y)$, as proved in [PLAQUETTE.md](PLAQUETTE.md), §4. At the axis $y=1$ one has $d_0=x$, so $\lambda=L=0$. At that endpoint we check only the expressions in (3), which have no division by $\lambda$ or $L$. The actual experiment will use a nearby $d<d_0$ with both positive. The proof that $-1<\rho<0$ at $d_0$ in that note applies also at this axis endpoint since $0<x<1$ and the numerator of $A_0$ is still positive.
 
 Here are integer polynomial instructions to verify (3). They are included so the calculation is independent of a symbolic-algebra package. Write
@@ -161,9 +161,9 @@ The first covers $0<U<4/5,\ 0\le V\le U$ with $s>0,\ t\ge0$, including $t\to\inf
 ## 4. Two signs and absolute recovery
 
 Away from the axes, take the two choices $d=d_0\pm\varepsilon$ on a sufficiently small angular neighborhood as in [PLAQUETTE.md](PLAQUETTE.md), §4. The strict inequalities just proved persist by continuity. Each choice is realized by mixing $k=1$ and a sufficiently large fixed finite width. All six triple symbols vanish. The linear symbol is still
-$$
+```math
  f=\frac{S+3q-1-(3+S-q)d}{1-q}
-$$
+```
 before the orientation sign, so the two linear symbols have opposite strict signs.
 
 At an axis take a sufficiently large **finite** $k$ so its $d$ is close to $d_0=x$ from below. Then $\lambda,L$ are strictly positive, all feasibility conditions hold, and $f>0$. Reflect the second coordinate, keeping the same finite width. At the axis the ratios are unchanged and the orientation sign reverses. On a small neighborhood both tests remain strictly feasible with opposite signed linear symbols. Use the actual formulas for each orientation there.

@@ -1,10 +1,10 @@
 # The exact two-window inequality
 
 Use the square-grid ant, white 0 turning right and black 1 turning left,
-then flip and move. Let $F_j$ be the length-$j$ factors of the infinite
+then flip and move. Let $F_j$ be the length $j$ factors of the infinite
 repetition of the 104-bit standard word $W$ in [ratio.py](ratio.py).
 Write $N_j$ for the number of starts in the **whole one-sided reading**
-whose length-$j$ factor lies outside $F_j$. Overlaps count. The initial
+whose length $j$ factor lies outside $F_j$. Overlaps count. The initial
 coloring can be arbitrary, including infinite support.
 The [short denominators](SHORT.md) complete the classification for
 both arbitrary colorings and finite seeds. In particular, the
@@ -16,17 +16,17 @@ the result for all denominators from 14 on.
 
 **Theorem.** For integers $14\le k\le r$ the smallest coefficient in
 $N_r\le c(k,r)N_k$ is
-$$
+```math
  \boxed{\displaystyle c(k,r)=\max_{0\le i\le14}
                          \frac{C^i_r}{C^i_k}.}
-$$
+```
 Use the following fifteen rows $(a,b,c,G)$, with
-$$
+```math
  C_j=\begin{cases}
  a+b(j-14)&14\le j\le20,\\
  c+\sum_{g\in G}\min(j-21,g)&j\ge21.
  \end{cases}
-$$
+```
 The list $G$ includes multiplicities. Row 13 gives $C_j=j-8$.
 
 |$i$|$a$|$b$|$c$|$G$|One pair $(k,r)$ with this row alone on top|
@@ -148,9 +148,9 @@ copies preceding the last three have $y-x\le4n-6$, and no read
 at or beyond the seam has $y-x<4n$. Physicality follows from that
 of $W^\infty$ and the checked case $n=3$. The enlarged initial
 21-run has length $104n-6$. Hence
-$$
+```math
  N_j=\min(j-8,104n+7)\qquad(j\ge14).
-$$
+```
 Choose $104n+15\ge r$ to realize row 13 for the desired pair.
 
 For row 0 let $U=0010111100001001000011110100$ and take
@@ -171,9 +171,9 @@ $r\ge14$ no finite universal multiplier can work.
 
 The verifier rejects 162 literal words from [forbidden.txt](forbidden.txt)
 by a direct physicality check. In addition it rejects both families
-$$
+```math
  X A^n C A^m Z,\qquad n,m\ge0 .
-$$
+```
 Use the literal $A$ and each triple of lists $(\{X\},C,\{Z\})$
 called `FOLDS` in [verify.py](verify.py), with all choices within
 the same triple. Here $X$ and $Z$ can have several alternatives.
@@ -253,16 +253,16 @@ prefix, since every shortened store already contains a bad factor.
 
 For a candidate ratio $p/q$ and $k<r$ assign each edge ending at $v$
 the integer weight
-$$
+```math
  w(v)=q\, [d(v)<r]-p\, [d(v)<k].
-$$
+```
 For the two marginal tests replace $[d(v)<r]$ by $[d(v)=179]$
 to count $I_{179}=N_{180}-N_{179}$. For each test the verifier
 constructs and checks integer labels on **every** vertex and edge,
-$$
+```math
  h(\text{root})=0,\qquad h(v)\le0,\qquad
  h(v)\ge h(u)+w(v)\quad (u\to v).
-$$
+```
 Summing from the periodic tail back to time zero gives the required
 inequality. When row 0 uniquely wins, the additional check
 $h(v)<0$ for every $w(v)>0$ proves strictness. Indeed if $N_k>0$

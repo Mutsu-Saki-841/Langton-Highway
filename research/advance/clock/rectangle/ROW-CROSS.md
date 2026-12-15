@@ -10,12 +10,12 @@ Keep all hypotheses and notation of [ROWS.md](ROWS.md). Fix $m\ge2$. In addition
  \left(\prod_{i=0}^{d-1}r_{p+i e_2}-\prod_{i=0}^{d-1}r^0_{p+i e_2}\right).
 ```
 Each $V_d$ is an arbitrary fixed real function on the plane. If the clock gains at least one per step for all finite-support starting boards and all initial sites and headings compatible with a chosen $\kappa$, then for every fixed $u,v>0$,
-$$
+```math
  \liminf_{R\to\infty}\frac1R\log
  \sum_{p\in D_R}\bigg(1+|F(p)|+\sum_{S\in{\cal S}_m}|C_S(p)|
                       +\sum_d |V_d(p)|\bigg)
  \ \ge\ \Lambda(u,v), \tag{1}
-$$
+```
 with $D_R$ and $\Lambda$ as in [ROWS.md](ROWS.md), (1). The same lower rate holds for the range over initial boards supported in $D_R$ at a fixed central pose if the even interactions have uniformly bounded diameter. The pure [product clocks](CRITICAL.md) attain the rate. The range proof applies unchanged since residue classes modulo $2m+3$ separate all the selected shapes. The column terms here use consecutive sites. Arbitrary products with gaps are allowed on the row axis only.
 
 ## 2. Coarse growth
@@ -31,10 +31,10 @@ Suppose (1) fails. Use the joint normalization over all coefficients. First work
 As in that note, use two widths $1,K$ and positive mixture weights $\theta_1,\theta_K$ chosen to cancel the linear symbol. We are free to take $K$ sufficiently large. Carry out the row transport and the angular correction of the $P$ law in [ROWS.md](ROWS.md), §§3–5. The signed row symbols are now zero. The free signs of different rows are still independent and each row law is symmetric. In a single column the free spins are therefore independent uniform signs. Only fully visited column intervals contribute.
 
 The two-arm enumeration of [LINES.md](LINES.md), §5, gives for width $i$, after division by $T_i$ and omission of the common orientation sign $\omega$,
-$$
+```math
  \text{column triple symbol}=\mu_i q(1-y),\qquad
  \text{all longer column symbols}=0 . \tag{2}
-$$
+```
 We give two ways to cancel the remaining symbol without changing **any** row score.
 
 ### The width-one adjustment
@@ -53,9 +53,9 @@ Indeed $\mu_K\to0$, including at $a=b$. The linear symbol at width $K$ tends to 
 ### The long-width adjustment
 
 If $a>b$ at the central direction, take $K\ge4$ large enough that the normalized linear symbol is negative and
-$$
+```math
  1-a^{-2K-1}-b a^{3-2K}-b a^{-4}> q(1-y). \tag{4}
-$$
+```
 Indeed $1-b a^{-4}>1-b^{-3}>(1-1/b)/(ab)$ for $a>b>1$. At width 1 use $\tau_3=q(1-y)$ and all longer means zero, so (2) already cancels there.
 
 At width $K$ set $l=1-K$ and look at the free spins $X=r_{(K,l)}$ and $Y=r_{(K,l+1)}$. Multiply the joint law of the two rows by $1+\tau XY$ with $|\tau|\le1$. Each spin is unbiased and the rows were independent. The new law is normalized and preserves both entire row marginals. It is invariant under simultaneous negation. All other rows stay independent of these two.
@@ -76,10 +76,10 @@ uses the original separate row laws. Hence $|\gamma_c|\le1$ and $\gamma_K=1$. An
 In fact the occupied pairs in each of the four consecutive rows $-K,1-K,2-K,3-K$ are given by the row list in [PLAQUETTE.md](PLAQUETTE.md), §3. Requiring the middle two sites to be free leaves just the displayed columns with an adjacent visit. No column in the table has visits on both sides of the free pair. Only column $K-1$, absent from the list, has a run of four visits, and all other runs have length two. This rules out changed longer intervals.
 
 Consequently the normalized column triple symbol changes by $-\mu_K\tau\beta$ with
-$$
+```math
  \beta=1-a^{-2K-1}\gamma_{-K-1}
       -b a^{3-2K}\gamma_{3-K}+b a^{-4}\gamma_{K-4}.
-$$
+```
 By (4), $\beta>q(1-y)$. Thus $\tau=q(1-y)/\beta$ cancels (2) at width $K$ and lies strictly inside $[-1,1]$. The row marginals used in the expectations depend continuously on direction. All these choices persist on a small neighborhood with the same finite $K$.
 
 ## 4. Axes and the limiting argument

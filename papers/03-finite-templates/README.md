@@ -10,7 +10,7 @@
 
 ## Arbitrary placement with a bounded defect budget
 
-Fix upper bounds $m$ on initial black cells and $B$ on the number of bad length-$k$ windows, with $k\ge9$. The coordinates and mutual distances may be arbitrarily large. Highway convergence is not assumed.
+Fix upper bounds $m$ on initial black cells and $B$ on the number of illegal windows of length $k$, with $k\ge9$. The coordinates and mutual distances may be arbitrarily large. Highway convergence is not assumed.
 
 1. Empty diagonal cuts let one enlarge a clear gap by four units while adding one 104-step period per crossing. The admissible seeds, entry times and defect profiles are Presburger definable, with both $k$ and the queried length $r$ as variables.
 2. Representatives lie within radius $18m+\lfloor35A/8\rfloor$, with the prefix bound $A$ defined in [the screening procedure](sections/04-prefix-radius.tex). For $k>21$ the expanded seed must also pass the final $N_k\le B$ test.

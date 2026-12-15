@@ -48,10 +48,10 @@ Before adding any further correlations there are only two possible horizontal co
 Indeed row $-1$ has four consecutive visits and the other occupied rows consist of runs of length two. Between any two distinct runs on the same row there is at least one free site. Inside that gap each free sign is independent of all the other signs of that row, because an interior chain intersects a row at most once and is independent of all other components. Exterior correlated vertices occupy at most two consecutive free sites on each side of the occupied set of a row. Thus an odd interval with odd visit count and nonzero contribution, of length at least five, must take three visits from the run of four and two exterior signs next to it. The left pair is $h_2,f_2$ of the left exterior graph. The right pair is $v_2,w_2$ of the top graph when $k\ge2$. For $k=1$ the second site of the right pair is independent. The vertical list is obtained by reflection $(i,j)\mapsto(k+j,i-k)$, with $b'$ replaced by $c'$ on the reflected top edge.
 
 We shall prescribe the product means $\tau_{H,d},\tau_{V,d}$ on initial free segments of length $d-1$ immediately to the right of $A$ and above $B_k$. For $d=5$ take
-$$
+```math
  \tau_{H,5}=q(-x^3\rho+\mathbf1_{k\ge2} b'),\qquad
  \tau_{V,5}=q(-y^3\rho+\mathbf1_{k\ge2} c'). \tag{1}
-$$
+```
 For $d=7,9,\ldots,m$ take both means zero. The two visits at the peaks have sign $-1$. Consequently in the **unnormalized** symbol the new terms are $-\tau_{H,d}$ and $-t^k\tau_{V,d}$ on the two types. These cancel the table and its reflection exactly. The cancellation holds separately at each width, before mixing or division by $T_k$.
 
 ### Strict slack
@@ -61,9 +61,9 @@ Since the top-triangle construction gives $\max(|b'|,|c'|)<1+v_*$ and $\rho<0$, 
  1-q(-\rho+1+v_*)>0. \tag{2}
 ```
 Here $0<x,y\le1$. With the notation of that sign certificate, multiplying (2) by $Jh^3Z$ gives the polynomial
-$$
+```math
  (Jh^3-Jh^2-v')Z-Jh A'Q_0 .
-$$
+```
 Its degrees in $U,V$ are $7,7$. The same substitutions for regions I and II of that note give 112 and 176 positive monomials respectively and no negative ones. In region I there are terms of both endpoint degrees $0,7$ in the second substitution variable. In region II the constant coefficient is positive. [mixed_check.py](mixed_check.py) verifies these assertions by integer expansion. This proves (2) including the axis endpoint. By continuity, choose the nearby values of the mixture parameter, the sufficiently large finite width at an axis and the angular neighborhoods as in [TRIPLES.md](TRIPLES.md), §4, retaining strict slack in (1). This continuity step concerns (1) itself and so also handles a reflected orientation with a ratio slightly below one.
 
 ## 4. Realizing the extra means

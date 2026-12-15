@@ -5,19 +5,19 @@ The odd interactions here can use **arbitrary finite windows on both axes**, inc
 ## 1. Statement
 
 Fix a checkerboard class $\kappa$ and use the spins of [EVEN.md](EVEN.md). Write $w(p)=r^{p_x+p_y}$ for $r>1$. Let $\mathcal S_m$ be the odd shapes of [ROWS.md](ROWS.md), with arbitrary fixed maximum span $m$. Suppose the odd part of a clock is
-$$
+```math
  \tfrac12\sum_{p\in\mathbb Z^2}w(p)\bigg(
  c(r_p-r_p^0)+
  \sum_{i=1}^2\sum_{S\in\mathcal S_m}c_{i,S}
  \bigg(\prod_{j\in S}r_{p+je_i}-\prod_{j\in S}r^0_{p+je_i}\bigg)
  \bigg). \tag{1}
-$$
+```
 Here $r_p$ denotes a spin and $r$ without an index denotes the base. All coefficients in (1) are constants after collecting like terms at the least coordinate of each product. In addition allow the arbitrary even interactions and correction of [EVEN.md](EVEN.md). The correction needs only a bound at each fixed position, uniform over all histories and boards. This allows any bounded-length row and column functions with the indicated geometric factor, by expanding in spin products.
 
 **Theorem.** Suppose the clock is nondecreasing at every step from every finite-support initial board and every starting site and heading compatible with the chosen $\kappa$. Put
-$$
+```math
  r_*=(1+\sqrt3)/2,\qquad \alpha=(3+\sqrt{17})/4.
-$$
+```
 
 * For any $r>1$ one has $c\ge0$.
 * For $r_*<r\le\alpha$ all $c_{i,S}$ vanish.
@@ -34,9 +34,9 @@ Use the negative core from $(0,0)$ to $(k,-k)$ and the positive arms of [FIELD.m
 The tests below specify laws only near the visited sites. They use finitely many extra signs on each of four lines and independent uniform signs elsewhere. In each finite test it suffices to use their marginal on the finite set needed, leaving the remaining board white. Errors from the two cuts tend to zero geometrically since $m,k$ are fixed and $r>1$.
 
 Let $s=1/r$. With independent uniform free spins only fully visited odd products contribute. Every occupied row or column consists of at most two pairs. The row list in [PLAQUETTE.md](PLAQUETTE.md), §3, gives pairs at distance $2j$ between their starts at row $-j$ for $1\le j\le k$, and distance $2k+1$ farther down. The column list is the reflection $(x,y)\mapsto(k+y,x-k)$, which preserves $x+y$. As $k\to\infty$ each fully visited product of size at least three and span at most $m$ must meet both pairs, so eventually it occurs only among the first $m+1$ rows or reflected columns. Their total response is bounded independently of $k$. The factor multiplying $c$ in the linear response is the signed visit sum
-$$
+```math
  \frac{2}{r-1}-(k+1)-ks .
-$$
+```
 Its coefficient of $k$ is negative. Nonpositivity for every $k$ therefore gives $c\ge0$.
 
 ## 3. Width one and shared free signs
@@ -68,27 +68,27 @@ For one $R$ line per unit last-visit weight it is
  M=(1+s)U+s^3D(*++,U)+s^4D(+*++,U).
 ```
 In particular all these formulas concern the actual measured changes, including any effects on longer odd products with gaps. The opposite shifts on $P,Q$ cancel. The total measure in either orientation is
-$$
+```math
  \mathcal R=-2F+N F+C M,\qquad
  N G=s^2D(--,G)+s^3D(+--,G).
-$$
+```
 Its mass, independent of $F$, is
-$$
+```math
  \lambda=-2+s^2+s^3+C(1+s)(1+s^3)
          =\frac{s^2+3s-2}{1-s}. \tag{2}
-$$
+```
 Both orientations give the same singleton response. In (1) the singleton occurs just **once**.
 
 ### Making all nonlinear moments vanish
 
 For $`r\ge r_*`$ solve
-$$
+```math
  F=\tfrac12(N F+C M-\lambda U). \tag{3}
-$$
+```
 The source measure $CM-\lambda U$ is nonnegative because
-$$
+```math
  C(1+s)-\lambda=\frac{2-2s-s^2}{1-s}\ge0
-$$
+```
 for $`s\le\sqrt3-1=1/r_*`$. The operator $N/2$ is positive and has total variation norm at most $(s^2+s^3)/2<1$. Its geometric series gives a nonnegative invariant solution. Taking masses in (3) and using (2) shows that the solution has mass one. For $r>r_*$ it dominates a strictly positive multiple of $U$.
 
 Now $\mathcal R=\lambda U$ has every nonempty sign moment equal to zero. Nonpositivity of the total response gives $c\lambda\le0$. For $`r_*\le r<\alpha`$ we have $\lambda>0$, hence $c=0$. At $r=\alpha$ we have $\lambda=0$. Thus throughout $`r_*<r\le\alpha`$ the total response of the unperturbed law is zero.
@@ -96,9 +96,9 @@ Now $\mathcal R=\lambda U$ has every nonempty sign moment equal to zero. Nonposi
 ## 5. Rigidity by perturbation
 
 Choose either $P$ line alone. For any even nonempty $`J\subseteq\{1,\ldots,m\}`$ replace its law by
-$$
+```math
  F+\delta\left(\prod_{i\in J}z_i\right)U(dz),
-$$
+```
 with either sign of a sufficiently small $\delta$. This is an invariant probability law by the strict lower bound from (3). Its first sign is still unbiased, so the crossing construction of §3 leaves all the other required line marginals unchanged.
 
 Only the moment for $J$ changes. The last visit on this $P$ line gives the contribution $-\delta$ to the response of $`S=\{0\}\cup J`$. The preceding visit gives $s\delta$ for the shape $`\{0\}\cup(1+J)`$ of one larger span if that shape is present. There are no other effects. Since the original total response is zero and both signs of $\delta$ are allowed, the corresponding linear combination of coefficients must be zero. Induction down from maximal span proves $c_{i,S}=0$ for every shape on this axis. Repeat on the other axis.

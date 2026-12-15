@@ -26,17 +26,17 @@ To reproduce this part, enumerate the legal twenty-letter futures with the white
 For the second line, the position at time 10 is $(1,1)$ with heading north. It is a new strict record and its own letter 5 is white. It therefore suffices to consider arbitrarily late records of the first type.
 
 For this type, count the distinct sites first read black through letter 19. Starting at 0 the only such site is $(-1,-1)$. Starting at 9 they are
-$$
+```math
 (-1,1),\quad(-1,0),\quad(0,0),\quad(0,-1),\quad(-1,-1).
-$$
+```
 The only sites visited before 9 but absent from the interval $[9,20)$ are those at times $1,2,7$,
-$$
+```math
  Q=\{(1,0),(1,-1),(0,1)\}.
-$$
+```
 Each has been read once, white. Let $k$ of these three be visited again at any future time. The next read there must be black. Every site first encountered at time 20 or later contributes identically to the two suffix costs. Thus
-$$
+```math
 \mu(9)=\mu(0)+4+k\ \ge\ \mu(0)+4. \tag{1}
-$$
+```
 
 **Record lemma.** At a record of the first type, $\mu(0)\le24$ forces a standard tail. Together with (1) this proves the theorem.
 
@@ -112,7 +112,7 @@ For the converse, insert $D$ at arbitrarily late phase-zero boundaries of a word
 
 **Finiteness and eventual periodicity.** The theorem gives $X_{28}=V_{28}$. Any accumulation point of $X_{29}$ would first belong to $X_{28}$ and then, by the stronger eleven-site charge, to $X_{18}$. This last space is empty, because all its words must be eventually standard but the standard running cost reaches 22. Compactness implies that $X_{29}$ is finite. In particular $X_{28}$ has a uniform entry time bound independent of seed diameter.
 
-Every word of $X_{30}$ is eventually periodic. Otherwise all its shifts are distinct, with every limit of late shifts in the finite set $X_{29}$. A one-sided word on a finite alphabet whose set of such limits is finite is eventually periodic. Choose a length $k$ distinguishing those limits by their $k$-prefixes. Every sufficiently late length-$(k+1)$ factor must occur as a prefix of a limit, by compactness. Hence its length-$k$ prefix determines the next bit, and the finite sequence of possible length-$k$ states evolves deterministically.
+Every word of $X_{30}$ is eventually periodic. Otherwise all its shifts are distinct, with every limit of late shifts in the finite set $X_{29}$. A one-sided word on a finite alphabet whose set of such limits is finite is eventually periodic. Choose a length $k$ distinguishing those limits by their $k$-prefixes. Every sufficiently late length $(k+1)$ factor must occur as a prefix of a limit, by compactness. Hence its length $k$ prefix determines the next bit, and the finite sequence of possible length $k$ states evolves deterministically.
 
 Finiteness at 29 or eventual periodicity at 30 alone does not identify every periodic orbit there with the standard one.
 
@@ -120,15 +120,15 @@ Finiteness at 29 or eventual periodicity at 30 alone does not identify every per
 ## 6. Geometry at the next three budgets
 
 Let $U$ denote the first type of record. If the active cost is eventually at most $M\in\{29,30,31\}$ on a nonstandard trajectory, then every sufficiently late $U$ satisfies
-$$
+```math
  25\le\mu(0)\le M-4,\qquad k\le M-29.
-$$
+```
 At least $32-M$ sites of $Q$ are never visited again. This conclusion applies even without a period.
 
 **Consequences for a translating period.** For a nonstandard eight-legal period $p$ from finite support let the displacement be $v$ and $D=\|v\|_1$. The [speed inequality](SPEED.md) gives
-$$
+```math
  p\ge 52D+14\mathbf1_{\{D\equiv2\pmod 4\}}.
-$$
+```
 In particular the previous and next copies of the chosen mark are more than 25 steps away. The following small extra test shows that
 
 * if $M\le31$, then $D\ge4$,
@@ -150,12 +150,12 @@ The table starts with a drift normalised by quarter turns into $a\ge0,b>0$. Its 
 Since $D$ is positive and even these six cases give the two assertions. [PERIODS.md](PERIODS.md) gives the independent bound $p\ge236$ without a cost restriction.
 
 **Net black population.** In the same situation put $G=\#0-\#1$ in one period. Then
-$$
+```math
 4\mid G,\qquad
  G\ \ge\ (32-M)\left(
  \left\lceil\frac{|a+b|}{4}\right\rceil+
  \left\lceil\frac{|a-b|}{4}\right\rceil\right).
-$$
+```
 This budget-dependent estimate can be combined with the general bound $G\ge2\max(|a|,|b|)$ discussed in [SECTIONS.md](SECTIONS.md).
 
 Indeed each late black read has a previous white read at its site. The trajectory translates to infinity and the initial black set is finite. Equivalently, on the two-sided extension of the period any site has a first visit and its colour is white, by translating forward beyond the seed. Pair each black read with the preceding white read at that site. The pairing is translation invariant, so $G$ counts unpaired white reads per period, exactly those with no later visit. Divisibility by four is the heading condition.

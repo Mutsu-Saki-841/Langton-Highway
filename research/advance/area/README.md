@@ -2,7 +2,7 @@
 
 The square-grid ant turns right on white, left on black, flips the
 site and steps forward. It starts at the origin facing north.
-A bad length-$r$ start reads a word absent from the cyclic 104-letter
+A bad length $r$ start reads a word absent from the cyclic 104-letter
 standard period. $N_r$ counts such starts with overlaps, and $E$ is
 the first time of a permanent standard tail. Each note specifies the
 domain of its counts.

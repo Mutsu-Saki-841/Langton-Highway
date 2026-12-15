@@ -23,7 +23,7 @@ A point visited $m$ times contributes $m-1$, with no quadratic charge
 for all pairs there.
 
 **Counting theorem.** Write $f_b(n)$ for the cardinality of the
-length-$n$ part of $\mathcal F_b$, the physical words with at most
+length $n$ part of $\mathcal F_b$, the physical words with at most
 $b$ internal bad nine-windows. Let
 \[
   \lambda^{-18}+\lambda^{-28}=1,\qquad

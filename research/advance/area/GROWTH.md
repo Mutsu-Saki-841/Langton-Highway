@@ -8,22 +8,22 @@ $S\cup\{P_0,\ldots,P_T\}$. A span is maximum minus minimum.
 
 **Theorem 4.** Take any finite $T\le E$, allowing $E=\infty$, and put
 $K=N_{21}(T)$. Then
-$$
+```math
  \boxed{\quad 15(d_T-d_0)\le7K+148.\quad}                             \tag{1}
-$$
+```
 Consequently
-$$
+```math
  \boxed{\quad T\le \frac{13}{12}\left(d_0+\frac{7K}{15}+40\right)^2
              +130935(K+1).\quad}                                    \tag{2}
-$$
+```
 For a seed of radius $R$, one can put $4R$ in place of $d_0$.
 If $E$ is finite, (2) bounds every $N_r$ by putting $T=E$ and using
 the whole-trajectory $N_{21}$ on the right. For a fixed seed with
 $E=\infty$,
-$$
+```math
  \liminf_{T\to\infty}\frac{N_{21}(T)}{\sqrt T}
        \ \ge\ \frac{15}{7}\sqrt{\frac{12}{13}}.
-$$
+```
 These are sufficient bounds. Neither of the numerical coefficients
 in (1) is claimed optimal for whole trajectories.
 
@@ -45,23 +45,23 @@ letters. Every such site was black at time $a$ and so was initially black
 or previously visited. In particular $D$ lies in the enclosing rectangle
 at time $a$. If $s$ denotes the sum of spans, the growth over these
 $n$ steps is at most
-$$
+```math
  c(A,D)=s(\operatorname{box}(A\cup D))-s(D).                           \tag{3}
-$$
+```
 This follows in each direction by comparing extensions beyond the
 corresponding side of the old rectangle. Absolute position and rotations
 through multiples of $90^\circ$ do not affect the cost.
 
 Call a start good when its length-21 window is a cyclic factor of $W$.
 For arbitrary words of length $0,\ldots,10$ the maxima of (3) are
-$$
+```math
  (0,1,2,2,2,3,4,4,4,4,4).
-$$
+```
 If all $n$ starts are bad and the next is good, with its full window
 available as extra letters, the maxima for $n=0,\ldots,9$ are
-$$
+```math
  (0,1,1,2,2,2,3,3,3,3).
-$$
+```
 To check either row, extend by either bit at new sites and only the
 opposite of the previous bit at repeated sites. For the second row
 also append each possible good word and test physical compatibility
@@ -133,9 +133,9 @@ included. The resulting maxima for the short gaps are
 All omitted totals are impossible. Each column gives
 $15\Delta d\le7(e+b)$. For the long gaps the maxima on the charged
 part are
-$$
+```math
  (m_0,m_1,m_2,m_3)=(7,8,9,9).
-$$
+```
 Use the arbitrary-step bound for the remaining $b-20$ steps.
 Since $15m_e+18\le7(20+e)$, we again get $15\Delta d\le7(e+b)$.
 
@@ -205,9 +205,9 @@ long-gap test through the mismatch position applies, irrespective
 of the size of $b$, since it used only the first bad start there.
 Exactly $b$ further steps lead to $T$. Hence the excess for this
 last group is at most
-$$
+```math
  \max_{0\le e\le3}(15m_e-7e)+18=139.
-$$
+```
 With the initial 9 this gives 148.
 
 If $b=0$, extend the reading beyond $T$ until the next mismatch

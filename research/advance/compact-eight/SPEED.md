@@ -5,21 +5,21 @@ The argument uses no upper bound on active support and no large first-black-budg
 ## 1. Finite-prefix theorem
 
 Let the initial black set $S$ be finite. Write $P_j$ for the position just before reading letter $j$ and put
-$$
+```math
 R_1=\max_{z\in S\cup\{P_0\}}\|z-P_0\|_1,\qquad
 L_T=\max_{0\le j\le T}\|P_j-P_0\|_1 .
-$$
+```
 Let $E$ be the first time the future reads a phase of $W^\infty$ forever, with $E=\infty$ allowed. Let $N_8(T)$ count all eight-letter windows contained in the first $T$ readings that are absent from $W^\infty$, counting overlaps.
 
 **Theorem.** For every finite $T\le E$,
-$$
+```math
  L_T\ \le\ R_1+\frac{T}{52}+48N_8(T)+39. \tag{1}
-$$
+```
 
 The standard word advances four units in the 1-norm every 104 steps. If $N_8(T)=o(T)$, either the trajectory has a standard tail with speed $1/26$, or
-$$
+```math
 \limsup_{T\to\infty} L_T/T\le1/52.
-$$
+```
 In particular the two cases are separated by a factor of two. A trajectory without entry and with $\liminf L_T/T\ge1/26$ must have $\liminf N_8(T)/T\ge1/2496$. The inequality excludes neither slow trajectories nor trajectories of positive eight-defect density.
 
 ## 2. A test between consecutive records
@@ -35,9 +35,9 @@ Call a marked record at time $\tau$ good for the chosen prefix if all of the fol
 3. No bad eight-start $j$ in the prefix has $s(P_j)\in[r-6,r-1]$.
 
 At a good mark the small prehistory argument of [FRONTIER.md](FRONTIER.md) applies exactly. The local twenty-letter head is one of
-$$
+```math
  U=00001000011110100001,\qquad V=00001111010000100001.
-$$
+```
 For $U$ the 62-letter head belongs to the list of 316 words computed by [front_check.py](front_check.py). Here are the two details needed for this finite-prefix version.
 
 * The prehistory patch lies entirely in the levels $[r-6,r-1]$. It was initially white. During any pre-record visit to the patch each internal factor of length at most eight is a standard factor. In fact the eight-letter window starting there is legal by condition 3 and lies in the prefix by condition 1. This suffices even for a short fragment at the start or end of a visit. No legality elsewhere in the past is assumed.
@@ -57,9 +57,9 @@ To verify this test, start from any of the 316 possible first $U$ heads, keeping
 The gaps are even. The second row therefore gives at least 198 steps to $V$ and another ten to $U$.
 
 For pruning, let $G(k,h,a)$ be an upper bound on the net rise of a path with at most $k$ moves, starting with heading $h$ and last seven letters $a$. Ignore the board but require eight-legality, final heading north and compatibility with the first eight letters at the proposed next mark. Allow stopping with gain zero when the latter requirements hold. Otherwise the stopping value is $-1000$. For positive $k$ take the maximum of the stopping value and
-$$
+```math
  \Delta s(h') + G(k-1,h',a')
-$$
+```
 over the allowed next bits, where $h',a'$ are determined by that bit. The sentinel is below every feasible gain even after all allowed increments. A prefix at level $s$ with $s+G<2$ cannot reach a successful join. The grid half-width 300 exceeds the total 196+72 steps from the origin.
 
 ## 3. From spacing to the bound
@@ -73,15 +73,15 @@ Put $n=N_8(T)$. For this projection let $m$ be the number of marked arrivals thr
 Hence $q\le13+15n$. The early and late omissions remove an initial and a terminal interval. Each bad start then removes at most two intervals of mark indices. Among the surviving runs make an extra cut in any intervening gap containing a bad start, using at most $n$ cuts. This leaves at most $g\le3n+1$ runs of successive good marks with no bad starts between them.
 
 In a run containing $k$ marks and spanning $\Delta t$ steps the level increase satisfies
-$$
+```math
  2(k-1)\le\Delta t/52+4.
-$$
+```
 Indeed discard an initial or terminal $V$ at a loss of at most two units each. Between consecutive remaining $U$ marks there is either a direct increase of 2 in at least 118 steps or an increase of 4 in at least 208 steps. The statement also holds for a singleton.
 
 Summing over runs and including omitted marks gives
-$$
+```math
  2(m-1)\le T/52+2q+6g-2\le T/52+30+48n.
-$$
+```
 If there is any marked arrival, the first level is at most $R_1+8$ and the maximum reached exceeds the last marked level by at most one. With no marked arrival the maximum is at most $R_1+7$. This proves (1) for each of the four projections, hence for their maximum.
 
 ## 4. A constraint on any nonstandard periodic candidate
@@ -89,9 +89,9 @@ If there is any marked arrival, the first level is at most $R_1+8$ and the maxim
 Suppose an eight-legal periodic reading from finite support does not have a standard tail. Take a period $p$ with displacement $v=(a,b)$. Its heading is restored and $v\ne0$, because a nontrivial heading rotation would cancel the displacements after at most four copies of the period. That would keep the path bounded. Use a projection with increment $D=|a|+|b|$ in one period. Far from the initial seed, record times repeat up to translation by one period and all marked records are good. Indeed a level and the level $D$ above it have first hitting times differing by $p$ once both are above the first period.
 
 There are $m=D/2$ marked records per period. Let $b_0$ of them have type $V$. A $V$ is isolated between two $U$ marks. Counting cyclically gives $m-2b_0$ direct pairs and $b_0$ triples joining successive $U$ marks, so
-$$
+```math
  p\ge118(m-2b_0)+208b_0\ge 52D+14\mathbf1_{\{D\equiv2\pmod4\}}.
-$$
+```
 Here $D$ is a positive even integer because the heading returns. The [short-period test](PERIODS.md) additionally gives $p\ge236$ for every drift.
 
 ## 5. Reproduction

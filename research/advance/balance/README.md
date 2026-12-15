@@ -3,17 +3,17 @@
 Start facing north at the origin of the square lattice. A white read is 0, leading to a right turn. A black read is 1, leading to a left turn. Flip and move. For a finite record $s$ let $N_k$ count the starts of nonstandard $k$-blocks wholly inside the record, with overlapping starts counted separately. Use the cyclic word $W$ specified in [verify.py](verify.py). A record is physical if each site's requested colors alternate. This condition is sufficient by putting a black cell exactly at each black first read.
 
 Define $D=3|s|-26(\#0-\#1)$. For nonnegative real penalties $c_9,c_{10},c_{11},c_{12}$ put
-$$
+```math
  S=c_9+c_{10}+c_{11}+c_{12},\qquad
  L=c_9+2c_{10}+3c_{11}+4c_{12}.
-$$
+```
 The least constant $b$ in $D\le b+\sum_{j=9}^{12} c_j N_j$ over **all physical finite records** is exactly
-$$
+```math
  b(c)=\begin{cases}
  +\infty,&2L<227,\\
  \max(322,436-L,380-2S),&2L\ge227 .
  \end{cases}
-$$
+```
 There are no assumptions on the rest of the trajectory or the number of initial black sites. This refines [the four fixed-intercept constants](../local/DEFICIT.md) and compares to [Ke's local-factor bounds](https://www.kehao.me/papers/langtons-ant-factors/). The 90-letter witness for 322 already appears in Ke's work.
 
 | Only nonzero penalty | least slope at any finite intercept | least intercept there | least slope at intercept 322 |
@@ -26,20 +26,20 @@ There are no assumptions on the rest of the trajectory or the number of initial 
 ## Necessity
 
 Replaying the words $X,Y,Z$ from the verifier gives
-$$
+```math
  \begin{array}{c|r|r|rrrr}
  & |s| &D& N_9&N_{10}&N_{11}&N_{12}\\ \hline
  X&90&322&0&0&0&0\\
  Y&232&436&1&2&3&4\\
  Z=X11&92&380&2&2&2&2 .
  \end{array}
-$$
+```
 Here $X11$ means append the two bits 11. These give the three lower bounds on $b$.
 
 For the remaining inequality take the 171-letter word $C$ in the verifier. In $(u,v)=(y-x,-x-y)$ coordinates, the word $W$ advances $(4,0)$ with heading unchanged, and $C$ advances $(11,5)$ with a counterclockwise quarter-turn. Their respective read boxes are $[0,10]\times[-3,7]$ and $[0,17]\times[-5,11]$. Set $n_j=10+10j$ and $M_j=W^{n_j}C$ for $j\ge0$. Put $L_j=4n_j+11=51+40j$. In the frame of its beginning, $M_j$ reads in $[0,L_j+6]\times[-5,11]$.
 
 With $4h+r>0$ and $0\le r<4$, the origin of $M_{j+4h+r}$ in the frame of $M_j$ and its axes rotated through $r$ quarter-turns are given by
-$$
+```math
 \begin{array}{c|rr}
 r&u&v\\\hline
 0&-80h&-80h\\
@@ -47,7 +47,7 @@ r&u&v\\\hline
 2&L_j+80h-5&L_j+45+80h\\
 3&-85-80h&L_j+40+80h .
 \end{array}
-$$
+```
 Comparing the boxes excludes every nonadjacent pair. For residue 0 compare the second coordinate, for 1 with $h>0$ the first, for 2 the second, for 3 the first. At the join the later arm starts at height 5 and copies after its second start at heights at least 13. Its first horizontal coordinate is at least $L_j-11$. Thus at most the last two incoming and first two outgoing $W$ copies can interact across $C$. In an uninterrupted run of $W$ only copies within distance two can meet. The checks of $W^3$ and $W^3 C W^3$ suffice for every length.
 
 There are no bad windows across a join other than the ones already inside $C$. For $9\le k\le12$ the latter start at $6-t,49-t$ for $0\le t\le k-9$. Thus for the first $m$ arms

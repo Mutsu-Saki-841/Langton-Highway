@@ -36,9 +36,9 @@ length from five on.
 
 For $k=9$ take $B^nW_{17}^\infty$ where
 $B=010000111101000010$ and $n\ge1$. Its counts at 9 through 12 are
-$$
+```math
  (1,n+1,2n+1,3n+1).
-$$
+```
 One copy of $B$ advances by $(1,3)$ with all reads at heights 0
 through 2. The standard phase advances by $(2,2)$ with minimum height
 $-1$. Both restore the heading. Thus the single checked seam suffices
@@ -68,13 +68,13 @@ cells without limit.
 The examples above still preclude finite multipliers in all the
 negative cases except $k=10,11$ with $r=12$. The exceptions genuinely
 require separate treatment. For finite black seeds we obtain
-$$
+```math
 \begin{aligned}
  N_{11}&\le 2N_{10}-1 &&(0<N_{10}<\infty),\\
  5N_{12}&\le 16N_{10} &&(N_{10}<\infty),\\
  5N_{12}&\le 9N_{11} &&(N_{11}<\infty).
 \end{aligned}
-$$
+```
 A zero denominator in each case forces zero numerator.
 
 The first inequality is sharp at **every** positive integer denominator.

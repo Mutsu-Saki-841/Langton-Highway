@@ -20,12 +20,12 @@ No source code or numerical table from the two original checkers is imported. Th
 The starting position and heading can be arbitrary within the chosen invariant class. The endpoint correction has a uniform bound at each fixed position over all initial states and histories. The completion and the translated snake both use this quantifier. All test paths have distinct read sites. Only finitely many free spins need a nontrivial law for any single completed path, even when the even interactions lack a common diameter. A common diameter for those interactions enters the deduction for the **range** on a finite rectangle.
 
 In the interval proof an axis perpendicular to the other block can contain just one of its spins. If the two blocks meet at one spin, sample that sign first. The conditional product construction still gives the required marginal on each axis. In the plaquette proof the two inner chains coincide at $k=1$. They must then be varied as a single chain. On the axis the second tetrahedron inequality has positive slack because
-$$
+```math
  \begin{aligned}
  (1+x)(1+x+b_*-c_*)&=2x(2-x),\\
  (1+x)(1+x-b_*+c_*)&=2(1+2x^2).
  \end{aligned}
-$$
+```
 The common inner-chain variation increases both $b_*$ and $c_*$ equally, opening the first inequality while preserving this slack.
 
 The angular limits use fixed finite paths before sending arm length to infinity. Dividing each plaquette score by its own $T_k$ **before** taking the convex combination is essential. Only finitely many widths are mixed in each angular neighborhood. A change to an interaction under completion must be within a fixed distance of an extra read. Thus the exponential norm-drop estimate still applies with an additive constant depending only on the local interaction type. Reanchoring a reflected interaction contributes a bounded positive translation factor on the chosen neighborhood. The signed mean uses continuous unperturbed parameters. The absolute-value gains use the positive-part estimate, which is uniform over admissible free-spin laws, so the optimizing signs can vary discontinuously with the anchor.

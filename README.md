@@ -91,7 +91,7 @@ E_{\max}(m)=\begin{cases}
 
 ### 反例必须产生多少缺陷
 
-记 $N_r(T)$ 为完全落在前 $T$ 步中的 $r$ 位缺陷数，$N_r$ 为全程计数。这里撤去所有几何限制。
+记 $N_r(T)$ 为完全落在前 $T$ 步中的 $r$ 位缺陷数， $N_r$ 为全程计数。这里撤去所有几何限制。
 
 > **非入轨轨道的必要条件**　对任意固定的有限初态，如果永不入轨，那么对所有充分大的 $T$ 都有 $N_9(T)\ge c\sqrt T$，其中 $c>0$。
 
@@ -105,10 +105,7 @@ E=\infty\quad\Longrightarrow\quad
 
 **数学推导 · 两个有限前缀估计**　[九位线性控制](book/src/local-control.tex#L18-L23) · [入轨前的空间增长](book/src/area-growth.tex#L3-L16) · [英文第二卷](papers/02-local-legality/sections/02-nine-potential.tex#L73) · [英文第六卷](papers/06-spatial-growth/sections/01b-area-growth-square.tex#L136)
 
-<details>
-<summary>从任意有限前缀看两个估计如何合用</summary>
-
-[九位线性控制](research/advance/local/NINE-LINEAR.md)对从 $m$ 个黑格出发的任意有限前缀和任意整数 $r\ge 1$ 成立。
+**下界如何得出？** [九位线性控制](research/advance/local/NINE-LINEAR.md)对从 $m$ 个黑格出发的任意有限前缀和任意整数 $r\ge 1$ 成立。
 
 ```math
 N_r(T)\le217m+(351000+r-1)(N_9(T)+1).
@@ -123,8 +120,6 @@ N_r(T)\le217m+(351000+r-1)(N_9(T)+1).
 ```
 
 将两端同除以 351020，即得上面的常数。它是[第 15 章较短推导](book/src/normal-time.tex#L96-L105)的 $15\sqrt{2}$ 倍。尚不知最优常数。九位吸引的 Lean 声明没有单独验证这条组合估计。
-
-</details>
 
 ## 与已有工作比较
 
@@ -141,11 +136,11 @@ N_r(T)\le217m+(351000+r-1)(N_9(T)+1).
 
 | 问题 | 结论与证明 |
 |---|---|
-| 初始坐标可以任意大吗 | [有限模板](book/src/normal.tex#L21-L39)允许任意坐标。固定黑格数上限及缺陷预算 $N_k\le B$，$k\ge9$ 时，入轨时间和完整缺陷谱都可在 Presburger 算术中定义。 |
+| 初始坐标可以任意大吗 | [有限模板](book/src/normal.tex#L21-L39)允许任意坐标。固定黑格数上限及缺陷预算 $N_k\le B$， $k\ge9$ 时，入轨时间和完整缺陷谱都可在 Presburger 算术中定义。 |
 | 沿对角线平移会怎样 | [每次两轴各移动两格](book/src/normal-clip.tex#L160-L181)，方向固定。入轨时间最终仿射且每个固定窗长的缺陷数最终恒定，或所有九位以上的缺陷数有共同的正斜率线性下界。 |
 | 能在有限区域内连续走多久 | [逃逸上界](book/src/escape.tex#L3-L33)允许任意初始着色。边长 $n$ 的正方形至多走 $18((3+\sqrt{17})/4)^n$ 步。矩形与一般区域有双参数估计。 |
 | 能用有限邻域的势函数解决八位问题吗 | [第 14 章的障碍](research/advance/compact-eight/THEOREM.md)排除了文中指定的局部加和势与有界修正方案。 |
-| 要让缺陷数恰好等于 $n$ 需要几格 | [精确反演](research/advance/prescribe/README.md)给出对所有 $r\ge5$、$n\ge137$ 的四格上界，部分目标的最少格数仍未知。 |
+| 要让缺陷数恰好等于 $n$ 需要几格 | [精确反演](research/advance/prescribe/README.md)给出对所有 $r\ge5$、 $n\ge137$ 的四格上界，部分目标的最少格数仍未知。 |
 | 缺陷总数能恢复什么 | 对入轨轨道，窗长充分大时[缺陷总数等于入轨时间](book/src/add6.tex#L9)。即使知道所有窗长的计数，也[未必能恢复读色顺序](papers/05-entropy-reconstruction/README.md)。 |
 
 <details>
