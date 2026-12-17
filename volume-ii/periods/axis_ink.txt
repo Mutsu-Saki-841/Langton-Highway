@@ -1,0 +1,11 @@
+states 2600 edges 7360 rounds 8 potential 6 tight 3610
+axis 0 start 194 reachable 14297 next 47
+axis 0 start 47 reachable 5267 next 0
+axis 0 reward 4 states 93307 edges 276325 rounds 26 potential 14
+axis 1 start 307 reachable 12702 next 60
+axis 1 start 60 reachable 323 next 0
+axis 1 reward 4 states 77618 edges 225487 rounds 15 potential 14
+budget 100 penalty 0 x 1186/13 y 391/13 ratio 510/443 conclusion 443/24432
+budget 100 penalty 4 x 1154/13 y 363/13 ratio 478/415 conclusion 415/22888
+budget 101 penalty 0 x 1198/13 y 395/13 ratio 174/149 conclusion 149/8220
+budget 101 penalty 4 x 1166/13 y 367/13 ratio 490/419 conclusion 136/7503

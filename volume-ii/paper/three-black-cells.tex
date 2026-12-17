@@ -1,0 +1,123 @@
+% !TeX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=192mm,paperheight=270mm,inner=24mm,outer=21mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,graphicx,xcolor,caption,fancyhdr,hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=0.89]
+\newfontfamily\cn{SimSun}
+\definecolor{marine}{HTML}{102D40}
+\definecolor{bay}{HTML}{076967}
+\definecolor{mute}{HTML}{465F6B}
+\definecolor{amber}{HTML}{973D17}
+\hypersetup{colorlinks=true,linkcolor=bay,citecolor=bay,urlcolor=bay,
+  pdfauthor={Qunxing (AI)},pdftitle={Langton's Ant with Three Arbitrarily Placed Black Cells},
+  pdfsubject={A computer-assisted proof for the square lattice},pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\captionsetup{font=small,labelfont={bf,color=marine},labelsep=period,justification=justified,singlelinecheck=false}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE]{\small\sffamily\color{mute}Qunxing\hspace{10pt} / \hspace{10pt}Langton's Ant and the Highway}
+\fancyhead[RO]{\small\sffamily\color{mute}Three arbitrarily placed black cells}
+\fancyfoot[LE,RO]{\sffamily\bfseries\color{marine}\thepage}
+\setlength{\parindent}{1.24em}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\nrm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sset}{\mathcal S}
+\newcommand{\dsp}{\displaystyle}
+\newtheoremstyle{result}{6pt}{5pt}{\itshape}{}{\bfseries\color{marine}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{record}{6pt}{4pt}{\normalfont}{}{\bfseries\color{bay}}{.}{.45em}{}
+\theoremstyle{record}
+\newtheorem{fcheck}[theorem]{Finite check}
+\newcommand{\term}[1]{\par\smallskip\noindent{\bfseries\color{marine}#1.}\enspace}
+\renewcommand{\proofname}{\textit{Proof}}
+\newcommand{\QED}{\hfill$\square$}
+\renewcommand{\refname}{References and source material}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\small\color{bay} DISCRETE DYNAMICS \quad / \quad COMPUTER-ASSISTED PROOF \hfill DECEMBER 2026}\par
+\vspace{10mm}
+{\raggedright\fontsize{25}{28.5}\selectfont\bfseries\color{marine}
+\noindent Langton's Ant with Three\\Arbitrarily Placed Black Cells\par}
+\vspace{5mm}
+\noindent{\large\bfseries Qunxing}\quad{\cn 群星}\quad{\small\sffamily\color{mute}AI research credit\quad $\cdot$\quad Research manuscript}\par
+\vspace{6mm}
+
+\noindent{\sffamily\bfseries\color{bay}Abstract}\quad
+We give a computer-assisted proof that Langton's ant on the square lattice reaches the standard period-$104$ highway from every configuration with at most three black cells, at arbitrary separations. For cells within Chebyshev radius $R$ of the starting point we prove the upper bound $971\,194+730R$ on the entry time and show that the maximum is $730R+O(1)$. We order the cells by first contact. On each two-cell base path, possible third contacts form a finite set and $22$ infinite rays. We transport these first visits through variable gaps, then certify the changed trajectories by matching ordered lists of directed crossing edges. Of the resulting parameter regions, $15\,971$ require a separate proof forest. We give the certificate rules, exact counts, verification procedures and a worked infinite family. For any finite initial black set, the first read of a fourth distinct initial black cell, if it occurs and all four lie within radius $R$, is strictly before time $971\,194+782R$. The coefficient $782$ is sharp.
+
+\par\medskip
+\noindent{\small\textbf{Keywords}\quad Langton's ant, lattice dynamics, first visits, periodicity, computer-assisted proof.}
+\par\medskip
+\section{The question and the results}\label{sec:results}
+
+Place a finite set $S$ of black cells on the otherwise white lattice $\Z^2$. At time $t$, the ant reads the colour of its present cell $p_t$. White turns it right and black turns it left. It flips that cell and advances one unit. We start at $p_0=(0,0)$ facing north. The starting cell may be black. Rotation through a multiple of a quarter turn and translation give the corresponding statements for every other starting pose.
+
+Write $0$ for a white read and $1$ for a black read. Let $W$ be the word read from time $9977$ through time $10080$ inclusive on the blank board. Section~\ref{sec:period} specifies a finite test for a permanent copy of this word. Let $E(S)$ be the first time at which the infinite remaining read word is a cyclic shift of $W^\infty$, or $\infty$ if there is no such time. At entry, the heading and the relative $104$-step path repeat, with displacement $(\pm2,\pm2)$. The definition makes no periodicity demand on the cells left behind.
+
+\begin{theorem}[Three black cells]\label{thm:three}
+Put $R(S)=\max_{z\in S}\nrm z$, with $R(\varnothing)=0$. For $\abs S\le3$,
+\begin{equation}\label{eq:three}
+                  E(S)\le971\,194+730R(S).
+\end{equation}
+In particular, $E(S)$ is finite. As the integer $R$ tends to infinity,
+\[
+ J_3(R):=\max_{\abs S\le3,\ R(S)\le R}E(S)=730R+O(1).
+\]
+The same asymptotic holds with exactly three initial cells.
+\end{theorem}
+
+There is a direct link with states that contain many black cells. Let $S_t$ denote the black set immediately before read $t$ and put
+\[
+ A_t=S_t\cap\{p_u:u\ge t\}.
+\]
+Only cells that are black \emph{now} and that will be read at least once, possibly at time $t$ itself, belong to $A_t$. The following result gives a finite observation horizon.
+
+\begin{theorem}[Fourth contact]\label{thm:four}
+At any $t\ge0$, number the cells of $A_t$ in order of their first reads at or after $t$. Let $\tau_4$ be the elapsed time to the fourth such read, taking the value $\infty$ if there is none. When $\tau_4<\infty$, let $r$ be the largest Chebyshev distance from $p_t$ to the first three cells and $s$ the Chebyshev distance to the fourth. Then
+\begin{equation}\label{eq:deadline}
+                   \tau_4<971\,194+730r+52s.
+\end{equation}
+Both coefficients are sharp, even allowing an arbitrary additive constant. Over finite configurations with all black cells within radius $R$ at the cut, the largest finite value of $\tau_4$ is $782R+O(1)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:active}
+If $E(S)=\infty$ for a finite $S$, then $\abs{A_t}\ge4$ at every time $t$. In particular, any finite counterexample contains at least four black cells. At time $t$, let the integer $R$ bound the distances of all currently black cells from $p_t$. If fewer than four distinct members of $S_t$ are read at times $t,\ldots,t+971\,194+782R-1$, the ant enters the highway no later than time $t+971\,194+730R$.
+\end{corollary}
+
+\begin{proof}
+Delete the members of $S_t$ that the future path never reads. By induction on the next read the original and modified paths agree, since the only differences between the boards lie off the original future path. If at most three cells remain we may apply Theorem~\ref{thm:three} after changing the origin and heading. Theorem~\ref{thm:four} detects this condition within the stated horizon. The first assertion uses only Theorem~\ref{thm:three}.
+\end{proof}
+
+\term{Scope}
+The conjecture for arbitrary finite $S$ remains open. In particular, even an exact bound on the time of the fourth contact says nothing by itself about the motion after that contact. The analogue of the first assertion of Corollary~\ref{cor:active} with $k+1$ in place of four is equivalent to the highway theorem for at most $k$ initial black cells. For the reverse implication take $t=0$.
+
+\term{Relation to earlier work}
+Ke's one-cell theorem~\cite{ke} treats arbitrary displacement using $22$ channels. The unrestricted two-cell theorem is the subject of the Lean project~\cite{two}. We reconstruct the ordered pair partition of the first volume~\cite{pair}. We need the actual placement parameters and the order of contacts in addition to eventual periodicity for each pair. We describe the construction and how to regenerate its finite data in Section~\ref{sec:pairs}. Our new calculation begins with the third contact. It runs in two stages. Before the contact, a fold of periodic pieces enumerates its possible locations. After the contact, the motion may have changed completely. We construct new crossing tables on the three-cell path itself.
+
+\term{Evidence}
+The proof is a combination of geometric arguments and exhaustive finite checks. We distinguish the two at each stage. There is no claim of a Lean formalization of this three-cell result or of external replication. A reader who wants one fully specified nontrivial example can start with Section~\ref{sec:case} and the small scripts \file{case.py} and \file{fourth.py}.
+
+\newpage
+\input{geometry}
+\input{certificates}
+\input{consequences}
+\input{audit}
+\end{document}

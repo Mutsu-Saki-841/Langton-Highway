@@ -1,6 +1,6 @@
 """Run python -B guide/check_markdown.py from the repository root.
 
-Offline heuristics for recurring Markdown defects and the four reading guides.
+Offline heuristics for recurring Markdown defects and the series guides.
 Only simple inline links and ATX headings are supported. This does not render
 Markdown or TeX, open PDFs, or check external URLs.
 """
@@ -13,7 +13,12 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = ("README.md", "README.en.md", "guide/claims.md", "guide/related.md")
-BOOK_PAGES = 588  # Current edition, book/README.md
+GUIDES += ("guide/README.md", "guide/history.md", "guide/roadmap.md", "guide/progress.md", "guide/open-problems.md",
+           "guide/methods.md", "volume-ii/README.md", "volume-ii/VERIFICATION.md",
+           "volume-ii/guide/three.md", "volume-ii/guide/claims.md", "volume-ii/guide/topics.md",
+           "volume-ii/guide/sources.md", "volume-ii/paper/README.md")
+BOOK_PAGES = {"book/highway.pdf": 588, "volume-ii/output/pdf/volume-II.pdf": 313,
+              "volume-ii/output/pdf/three-black-cells.pdf": 21}
 CODE = re.compile(r"`[^`\n]*`")
 LINK = re.compile(r'\]\(\s*<?([^\s)>]+)>?\s*\)|(?:src|href)="([^"]+)"')
 TABLE = re.compile(r"\s*\|(?:\s*:?-+:?\s*\|)+\s*")
@@ -97,7 +102,7 @@ def valid_fragment(name, fragment):
         return False
     if name.endswith(".pdf"):
         page = re.fullmatch(r"page=([1-9][0-9]*)", fragment)
-        return bool(page) and (name != "book/highway.pdf" or int(page[1]) <= BOOK_PAGES)
+        return bool(page) and (name not in BOOK_PAGES or int(page[1]) <= BOOK_PAGES[name])
     if m := re.fullmatch(r"L(\d+)(?:-L(\d+))?", fragment):
         return 1 <= int(m[1]) <= int(m[2] or m[1]) <= length(name)
     return name.endswith(".md") and fragment in anchors(name)

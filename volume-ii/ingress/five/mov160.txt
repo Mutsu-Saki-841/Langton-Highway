@@ -1,0 +1,4 @@
+dim 0 initial 0 calls 447854 saved 447099 increment 0
+dim 1 initial 105176 calls 602524 saved 150941 increment 51
+dim 2 initial 2530 calls 52024 saved 2459 increment 64
+groups 0 110 no-crossing 105 prior 1222658 work 19676362411 attempts 650748 max 262208 reverse 0 excluded 0 skipped 4555 unresolved 0

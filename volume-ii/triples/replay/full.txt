@@ -1,0 +1,18 @@
+near 1024 of 1024 c97835c56143a5f7ed9782716b3f5aa6e3cdde06afc86c80357d67f4f941a056
+base=513486 candidates=29788542392 deferred=0 longest=447264 minheight=-390 oracle=55991479194 parts=1024 points=2275879588 rate=0 roots=2275879588 sampled=2275008 steps=23329013532063 strips=0
+outer 768 of 768 35280320b73546de026b3f3c29955e6cc5bea6a8e81e00312d90b80ab2f7c4c8
+base=501367 deferred=157 extensions=15661440912 min_height=-409 parts=768 points=432103628 prefix=1369334253121 rate=624 roots=50040474 steps=7589342775713 strips=50040317 suffix=6220008522592 trials=215112046
+inner 768 of 768 0c073eb3e9efe9c110f747edf9f1b840a4eb006ffe5bb2db94497270a5d817dd
+base=761875 deferred=13002 extensions=23830060176 min_height=-449 parts=768 points=74209526 prefix=83206797099 rate=832 roots=95657354 steps=3809508855595 strips=95644352 suffix=3726302058496 trials=125146844
+planes 1024 of 1024 b08c997542e157f2d642a97dc487798456954026a3b8ef49e9a1d73d93d048bf
+base=565050 deferred=2289 different_base=0 different_hash=0 different_work=0 dim0=45420635 dim1=19641312 dim2=2016653 dim3=0 parts=1024 points=45420635 rate=1040 reuse=19643008 roots=2017246 sent1=1696 sent2=593 sent3=0 sims=67080889 split1=45420635 split2=19643008 split3=0 steps=3692269512154 stopped=0 strips=21657965
+spaces 46 of 46 86ea180bf18319c88a663177b9c284d182215c3e4ff36bb4e01076ef05e711df
+base=795808 deferred=523 different_base=0 different_hash=0 different_work=0 dim0=1039459 dim1=809968 dim2=760912 dim3=13742 parts=46 points=1039459 rate=1144 reuse=938539 roots=646606 sent1=186 sent2=329 sent3=8 sims=2624604 split1=1039459 split2=810154 split3=128385 steps=272256839461 stopped=2 strips=1584622
+parts 3630
+roots 2424241268
+points 2828652836
+strips 168927256
+deferred 15971
+steps 38692391514986
+All direct receipts present and all handoffs bound to the residual input headers.
+Receipt aggregation does not repeat the simulations.

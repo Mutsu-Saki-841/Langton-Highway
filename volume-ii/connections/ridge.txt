@@ -1,0 +1,5 @@
+second class prior black 0 10000100001 [0, 4] [6, 10]
+second class prior black 1 1000011 [0, 4] [6]
+nonconstant edges 3532 maximum path length 69
+one path +++++-----------+----+---+---+-+--+-+--+-++-+-++-+-+++-+++-++++-+++++++++++-++++
+checked vertical-entry layers 5556 height gaps with a forced lower copy 192

@@ -1,0 +1,15 @@
+g++ -std=c++17 -O3 triples/peaks/cartcheck/main.cpp -Wl,--stack,67108864 -o WORK/chartcheck.exe
+python -X utf8 -B -S triples/peaks/cartcheck/run.py --exe WORK/chartcheck.exe --out WORK/logs --start 0 --stop 3630 --every 100
+python -X utf8 -B -S distribution/cartesian.py --logs WORK/logs --exe WORK/chartcheck.exe
+original executable SHA-256 716650f2ed2b7729292fd21656dc0dfabcfdff9ab4327eb688596b0a6f9d2848
+new executable SHA-256 6edfabdaa499bbd22b752595aa8e7e7a58bafd79694ec7555b92aa2affa72bb5
+near 1024 bases 170021 units 0 steps 37845295890
+outer 768 bases 26363 units 1339 steps 7120043417
+inner 768 bases 781256 units 176386 steps 138203212771
+planes 1024 bases 228373 units 62341 steps 40650951190
+spaces 46 bases 114960 units 33919 steps 32977301326
+Old inventory 46804084acef742ef7629082a81e5830b9798359d55b2d29536461ecdb22fa36
+New inventory 737760135021b591a75337d37c0fe3330275c427504c46ba83f7c1facecae3f4
+Shared fields (excluding exe and self-digest) b0c3c290b6caa08673dafd513ec25fe16cfa7c9b8acc7a3e2cfae9b1cb2c1091
+Totals {'A': 231337, 'P': 1320973, 'Q': 1013384, 'active': 273985, 'activeA': 225582, 'activeQ': 256842, 'fallback': 0, 'flat': 0, 'leaves': 478307, 'maxE': 970254, 'maxK': 234, 'maxR': 1013, 'rings': 315177, 'steps': 256796804594, 'words': 4886}
+CARTESIAN COMPARISON PASS. 3630 matched pairs. Every input digest, source and counter agrees.

@@ -1,0 +1,10 @@
+All tiles and seams certified: 92/72 return steps; defects 4 10 16 18 22.
+Height increments 2 4 2 4 2 4 4 2 2 4 2 4 4 2 2 4 4 2 4 2 4 2 4
+Newton c_2, c_23, c_23 mod 23: 2 -1195746 1
+First 12 coefficients: 0 2 2 -4 8 -16 32 -62 112 -184 272 -364
+length 1 all 4 pairs; T 820 counts 0 to 1
+length 2 all 16 pairs; T 1004 counts 0 to 2
+length 3 all 64 pairs; T 1234 counts 0 to 3
+length 4 all 256 pairs; T 1418 counts 0 to 4
+28 guard and phase boundary tests through 100 bits passed.
+OK

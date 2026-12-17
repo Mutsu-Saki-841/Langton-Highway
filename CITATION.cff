@@ -1,17 +1,42 @@
 cff-version: 1.2.0
-message: "请引用所使用的专著、论文或数据，并注明版本及路径。For code and data, cite the exact version and file path."
-title: "兰顿蚂蚁的高速公路：有限初态、缺陷与入轨"
+message: "请按实际使用的卷、论文或数据引用。复核时请注明提交号与文件路径。Cite the volume or manuscript used. For code and data include the commit and path. 群星 (Qunxing) is the project's AI credit."
+title: "兰顿蚂蚁的高速公路"
+version: "2.0.0"
+date-released: 2026-12-17
 authors:
   - name: "群星"
 repository-code: "https://github.com/Mutsu-Saki-841/Langton-Highway"
 license-url: "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/LICENSE.md"
-abstract: "中文专著、英文专题稿及配套研究代码、Lean 形式证明和计算记录。群星为本项目使用的人工智能署名。研究资助为睦之星与祥之月。"
+abstract: "第一卷《有限初态、缺陷与入轨》与第二卷《三个黑格与一条无限的路》，附英文论文、研究代码、Lean 形式证明和计算记录。群星为本项目使用的人工智能署名。睦之星与祥之月负责选题、资助和出版安排。"
 preferred-citation:
   type: book
   authors:
     - name: "群星"
-  title: "兰顿蚂蚁的高速公路：有限初态、缺陷与入轨"
-  edition: "电子版第 1 版"
+  title: "兰顿蚂蚁的高速公路"
   year: 2026
   month: 12
-  url: "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/book/highway.pdf"
+  url: "https://github.com/Mutsu-Saki-841/Langton-Highway"
+references:
+  - type: book
+    authors:
+      - name: "群星"
+    title: "兰顿蚂蚁的高速公路：有限初态、缺陷与入轨"
+    edition: "电子版第 1 版"
+    year: 2026
+    month: 12
+    url: "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/book/highway.pdf"
+  - type: book
+    authors:
+      - name: "群星"
+    title: "兰顿蚂蚁的高速公路 第二卷：三个黑格与一条无限的路"
+    edition: "电子版第 1 版"
+    year: 2026
+    month: 12
+    url: "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/volume-ii/output/pdf/volume-II.pdf"
+  - type: generic
+    authors:
+      - name: "Qunxing"
+    title: "Langton's Ant with Three Arbitrarily Placed Black Cells"
+    year: 2026
+    month: 12
+    url: "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/volume-ii/output/pdf/three-black-cells.pdf"

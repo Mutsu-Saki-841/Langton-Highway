@@ -1,0 +1,17 @@
+d0: 45491340 bytes sha256 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+d1: 1653500 bytes sha256 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+d2: 10120 bytes sha256 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+blank E=9977 fixed=2036 rays=22 one-site origins=2058 largest E=106258 largest U=107090 finite crossings=2
+chart types: 1883320 44792 1130 24897 22 22 462
+original dimensions: 1883320 70819 506
+covered input rows: 2274567 82675 506
+blank and one-site steps 30537430
+d0 rows=2274567 steps=58035077448 max E=267793 at 1586002 max finite crossings=0 at 0
+counts by crossing sum [0..5]: 2274567 0 0 0 0 0
+d1 rows=82675 steps=2525012917 max E=262459 at 27189 max finite crossings=5 at 56007
+counts by crossing sum [0..5]: 0 76535 5482 636 21 1
+d2 rows=506 steps=19006203 max E=159352 at 459 max finite crossings=5 at 107
+counts by crossing sum [0..5]: 0 0 448 43 14 1
+OK all
+Verified the two-site input cover and the 0/1/2-site upper bounds.
+No three-site continuation was checked.

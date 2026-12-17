@@ -1,0 +1,4 @@
+0056  C [(624, 70712, 52886), (624, 70712, 52888)]
+0337  C [(520, 61777, 42190), (520, 61777, 42469)]
+TIE CHECK PASS. 2 shards. Both maximizers occur in each fresh run.
+All instrumented runs matched the corresponding uninstrumented output.

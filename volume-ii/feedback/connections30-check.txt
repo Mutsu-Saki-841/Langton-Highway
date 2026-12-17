@@ -1,0 +1,56 @@
+chains [8, 27, 88, 266, 712, 1632, 3253, 5591, 8264, 10454, 11251, 10158, 7543, 4506, 2105, 738, 182, 28, 2, 0]
+far side lane 0 survivors [(157, 268)] radius 14 last 362
+far side lane 2 survivors [(157, 268)] radius 14 last 366
+level 1 22
+sites 1 cap 23 turns 0 0 0 0 violations 22 last 480 lowest -7 steps 3430 unresolved 0
+headroom 0 last_turn_second 0 straight_shift 0 0
+level 1 22
+sites 1 cap 25 turns 0 0 1 0 violations 21 last 529 lowest -7 steps 3967 unresolved 0
+headroom 6 last_turn_second 0 straight_shift 0 0
+level 1 22
+sites 1 cap 26 turns 0 0 2 0 violations 20 last 535 lowest -7 steps 4697 unresolved 0
+headroom 6 last_turn_second 0 straight_shift 0 0
+level 1 22
+sites 1 cap 28 turns 0 0 2 0 violations 20 last 583 lowest -7 steps 5226 unresolved 0
+headroom 6 last_turn_second 0 straight_shift 0 0
+level 1 22
+sites 1 cap 29 turns 0 0 2 0 violations 20 last 584 lowest -7 steps 5531 unresolved 0
+headroom 6 last_turn_second 0 straight_shift 0 0
+level 1 22
+level 2 803
+sites 2 cap 24 turns 0 6 4 0 violations 793 last 740 lowest -7 steps 100957 unresolved 0
+headroom 6 last_turn_second 363 straight_shift -2 0
+level 1 22
+level 2 1741
+sites 2 cap 26 turns 0 11 80 0 violations 1650 last 4462 lowest -7 steps 300076 unresolved 0
+headroom 6 last_turn_second 363 straight_shift -2 0
+level 1 22
+level 2 2677
+sites 2 cap 27 turns 0 13 161 0 violations 2503 last 4483 lowest -8 steps 527918 unresolved 0
+headroom 6 last_turn_second 363 straight_shift -2 2
+level 1 22
+level 2 2795
+sites 2 cap 29 turns 0 17 164 0 violations 2614 last 4526 lowest -9 steps 597304 unresolved 0
+headroom 6 last_turn_second 391 straight_shift -10 2
+cheap corners 6
+right-angle then reversal 104 sixth site by 205 cut radius 15
+level 1 22
+level 2 803
+level 3 41395
+sites 3 cap 25 turns 8 606 414 11 violations 40356 last 8554 lowest -14 steps 6305957 unresolved 0
+headroom 6 last_turn_second 0 straight_shift -10 10
+level 1 22
+level 2 1741
+level 3 190849
+sites 3 cap 27 turns 80 2512 10085 14 violations 178158 last 8585 lowest -14 steps 37936401 unresolved 0
+headroom 6 last_turn_second 0 straight_shift -12 10
+three-site reversal profile 25 [(12, 8)]
+three-site reversal profile 27 [(12, 49), (14, 15), (16, 10), (18, 6)]
+level 1 22
+level 2 803
+level 3 41395
+level 4 3494028
+sites 4 cap 26 turns 9115 118371 77893 3033 violations 3285616 last 12666 lowest -474 steps 629611380 unresolved 0
+contacts 747854 many 740426 costly 7428 radius 18 time 543
+periodic representatives 66 8
+All 30-active connection checks passed.

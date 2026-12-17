@@ -1,6 +1,6 @@
 # 专著与专属插图的附加授权
 
-本说明与 [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt) 分开提供。它只扩大《兰顿蚂蚁的高速公路》专著及专属插图的使用范围。其他材料仍按[各自许可](LICENSE.md)使用。本说明不限制法定引用、其他例外或已获授权的用途。
+本说明与 [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt) 分开提供。它只扩大《兰顿蚂蚁的高速公路》两卷中文专著及专属插图的使用范围。其他材料仍按[各自许可](LICENSE.md)使用。本说明不限制法定引用、其他例外或已获授权的用途。
 
 在相应权利人可授权的范围内，下列活动即使涉及收费，也无需另行申请。使用者须保留适用的署名和声明，注明来源与许可，标明改动。除下列明确放宽的非商业限制外，原许可的其他条件继续适用。
 
@@ -19,7 +19,7 @@
 
 ## Additional permissions for the book
 
-These permissions supplement CC BY-NC 4.0 only for the Chinese book and its book-specific artwork. Other licence conditions, including attribution and marking changes, continue to apply. Statutory exceptions and rights already granted remain unaffected.
+These permissions supplement CC BY-NC 4.0 only for the two Chinese volumes and their book-specific artwork. Other licence conditions, including attribution and marking changes, continue to apply. Statutory exceptions and rights already granted remain unaffected.
 
 - Readers may pay printers for personal copies. Groups may pool actual production and shipping costs without profit. Printers may charge normal service fees to fulfil these orders.
 - Translators may charge for translation and deliver the translation to their client. Commercial distribution rights do not follow from that transaction.

@@ -1,0 +1,12 @@
+Positive-part regression: 83521 integer samples
+Transfer prices: 0 4 7 3 3 5 9 5
+Old slope charge: z,D,r,upper = 85 193/8 88/75 75/4138
+Old slope charge: z,D,r,upper = 1028/11 585/22 912/673 673/37254
+Old slope charge: z,D,r,upper = 920/9 787/27 1356/895 895/49686
+Conditional integer charge: 854/9 83/3 10808/7977 > 42/31
+Conditional integer charge: 1146/11 335/11 17794/11743 > 103/68
+Common height: z,D,theta,r,upper = 86 25 1/25 34/25 25/1384 slope 96/119 roots 25 25
+Common height: z,D,theta,r,upper = 70 11 1/11 18/11 11/612 slope 40/63 roots 11 11
+Common height: z,D,theta,r,upper = 66 7 5/204 398/209 209/11684 slope 209/306 roots 17 84/5
+Positive displacement retained: 66 7 1/28 27/14 14/783 double root 14
+Final unit transfer threshold: 14 -> 1/56

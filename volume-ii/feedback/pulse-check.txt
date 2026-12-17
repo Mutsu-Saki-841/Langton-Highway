@@ -1,0 +1,8 @@
+single: phase-0 site (0, -4) phase-64 site (6, -6)
+local x-y range -7 14
+bad 8 11 150 193
+bad 9 15 149 193
+bad 21 44 137 193
+sample: disturbances 1 peak 24 last entry 1858
+sample: disturbances 9 peak 32 last entry 32490
+Pulse checks passed.

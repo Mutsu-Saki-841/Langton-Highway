@@ -1,0 +1,16 @@
+Staircase: 43 exact witness times. Cartesian report: P + active = 1594958.
+This is a readback of the Cartesian summary, not a rerun of all its walks.
+sites 217580 decompressed SHA-256 66125e35078120a763464539995d33c336c70fb26a2566590b9e249248996e07
+hits 217580 decompressed SHA-256 a4e4ccd6ba7c3ae83d6c519c7d6ffdaf6fce228d63a733892895421b06ee18e5
+All progression keys (parent, first, step) agree.
+Disjoint parents: 257 with no negative term, 40 checked at index -1.
+n 210 F 0 U 4
+n 211 F 0 U 3
+n 7501 F 0 U 2
+n 7502 F 0 U 3
+n 2081845 F 0 U 3
+Target (66,2081845): three sites, entry 3374233.
+digits 634 witnesses 207 initial multiple / least 1
+least onset of U, above-7501 discrepancies 7502 0
+The two exceptional previous values and the period witnesses agree.
+HIGHLIGHTS PASS. Selected claims, witnesses and summary counts only.

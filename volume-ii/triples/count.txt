@@ -1,0 +1,11 @@
+sha256 LF d2b8212920155f0a985423e1dcdc2abee5c93c5c2ccf488c9c6c35af244a7b12
+source {0: 1936, 1: 682, 2: 11132}
+regions {'cube': 22, 'one_pair': 726, 'simplex': 10670, 'two_pairs': 2332}
+regular base maxima E 440263 N9 122741
+essential 4411/12 wave 1/17644
+conditional E/R mean 5192437/88220
+conditional N9/R mean 137/176440
+regular E/R sup 364 at 459 31
+wave E/R sup 1728/5 at 107 53
+regular N9/R sup 0 at 505 21
+wave N9/R sup 274/5 at 107 53

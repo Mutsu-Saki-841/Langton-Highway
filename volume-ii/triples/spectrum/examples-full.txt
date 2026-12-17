@@ -1,0 +1,12 @@
+{"r": 463, "n": 381969, "sites": [[-17, 2], [-3465, 3473], [-3471, 3450]], "mass": 3, "entry": 917229, "method": "third-contact", "minimum_proved": true, "lower_bound": 3, "upper_bound": 3, "parent": 39, "row": 35531, "parameter": 0}
+{"n": 381969, "entry_minimum": 2, "lower": 3, "upper": 3, "unresolved_windows": []}
+{"check": "PASS", "steps": 917333, "visited_initial": 3}
+{"r": 1203, "n": 716254, "mass": 4, "entry": 1345619, "phase": 99, "sites": [[-12144, -12116], [-12146, -12118], [-12141, -12108], [21, -17]], "method": "strip", "row": 68, "copies": 6001, "minimum_proved": true, "lower_bound": 4, "upper_bound": 4, "parent": 236, "exclusion": "complete third-contact table"}
+{"n": 716254, "entry_minimum": 2, "lower": 4, "upper": 4, "unresolved_windows": [], "requires_four": 1203}
+{"check": "PASS", "steps": 1345723, "visited_initial": 4}
+{"r": 1086, "n": 1385300, "mass": 4, "entry": 2610407, "phase": 99, "sites": [[-23597, -23572], [-23587, -23576], [-23614, -23556], [-23621, -23565]], "method": "strip", "row": 100, "copies": 11728, "minimum_proved": true, "lower_bound": 4, "upper_bound": 4, "parent": 200, "exclusion": "complete third-contact table"}
+{"n": 1385300, "entry_minimum": 2, "lower": 4, "upper": 4, "unresolved_windows": [], "requires_four": 1086}
+{"check": "PASS", "steps": 2610511, "visited_initial": 4}
+{"r": 66, "n": 2081845, "sites": [[-4, 20], [-8305, 8320], [-8293, 8330]], "mass": 3, "entry": 3374233, "method": "third-contact", "minimum_proved": true, "lower_bound": 3, "upper_bound": 3, "parent": 2, "row": 3793, "parameter": 0}
+{"n": 2081845, "entry_minimum": 2, "lower": 3, "upper": 3, "unresolved_windows": []}
+{"check": "PASS", "steps": 3374337, "visited_initial": 3}

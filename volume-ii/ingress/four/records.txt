@@ -1,0 +1,9 @@
+near primary shards 32 max bound, index, e, H (5539, 17, 341652, 0)
+outer primary shards 24 max bound, index, e, H (6338, 3, 279224, 520)
+inner primary shards 24 max bound, index, e, H (7825, 11, 371438, 520)
+planes primary shards 32 max bound, index, e, H (5897, 13, 250970, 520)
+deferred 2462 max width bound 35365
+replayed 1177 steps 116963468 digest 119130ca1885dbdab86f05daa6ea356b84069a9b9afc4d280a74f22a4bdd0d20
+replay maximum (bound, family, shard, leaf, e, cycles) (3829, 'inner', 13, 484, 188972, 4)
+history, short suffix, standard tail 4 11 53
+pre-tail 7825 sum 7893

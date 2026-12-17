@@ -1,0 +1,120 @@
+\section{Reproduction and the scope of verification}\label{sec:audit}
+
+Run the commands in this section from \file{triples/all} in volume II. The companion guide \file{paper/README.md} gives the equivalent commands from the volume root. All thresholds use integer or rational arithmetic. None comes from extrapolating agreement at finitely many parameter values.
+
+\subsection{What a rerun checks}
+
+\term{Small examples}
+With Python 3.11 or later, run the following in \file{triples/all}.
+\begin{verbatim}
+python -B word.py
+python -B fourth.py
+python -B case.py
+python -B inventory.py
+\end{verbatim}
+The first script checks the word, the $416$ phase-heading combinations and the eight supported first-visit tests in each orientation. The second checks Finite check~\ref{check:single}, the final mismatch, the strip and the fourth-contact construction. The third checks the complete example of Section~\ref{sec:case}. The fourth recomputes the ordered family digests against \file{results.txt} and counts the regions by dimension. This is an integrity check, not a simulation.
+
+\term{Inputs}
+In the proof bundle the required files of volume I, at the revision cited in~\cite{pair}, are already in the sibling directory \file{Langton-Highway}. If they are elsewhere, pass the path to \file{research/advance/pair-audit} via \file{--pair} to both input scripts. The file \file{pair/census.txt} must be present alongside the audit directory. Run the following in a fresh work area with the indicated source layout.
+\begin{verbatim}
+python -B baseline.py
+python -B plan.py --out plans
+g++ -O3 -std=c++17 ../replay/pair/audit.cpp -o pairs
+python -B ../replay/pair/run.py all --plans plans --exe ./pairs
+\end{verbatim}
+The first two commands regenerate the ordered pair input and export the three tables. A row consists of ten little-endian signed $16$-bit integers. Four give the pair coordinates. The other six encode up to two signed axes, moving masks and clear levels, padded with zeroes. The last command checks the byte counts $45\,491\,340$, $1\,653\,500$ and $10\,120$, and their SHA-256 digests, before running the independent audit of Section~\ref{sec:pairaudit}. Its output is in \file{../replay/pair/full.txt}.
+
+\term{Independent contact calculation}
+\file{contact_check.cpp} simulates in $(x+y,x-y)$, reconstructs the phase-zero word from white, identifies successive copies by string matching and rebuilds the first-contact lists. For transferred regions it identifies the original index, solves the integer displacement equations, checks the surviving directions and verifies disjointness of the transferred subregions of a common root. A direct three-cell replay through the third contact checks the actual order on each of these moved boards. It does not run their subsequent transient.
+
+\term{Independent replay of the remaining trees}
+The parser \file{complete.py} binds the recorded root inputs to each proof file. It consumes every record and checks the residue and face partitions, dimensions and totals. The switch \file{--plans} also checks the pair cone and the origin of each moving subset. The program \file{witness.cpp} replays every point and strip region in this forest from time zero. It uses diagonal coordinates, enumerates crossings in increasing time, checks corresponding-edge translations and interleaving, counts strip departures directly and follows the standard word through the finite overlap horizon. With \file{CLEAN_ENDPOINT} it checks phase zero and forward height at least five at the recorded cut. The driver requires this test on every replay. Without \file{--check} it parses the trees and checks the partitions only.
+
+\noindent The following commands use executable names without Windows suffixes.
+\begin{verbatim}
+g++ -O3 -std=c++17 contact_check.cpp -o contacts
+python -B contact_check.py --exe ./contacts --plans plans --all-parents
+g++ -O3 -std=c++17 -DCLEAN_ENDPOINT witness.cpp -o witness
+python -B complete.py . --plans plans --check ./witness
+\end{verbatim}
+The contact check verifies an extra period. In each dimension, the aggregate difference from the pair audit is $104$ times the number of rows, adding $245\,205\,792$ steps overall. This check covered $2\,357\,748$ different parent paths and $60\,824\,302\,360$ pair steps. The $15\,971$ additional three-cell replays used $686\,013\,869$ reads through contact, and all $1317$ input headers matched. It compares the third-site counts in all five families, including parents without a deferral. It checks the original pair-prefix totals in the point and higher-dimensional runs. The extended prefixes used inside the ray programs are outside the scope of this check. The last command gave zero guarded leaves and $228\,310$ successful replays across the five families, including the further endpoint test. See \file{CONTACT_CHECK.md} and \file{REBUILD.md} for sample mode and independent rerun instructions.
+
+\subsection{What remains trusted}
+
+\term{Coverage and finite runs}
+The main search uses \file{points.cpp}, \file{sweep.cpp} and \file{surface.cpp}. For a family split across $n$ shards in Table~\ref{tab:roots}, parent row $i$ goes to shard $i\bmod n$ (indices start at zero). The scripts \file{work.py}, \file{shapes.py} and \file{multi.py} check row ranges, subdivision identities and counts of tested representatives. The main work counters sum to $37\,885\,053\,532\,871$ and the transferred generator accounts for a further $33\,741\,148\,455$. These counters reflect the conventions for reusing computations. They cannot be interpreted as a count of distinct boards or as elapsed time.
+
+\term{Direct regions}
+The forest replay covers just the transferred regions. The second implementation in \file{../replay} starts from the final pair tables. It shares the contact code and binds the transferred regions to the same input headers. For points and rays its future-colour tables allow all $104$ phases. For each phase, only the preceding $\lfloor(\max F-\min F)/4\rfloor$ periods can overlap one period. Once all these predecessors are present, the first visits repeat by translation. The verifier checks alternating colours on revisits, white first reads on the $22$ stable rays and agreement with the actual board until those rays clear its black cells. It also checks $T_0\le762\,164$ and $F(p^0_{T_0})\ge-2098$. The higher-dimensional routine reconstructs face splits and compares each transferred orthant with the saved list. A fresh run requires a new output folder. The command \file{python -B ../replay/run.py all} checks saved records without simulating trajectories.
+% DIRECT-STATUS
+The additional traversal covered all $3\,630$ shards. Its summary in \file{../replay/full.txt} gives the five family digests and counts. The proof of Finite check~\ref{check:counts} uses the original main computation and the completed forest replay.
+
+To regenerate the original calculation, follow the single-worker commands in \file{REBUILD.md} from the volume root in a fresh directory. Optional vectorized paths are unnecessary. Changes in record order can change the ordered digests even where coverage is unchanged.
+
+\term{Bounds and failure modes}
+The main simulation encodes $(x,y)$ by a linear address in a guarded grid. The batched loops check the margin for all $32$ steps in advance. Parent paths are guarded at each step. In the first three families a $32$-bit match only proposes a phase. Acceptance checks the colours at all future first visits. The other families check three aligned periods and the clearance condition. The crossing-list comparisons use actual edges. Hashes record data identity. They do not certify geometry. On a failure to certify, the programs must either transfer the remaining region or stop. The scripts explicitly reject incomplete proof trees. The associated runs are therefore computer-assisted evidence with a substantial implementation component.
+
+\term{Open case}
+The earliest size not settled by Theorem~\ref{thm:three} is four. Our bound on the fourth contact ends just as that new perturbation starts. A hypothetical non-entering orbit must renew the four-cell condition of Corollary~\ref{cor:active} at every cut, including cuts far beyond its first encounter with the initial pattern.
+
+\subsection{Fingerprints of the archived run}
+
+The following SHA-256 values specify the archived records, including their order. For each family start with an empty byte string. For each shard in increasing order, append its four-digit name with extension \file{.txt}, one ASCII space, the lowercase SHA-256 of its bytes normalized to LF, then one LF. If the shard transfers any roots, append the corresponding proof file without its first line, likewise using LF. Hash the resulting byte string. The first line omitted from a proof file binds its input, and is checked separately.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Family & SHA-256 of the ordered records\\
+\midrule
+\file{near} & \file{0f92f52e7dc0a1872ab707695f6de78b0f91526dac5bda1f5b4a470a0c9a2e5c}\\
+\file{outer} & \file{d4e236756ec86507f4d8d7e1c20179ba04a0750a8693e61fb496e9243e5e7b4e}\\
+\file{inner} & \file{fe1b6e646e3a66450eaa2187cd872131194bfbb2aacdc80c49de571233778fdf}\\
+\file{planes} & \file{833e88568f3caf8a2ae62fa629438ce4950fb3dada34e0346c71055ea3a7e233}\\
+\file{spaces} & \file{0ba90de9e2712256fb2e02837f25f013ec47ad36fa4679c806110a961a2c4d1d}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The readable report is \file{results.txt}. The archived family counts are independently tabulated in \file{inventory.txt}. The full parent comparison is recorded in \file{contact_check.txt}. These records support different checks and can be inspected separately.
+
+\term{Direct receipts}
+The counts below cover the regions accepted before transfer. The fields \file{base} and \file{rate} give the largest certified starting time and the largest per-unit cost in this traversal. They exclude the transferred trees. Two implementations can certify the same tail at different times. In shard \file{inner/0720}, for instance, the main program and the alternate verifier both certify $88\,203$ points and $114\,059$ strips, with time bounds $417\,262$ and $417\,070$, respectively. Neither bound claims the first entry time.
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Family & Point regions & Strip regions & Max. base & Max. rate\\
+\midrule
+\file{near} & 2\,275\,879\,588 & 0 & 513\,486 & 0\\
+\file{outer} & 432\,103\,628 & 50\,040\,317 & 501\,367 & 624\\
+\file{inner} & 74\,209\,526 & 95\,644\,352 & 761\,875 & 832\\
+\file{planes} & 45\,420\,635 & 21\,657\,965 & 565\,050 & 1\,040\\
+\file{spaces} & 1\,039\,459 & 1\,584\,622 & 795\,808 & 1\,144\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Research credit and support}
+Qunxing ({\cn 群星}) is the project's AI research credit. The mathematical development, programs, checks and manuscript were prepared with OpenAI Codex. Topic selection, funding and publication arrangements are credited to {\cn 睦之星与祥之月}. No human proof audit, peer review or institutional endorsement is implied.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ke}
+Hao Ke.
+\emph{Every One-Black-Cell Langton Ant Reaches the Period-104 Highway}.
+Preprint and Lean artifact, 2026.
+\href{https://doi.org/10.5281/zenodo.23675960}{doi.org/10.5281/zenodo.23675960}.
+
+\bibitem{two}
+imfinn, \emph{Every Langton's ant start with at most two black cells reaches a translating period-104 highway}.
+Revision 5, 5 October 2026.
+\href{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/paper/TWO_BLACK_CELLS_REVISED.md}{Manuscript and implementation}.
+
+\bibitem{pair}
+Qunxing ({\cn 群星}), \emph{Langton's Ant and the Highway}, volume I, 2026.
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/4b1a26ef7d2eab021ce38701e47ad6fef48ca326/book/highway.pdf}{Chinese monograph}, commit \file{4b1a26ef7d2eab021ce38701e47ad6fef48ca326}.
+The inputs used here are the
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/4b1a26ef7d2eab021ce38701e47ad6fef48ca326/research/advance/pair-audit/COVER.md}{ordered pair cover},
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/4b1a26ef7d2eab021ce38701e47ad6fef48ca326/research/advance/normal/NORMAL.md}{empty-gap lemma}
+and \href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/4b1a26ef7d2eab021ce38701e47ad6fef48ca326/research/advance/pair/PAIR.md}{two-cell gap records}.
+\end{thebibliography}
+\endgroup

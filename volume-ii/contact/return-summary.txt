@@ -1,0 +1,17 @@
+turns 0 paths 1 with one spur 1 profiles 1 layer 0.0002659862810062953 cumulative 0.0002659862810062953
+turns 1 paths 2 with one spur 6 profiles 2 layer 0.0032030102861170923 cumulative 0.0034689965671233875
+turns 2 paths 4 with one spur 20 profiles 7 layer 0.008444296285377852 cumulative 0.01191329285250124
+turns 3 paths 14 with one spur 98 profiles 25 layer 0.01207228775368997 cumulative 0.02398558060619121
+turns 4 paths 60 with one spur 540 profiles 88 layer 0.009190681153964599 cumulative 0.03317626176015581
+turns 5 paths 298 with one spur 3278 profiles 276 layer 0.005103775709921039 cumulative 0.03828003747007685
+turns 6 paths 1746 with one spur 22698 profiles 958 layer 0.0026440952651387343 cumulative 0.040924132735215585
+turns 7 paths 10914 with one spur 163710 profiles 3047 layer 0.0012996095754051894 cumulative 0.042223742310620774
+turns 8 paths 77648 with one spur 1320016 profiles 9935 layer 0.0006179138371600951 cumulative 0.04284165614778087
+turns 9 paths 574112 with one spur 10908128 profiles 29673 layer 0.000281568448395502 cumulative 0.043123224596176374
+turns 10 paths 4720328 with one spur 99126888 profiles 91842 layer 0.0001255013521154882 cumulative 0.043248725948291857
+m/R 1/10 one spur 1.6172534353782553e-05 lower (floor to 12 digits) 999978865316
+m/R 1/2 one spur 0.008095813520515954 lower (floor to 12 digits) 989351331946
+m/R 1 one spur 0.043248725948291857 lower (floor to 12 digits) 931414185989
+m/R 2 one spur 0.09362340810769877 lower (floor to 12 digits) 716938171853
+m/R 4 one spur 0.058018402470861784 lower (floor to 12 digits) 278490829191
+OK

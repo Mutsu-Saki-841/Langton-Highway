@@ -1,0 +1,8 @@
+Matched the phase-zero word and all five archive inventories.
+Shards, original roots, transferred roots: 3630 2424241268 15971
+Replayed regions: 228310
+Direct table: five families and the worked shard match the archived receipts.
+Matched the seven pair families, base bounds and the entry and fourth-contact formulas.
+Also regenerated case.txt and fourth.txt from the small scripts.
+Matched all 23 progressions, the exceptional point, the dimensional counts and the fingerprints.
+Transcription checks only. See README.md for geometric replay and full regeneration.

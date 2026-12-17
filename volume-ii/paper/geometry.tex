@@ -1,0 +1,173 @@
+\section{The standard tail and its first visits}\label{sec:period}
+
+The phase-zero word is the concatenation of the following two lines, read from left to right.
+\begin{center}\small\ttfamily
+1011000011011000011000011010000101111000010010000111\\
+1010000100001111010000101100111100110000110010110110
+\end{center}
+For every rotated copy or phase of $W$, an initial heading determines a directed walk. If $\delta$ is the displacement of one period, put $F(z)=\delta\cdot z/2$. The coordinates $F(z)$ and $F(iz)$, where $i$ denotes a quarter turn, are signed versions of $x+y$ and $x-y$. We use Cartesian coordinates with $y$ increasing northwards.
+
+\begin{fcheck}[One period]\label{check:word}
+The $104$ cyclic factors of length $20$ have distinct starting phases. A full period restores the heading, $\delta=(\pm2,\pm2)$, and $F(\delta)=4$. In a two-sided repetition, no later value of $F$ falls more than nine below any earlier value. The transverse range is at most ten. In phase zero, the relative heights of the read positions lie in $[0,10]$.
+\end{fcheck}
+
+To check this, form $WW$. At each of the $104$ offsets and each of the four headings, walk $104$ steps starting at zero. Record the minimum forward coordinate and the transverse range. The heading returns after $104$ steps. Subsequent periods add $4$ to the forward coordinate, so the minimum relative to each start is attained within the first period. The script \file{triples/all/word.py} also recovers the displayed word directly from the blank orbit.
+
+\begin{lemma}[A clean last copy]\label{lem:tail}
+Suppose the actual read word contains $k\ge3$ consecutive phase-zero copies of $W$. If the start of the last copy has forward height strictly above every initial black cell and every read position preceding the run, the word continues periodically for ever.
+\end{lemma}
+\begin{proof}
+A copy starting three periods earlier has maximum height at most $10-12$ relative to the current start. Thus, in the last copy, only the two preceding copies and its own earlier reads can affect a cell. The earlier board is white there. Move all three copies by $\delta$ and compare reads of the next copy successively. Earlier visits to the same cell in the two preceding copies correspond by translation. The visits so far in the new copy correspond by induction. This gives the expected colour, turn and next position. The same reasoning applies at every later period.
+\end{proof}
+
+A second test, used for the many short continuations, has no clean-height requirement. At a proposed start let $C$ be the set of cells in one candidate period and let $D=(C+\delta)\setminus C$. The main search uses just the phases $0,\ldots,7$ in the displayed word. There are $40$ cells in $C$ and $22$ in $D$, for each such phase. In each coset modulo $\Z\delta$, $C$ is an interval of consecutive translates. These facts follow by listing the $104$ positions. Thus the future cells are the disjoint union
+\begin{equation}\label{eq:front}
+               C\ \sqcup\ \bigsqcup_{j\ge0}(D+j\delta).
+\end{equation}
+On $C$ check the actual colour against the bit required on the first visit. Require every cell in the other sets to be white. Enclose the current black set and the starts $D$ in one square. Each ray need only be checked up to its first exit, since it cannot re-enter.
+
+The check in \file{word.py} also validates the candidate itself. Start with just the prescribed black cells of $C$. Let $h$ be the forward range of $C$ divided by four, rounded down. Simulate the copies numbered $0$ through $h+1$, checking every read. From copy $h+1$ on, all sites were initially white, since these copies miss $C$. No earlier copy at distance greater than $h$ can overlap the current one. Thus the last tested copy and each following one see the same preceding visit lists up to translation. Induction proves the infinite word. Matching the first-visit colours on any other board reproduces it one read at a time. A failed test carries no implication.
+
+\subsection{First visits beyond a clean cut}\label{sec:rays}
+
+An actual read at time $u$ is a first visit if its cell was never read at times $0,\ldots,u-1$. Suppose the test of Lemma~\ref{lem:tail} has passed. Put $B$ equal to the forward height \emph{after} the last tested copy. Simulate one further copy. No later read can be a new visit below $B$. For each coset modulo $\Z\delta$ met by one period, take the unique point of height in $[B,B+4)$. The additional copy and the preceding ones contain all $22$ representatives. Indeed, the height span of a phase-zero period is ten, so translating a position to this interval takes at most two periods backwards from the extra copy. The portion before the matched run lies strictly below $B-4$.
+
+Every representative $z$ accounts for the ray $z+j\delta$, $j\in\N=\{0,1,\ldots\}$. For any phase at which $z$ could be read, the corresponding copy lies inside the matched part or the extra copy. All possible times of this type advance by $104j$ when $z$ is replaced by $z+j\delta$. Taking the earliest gives the same increment for the first visit. This argument uses the entire tested block. Merely listing new cells in an arbitrary period near a complicated transient could miss an earlier visit.
+
+\section{Transporting a contact through a variable gap}\label{sec:fold}
+
+We first vary distances on an orbit already known to enter. Write $s$ for any of $\pm(x+y),\pm(x-y)$, and $v$ for the vector with coordinates of absolute value two and $s(v)=4$. A $21$-letter window is legal when it occurs in the cyclic word $W$. Mark time zero and time $i+2$ for every illegal start $i$. All marks are at pre-read positions.
+
+\begin{lemma}[Marked pieces]\label{lem:pieces}
+Between consecutive marks, including the left endpoint and excluding the right, the read word is a factor of $W^\infty$. The last infinite piece is periodic. Suppose $c\ge11$ and every mark and every seed lies at a height
+\begin{equation}\label{eq:clean}
+                  s\le c-11\qquad\text{or}\qquad s\ge c+14.
+\end{equation}
+Call these two alternatives low and high. A piece with both endpoints low stays below $c$, and one with both endpoints high stays at or above $c+4$. A piece joining opposite sides drifts in the direction of the crossing.
+\end{lemma}
+\begin{proof}
+Two successive legal windows share $20$ letters, which determine the phase. If successive bad starts are $i,j$ with $j>i+1$, the intervening legal windows cover $[i+2,j+2)$. Consecutive bad starts give just one bit. At the beginning, either a legal run covers the initial piece or the piece has length two and all two-bit words occur in $W$. Only finitely many starts are bad on an entering orbit. The final legal run fixes the infinite piece, also when no start is bad.
+
+For a piece of forward drift the drawdown bound of nine applies to every pair of positions, including the endpoint position. Use the opposite inequality for backward drift and the range bound of ten for transverse drift. This proves all three claims with the margins in \eqref{eq:clean}. For an infinite piece, interpret its far end as the side of drift, or as its starting side when transverse.
+\end{proof}
+
+\begin{lemma}[Fold and order]\label{lem:fold}
+Under \eqref{eq:clean}, move the high seeds out by $nv$, $n\in\N$. An old cell $z$ now has copies $z+jv$ with $j=0$ below $c$, $j=n$ at or above $c+4$, and $0\le j\le n$ in the strip $c\le s<c+4$. Each copy has the ordered list of visits of $z$, in the corresponding marked pieces. In particular, a first visit is later than the first visit to a specified visited seed if and only if the first visit to its copy is later than the first visit to the transported seed.
+\end{lemma}
+\begin{proof}
+Translate high marks together with the seeds. Give each finite crossing piece $104n$ more steps of the same phase. Noncrossing pieces keep their word. Endpoints match since a crossing period displaces $v$ or $-v$, as appropriate. An infinite crossing is continued in the same phase.
+
+For a new cell $z'$, choose the unique old cell $z=z'-jv$ by taking
+\[
+           j=\min\{n,\max\{0,\lfloor(s(z')-c)/4\rfloor\}\}.
+\]
+The copied strip is initially blank. In a positive crossing, an old visit at local time $u$ is a visit to this copy at $u+104j$. For a negative crossing the new local time is $u+104(n-j)$. These formulas follow from the two-sided periodic walk. Conversely, in a positive crossing the recovered $u$ cannot be negative. That would require $j>0$ and an old height at most the start height plus nine, hence below $c$. Nor can $u$ reach or exceed the length of a finite piece. This would require $j<n$ and a height at least the endpoint height minus nine, hence above the strip. The negative case reverses the roles of the two sides. Noncrossing pieces undergo just one translation or none. Thus each new cell inherits all the old visits in the same order, with the same prescribed readings. The initial colour and successive flips validate the proposed walk.
+
+First visits in different pieces have their order preserved. In a single positive crossing a reversal relative to a specified high seed would require visiting that seed and then dropping to the strip or below. The drop would be at least eleven. A reversal relative to a low seed requires the same forbidden drop in the other comparison. For a negative crossing use the reversed inequality. The comparison uses the clearance of one specified seed. It need not preserve the order of two arbitrary first visits.
+\end{proof}
+
+This proof only requires a decomposition into periodic factors with clear endpoints. For a second insertion use the transported decomposition without having to relocate the illegal windows. Extended crossings are still periodic, and after translating the appropriate marks all endpoint margins remain valid. For parallel cuts in the same direction the moving sets are strictly nested in our input. A seed high for the inner cut and low for the outer separates their levels by at least $14+11=25$. Move the outer cut with any inner expansion. An outer expansion leaves all inner margins valid. Opposite cuts have the origin between them and disjoint moving sets. For perpendicular cuts, a piece crossing one strip has range at most ten along the other coordinate. It starts with the clearance in \eqref{eq:clean} and never touches that other strip. Expansion along one axis leaves the other heights of marks unchanged. In particular, no \emph{visited} cell is in both strips, even when the geometric strips intersect.
+
+\section{Enumerating the third contact}\label{sec:pairs}
+
+An initial black cell can first affect a trajectory only when it is first read. Name the first three distinct initial black cells read $P,Q,Z$ in that order. A cell that has been flipped to black by the ant does not count as a new initial cell. If at most two are read, deletion of the rest reduces the question to the pair theorem. If all three are read, deleting $Z$ preserves the path through the arrival at $Z$.
+
+\subsection{The inherited two-cell partition}
+
+Here are the input construction and the numerical checks from the first volume~\cite{pair}. The blank path enters at $9977$ with displacement $v=(-2,-2)$. Cutting at time $13\,097=9977+30\cdot104$ gives $2036$ earlier first visits and $22$ ray starts in the following period. Thus $P$ is either fixed or $p+nv$ on one of these rays.
+
+For each of the $2058$ choices at its base, run the one-cell orbit and take its first phase-zero time $A$ on the permanent tail. To recover it, let $t$ be the next read index after three phase-zero periods that pass the clearance test. With $b_i$ the bit at time $i$, start at $E=t-312$ and decrease $E$ while $E>0$ and $b_{E-1}=b_{E-1+104}$. A mismatch precludes any earlier permanent shift, since that shift would also have period $104$. Thus $A=E+((t-E)\bmod104)$. Put $F(z)=\delta\cdot z/2$ for its own displacement $\delta$. Let $M$ be the largest forward height among the origin, seed and reads before $A$. The first volume chooses
+\[
+ U=A+104\max\left(7,\ 1+\left\lfloor \frac{M-F(p_A)+20}{4}\right\rfloor\right).
+\]
+For every base this is after the first contact. The largest $U$ is $107\,090$. The height at $U$ is greater than $M+20$. A read in this or any later period can meet only the previous two periods and earlier steps of its own period. Thus the first-visit offsets repeat exactly under translation by $\delta$. The blank cut satisfies the same margin. Enumerate first visits after $P$ up to $U$ exclusive, then the $22$ first visits in $[U,U+104)$, the latter representing rays with step $\delta$. The time offsets in a clean phase-zero period are
+\[
+\begin{gathered}
+ 13,14,15,27,28,29,32,38,45,46,47,\\
+ 55,56,57,60,61,62,70,71,72,75,89 .
+\end{gathered}
+\]
+These offsets concern a cut in time. Section~\ref{sec:rays} uses a cut in space and may choose a different representative of the same ray.
+
+At the $22$ moving bases, $s=-x-y$ and the first-volume computation gives a clear strip starting at $c=32$, except at the base $(-77,-58)$, where $c=36$. Lemma~\ref{lem:fold}, applied to the first seed, transports the second contact through this strip. The parameter $n$ for a first visit inside it splits as $i+j=n$. Table~\ref{tab:pairs} lists the resulting ordered pairs. For each ray of second contacts the reverse check below verifies that its base lies outside the strip and its step cannot enter it. In the transverse case the height is constant. In the parallel cases the ray moves towards higher $s$ on the high side or lower $s$ on the low side.
+
+\begin{table}[tb]
+\centering
+\caption{The ordered pair input. All displayed parameters range independently over $\N$. The symbol $p$ denotes a first-contact base and $q$ a base on its one-cell path.}\label{tab:pairs}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+First parent & $P$ & $Q$ & Dimension & Number\\
+\midrule
+Fixed & $p$ & $q$ &0& $1\,883\,320$\\
+Fixed & $p$ & $q+j\delta$ &1& $44\,792$\\
+Moving & $p+iv$ & $q$ &1& $1\,130$\\
+Moving & $p+iv$ & $q+iv$ &1& $24\,897$\\
+Moving & $p+(i+j)v$ & $q+jv$ &2& $22$\\
+Moving & $p+iv$ & $q+j\delta$ &2& $22$\\
+Moving & $p+iv$ & $q+iv+j\delta$ &2& $462$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second use of a fold requires fresh clearance on the \emph{two}-cell orbit. Split each ray at its proposed threshold $k$, taking $0,\ldots,k-1$ separately and retaining the tail from $k$. Split a quadrant into $i,j\ge k$, the rays $i<k$ and the rays $i\ge k,j<k$. Split each boundary ray by the same one-dimensional rule, using its own threshold. These are disjoint integer partitions for any nonnegative thresholds. The input file supplies the thresholds and candidate cuts. We verify the geometric conditions anew.
+
+\begin{fcheck}[Pair tables]\label{check:inputs}
+There are $2\,274\,567$ fixed pairs, $82\,675$ one-parameter pairs and $506$ two-parameter pairs after subdivision. The dimensions and coordinates are produced by \file{plan.py}. The check \file{baseline.py} regenerates the ordered pair input with the archived one-cell program. For each final row the contact check reads $P$ before $Q$, certifies a clean tail and checks \eqref{eq:clean} at all seeds and marks for each retained cut. Its high seeds must be exactly the proposed nonempty moving subset. After the matched run begins all $21$-windows are legal, so a finite scan suffices.
+\end{fcheck}
+
+\subsection{Reading the tables backwards}\label{sec:pairaudit}
+
+The subdivision can be checked without knowing its thresholds. For each of the blank and the $2058$ one-seed paths, the transverse coordinate together with the forward height modulo four separates the $22$ rays. A first visit before the time cut with the same two data lies strictly behind the corresponding ray start. Thus we can invert the first-visit table. A moving $P$ determines $n$. Fold $Q$ back by the strip rule, retaining its copy number $j$, then invert the one-seed table. For a cell in the strip the recovered parameters are $(n-j,j)$. The ray starts in the other cases lie outside the strip and their forward motion never takes them into it. These tests recover a unique original family and a parameter point. Substitute the point back, check both cells and match each surviving direction and its moving subset to a distinct original axis.
+
+For a single original family on $\N^d$, let $b$ be the parameter point of a row and $J$ its remaining free axes. Its indicator is
+\[
+       \prod_{i\in J}[x_i\ge b_i]\prod_{i\notin J}[x_i=b_i].
+\]
+Extend by zero off $\N^d$ and take a backward difference in every coordinate. The factors become $\delta_{b_i}$ and $\delta_{b_i}-\delta_{b_i+1}$ respectively. Each row affects at most four points. The sum must be precisely a unit mass at the origin, separately in every original family. This suffices since successive prefix sums recover the multiplicity at every point. In dimension zero just count the row once.
+
+\begin{fcheck}[Reverse cover and finite crossings]\label{check:pairaudit}
+Starting from the blank path, we reconstruct all seven cases in a separate program. The only inputs to \file{triples/replay/pair/audit.cpp} are the three final tables. It checks all the differences above. It also replays every pair base from time zero, taking $60\,579\,096\,568$ steps in all. For the one- and two-seed bases respectively, the maximum entry times are $106\,258$ and $267\,793$. The sums of finite crossing counts over the free axes are at most two and five.
+\end{fcheck}
+
+For clarity, a finite crossing for axis $i$ is a piece between consecutive marks on opposite sides of its strip. Let $a_i$ count these, omitting the final infinite piece. If $E>0$, the last illegal $21$-start is $E-1$ since its last twenty letters force the phase. Hence the final mark is at $E+1$. That mark is one step after entry. The letter immediately before it survives even when its piece grows, because each extension adds whole periods. The infinite phase after the mark is unchanged. The same argument with transported marks allows a second expansion. If $E=0$ there is only the infinite piece. Thus the expanded entry time is at most $E+104\sum_i a_i n_i$. Each axis has a seed of positive height gaining four per unit and losing nothing on the other axis, so each $n_i\le R/2$. Thus the crossing counts contribute at most $104\cdot5R/2$. Along with the blank and one-seed bounds this gives
+\begin{equation}\label{eq:paircap}
+           E(S)\le267\,793+260R
+       \qquad\text{if at most two seeds are contacted.}
+\end{equation}
+
+\subsection{A third cell on a pair path}
+
+For each new pair base, use a clean copy as in Lemma~\ref{lem:tail}, requiring that $Q$ has been read by the end of the first copy in the run. Put $B$ at the next phase-zero start as in Section~\ref{sec:rays}. Enumerate all first visits strictly after the first read of $Q$, recording individually those below $B$ and retaining the $22$ frontier representatives in $[B,B+4)$. A copy starting at height $B-12$ or below never rises above $B-2$. The first visit at height $B$ therefore cannot precede the penultimate copy, which starts after the first read of $Q$. The tests also count the $22$ representatives explicitly.
+
+Let a parameter for the pair increase by one when the subset $M\subseteq\{P,Q\}$ moves by $v$. On adjoining the third site, the parameter acts as follows.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Height of $Z$ & Moving subsets & Parameters\\
+\midrule
+$s(Z)<c$ & $M$ & $n$\\
+$s(Z)\ge c+4$ & $M\cup\{Z\}$ & $n$\\
+$c\le s(Z)<c+4$ & $M\cup\{Z\}$, then $M$ & $i,j$ with $i+j=n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the third case, $Z$ moves by $iv$ and $M$ by $(i+j)v$. A third site on a frontier ray has one further parameter moving only $Z$. It cannot also be in a copied strip. For the same forward axis $B$ exceeds every seed height, including that of a seed on the high side. For the reverse axis $s(Z)\le-B<0$. In the transverse case the height is constant along the ray, and the representative is checked to be outside the strip.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=.95\linewidth]{one-mark.pdf}
+\caption{A possible third site in a copied strip. The open circles are still white initially. Choosing the second of five copies sets $i=1$ and $j=3$. Both original seeds move by $4v$. The drawing uses the height coordinate only.}\label{fig:mark}
+\end{figure}
+
+\begin{proposition}[Complete disjoint cover]\label{prop:cover}
+The configurations from which all three initial cells are read are partitioned into families of dimension at most three. Each family is a translate of a free nonnegative integer cone with one moving subset per generator.
+\end{proposition}
+\begin{proof}
+In the two-cell orbit, adding a black cell on a first visit after $Q$ leaves all earlier reads unchanged. Conversely the third initial cell must appear in the list. Lemma~\ref{lem:fold} preserves this comparison with $Q$ for all copies and all pair parameters. There is at most one split of a parameter, or one additional frontier ray. First-contact order determines $P,Q$ uniquely. The blank first visit fixes the base and delay of $P$. Undoing its fold fixes the base for $Q$, including its ray offset or copy number. The subsequent threshold subdivisions are disjoint. Folding $Z$ back through these gaps recovers both its old position and, if necessary, its copy number. The frontier ray and offset are unique by the first-visit description.
+
+For linear independence, project to the first two sites. The three types of two-dimensional pair generators in Table~\ref{tab:pairs} are
+\[
+ ((v,0),(v,v)),\qquad ((v,0),(0,\delta)),\qquad
+ ((v,v),(0,\delta)).
+\]
+Each pair is independent even if $v$ and $\delta$ are parallel. A new ray has zero projection and nonzero third component. Splitting a generator $U$ gives $(U,v)$ and $(U,0)$ in the three-site space. Any linear relation projects to a relation forcing the two coefficients to sum to zero and every other coefficient to vanish. The last component now forces both to vanish.
+\end{proof}

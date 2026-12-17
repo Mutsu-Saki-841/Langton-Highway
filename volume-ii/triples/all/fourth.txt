@@ -1,0 +1,9 @@
+last large D at 491642, suffix from 504385 has D<=95; E=504386+33580n
+G0 first three 29913 33463 82285 T 506050 terminal (-113, 25) shift (-2, 2)
+cuts 484 484 volume 33580 old H at most 144 S=85 [(15, (-113, 28)), (29, (-114, 29))]
+R3=399+46n; odd s>=115; tau4=730 R3+52 s+208919
+uniform radius 399+46n: tau4=520937+35972n
+direct check 399 115 (-115, 30) 506169
+direct check 399 399 (-399, 314) 520937
+direct check 445 445 (-445, 360) 556909
+direct check 491 913 (-913, 828) 614825

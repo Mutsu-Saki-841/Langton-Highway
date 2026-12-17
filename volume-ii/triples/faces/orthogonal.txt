@@ -1,0 +1,3 @@
+parallel 1807 orthogonal 69 total 1876
+partition {'B': 856, 'period_1': 856, 'period_18': 567, 'non104': 856, 'period_6': 289, 'sim': 856, 'work': 223933946, 'replayed': 856} peak bound 424213 sum of coefficients 9548/9
+All orthogonal certificates replayed.

@@ -1,0 +1,6 @@
+stencil ((0, 0), (0, 1), (1, -1), (1, 1), (2, 0)) past 12 future 16 nodes [179, 88] futures 23 solutions 0 sample []
+stencil ((0, 1), (1, -1), (1, 1), (2, 0)) past 12 future 16 nodes [691, 1915] futures 107 solutions 235 sample ['1100111100110000110010100100']
+stencil ((0, 0), (1, -1), (1, 1), (2, 0)) past 12 future 16 nodes [215, 146] futures 32 solutions 6 sample ['0100001111010000111101000011']
+stencil ((0, 0), (0, 1), (1, 1), (2, 0)) past 12 future 16 nodes [333, 708] futures 52 solutions 46 sample ['1001111001100001100101001001']
+stencil ((0, 0), (0, 1), (1, -1), (2, 0)) past 12 future 16 nodes [286, 194] futures 42 solutions 10 sample ['0100001111010000111101101111']
+stencil ((0, 0), (0, 1), (1, -1), (1, 1)) past 12 future 16 nodes [289, 269] futures 43 solutions 21 sample ['0100001111010000111101001111']

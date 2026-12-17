@@ -1,0 +1,21 @@
+turns 0 simplices 1 0 four-way terms 0 cum. increment 0.0
+turns 1 simplices 2 0 four-way terms 0 cum. increment 0.0
+turns 2 simplices 4 0 four-way terms 0 cum. increment 0.0
+turns 3 simplices 10 4 four-way terms 4 cum. increment 0.006514683620442434
+turns 4 simplices 30 30 four-way terms 8 cum. increment 0.016790124690364006
+turns 5 simplices 86 212 four-way terms 11 cum. increment 0.02622980483971915
+turns 6 simplices 302 1444 four-way terms 17 cum. increment 0.03191029508066968
+turns 7 simplices 1006 9908 four-way terms 21 cum. increment 0.03486990901805686
+turns 8 simplices 4126 73522 four-way terms 26 cum. increment 0.036270514681278614
+turns 9 simplices 15646 558466 four-way terms 34 cum. increment 0.036889072672330055
+turns 10 simplices 72766 4647562 four-way terms 40 cum. increment 0.037151297708559856
+turns 11 simplices 306238 39503576 four-way terms 46 cum. increment 0.03725791418567609
+turns 12 simplices 1576318 366252978 four-way terms 57 cum. increment 0.0373003779009212
+three-way turn cutoff 24 four-way turn cutoff 12
+transport and degree checks OK
+m/R 1/10 three 2.005852572336588e-05 four 1.5460364645039398e-05 lower (floor to 12 digits) 999955843801
+m/R 1/2 three 0.014254914691298354 four 0.007523505609490741 lower (floor to 12 digits) 977035866612
+m/R 1 three 0.09828100571897887 four 0.0373003779009212 lower (floor to 12 digits) 862351523562
+m/R 2 three 0.24887625948533026 four 0.07552101465643413 lower (floor to 12 digits) 562992719846
+m/R 4 three 0.12995732128708856 four 0.04882443021429633 lower (floor to 12 digits) 186845915899
+OK

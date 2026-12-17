@@ -1,0 +1,2 @@
+synthetic walks 370 shallow returns 30770 distinct charged steps 19692
+first-summit recovery, no double charge, three-scale tests OK

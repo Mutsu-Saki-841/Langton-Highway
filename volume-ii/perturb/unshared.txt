@@ -1,0 +1,6 @@
+group 0 pilots=1 options=27706 reused=0 direct=27706 work=221376953 max=182168 witness=0,0,131018,-2513,2507
+group 1535 pilots=1 options=25675 reused=0 direct=25675 work=334201127 max=409902 witness=1535,0,131067,-2170,-2135
+group 1564 pilots=12 options=228108 reused=0 direct=228108 work=1836715608 max=189081 witness=1564,0,41656,-660,644
+group 7200 pilots=12 options=314748 reused=0 direct=314748 work=3507488556 max=313577 witness=7200,0,131081,-2491,-2240
+group 8247 pilots=12 options=328260 reused=0 direct=328260 work=4160818788 max=651474 witness=8247,9,131051,-2518,-2453
+group 8608 pilots=12 options=325985 reused=0 direct=325985 work=2612932554 max=182243 witness=8608,2,131093,2367,2378

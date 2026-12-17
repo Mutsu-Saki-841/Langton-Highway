@@ -1,0 +1,19 @@
+8670 files verified. Extra local files, if any, were ignored.
+main checked 72 pre-pause records after resume. Timestamps and file digests unchanged.
+direct checked 199 pre-pause records after resume. Timestamps and file digests unchanged.
+Bundle SHA-256 1f89a8b5f03afeb51fe4bfc4fb4ea0e3415dad0fa48e81811907068729416df6
+No additions, deletions or modified files in the 8670-file distribution or its own manifest.
+main all three regenerated parent tables match byte for byte
+direct all three regenerated parent tables match byte for byte
+forest all three regenerated parent tables match byte for byte
+sample all three regenerated parent tables match byte for byte
+Verified run identities rebuild sources 32 generated files 10
+Verified run identities direct sources 43 generated files 6
+LF-exact main/reconstructed triples/all/results.txt a0dc4e6ac79c0cb8a19ec2f459e6c14649bca86176a12595a5a16d543fe20036
+LF-exact direct/direct-full triples/replay/full.txt e381fc184a2d6a7883887640fcd748fda11779011de9c9b23a856269ea6475e0
+LF-exact forest/forest triples/all/results.txt a0dc4e6ac79c0cb8a19ec2f459e6c14649bca86176a12595a5a16d543fe20036
+LF-exact forest/pair triples/replay/pair/full.txt 0d8a9f2a0545d318f2f71add82f6c2a54450801d7e89bcf7884faf6d13b2eac5
+LF-exact forest/contacts triples/all/contact_check.txt 2e1444720b8ea10255931c541ac72708dc061c50c4911065d0d097f0768528eb
+Matched 10 sample files including applicable trees in all
+Matched 7 sample files including applicable trees in direct
+REPRODUCTION CHECK PASS. Each build and simulation used local source code and inputs only.

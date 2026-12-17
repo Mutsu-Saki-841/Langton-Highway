@@ -1,0 +1,4 @@
+104 phases and four rotations, H/V gains (4, 8) (8, 4)
+right re-entry first_from_right 2225 prefix_max 16 first_hit 1403 net_at_old_cut 0
+local left admissions 10 read count 280 first maximum 130 columns cleaned [1]
+90 grids over six prefixes kept rectangles 59 local records 309 paired columns 278 cleared and revisited 0

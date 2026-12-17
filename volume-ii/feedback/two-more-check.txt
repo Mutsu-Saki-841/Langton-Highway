@@ -1,0 +1,27 @@
+diagonal 0 basic 5610 extra 2532 latest 282629
+diagonal total basic, extra, max terminal, max prefix, steps 5610 2532 281381 282629 1159069421
+strip crossings [(2, 7910), (3, 224), (4, 7), (5, 1)]
+near 0 basic 4445 extra 0 latest 190433
+near 1 basic 6921 extra 0 latest 270798
+near 2 basic 2851 extra 0 latest 144017
+near 3 basic 3992 extra 0 latest 141702
+near 4 basic 5868 extra 0 latest 200889
+near 5 basic 3751 extra 0 latest 118935
+near 6 basic 3379 extra 0 latest 136602
+near 7 basic 3155 extra 0 latest 134912
+near 8 basic 3755 extra 0 latest 169739
+near 9 basic 3739 extra 0 latest 123892
+near 10 basic 3130 extra 0 latest 123153
+near 11 basic 2949 extra 0 latest 143952
+near 12 basic 2948 extra 0 latest 121931
+near 13 basic 2957 extra 0 latest 122079
+near 14 basic 3745 extra 0 latest 106584
+near 15 basic 3911 extra 0 latest 107317
+near 16 basic 2907 extra 0 latest 132890
+near 17 basic 3714 extra 0 latest 150210
+near 18 basic 2866 extra 0 latest 132570
+near 19 basic 2886 extra 0 latest 132670
+near 20 basic 4509 extra 0 latest 127869
+near 21 basic 3408 extra 0 latest 147746
+near total basic, extra, max terminal, max prefix, steps 81786 0 249582 270798 4886328811
+strip crossings [(1, 67631), (2, 14155)]

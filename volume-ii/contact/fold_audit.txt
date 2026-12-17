@@ -1,0 +1,8 @@
+0 1 1 all counts and rational coefficients agree
+1 2 2 all counts and rational coefficients agree
+2 4 7 all counts and rational coefficients agree
+3 14 25 all counts and rational coefficients agree
+4 60 88 all counts and rational coefficients agree
+5 298 276 all counts and rational coefficients agree
+6 1746 958 all counts and rational coefficients agree
+OK

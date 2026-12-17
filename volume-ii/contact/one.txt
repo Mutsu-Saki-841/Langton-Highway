@@ -1,0 +1,24 @@
+13 -77 -51 cut 32 distinct 22 early 22 tail -2 -2 moves 1
+14 -78 -51 cut 32 distinct 22 early 22 tail -2 -2 moves 1
+15 -78 -50 cut 32 distinct 22 early 22 tail 2 -2 moves 1
+27 -78 -52 cut 32 distinct 22 early 22 tail -2 -2 moves 1
+28 -79 -52 cut 32 distinct 22 early 22 tail -2 -2 moves 1
+29 -79 -51 cut 32 distinct 22 early 22 tail -2 2 moves 1
+32 -77 -52 cut 32 distinct 22 early 22 tail -2 2 moves 1
+38 -78 -53 cut 32 distinct 22 early 22 tail -2 2 moves 1
+45 -77 -55 cut 32 distinct 22 early 22 tail 2 -2 moves 1
+46 -78 -55 cut 32 distinct 22 early 22 tail 2 -2 moves 1
+47 -78 -54 cut 32 distinct 22 early 22 tail 2 -2 moves 1
+55 -78 -56 cut 32 distinct 22 early 22 tail -2 2 moves 1
+56 -79 -56 cut 32 distinct 22 early 22 tail -2 2 moves 1
+57 -79 -55 cut 32 distinct 22 early 22 tail 2 -2 moves 1
+60 -77 -56 cut 32 distinct 22 early 22 tail -2 -2 moves 1
+61 -77 -57 cut 32 distinct 22 early 22 tail -2 -2 moves 1
+62 -78 -57 cut 32 distinct 22 early 22 tail -2 2 moves 1
+70 -76 -57 cut 32 distinct 22 early 22 tail -2 -2 moves 1
+71 -76 -58 cut 32 distinct 22 early 22 tail -2 2 moves 1
+72 -77 -58 cut 36 distinct 44 early 22 tail -2 2 moves 0
+75 -76 -56 cut 32 distinct 22 early 22 tail -2 -2 moves 1
+89 -75 -57 cut 32 distinct 22 early 22 tail -2 -2 moves 1
+V_1/R = 11 on 21 rays, 11 + 22z on 1 ray
+OK

@@ -1,0 +1,19 @@
+ratios 32/747 163/3332 139/2472 63/1096 minimum gap 53/42333
+row 0 base (-959, -933, -1759, -1732, -2548, -2527, -508, -525) E 475280 N9 67253
+axis data ((-1, 15, 10), (-1, 7, 1), (-1, 6, 1), (-1, 4, 1))
+N5, N9 3869 67253 increment 63 1096
+physical 0 515 E 4034960 N5 N9 36314 631693
+physical 0 1262 E 9198224 N5 N9 83375 1450405
+row 514 base (-1191, -1164, -1992, -1971, -551, -567, -835, -856) E 520735 N9 107299
+axis data ((-1, 15, 1), (-1, 11, 1), (-1, 3, 6), (-1, 2, 1))
+N5, N9 6105 107299 increment 32 747
+physical 2 702 E 3522487 N5 N9 28569 631693
+physical 2 1798 E 8208983 N5 N9 63641 1450405
+equal N9 at indices 515 702 plus k times 747 1096
+common 631693 step 818712
+other 36314 step 47061
+other 28569 step 35072
+equal N5 at indices 36 1 plus k times 32 63
+common 6137 step 2016
+other 106709 step 35072
+other 108046 step 47061

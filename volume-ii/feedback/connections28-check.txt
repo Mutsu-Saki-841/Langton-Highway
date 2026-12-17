@@ -1,0 +1,18 @@
+classify 22 cap 27 max time 565 lowest -7 steps 7981 headings {2: 2}
+32-period independent replay 22 passed
+expand 22 cap 26 end 535 lowest -7 ahead 6 terminal {2: 2} children 2677
+classify 2677 cap 27 max time 4483 lowest -8 steps 4329610 headings {1: 13, 2: 161}
+32-period independent replay 2677 passed
+expand 22 cap 23 end 480 lowest -7 ahead 0 terminal {} children 803
+expand 803 cap 24 end 740 lowest -7 ahead 6 terminal {1: 6, 2: 4} children 32746
+classify 32746 cap 25 max time 4468 lowest -14 steps 29573403 headings {0: 8, 1: 369, 2: 254, 3: 11}
+32-period independent replay 32746 passed
+reverse (95, 202, 227) terminal 636 4 8
+reverse (101, 285, 410) terminal 656 4 8
+reverse (101, 304, 314) terminal 568 4 8
+reverse (111, 147, 262) terminal 616 4 8
+reverse (111, 147, 263) terminal 656 4 8
+reverse (111, 147, 303) terminal 612 4 8
+reverse (111, 224, 234) terminal 488 2 10
+reverse (115, 256, 266) terminal 520 2 10
+All low-cost connection checks passed.

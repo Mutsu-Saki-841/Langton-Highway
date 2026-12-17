@@ -1,0 +1,32 @@
+phase 14  nodes 161071430510
+phase 27  nodes 3
+phase 32  nodes 871034662710
+phase 60  nodes 0
+phase 61  nodes 119560834009
+phase 62  nodes 0
+phase 75  nodes 283073264693
+nodes 1434740191925  max length 1472  max dead 1388  lower bound f -48
+cost  heading 0  heading 1  heading 2  heading 3
+  11          1          0          0          0
+  12          0          0          0          0
+  13          2          0          0          2
+  14          2          0          0         12
+  15          1          1          0         18
+  16         11          0          8         57
+  17         31          2         41        147
+  18         67          4        114        314
+  19        192         11        391        900
+  20        476         29       1550       2371
+  21       1149         67       5582       6262
+  22       2957        165      18432      16878
+cost   -12  -14  -16  -18  -20  -22
+  15    0    0    0    0    0    0
+  16    8    0    0    0    0    0
+  17   25   16    0    0    0    0
+  18   33   49   32    0    0    0
+  19  154   76   97   64    0    0
+  20  724  340  165  193  128    0
+  21 2264 1514  760  402  385  256
+  22 6283 4941 3294 1766  863  769
+max overhang 16
+minimum imports in each margin 0 0 0 0 0 0 0 0 0 0 0

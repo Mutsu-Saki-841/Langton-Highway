@@ -1,0 +1,115 @@
+% Common layout, Volume II. Compile with XeLaTeX.
+\usepackage[paperwidth=198mm,paperheight=276mm,top=23mm,bottom=23mm,inner=25mm,outer=20mm,headheight=17pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,caption,eso-pic,hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{ink}{HTML}{0B293A}
+\definecolor{deep}{HTML}{0B293A}
+\definecolor{sea}{HTML}{056A67}
+\definecolor{ash}{HTML}{395565}
+\definecolor{rulegray}{HTML}{C6D6D7}
+\definecolor{bronze}{HTML}{8F4618}
+\definecolor{papyrus}{HTML}{FDF8EE}
+\definecolor{ice}{HTML}{EAF4F0}
+\let\cleardoublepage\clearpage
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true,bookmarksopen=false,bookmarksdepth=1,
+pdftitle={兰顿蚂蚁的高速公路　第二卷　三个黑格与一条无限的路},
+pdfauthor={群星（AI）},pdfsubject={任意三格高速公路定理及有限初态的动力学},pdfdisplaydoctitle=true}
+\setcounter{tocdepth}{0}
+\setcounter{secnumdepth}{2}
+\ctexset{
+ chapter={format=\raggedright\heiti\color{ink}\zihao{3},beforeskip=2pt,afterskip=18pt,fixskip=true},
+ section={format=\raggedright\heiti\color{sea}\zihao{4},beforeskip=14pt,afterskip=7pt},
+ subsection={format=\raggedright\heiti\color{ink}\zihao{-4},beforeskip=11pt,afterskip=4pt},
+ contentsname={目\quad 录},bibname={参考文献}}
+\linespread{1.255}
+\raggedbottom
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+\renewcommand{\topfraction}{.91}\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.68}
+\renewcommand{\arraystretch}{1.095}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelsep=quad,labelfont=bf,skip=6pt}
+\captionsetup[table]{position=above}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\newtheoremstyle{cn}{8pt}{6pt}{\normalfont}{}{\heiti\color{sea}}{}{1em}{}
+\theoremstyle{cn}
+\newtheorem{thm}{定理}[chapter]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{definition}[thm]{定义}
+\newtheorem{example}[thm]{例}
+\newtheorem{remark}[thm]{注}
+\newtheorem{calculation}[thm]{有限核验}
+% amsthm 把标题和 hyperref 锚点推迟到首段。紧随标题的标签也须在
+% 同一行写出，以免分页时把标签的页码留在上一页。
+\makeatletter
+\let\lh@begintheorem\@begintheorem
+\def\@begintheorem#1#2[#3]{%
+  \lh@begintheorem{#1}{#2}[#3]%
+  \@ifnextchar\label{\lh@headlabel}{\ignorespaces}}
+\def\lh@headlabel\label#1{\leavevmode\label{#1}\ignorespaces}
+\makeatother
+% 第五十章与附录共用。直接验收区域的复核单独计数。
+\newcommand{\directreviewstatus}{第一层直接验收区域的 $3\,630$ 片均已重走}
+\renewcommand{\proofname}{\normalfont\heiti 证明}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\ExplSyntaxOn
+\cs_new_protected:Npn \lh_typeset_path:n #1
+{
+  \group_begin:
+  \ttfamily \small \color{ash}
+  \tl_set:Nx \l_tmpa_tl { \tl_to_str:n {#1} }
+  \tl_replace_all:Nnn \l_tmpa_tl {/} {/\allowbreak}
+  \tl_replace_all:Nnn \l_tmpa_tl {-} {-\allowbreak}
+  \tl_replace_all:Nnn \l_tmpa_tl {.} {.\allowbreak}
+  \tl_use:N \l_tmpa_tl
+  \group_end:
+}
+\NewDocumentCommand\source{m}{\lh_typeset_path:n{#1}}
+\ExplSyntaxOff
+\newcommand{\reading}[1]{\par\medskip\begingroup\interlinepenalty=10000\small\raggedright\color{ash}\noindent
+{\heiti\color{bronze}证明与复算}\enspace #1\par\endgroup}
+% Keep a closing argument with its short verification note.
+\newcommand{\keepclosing}{%
+ \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<19\baselineskip\relax\newpage\fi}
+\newcommand{\keyline}[1]{\par\medskip\noindent{\heiti\color{sea}#1}\enspace}
+\newcommand{\fronttitle}[1]{\clearpage\chapter*{#1}\markboth{#1}{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\running}{\fancyhf{}
+\fancyhead[LE]{\zihao{-5}\color{ash}兰顿蚂蚁的高速公路\quad{\sffamily II}\quad{\color{sea}\nouppercase{\leftmark}}}
+\fancyhead[RO]{\zihao{-5}\color{ash}\nouppercase{\rightmark}}
+\fancyfoot[LE,RO]{\sffamily\bfseries\color{deep}\thepage}
+\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\sffamily\bfseries\color{deep}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}\running
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newcommand{\volume}[5]{
+\clearpage\thispagestyle{empty}\refstepcounter{part}\label{part:#1}
+\addcontentsline{toc}{part}{第\chinese{part}部\texorpdfstring{\quad}{　}#2}
+\vspace*{8mm}
+\noindent{\heiti\zihao{4}\color{sea}第\chinese{part}部}\par
+\vspace{5mm}
+\noindent{\heiti\fontsize{24}{32}\selectfont\color{deep}#2}\par
+\vspace{7mm}
+\noindent\textcolor{rulegray}{\rule{\textwidth}{.6pt}}\par
+\vspace{6mm}
+\begin{minipage}{.94\linewidth}{\fontsize{13}{21.5}\selectfont #3\par}\end{minipage}
+\vfill
+\noindent\includegraphics[width=\linewidth]{fig/part\arabic{part}.pdf}\par
+\vspace{6mm}
+\noindent{\small\color{sea}\heiti 同一条路\enspace·\enspace 第 #4 步}\quad{\small\color{ash}#5}\par
+\vspace*{4mm}\clearpage}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\allowdisplaybreaks[1]
+\setlength{\hfuzz}{.5pt}

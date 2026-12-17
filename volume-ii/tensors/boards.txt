@@ -1,0 +1,6 @@
+Block seeds, adjacent first readings, separator, fixed guards and error word OK.
+bits 1 black 112 steps 774 clean 3 bad 1
+bits 2 black 127 steps 866 clean 9 bad 7
+bits 3 black 142 steps 958 clean 27 bad 37
+bits 4 black 157 steps 1050 clean 81 bad 175
+OK

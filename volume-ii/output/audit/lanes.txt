@@ -1,0 +1,15 @@
+Shards tested: 768
+Only 3 lanes reproduce the archived order and witnesses: 152 first and last (11, 385)
+Only 4 lanes reproduce the archived order and witnesses: 179 first and last (387, 766)
+Both lane settings agree with the archive: 437
+cost-witness 1
+order 329
+order+cost-witness 1
+Possible single switches from three lanes to four, inclusive: 386 387
+Exact reconstruction using three lanes on [0,386) and four on [386,768).
+No difference in U/F row multisets, maxima, histograms, work or accumulated hashes.
+These comparisons do not verify the geometric certificates.
+TREE ORDER CHECK PASS. 741 tree files per layout, 13002 input rows, 187904 B/L/P actions per layout.
+The full U row, multiplicity, ordered subtree and terminal totals agree.
+Input hashes and geometry must also be checked on each tree by complete.py.
+LANE CHECK PASS. TSV SHA-256 7d928af6b523869d7c1bb21cc6c7612df069c99719ddd2a99ad638be80d232df

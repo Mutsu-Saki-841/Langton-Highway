@@ -1,0 +1,16 @@
+W first phase east, black by (u mod 2,v-u): [(0, -3), (0, -1), (0, 0), (0, 2), (0, 3), (0, 7), (1, -3), (1, -2), (1, 1), (1, 5), (1, 6), (1, 7)]
+omitted linear terms: [(0, 0), (0, 2), (1, -2), (1, 6)]
+W mature H masks [3, 12, 13, 14]
+vertices 11536 edges 13412
+1 1 rounds 61 max 614 sha256 ba04aa68b00669d53adf090dce8ee53faff2d2a897d70d95b9a2cf742d645b02
+1 2 rounds 57 max 448 sha256 2820b0fdebfbf2a14fc92420838e1ec4b965387d3fcedcb043ea7f2dc1cc2c38
+1 3 rounds 4 max 33 sha256 eb0c93edf5bd02eaf58211596a360d5b13fbcdb50381c2bb37c380f3b51e050a
+2 1 rounds 67 max 840 sha256 2b20cc80c3285051cb316806b2ba485fb221a6a966eac3cc2e5af811fd99d36e
+2 2 rounds 60 max 504 sha256 dec558ddb1cd2af4c547fb7108c22c161d0ed57c62286d4219dd237a6eb59ee2
+2 3 rounds 7 max 96 sha256 57b11705e8ab9ec90160fde307a95b1d4c5f0d049ecf6ae7f57ec4ca582f2b45
+3 1 rounds 67 max 680 sha256 bd846b3db9bf117e7d6fd49aca776e8af23646b861e8853e35e475a07e50e1ba
+3 2 rounds 57 max 552 sha256 815ba6cdddcca0d69ebd290f8efabeb3143d24ac7db0c9f67bdf5ba989d8f06b
+3 3 rounds 7 max 56 sha256 9905db57565ba258501db13e85dca75107a3158b4a8645259556c55810eba136
+4 1 rounds 32 max 360 sha256 2149caa32c0b7fc34d9288523c54927441c5a13ea439e7da480e2f698f2dbaf6
+4 2 rounds 32 max 360 sha256 c8f3bb831fa4b779c0b309a8c33fdc19747c7035af7746aa611b7f6cb2cacd48
+4 3 rounds 1 max 0 sha256 a022fe17268666853f5d1b6bb630f438e2a1ad42aca9f67256007399704c4c13

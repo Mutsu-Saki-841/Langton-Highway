@@ -1,0 +1,13 @@
+directed crossings 155 155 terminal phase 0
+first, winding, length, range, N66, primitive 14683 1 1872 1 0 104
+first, winding, length, range, N66, primitive 31914 -1 1872 1 0 104
+first, winding, length, range, N66, primitive 52167 1 1872 1 0 104
+first, winding, length, range, N66, primitive 82932 -1 6384 1 6384 2128
+first, winding, length, range, N66, primitive 118375 1 2376 1 2376 2376
+four copies, terminal time, E, N66 183182 182761 137125
+insertion at 18427
+insertion at 41274
+insertion at 67143
+insertion at 112548
+insertion at 159127
+all checks passed

@@ -17,3 +17,9 @@ Thumbs.db
 /research/tmp/
 /research/run-all/
 *.synctex.gz
+/volume-ii/tmp/
+/volume-ii/periods/.dotnet/
+/volume-ii/periods/obj/
+/volume-ii/periods/bin/
+/volume-ii/periods/.nuget/
+/volume-ii/output/*.zip

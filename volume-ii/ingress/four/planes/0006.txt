@@ -1,0 +1,6 @@
+dim 0 0 0 21096 0
+dim 1 7363 21096 7363 0
+dim 2 682 7363 682 0
+dim 3 0 0 0 0
+exposure 416 70 9
+surface 1 6 968 32 rows=31 near=19727 slab=0 outer=682 pre=359559 work=899592414 sims=29141 reuse=7363 unresolved=0 worst=172180 at=742,9,-1,-4,-65,60,-123,-6 hash=1208994908494113744

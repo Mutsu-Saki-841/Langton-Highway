@@ -1,0 +1,175 @@
+\section{Certifying an infinite family after contact}\label{sec:join}
+
+The fold in Section~\ref{sec:fold} concerns the board with only $P$ and $Q$. Changing the first colour at $Z$ can destroy its periodic pieces immediately. We now forget the old cuts. The following construction works on any actual three-cell trajectory, irrespective of the local words within the new strip.
+
+\subsection{Two directed crossing lists}
+
+Let $X=x+y$ or $x-y$. A cut at $b$ separates $X<b$ from $X\ge b$. Whenever a step crosses the cut, record its two endpoints in order of travel. The time-ordered list of these directed edges is its crossing list. In particular the incoming direction on the receiving side is recorded. A list can be empty. We use integer heights, so $b\le X<c$ becomes $1-c\le -X<1-b$ on reversing the axis. Let $d$ be the diagonal vector with coordinates of absolute value two and $X(d)=4$.
+
+\begin{lemma}[Joining two half-planes]\label{lem:join}
+Take $b\in\Z$ and a positive integer $q$. Suppose the strip $b\le X<c=b+4q$ contains no seed and does not contain the origin. Suppose the entire suffix from time $T$ stays on one exterior side. Assume that the crossing list at $c$ equals the list at $b$ translated by $qd$. Insert a copy of the strip and translate the seeds on the side opposite the origin outwards by one strip width. The new trajectory consists of the two old exterior parts and two copies of the strip, with exactly the prescribed local visit orders. If the strip contains $L$ read events before $T$, the new trajectory has the same suffix, up to translation, from time $T+L$. In particular a permanent highway suffix remains permanent.
+\end{lemma}
+
+\begin{figure}[tb]
+\centering\includegraphics[width=.95\linewidth]{two-cut.pdf}
+\caption{The construction when the origin lies on the left. Take all departures below the right cut from the original path. Take all departures above or on the left cut from a translated copy of the path. The lists at the new common boundary agree edge by edge.}\label{fig:join}
+\end{figure}
+
+\begin{proof}
+First put the origin on the low side. Cut the entire path at each transition across $b$, and separately at each transition across $c$. In either decomposition a run comprises successive departures on one side, including its last step to the other side if it exits. There are $m+1$ runs in each decomposition, where $m$ is the common list length. The two sequences of side labels coincide because they start on the same side and alternate.
+
+At run index $a=0,\ldots,m$, take the run cut out by $c$ if its label is low, and the run cut out by $b$, translated by $qd$, if its label is high. When $a<m$, the two versions of crossing edge $a+1$ coincide. Thus the departing run delivers exactly the position and heading needed for the next run. On each side every chosen departure occurs once and in its original order. The local colours follow by induction, since the two copies of the strip are initially blank and the two half-planes are disjoint sets of read cells. There is a single last, infinite run. No finite run can be skipped or sealed off from the starting point.
+
+If the origin is on the high side, start with a high run based at $qd$ and then translate the assembled path and its seeds by $-qd$. In either case each exterior read occurs once, each strip read twice. Truncation at $T$ counts exactly $T+L$ departures. When a crossing arrives at $T$, the final truncated run may contain just its starting position. All crossings have then occurred, and the remaining departures come from a single translated run. This also transports a finite stretch before entry if it belongs to the exterior suffix.
+\end{proof}
+
+Every boundary of every new copy has the same ordered list after accounting for its translation. The construction can be iterated. It is essential to keep the order at each individual cut. The merged temporal order of the two lists is allowed to change.
+
+\subsection{Several strips}
+
+We use a common tail time $T$ for all strips. Taking the latest of several valid times adds no departures in any strip. For parallel strips separated by at least one unused level, insertion at one preserves each of the others, either unchanged or translated as a whole. For two axes, in the cases needed here at most one axis has more than one strip. Choose a single strip $C$ on one axis, followed by strips $D$ on the other. The verifier imposes two more conditions for every such pair.
+\begin{enumerate}
+\item No boundary edge of $C$ has either endpoint inside $D$, and conversely. A simultaneous crossing of the two boundaries is excluded.
+\item Between any two corresponding events of the two lists of $D$, there is no crossing of either boundary of $C$.
+\end{enumerate}
+The first condition excludes a visit to the intersection. Initially the ant is outside both strips, and a first arrival in the intersection would violate that condition. The two corresponding events of $D$ lie in one continuous exterior piece of the path relative to $C$. Each exterior piece therefore contains the same set of indices from the two lists of $D$, with matching edges in order. Inserting $C$ can permute these pieces, but it applies the same permutation to both sublists and translates both edges of each pair by the same vector. Copying $C$ preserves the height for $D$. It introduces no crossing of a $D$ boundary or departure inside $D$. All original departures in $D$ survive exactly once, and its lists still match. Translating perpendicular to the height of $D$ leaves the seed-side conditions unchanged. The same argument works for any number of insertions of $C$, after which the parallel $D$ strips are inserted.
+
+Consequently a base with strips indexed by $i$ and $k_i$ additional copies of each has a permanent tail from
+\begin{equation}\label{eq:cost}
+                         T'=T+\sum_i k_i L_i .
+\end{equation}
+Here $L_i$ counts departures with multiplicity. There are no product terms. To see how one can count without rescanning the trajectory, let $u,v$ be the arrival times of corresponding crossings at the lower and upper boundaries. Let their common sign $\epsilon$ be $+1$ for increasing height and $-1$ otherwise. Then
+\begin{equation}\label{eq:charge}
+                        L_i=\sum\epsilon(v-u).
+\end{equation}
+Indeed the indicator of the strip at a departure is the difference of the two upper half-plane indicators. The initial difference is zero. A crossing at time $u$ contributes $\epsilon(T-u)$ to the corresponding sum through departure $T-1$. This also treats a last arrival at $T$ correctly. The second implementation instead counts departures directly.
+
+\subsection{Termination of a representative}
+
+In the finite part of the computation, each purported tail passes one of the two tests in Section~\ref{sec:period}. A strip must be clear of all future boundary crossings. If the highway is transverse to the strip normal, check its range on a whole period. In the other case it must be drifting away. For a phase-zero tail, use the sign of the forward projection. In the short continuation test one can follow further periods until there is a margin of twelve levels, including all boundary events so encountered and updating $T$. The respective tests are $X(p_T)+12<b$ on the low side and $X(p_T)-12\ge c$ on the high side. The eight supported phases have forward projections of absolute value at most twelve in one period. Each test also checks that the seeds on the moving side are precisely those selected by the parameter in question.
+
+We state a further property required for the fourth-contact bound. Here and below $T$ is a certified start and may be later than the least start $E$. Write $F(z)=\delta\cdot z/2$ for this particular tail.
+
+\begin{lemma}[Forward height under insertion]\label{lem:monotone}
+If $p_T$ is the base tail position and $p'_{T'}$ the one in \eqref{eq:cost}, then $F(p'_{T'})\ge F(p_T)$.
+\end{lemma}
+\begin{proof}
+The tail is translated as a whole. An insertion transverse to its displacement has zero forward projection. A translation with negative forward projection would require the entire tail to remain on the exterior side bounded above in $F$. This is impossible since $F$ increases by four per period. Apply the argument successively.
+\end{proof}
+
+\section{Exhaustion of the parameter space}\label{sec:archive}
+
+\subsection{Root families and the main computation}
+
+The inputs to this stage are the three sets of pairs in Finite check~\ref{check:inputs}. At a fixed pair the third site is either one individually listed point or on one of $22$ outer rays. At a one-parameter pair, a third site outside the copied strip and below the frontier gives an inner ray. A site in the strip or on a frontier ray gives a two-dimensional family. At a two-parameter pair we group all the possibilities together. Table~\ref{tab:roots} gives the counts. For example, $22\cdot2\,274\,567=50\,040\,474$ outer rays arise from fixed pairs. The one-parameter pairs give $22\cdot82\,675$ frontier families and $198\,396$ splits in the strip, for $2\,017\,246$ planes. In the last row there are $632\,856$ two-dimensional and $13\,750$ three-dimensional roots.
+
+\begin{table}[tb]
+\centering
+\caption{Inputs and deferrals. Each row covers all integer values of its parameters. The number of roots is a count of families, not a count of placements inside a box.}\label{tab:roots}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Archive & Type of third site & Pair dim. & Shards & Roots & Deferred\\
+\midrule
+\file{near} & Fixed, near & 0 &1\,024&2\,275\,879\,588&0\\
+\file{outer} & Outer ray &0&768&50\,040\,474&157\\
+\file{inner} & Inner ray &1&768&95\,657\,354&13\,002\\
+\file{planes} & Split or outer &1&1\,024&2\,017\,246&2\,289\\
+\file{spaces} & All &2&46&646\,606&523\\
+\midrule
+Total && &3\,630&2\,424\,241\,268&15\,971\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\term{Points}
+For each eligible first visit to $Z$, keep the pair path up to that moment. Give $Z$ its initial black colour just before the read. Its absence from every earlier read makes this operation exact. Simulate from there to a verified highway. Restore the shared prefix by undoing the flips of the simulated suffix and removing the extra black cell.
+
+\term{One parameter}
+For each live ray, test consecutive nonnegative integer values starting at zero. At levels
+\[
+              0,\ 1,\ 3,\ 6,\ 10,\ 15,\ 21,\ 30,\ 42,\ 64
+\]
+also try a width-four strip matching the generator. A match closes that value and all larger ones. A failed simulation or no match by level $64$ transfers the entire remaining ray to the second stage starting with the current value. This rule leaves no untested gaps between the listed levels. For a moved pair, locate the third site's first visit anew and check that it follows the first read of $Q$.
+
+\term{Two or three parameters}
+Simulate the current base. Try a simultaneous set of width-four strips for all active directions. If successful, the full orthant is certified. Otherwise, choose a parameter $h_i$. Separate the face $h_i=0$ from $h_i\ge1$. On the face, drop $i$ and reuse the base path. On the remainder, shift the base and restore the full set of parameters. Transfer any unresolved orthant at a guard. The guards of the programs, including coordinate limits and time limits, never turn a failure to find a certificate into a successful test.
+
+\subsection{Proof trees for the transferred roots}\label{sec:trees}
+
+A node represents three sites $z_1,z_2,z_3$ and a list of $d\le3$ triples $(v_i,M_i,s_i)$, where $s_i$ is a positive step size in units of $v_i$. It stands for
+\begin{equation}\label{eq:tree}
+              z_j+\sum_{i:j\in M_i} h_i s_i v_i,\qquad
+              (h_1,\ldots,h_d)\in\N^d .
+\end{equation}
+The root of a transferred tree is the first parameter point still to be covered, with its remaining directions and step sizes one. The lowest three bits of a moving mask represent $P,Q,Z$, in that order. The archived trees are in preorder. At every record the root index must match. The interpretation of the four record letters is as follows.
+
+\term{P}
+Require $d=0$ and verify a permanent tail on this board. This is a point.
+
+\term{L}
+Choose a coordinate $i$. Read a complete subtree for the face $h_i=0$, then a complete subtree for $h_i\ge1$ with base advanced by one step. The first subtree replaces the removed coordinate by the last one if necessary. The time printed on this record is a work counter, never evidence of coverage by itself.
+
+\term{B}
+For $d>0$ verify a permanent tail and simultaneous strips of widths $4q_i$ with the specified moving subsets and the required crossing tests. This covers the all-zero residue vector for the moduli
+\begin{equation}\label{eq:residues}
+       a_i=\frac{q_i}{\gcd(q_i,s_i)}.
+\end{equation}
+Indeed $h_i s_i$ is a multiple of $q_i$ exactly when $a_i$ divides $h_i$. For this zero residue the number of added copies is $k_i=h_i s_i/q_i$. Each of the $\prod_i a_i-1$ other residue vectors $b$ creates a child with base given by \eqref{eq:tree} at $h=b$ and new step sizes $a_i s_i$. Enumerate these children by increasing mixed-radix index, with the first coordinate least significant. This prevents an omitted residue or a misplaced subtree from silently closing a node.
+
+\term{X}
+Reject the proof. A truncated record, a missing or extra subtree, a mismatched input or an insufficient bound also causes rejection.
+
+\begin{proposition}[Soundness of a successful forest]\label{prop:trees}
+If every root from Proposition~\ref{prop:cover} is processed by the main rules or transferred, and every transferred tree passes the stated tests, all the represented configurations enter. For each final region there are bounds
+\begin{equation}\label{eq:region}
+      E\le T+\tfrac12R\Lambda,\qquad
+      \Lambda=\sum_i L_i/q_i .
+\end{equation}
+A point has $\Lambda=0$.
+\end{proposition}
+\begin{proof}
+The main rules partition the parameters exactly. At a transferred node use induction on the finite tree. The two children in an \textbf{L} partition are disjoint and exhaustive. The zero residue at a \textbf{B} node is covered by Lemma~\ref{lem:join} and the simultaneous-strip argument. All other residues are disjoint and covered by the corresponding subtrees. This proves the qualitative assertion.
+
+For strip $i$ pick a seed on the side away from the origin. Its signed height towards this side is positive and increases by $4q_i$ per copy. Parallel insertions in the same direction cannot lower that height. A strip pointing in the opposite direction selects only seeds on the other side of the origin. Perpendicular insertions leave this height unchanged. The final height is at most $2R$, so the number of extra copies of strip $i$ is at most $R/(2q_i)$. Substitute in \eqref{eq:cost}. Step sizes in a residue subtree restrict the allowed number of copies and cannot weaken this bound.
+\end{proof}
+
+\begin{fcheck}[Completion and bounds]\label{check:counts}
+All $3630$ shards in Table~\ref{tab:roots} and all $15\,971$ transferred roots pass. The proof forest has $28\,848$ split records, $21\,639$ point certificates and $206\,671$ strip certificates. There are zero rejected leaves. The recorded upper bounds, taken separately for $T$ and for $\Lambda$, are given in Table~\ref{tab:results}.
+\end{fcheck}
+
+\begin{table}[tb]
+\centering
+\caption{The upper bounds cover both the main computation and transferred regions in each family. The last two columns count only certificates in the transferred forest. Each strip record proves one residue region and may have descendants.}\label{tab:results}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Family & Bound on $T$ & Bound on $\Lambda$ & Replayed points & Replayed strips\\
+\midrule
+\file{near} &513\,870&0&0&0\\
+\file{outer} &501\,784&624&1\,379&157\\
+\file{inner} &762\,164&1\,460&10\,020&167\,864\\
+\file{planes} &565\,050&1\,460&2\,817&32\,214\\
+\file{spaces} &971\,194& $11\,320/9$ &7\,423&6\,436\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A separate count by the number of remaining free parameters gives the following cross-check. The last attempt on each one-dimensional ray belongs to its certified tail or to the transferred tree. Thus the number of isolated main-loop cases includes the total number of ray attempts \emph{minus} the number of rays. Faces in the higher-dimensional search are counted in their remaining dimensions.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Dimension & Original & Main regions & Forest regions & Final regions\\
+\midrule
+0&2\,275\,879\,588&2\,828\,652\,836&21\,639&2\,828\,674\,475\\
+1&145\,697\,828&166\,135\,949&201\,042&166\,336\,991\\
+2&2\,650\,102&2\,777\,565&5\,612&2\,783\,177\\
+3&13\,750&13\,742&17&13\,759\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final count of $2\,997\,808\,402$ regions depends on the subdivisions chosen. No minimality is asserted.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:three}]
+If all three cells are contacted, combine Proposition~\ref{prop:cover}, Proposition~\ref{prop:trees} and Finite check~\ref{check:counts}. The two columns give $T\le971\,194$ and $\Lambda/2\le730$. They need not occur together. If fewer than three seeds are contacted, deletion and \eqref{eq:paircap} give $E\le267\,793+260R$, which suffices.
+\end{proof}

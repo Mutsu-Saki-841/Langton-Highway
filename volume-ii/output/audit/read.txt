@@ -1,0 +1,87 @@
+Python 3.12.14
+
+$ python -X utf8 -B -S paper/check.py --examples
+Matched the phase-zero word and all five archive inventories.
+Shards, original roots, transferred roots: 3630 2424241268 15971
+Replayed regions: 228310
+Direct table: five families and the worked shard match the archived receipts.
+Matched the seven pair families, base bounds and the entry and fourth-contact formulas.
+Also regenerated case.txt and fourth.txt from the small scripts.
+Matched all 23 progressions, the exceptional point, the dimensional counts and the fingerprints.
+Transcription checks only. See README.md for geometric replay and full regeneration.
+OK in 8.56 s
+
+$ python -X utf8 -B -S triples/all/inventory.py
+near 1024 digest matches deferred 0 leaves 0 0 0 0
+outer 768 digest matches deferred 157 leaves 1379 157 0 0
+inner 768 digest matches deferred 13002 leaves 10020 167864 0 0
+planes 1024 digest matches deferred 2289 leaves 2817 29344 2870 0
+spaces 46 digest matches deferred 523 leaves 7423 3677 2742 17
+roots by dimension 2275879588 145697828 2650102 13750 total 2424241268
+main by dimension 2828652836 166135949 2777565 13742 total 2997580092
+deferred by dimension 21639 201042 5612 17 total 228310
+final by dimension 2828674475 166336991 2783177 13759 total 2997808402
+deferred trees 1317 roots 15971 splits 28848
+work fields 37885053532871 33741148455
+OK. Matched archived records. No geometric replay in this command.
+OK in 0.61 s
+
+$ python -X utf8 -B -S triples/all/complete.py triples/all
+
+ near 1024 of 1024 digest 16379009534437730933 0f92f52e7dc0a1872ab707695f6de78b0f91526dac5bda1f5b4a470a0c9a2e5c
+main finite=2275879588 pre=58271632416 rows=2274567 shards=1024 work=23817829032415
+deferred 
+maximum base 513870 maximum sum of visits per unit 0
+
+ outer 768 of 768 digest 6310204030678581582 d4e236756ec86507f4d8d7e1c20179ba04a0750a8693e61fb496e9243e5e7b4e
+main cases=482144102 closed=50040317 near=2275879588 pre=63365561256 roots=50040474 rows=2274567 shards=768 start_00=5959124 start_01=3200454 start_03=5413213 start_06=8894625 start_10=11248577 start_15=12703044 start_21=2519185 start_30=83276 start_42=15967 start_64=2852 tests=215113616 unresolved=157 work=6338732841978
+deferred B=157 L=1379 P=1379 period_1=157 sim=2915 work=540672942
+maximum base 501784 maximum sum of visits per unit 624
+
+ inner 768 of 768 digest 6612982903728971607 fe1b6e646e3a66450eaa2187cd872131194bfbb2aacdc80c49de571233778fdf
+main cases=169866880 closed=95644352 near=95855750 pre=92934568319 roots=95657354 rows=82675 shards=768 special=26 start_00=86180807 start_01=1482638 start_03=2245655 start_06=2346558 start_10=1589124 start_15=1009750 start_21=530483 start_30=183600 start_42=66107 start_64=9630 tests=125276864 unresolved=13002 work=3763965306863
+deferred B=167864 L=10020 P=10020 non104=167715 period_1=148 period_10=9728 period_12=351 period_16=16 period_18=90037 period_20=200 period_21=24 period_23=1241 period_24=6 period_25=50 period_3=97 period_30=36 period_36=1934 period_46=2 period_5=2662 period_6=60213 period_60=40 period_7=1079 sim=187904 work=22439969912
+maximum base 762164 maximum sum of visits per unit 1460
+
+ planes 1024 of 1024 digest 2140425428219524998 833e88568f3caf8a2ae62fa629438ce4950fb3dada34e0346c71055ea3a7e233
+main closed_dim_0=45420635 closed_dim_1=19641312 closed_dim_2=2016653 near=95657354 outer=1818850 pre=2533611117 reuse=19643008 rows=82675 shards=1024 sims=67080889 slab=198396 special=4 unresolved=2289 work=3692269512154
+deferred B=32214 L=6689 P=2817 non104=28533 period_1=6551 period_10=3138 period_18=14464 period_20=20 period_21=9 period_23=207 period_3=21 period_36=136 period_5=125 period_6=10360 period_7=53 sim=41720 work=4623192579
+maximum base 565050 maximum sum of visits per unit 1460
+
+ spaces 46 of 46 digest 5842412145665808738 0ba90de9e2712256fb2e02837f25f013ec47ad36fa4679c806110a961a2c4d1d
+main closed_dim_0=1039459 closed_dim_1=809968 closed_dim_2=760912 closed_dim_3=13742 near=632856 outer=11132 pre=19058827 reuse=938539 rows=506 shards=46 sims=2624604 slab=2618 unresolved=523 work=272256839461
+deferred B=6436 L=10760 P=7423 non104=2789 period_1=6423 period_10=479 period_18=1238 period_36=44 period_6=1028 sim=24619 work=6137313022
+maximum base 971194 maximum sum of visits per unit 11320/9
+guarded leaves 0
+global 971194 1460
+Partitions checked. No independent geometric replay requested.
+OK in 2.78 s
+
+$ python -X utf8 -B -S triples/replay/run.py all
+near 1024 of 1024 c97835c56143a5f7ed9782716b3f5aa6e3cdde06afc86c80357d67f4f941a056
+base=513486 candidates=29788542392 deferred=0 longest=447264 minheight=-390 oracle=55991479194 parts=1024 points=2275879588 rate=0 roots=2275879588 sampled=2275008 steps=23329013532063 strips=0
+outer 768 of 768 35280320b73546de026b3f3c29955e6cc5bea6a8e81e00312d90b80ab2f7c4c8
+base=501367 deferred=157 extensions=15661440912 min_height=-409 parts=768 points=432103628 prefix=1369334253121 rate=624 roots=50040474 steps=7589342775713 strips=50040317 suffix=6220008522592 trials=215112046
+inner 768 of 768 0c073eb3e9efe9c110f747edf9f1b840a4eb006ffe5bb2db94497270a5d817dd
+base=761875 deferred=13002 extensions=23830060176 min_height=-449 parts=768 points=74209526 prefix=83206797099 rate=832 roots=95657354 steps=3809508855595 strips=95644352 suffix=3726302058496 trials=125146844
+planes 1024 of 1024 b08c997542e157f2d642a97dc487798456954026a3b8ef49e9a1d73d93d048bf
+base=565050 deferred=2289 different_base=0 different_hash=0 different_work=0 dim0=45420635 dim1=19641312 dim2=2016653 dim3=0 parts=1024 points=45420635 rate=1040 reuse=19643008 roots=2017246 sent1=1696 sent2=593 sent3=0 sims=67080889 split1=45420635 split2=19643008 split3=0 steps=3692269512154 stopped=0 strips=21657965
+spaces 46 of 46 86ea180bf18319c88a663177b9c284d182215c3e4ff36bb4e01076ef05e711df
+base=795808 deferred=523 different_base=0 different_hash=0 different_work=0 dim0=1039459 dim1=809968 dim2=760912 dim3=13742 parts=46 points=1039459 rate=1144 reuse=938539 roots=646606 sent1=186 sent2=329 sent3=8 sims=2624604 split1=1039459 split2=810154 split3=128385 steps=272256839461 stopped=2 strips=1584622
+parts 3630
+roots 2424241268
+points 2828652836
+strips 168927256
+deferred 15971
+steps 38692391514986
+All direct receipts present and all handoffs bound to the residual input headers.
+Receipt aggregation does not repeat the simulations.
+OK in 1.53 s
+
+$ python -X utf8 -B -S triples/replay/negative.py
+Direct receipt controls: 5 passed, 78 mutations rejected.
+Worked example: a zero-volume band was rejected.
+OK in 0.08 s
+Direct / pair / contact totals agree by dimension. Parents, steps, handoffs, reads, last: 2357748 60824302360 15971 686013869 155594
+Archived inner layout matches all 768 indexed files: {'both': 437, 'three': 152, 'four': 179}
+READ PASS. Stored partitions and receipts agree. Only the small examples were simulated.

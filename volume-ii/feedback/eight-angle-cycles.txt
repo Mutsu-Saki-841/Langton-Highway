@@ -1,0 +1,28 @@
+table 1 case 1 max 288 tight 2028 rounds 34 vertices 32
+00001001 3 motion -2 0 required change 0
+00001101101011 1 motion -3 -1 required change -1
+0000111101 2 motion -1 -1 required change 3
+table 1 case 2 max 204 tight 1936 rounds 40 vertices 8
+00001001 1 motion 2 0 required change 0
+table 1 case 3 max 24 tight 591 rounds 3 vertices 0
+table 2 case 1 max 425 tight 2097 rounds 55 vertices 40
+00001001 2 motion 0 -2 required change 0
+00001101101011 1 motion -3 -1 required change -1
+000010010000101111 3 motion -3 -1 required change 3
+table 2 case 2 max 147 tight 1765 rounds 19 vertices 0
+table 2 case 3 max 75 tight 862 rounds 9 vertices 0
+table 3 case 1 max 348 tight 2042 rounds 46 vertices 14
+00001101101011 0 motion 1 -3 required change 3
+table 3 case 2 max 236 tight 1882 rounds 22 vertices 0
+table 3 case 3 max 36 tight 448 rounds 5 vertices 0
+table 4 case 1 max 15 tight 1594 rounds 39 vertices 8
+table 4 case 2 max 15 tight 1594 rounds 39 vertices 8
+00001001 0 upper changes 12 J1, 12 J2, isolated: [12, 0, -1]
+00001001 1 upper changes 12 J1, 12 J2, isolated: [0, 6, -1]
+00001001 2 upper changes 12 J1, 12 J2, isolated: [12, 0, -1]
+00001001 3 upper changes 12 J1, 12 J2, isolated: [0, 6, -1]
+000010010000101111 3 upper changes 12 J1, 12 J2, isolated: [0, 3, 1]
+00001101101011 0 upper changes 12 J1, 12 J2, isolated: [48, 66, 3]
+00001101101011 1 upper changes 12 J1, 12 J2, isolated: [-12, -12, 3]
+0000111101 2 upper changes 12 J1, 12 J2, isolated: [-12, -24, 2]
+W isolated in the two mature columns: 0

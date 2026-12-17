@@ -1,0 +1,5 @@
+projection (10, 12) nodes 292 edges 352 updates 30 bound 65 end 137
+sha256 1e150c9c097807249df3aced78de62be4ecf50b3d00c6eb9a0484336b6d2ae84
+projection (12, 0) nodes 292 edges 352 updates 31 bound 45 end 117
+sha256 5de15b95f8cb411733e66cc32f866ac9a3c15f4d8bfd9674a111e86bb668a86a
+eta 148/3 period reserve 134/3 upper 3/178

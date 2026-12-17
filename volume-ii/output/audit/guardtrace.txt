@@ -1,0 +1,6 @@
+planes: 1024 shards, 2289 U/H pairs, all associated tree inputs match.
+spaces: 46 shards, 523 U/H pairs, all associated tree inputs match.
+parent, root, stop, seeds: 138 1415 800000 -239 -214 -382 -58 -206 107
+parent, root, stop, seeds: 138 1419 800000 -231 -206 -374 -50 -201 114
+Original DIRECT ... OK body (LF) SHA-256 36dc9e1b68851464625be0915a9719829a7badc64b9a012eca75c04b708d376e
+TRACE PASS. Both events match the two reason-1 transfers. Normal output unchanged.

@@ -1,0 +1,9 @@
+near primary max E 341652 H 0 max by shard 170826
+near deferred max E 0 H 0 max by leaf 0
+outer primary max E 279224 H 520 max by shard 140912
+outer deferred max E 192450 H 208 max by leaf 96745
+inner primary max E 371438 H 520 max by shard 187019
+inner deferred max E 188972 H 15192 max by leaf 123006
+planes primary max E 273725 H 624 max by shard 137903
+planes deferred max E 198690 H 11408 max by leaf 100385
+K4 at most 187019 + 53 + 39 + 198 = 187309

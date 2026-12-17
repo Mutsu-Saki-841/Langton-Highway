@@ -1,0 +1,46 @@
+Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+OK Ant
+OK Pump
+OK Count
+OK Codes
+OK Groups
+OK Bound
+OK Reach
+OK Radius
+OK Power
+'Langton.Records.orbit' depends on axioms: [propext]
+'Langton.Records.Path.record_of_high' depends on axioms: [propext, Quot.sound]
+'Langton.Records.Path.pump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.pump_of_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.finite_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.keyed_or_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.count_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.late_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.bounded_activity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.record_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.radius_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Records.Path.bounded_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.Records.Path.power (g : Path) {X r h : Nat} (px : 0 < X) (pr : 0 < r) (rh : h + 1 ≤ r * r) (nt : ¬g.tail)
+  (m a L b : Nat) (sz : (X * r) ^ 2 ^ (m + 1) ≤ L) : X * hits a L (g.eligible b h m) ≤ 2 * coeff m * L
+Langton.Records.Path.radius_bound (g : Path) {X r h R m L : Nat} (px : 0 < X) (pr : 0 < r) (rh : h + 1 ≤ r * r)
+  (nt : ¬g.tail) (sz : (X * r) ^ 2 ^ (m + 1) ≤ L) (c : g.boxed R) (bud : g.tracks R L h m) (j : Nat) :
+  j < L → X * (g.radius j - R) ≤ 2 * coeff m * L
+Langton.Records.Path.bounded_activity (g : Path) {X R m L : Nat} (px : 0 < X) (nt : ¬g.tail) (sz : X ^ 2 ^ (m + 1) ≤ L)
+  (c : g.boxed R) (bud : ∀ (j : Nat), j < L → g.cost j L ≤ m) (j : Nat) :
+  j < L → X * (g.radius j - R) ≤ 2 * ((5 + 2 * m) * 2 ^ m) * L
+Langton.Records.Path.record_polynomial (g : Path) {r h : Nat} (pr : 0 < r) (rh : h + 1 ≤ r * r) (nt : ¬g.tail)
+  (m a L b : Nat) (lp : 0 < L) :
+  hits a L (g.eligible b h m) ^ 2 ^ (m + 1) ≤ (4 * coeff m * r) ^ 2 ^ (m + 1) * L ^ (2 ^ (m + 1) - 1)
+Langton.Records.Path.radius_polynomial (g : Path) {R m L : Nat} (lp : 0 < L) (nt : ¬g.tail) (c : g.boxed R)
+  (bud : g.tracks R L 0 m) (j : Nat) :
+  j < L → (g.radius j - R) ^ 2 ^ (m + 1) ≤ (4 * coeff m) ^ 2 ^ (m + 1) * L ^ (2 ^ (m + 1) - 1)
+Langton.Records.Path.bounded_polynomial (s : State) {R m L : Nat} (lp : 0 < L) (c : (orbit s).boxed R)
+  (nt : ¬(orbit s).tail) (bud : ∀ (i : Nat), i < L → (orbit s).cost i L ≤ m) (j : Nat) :
+  j < L → ((orbit s).radius j - R) ^ 2 ^ (m + 1) ≤ (4 * coeff m) ^ 2 ^ (m + 1) * L ^ (2 ^ (m + 1) - 1)
+OK Audit
+Rebuild complete. Axiom checks: 17 Only: Classical.choice, Quot.sound, propext

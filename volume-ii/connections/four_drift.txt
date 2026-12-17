@@ -1,0 +1,4 @@
+White-neighbor choices verified for axial, diagonal and both skew signs.
+Single-class and single-edge group counts checked.
+Checked two-axis adjacent debits on 2186 physical words of length 13.
+W: 104 full-period origins, 4 extremal splits, H = 10 G = 12

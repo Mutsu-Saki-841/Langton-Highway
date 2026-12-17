@@ -1,0 +1,6 @@
+role templates offsets frames tested nodes deepest farthest older-radius
+A 18 50 7250 31195 3395256 100 16 31
+B 25 44 6380 30290 5733643 100 17 18
+N 0 0 0 0 0 0 0 0
+All continuations died.
+Cartesian replays and both periodic cutoffs agreed.

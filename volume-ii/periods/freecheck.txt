@@ -1,0 +1,14 @@
+H 0 sets 1 rounds 2 calls 3 sha256 0f0a472dba5656f2f15cb41afd04ef0505e3f332e795282b87b1cc1fc6a304ee compared
+H 1 sets 2 rounds 2 calls 10 sha256 6ea24ef9f0187a658bdde5f16770ced8cf11c807d7b523818eebc48067025223 compared
+H 2 sets 4 rounds 2 calls 43 sha256 d3425e53fa60a7626bbce50abe4d6a0f95ee351cfbaa9fb5193920e3d4381589 compared
+H 3 sets 15 rounds 3 calls 293 sha256 1627c9d12f90c195e6f500d819c312652517b42e7da4d649ca3570d612c6d243 compared
+H 4 sets 67 rounds 3 calls 1406 sha256 0607db9f45cabadc2df4a46cdd5116efa1f8dba16c68e9855e921ea6c53296d5 compared
+H 5 sets 320 rounds 3 calls 7101 sha256 454ee2383ae6ef056b60c202336aadb36aa1bff1e4d7dedf0fa22b3fe97ab694 compared
+H 6 sets 1625 rounds 4 calls 53979 sha256 00a655892ce9b003e859188850344a1bdc358ee9b49012b0d84409ee80b15731 compared
+V 0 sets 1 rounds 2 calls 4 sha256 0f0a472dba5656f2f15cb41afd04ef0505e3f332e795282b87b1cc1fc6a304ee compared
+V 1 sets 2 rounds 2 calls 14 sha256 6ea24ef9f0187a658bdde5f16770ced8cf11c807d7b523818eebc48067025223 compared
+V 2 sets 4 rounds 2 calls 54 sha256 d3425e53fa60a7626bbce50abe4d6a0f95ee351cfbaa9fb5193920e3d4381589 compared
+V 3 sets 13 rounds 2 calls 207 sha256 fbf8f32fe4bc50bcdbd16f0cc5b26cf46f6946ba38e0e8cb2cf49db313cf14d1 compared
+V 4 sets 51 rounds 3 calls 1503 sha256 154c055f654edaa98f94456bffccea6713513566b0b1adec7a4e84422a5c9c1a compared
+V 5 sets 237 rounds 4 calls 10436 sha256 337e29084a7e9b7ec632a00c3e0f9f3b30dcbb9d6217171a0580762b990836b1 compared
+V 6 sets 1207 rounds 4 calls 56358 sha256 ecb74c8fbc59d4eae97bba00d1c251cc43d4c15feef9a0394a2e2e430f5784de compared

@@ -1,0 +1,9 @@
+2 states 1 returns 1 branches 2 proposed 0 nodes 4 reached 0 paid 0 longest 1 size 2 span 2 bytes 72 digest 42000509001662
+3 states 1 returns 1 branches 3 proposed 2 nodes 17 reached 2 paid 2 longest 8 size 5 span 3 bytes 150 digest 15101614063070774824
+4 states 3 returns 3 branches 11 proposed 6 nodes 38 reached 2 paid 2 longest 9 size 6 span 4 bytes 386 digest 4551228548238941520
+5 states 38 returns 49 branches 122 proposed 21 nodes 1046 reached 8 paid 8 longest 124 size 44 span 9 bytes 5474 digest 7043486279761057902
+6 states 873 returns 1474 branches 2754 proposed 227 nodes 22334 reached 9 paid 9 longest 188 size 51 span 10 bytes 135680 digest 9437711857346970060
+7 states 22439 returns 43902 branches 85958 proposed 5639 nodes 687653 reached 12 paid 12 longest 284 size 81 span 12 bytes 3892904 digest 14906930521915705964
+8 states 595532 returns 1335970 branches 2469989 proposed 167451 nodes 17228392 reached 12 paid 12 longest 284 size 99 span 12 bytes 117754004 digest 3177188426912095006
+deficit 0 6 12 16 20 22 24 25 23 23 18 20 21
+closed 9/1 guard 13

@@ -1,0 +1,2 @@
+Independent numerical strip extensions 56 steps 12851966
+crossings [((1, 0), 15), ((1, 1), 2), ((1, 2), 5), ((2, 0), 17), ((2, 1), 3), ((2, 2), 13), ((3, 2), 1)]

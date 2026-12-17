@@ -1,0 +1,13 @@
+unconditional record threshold 93; phase 88 shows sharpness
+A deviation 5 nodes 158 length 66 floor -5
+phase 45 first difference 70 nodes 8 depth 78 A traps 0
+phase 45 first difference 71 nodes 97 depth 168 A traps 0
+phase 55 first difference 63 nodes 2 depth 65 A traps 0
+phase 55 first difference 81 nodes 20 depth 101 A traps 0
+phase 88 first difference 66 nodes 147 depth 125 A traps 0
+phase 88 first difference 76 nodes 339 depth 162 A traps 1
+phase 88 first difference 77 nodes 1 depth 78 A traps 0
+phase 88 first difference 78 nodes 63 depth 132 A traps 0
+phase 88 first difference 91 nodes 29 depth 119 A traps 0
+phase 88 first difference 92 nodes 10 depth 102 A traps 0
+eight-legal threshold at most 62 and at least 60

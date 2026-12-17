@@ -1,0 +1,17 @@
+one () max past 2 states 3
+one (2,) max past 2 states 3
+one (3,) max past 6 states 7
+one (10,) max past 38 states 42
+197 witness reverse 1011110111100001011110000101010101010101010101010101010101 endpoint (-19-17j) (1-0j) future 1
+allowed 10 31 site (-1+4j) peak on new records 38 at 258
+fresh escape 36 324 (2+2j)
+allowed 10 36 site (-2+2j) peak on new records 16 at 70
+fresh escape 132 265 (2-2j)
+allowed 10 132 site (-2+4j) peak on new records 19 at 9894
+allowed 10 162 site (-3+3j) peak on new records 35 at 312
+allowed 10 168 site (-4+0j) peak on new records 135 at 1508
+allowed 10 193 site (-2-3j) peak on new records 38 at 234
+allowed 10 197 site (-2-1j) peak on new records 31 at 242
+pairs {False: 92, True: 7} reverse prefixes 3503
+829 at peak 30 with past 59 [(10, 36), (10, 132)]
+828 witness reverse 1011110111100001011110110111101111000010110110110101111011000011000011011110101111000010111101111000010110111101111000010111101111000010111101111000010011110010 peak (30, 592) next (31, 592)

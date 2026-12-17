@@ -1,0 +1,5 @@
+turn factor including both choices < 1.028525278793402
+minus derivative >= 0.7402312494161106 L4 >= 0.007858129631436042
+one initial direction, irreducible mass with marks < 155.404006278495 * exp(-2.68 h)
+minimum spur density > 0.006208731294277034
+all bounds OK

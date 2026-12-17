@@ -1,0 +1,94 @@
+seed (-8, -6) (-205, -186) (-230, -203) T 206274 E 205437 N66 170236 phase 0 margin 38 hash 6d75bfedbfeb75a27be156fad011ae29e49ac0cd9631f29a4f2432d390e7e02e
+band 236 256 crossings at each cut 254 number of copies 4
+seed (-8, -6) (-235, -216) (-260, -233) T 220386 E 219549 N66 178108 phase 0 margin 38 hash d7e9fa6c540ab6e3c32c04b3d937aaaedb53101ac31478d2b8504e15d5e8769f
+first 15826 winding 1 length 520 primitive 104 full rounds 3 cyclic N66 0 insertion 16866
+first 70639 winding -1 length 520 primitive 104 full rounds 3 cyclic N66 0 insertion 73239
+first 88876 winding 1 length 520 primitive 104 full rounds 3 cyclic N66 0 insertion 93036
+first 97195 winding -1 length 800 primitive 800 full rounds 3 cyclic N66 800 insertion 103475
+first 107168 winding 1 length 120 primitive 120 full rounds 3 cyclic N66 120 insertion 114488
+first 108391 winding -1 length 160 primitive 160 full rounds 3 cyclic N66 160 insertion 116151
+first 113108 winding 1 length 144 primitive 144 full rounds 3 cyclic N66 144 insertion 121316
+first 126879 winding -1 length 144 primitive 144 full rounds 3 cyclic N66 144 insertion 135519
+first 136894 winding 1 length 1032 primitive 1032 full rounds 3 cyclic N66 1032 insertion 147742
+first 140891 winding -1 length 120 primitive 120 full rounds 3 cyclic N66 120 insertion 153011
+first 171632 winding 1 length 520 primitive 104 full rounds 3 cyclic N66 0 insertion 184912
+first 183571 winding -1 length 104 primitive 104 full rounds 3 cyclic N66 104 insertion 197579
+seed (-8, -6) (-285, -266) (-310, -283) T 243906 E 243069 N66 191228 phase 0 margin 38 hash 7049ff751b0bec11cd3b1051bdcc8ac0755f5c0f471863ce6ffe6b915b357aaf
+family E 219549 + 4704 n   N66 178108 + 2624 n
+Insertion time, period, copies, winding, N5, N9, coordinate, heading, drift per primitive
+16866 104 5 1 0 0 (-149, -127) (0, -1) (-2, -2)
+73239 104 5 -1 0 0 (-134, -141) (1, 0) (2, 2)
+93036 104 5 1 0 0 (-142, -134) (0, -1) (-2, -2)
+103475 800 1 -1 15 291 (-136, -139) (1, 0) (10, 10)
+114488 120 1 1 1 61 (-136, -140) (0, -1) (-10, -10)
+116151 160 1 -1 7 88 (-138, -137) (1, 0) (10, 10)
+121316 144 1 1 2 50 (-152, -124) (0, -1) (-10, -10)
+135519 144 1 -1 2 50 (-132, -143) (1, 0) (10, 10)
+147742 1032 1 1 17 484 (-135, -141) (0, -1) (-10, -10)
+153011 120 1 -1 7 62 (-148, -127) (1, 0) (10, 10)
+184912 104 5 1 0 0 (-108, -168) (0, -1) (-2, -2)
+197579 104 1 -1 5 63 (-144, -131) (1, 0) (10, 10)
+unit 11110111100001001111001010110010011000011001011110000101111010111100001010101101101000010101100100001010
+per extension, N5 56 N9 1149
+seed (-8, -6) (-237, -218) (-218, -209) T 205215 E 203859 N66 160103 phase 0 margin 38 hash 256a6a5c577be07d6f2a4de9a7ecd58388b21ed618416fe203522daf7c39b000
+band 302 322 crossings at each cut 257 number of copies 4
+seed (-8, -6) (-267, -248) (-248, -239) T 219039 E 217683 N66 167687 phase 0 margin 38 hash aba1e006c9dcf4587bbede07164acd936e3a2b8f98c0eb16061bef2e68ff89b5
+first 17500 winding 1 length 520 primitive 104 full rounds 3 cyclic N66 0 insertion 18540
+first 70689 winding -1 length 520 primitive 104 full rounds 3 cyclic N66 0 insertion 73289
+first 92358 winding 1 length 520 primitive 104 full rounds 3 cyclic N66 0 insertion 96518
+first 98167 winding -1 length 800 primitive 800 full rounds 3 cyclic N66 800 insertion 104447
+first 118788 winding 1 length 520 primitive 104 full rounds 3 cyclic N66 0 insertion 126908
+first 127959 winding -1 length 248 primitive 248 full rounds 3 cyclic N66 248 insertion 137095
+first 139038 winding 1 length 120 primitive 120 full rounds 3 cyclic N66 120 insertion 148662
+first 140137 winding -1 length 144 primitive 144 full rounds 3 cyclic N66 144 insertion 150169
+first 165082 winding 1 length 480 primitive 480 full rounds 3 cyclic N66 480 insertion 176218
+first 170135 winding -1 length 356 primitive 356 full rounds 3 cyclic N66 356 insertion 182463
+first 171928 winding 1 length 152 primitive 152 full rounds 3 cyclic N66 152 insertion 184916
+first 179809 winding -1 length 160 primitive 160 full rounds 3 cyclic N66 160 insertion 193269
+first 196146 winding 1 length 68 primitive 68 full rounds 3 cyclic N66 68 insertion 209902
+seed (-8, -6) (-317, -298) (-298, -289) T 242079 E 240723 N66 180327 phase 0 margin 38 hash 567bbb39322c5219c9150046235c356b0e720f2976c6a791bb440f68f5a5610d
+family E 217683 + 4608 n   N66 167687 + 2528 n
+Insertion time, period, copies, winding, N5, N9, coordinate, heading, drift per primitive
+18540 104 5 1 0 0 (-182, -160) (0, -1) (-2, -2)
+73289 104 5 -1 0 0 (-167, -174) (1, 0) (2, 2)
+96518 104 5 1 0 0 (-175, -167) (0, -1) (-2, -2)
+104447 800 1 -1 15 291 (-176, -165) (1, 0) (10, 10)
+126908 104 5 1 0 0 (-152, -190) (0, -1) (-2, -2)
+137095 248 1 -1 5 140 (-184, -157) (1, 0) (10, 10)
+148662 120 1 1 1 61 (-169, -173) (0, -1) (-10, -10)
+150169 144 1 -1 2 50 (-163, -178) (1, 0) (10, 10)
+176218 480 1 1 12 205 (-189, -153) (0, -1) (-10, -10)
+182463 356 1 -1 4 104 (-192, -149) (1, 0) (10, 10)
+184916 152 1 1 0 52 (-196, -146) (0, -1) (-10, -10)
+unit 11101000010000111101000010110010010111101100001100001101000010000111101100001101000010000111101000010011110011110010010011010011010010000111101100100001
+193269 160 1 -1 7 88 (-169, -172) (1, 0) (10, 10)
+209902 68 1 1 1 40 (-191, -151) (0, -1) (-10, -10)
+unit 00111100100100111100111100100001011110000100001001001101001101100101
+per extension, N5 47 N9 1031
+seed (22, -8) (175, 159) (159, 169) T 73013 E 72389 N66 50108 phase 0 margin 38 hash 9927abdf73adcbe0ebb53a77472f0f329b2b807026e1c4ed87f75ff199999534
+band 91 103 crossings at each cut 130 number of copies 5
+seed (22, -8) (199, 183) (183, 193) T 81333 E 80709 N66 54684 phase 0 margin 38 hash 1f2788b982d115b7117778cfc0c62e023dedcbc327995879b76cba0f1a8f5fc5
+first 10425 winding 1 length 312 primitive 104 full rounds 4 cyclic N66 0 insertion 11049
+first 30656 winding -1 length 312 primitive 104 full rounds 4 cyclic N66 0 insertion 32528
+first 35191 winding 1 length 312 primitive 104 full rounds 4 cyclic N66 0 insertion 38311
+first 57766 winding -1 length 1016 primitive 1016 full rounds 3 cyclic N66 1016 insertion 63542
+first 64471 winding 1 length 56 primitive 56 full rounds 4 cyclic N66 56 insertion 72391
+first 67526 winding -1 length 72 primitive 72 full rounds 4 cyclic N66 72 insertion 75702
+seed (22, -8) (229, 213) (213, 223) T 91733 E 91109 N66 60404 phase 0 margin 38 hash 3ad1bf696f792614c554106e9a09f37218f0055b24c757ea8cfc027aba76e49d
+family E 80709 + 2080 n   N66 54684 + 1144 n
+Insertion time, period, copies, winding, N5, N9, coordinate, heading, drift per primitive
+11049 104 3 1 0 0 (65, 50) (1, 0) (2, 2)
+32528 104 3 -1 0 0 (58, 68) (0, -1) (-2, -2)
+38311 104 3 1 0 0 (72, 43) (1, 0) (2, 2)
+63542 1016 1 -1 19 415 (71, 55) (0, -1) (-6, -6)
+72391 56 1 1 2 22 (74, 41) (1, 0) (6, 6)
+unit 11110000101010110000110110100001000011110111101111000010
+75702 72 1 -1 2 38 (75, 51) (0, -1) (-6, -6)
+unit 001111001111001011000011000011010100100001011011110000101000011110111101
+per extension, N5 23 N9 475
+independent check of the nonstandard 104 0 197579 (-144, -131, 1, 0) (-134, -121, 1, 0)
+independent check of the nonstandard 104 1 202179 (-154, -141, 1, 0) (-134, -121, 1, 0)
+independent check of the nonstandard 104 2 206779 (-164, -151, 1, 0) (-134, -121, 1, 0)
+independent check of the nonstandard 104 10 243579 (-244, -231, 1, 0) (-134, -121, 1, 0)
+independent check of the nonstandard 104 64 491979 (-784, -771, 1, 0) (-134, -121, 1, 0)
+All three examples passed.

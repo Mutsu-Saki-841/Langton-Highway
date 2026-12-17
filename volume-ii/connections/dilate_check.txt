@@ -1,0 +1,4 @@
+Synthetic bow ties: histories 20040 insertions reversed 800
+Exhaustive single-pair phase transfers: 248724
+Abstract full-history phase transfers with Lambda=4: 41020
+OK. Synthetic identities only, not an ant period search.

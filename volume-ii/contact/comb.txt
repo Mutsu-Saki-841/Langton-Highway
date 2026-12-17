@@ -1,0 +1,15 @@
+turn -1 phase counts [((0, 3), 3), ((1, 1), 2)]
+turn 0 phase counts [((0, 0), 6), ((1, 0), 2), ((1, 2), 1)]
+turn 1 phase counts [((0, 1), 3), ((0, 3), 1), ((1, 1), 3)]
+same turn 1 [78, 81, 91, 93]
+same turn -1 [24, 26, 36, 39]
+blacks 10 crossings 6 at design scale 800
+leg, old, class, anchor (3, 0, (1, 1, 1), (-1602, -1576))
+leg, old, class, anchor (5, 0, (-1, 0, 3), (-4811, -4789))
+leg, old, class, anchor (5, 2, (1, 0, 3), (-11226, 1628))
+leg, old, class, anchor (8, 1, (-1, 0, 1), (-11236, -4775))
+leg, old, class, anchor (8, 5, (-1, 0, 3), (-8027, -1574))
+leg, old, class, anchor (8, 3, (1, 0, 3), (-4815, 1634))
+sites in contact order [(-8019, -7991), (-14432, -1575), (-8016, 4838), (1608, -4793), (-1606, -8007), (-14440, 4849), (-20864, -1558), (-14457, -7982), (-6414, 35), (16, 6458)]
+steps checked 6932810 end (-57591, 64079) heading 0 earlier height 121664 last cycle begins 121666
+OK

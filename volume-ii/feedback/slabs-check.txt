@@ -1,0 +1,8 @@
+phase residual sets, union 12 12
+single exits by heading {0: 9, 1: 7, 2: 1, 3: 5}
+residual-sensitive 1 1 128 256
+base cases, residual cases 506 12
+max terminal, max finite prefix 178798 180046
+total finite steps 26772564
+crossing counts [((1, 1), 367), ((1, 2), 26), ((2, 1), 95), ((2, 2), 29), ((3, 2), 1)]
+All independent strip tests passed.

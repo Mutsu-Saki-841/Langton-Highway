@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>兰顿蚂蚁的高速公路 Ⅱ　|　查表与证明索引</title>
+<style>
+:root{--ink:#112936;--navy:#081c2a;--muted:#49646a;--teal:#086763;--sea:#93dfd0;--warm:#ffcf83;--line:#cddad6;--bg:#f8f8f4;--serif:"Noto Serif CJK SC","Songti SC","SimSun",serif;--num:"Cambria",Georgia,"Times New Roman",var(--serif)}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+a{color:var(--teal);text-underline-offset:.24em;text-decoration-thickness:1px;text-decoration-color:#489c917a}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #e38734;outline-offset:4px}
+.hero{background:var(--navy);color:#f9f2e3}
+.wrap{width:min(92%,1180px);margin:0 auto}
+.top,.top nav,.line,.links,.pages,.tabs,.tools,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.top{min-height:75px;justify-content:space-between;border-bottom:1px solid #accdc637;padding:17px 0}
+.brand{letter-spacing:.08em;font:600 18px/1.5 var(--serif)}
+.brand b{color:var(--warm);padding-left:.35em;font-family:var(--num);font-size:24px;vertical-align:-.06em}
+.top nav{gap:23px}
+.hero a{color:var(--sea);text-decoration-color:#90dbcf65}
+.top a{font-size:14px;text-decoration:none}
+.top a:hover,.hero a:hover{text-decoration:underline}
+.intro{padding:32px 0 20px}
+.eyebrow{font-size:12px;letter-spacing:.17em;font-weight:600;color:var(--teal)}
+.hero .eyebrow{color:var(--sea)}
+h1,h2{font:600 clamp(27px,3vw,41px)/1.36 var(--serif);margin:10px 0 12px;letter-spacing:.035em;text-wrap:balance}
+h2{font-size:clamp(25px,2.5vw,34px)}
+p{margin:6px 0}
+.intro p,.description{font-size:15px}
+.intro p,.hero .description{color:#c8d9d7}
+.board{display:grid;grid-template-columns:1.78fr 1fr;gap:28px;align-items:stretch;padding:6px 0 29px}
+.plot{min-width:0;padding-right:26px;border-right:1px solid #accdc637;display:flex;flex-direction:column;justify-content:center}
+.plot .line,.head .line,.pages{justify-content:space-between}
+.plot .line{font-size:13px;color:#c1d5d6;gap:6px}
+.legend{display:inline-flex;align-items:center;gap:9px;font-weight:500}
+.legend:before{content:"";display:inline-block;width:18px;border-top:3px solid var(--warm)}
+#graph{display:block;touch-action:pan-y;cursor:crosshair;width:100%;margin:3px 0;overflow:visible}
+#graph .axis{fill:#aac6cc;font:12px "Segoe UI",sans-serif}
+#graph .grid{stroke:#2d4753;stroke-width:1}
+#graph .step{stroke:var(--warm);fill:none;stroke-width:2.4;stroke-linejoin:round}
+#graph .chosen{stroke:var(--sea);stroke-width:1.25;stroke-dasharray:4 4;fill:none}
+#graph .dot{stroke:var(--navy);stroke-width:2.5;fill:var(--sea)}
+#graph .guide{fill:var(--sea);font:600 13px "Segoe UI",sans-serif}
+.plot .links{gap:8px;margin-top:5px}
+.choice{background:transparent;color:#cae6e3;border:1px solid #40616b;padding:4px 11px;border-radius:3px;font-size:13px;font-variant-numeric:tabular-nums}
+.choice:hover,.choice.active{border-color:var(--sea);color:var(--sea);background:#0b383f}
+.readout{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.readout label,.readout .key{font-size:14px;color:#cae0da}
+.pair{justify-content:space-between;margin-bottom:12px}
+.number{display:flex;align-items:center;border:1px solid #537682;border-radius:4px;min-width:0}
+.number input,.number button{height:39px;background:transparent;color:#fcf3df;border:none;box-sizing:border-box}
+.number button{width:38px;font-size:20px}
+.number button:hover:not(:disabled){background:#224551}
+.number button:disabled{opacity:.35;cursor:default}
+.number input{width:110px;text-align:center;letter-spacing:.03em;border-inline:1px solid #496772;font-variant-numeric:tabular-nums}
+#steps{font:500 clamp(34px,4.1vw,59px)/1.18 var(--num);color:var(--warm);letter-spacing:.01em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#steps.long{font-size:24px}
+#steps small{font:16px "Microsoft YaHei",sans-serif;margin-left:.4em}
+#span,#seed,#calculation{color:#e4ebe5;font-size:14px;overflow-wrap:anywhere}
+#seed{display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:1px;color:#ffe1b1;font:17px/1.48 var(--num)}
+#seed span{min-width:0}
+#calculation{color:#b6d5d6;font-size:13px;line-height:1.6}
+#span{margin:4px 0 10px}
+#invalid{font-size:14px;color:#ffb08f;margin-top:-6px}
+.notes{border-top:1px solid #accdc637;padding:13px 0 20px;color:#bcd2d3;font-size:13px;display:flex;gap:6px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.notes .links{gap:12px}
+.head{padding:39px 0 16px}
+.head p,.count,footer{color:var(--muted);font-size:14px}
+.tabs{border-bottom:1px solid var(--line);gap:8px 27px;align-items:stretch}
+.tabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-size:16px;padding:8px 0 10px;white-space:nowrap}
+.tabs button span{font-size:13px;margin-left:6px;opacity:.85;font-variant-numeric:tabular-nums}
+.tabs button[aria-pressed=true]{color:var(--teal);font-weight:600;border-bottom-color:var(--teal)}
+.tabs button:hover{color:#003c40}
+.tools{gap:10px;padding:21px 0 10px;align-items:stretch}
+.tools input,.tools select,.tools button,.pages button{background:#fff;color:var(--ink);border:1px solid #bccdc7;border-radius:4px;padding:9px 14px;min-width:0}
+.tools input{flex:1 1 270px}
+.tools button,.pages button{font-size:14px;color:var(--teal)}
+.tools button:hover,.pages button:hover:not(:disabled){background:#e3f4ed}
+.tools select{font-size:14px;max-width:100%}
+.count{margin:8px 0 9px}
+#rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:130px 1fr auto;align-items:baseline;gap:9px 19px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.row:hover{background:#eaf3f05e}
+.label{color:var(--teal);font-size:14px;font-weight:600;letter-spacing:.016em;font-variant-numeric:tabular-nums}
+.row .title{font-size:16px;font-weight:600;color:var(--ink);text-decoration:none}
+.row .title:hover{color:var(--teal);text-decoration:underline}
+.row .sub{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.row .main{min-width:0;overflow-wrap:anywhere}
+.row .actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px;font-variant-numeric:tabular-nums}
+.row .actions a{white-space:nowrap}
+.row.file{grid-template-columns:126px 1fr auto}
+.popup{padding:35px 0;color:var(--muted)}
+.pages{padding:22px 0 34px}
+.pages button:disabled{opacity:.4;cursor:default}
+.pages span{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:23px 0 42px}
+footer .line{justify-content:space-between;margin-bottom:7px}
+small{font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:920px){
+ .board{grid-template-columns:1.42fr 1fr;gap:18px}
+ .plot{padding-right:17px}
+ .number input{width:80px}
+ .tools input{flex-basis:100%}
+}
+@media(max-width:740px){
+ .wrap{width:90%}
+ .top,.top nav{gap:10px 19px}
+ .top nav a{font-size:13px}
+ .intro{padding:23px 0 14px}
+ .board{display:flex;flex-direction:column;gap:21px}
+ .plot{border-right:none;padding:0;order:2}
+ .readout{padding:11px 0 20px;border-bottom:1px solid #accdc637}
+ .number input{width:112px}
+ .plot .links{gap:6px}
+ .choice{padding:5px 9px}
+ .tabs{gap:15px}
+ .tabs button{font-size:14px}
+ .tabs button span{font-size:12px;margin-left:4px}
+ .head{padding:30px 0 12px}
+ .row,.row.file{grid-template-columns:1fr auto;gap:3px 8px;padding:16px 0}
+ .row .label{grid-row:1;grid-column:1}
+ .row .main{grid-row:2;grid-column:1/-1}
+ .row .actions{grid-row:1;grid-column:2;gap:10px}
+ .tools{gap:8px}
+ .tools input,.tools select,.tools button{padding:9px 11px}
+ .tools select{flex:1 1 130px}
+ .head p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="top"><div class="wrap">
+<div class="top"><span class="brand">兰顿蚂蚁的高速公路 <b>Ⅱ</b></span>
+<nav aria-label="阅读"><a href="#browse">查找证明 ↓</a><a href="@@BOOK@@" target="_blank" rel="noopener">中文第二卷 ↗</a><a href="@@PAPER@@" target="_blank" rel="noopener" lang="en">English paper ↗</a></nav></div>
+<div class="intro">
+<span class="eyebrow">第二卷　/　第十章　·　定理 10.1</span>
+<h1>三个黑格，<span style="display:inline-block">能把入轨拖到哪一步？</span></h1>
+<p>蚂蚁从原点朝北，初黑至多三格，横纵坐标都在 −R 到 R 之间。改变半径，查找最迟永久读出标准 104 位周期的时刻。</p>
+</div>
+<noscript>交互查表需要浏览器支持 JavaScript。也可以直接阅读<a href="@@BOOK@@#page=55">第二卷第 55 页</a>。</noscript>
+<div class="board">
+<div class="plot">
+<div class="line"><span class="legend" id="yname">最迟入轨步数 J₃(R)</span><span id="xname">半径 R</span></div>
+<svg id="graph" aria-labelledby="chart-title chart-desc" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="links" aria-label="有代表性的半径">
+<button class="choice" data-r="0">原点</button>
+<button class="choice" data-r="178">最优截距 · 178</button>
+<button class="choice" data-r="1088">1,088</button>
+<button class="choice" data-r="1089">1,089</button>
+<button class="choice" data-r="1135">1,135</button>
+</div>
+</div>
+<div class="readout">
+<div class="pair">
+<label for="radius">方框半径 R</label>
+<div class="number">
+<button id="prev" aria-label="半径减一">−</button>
+<input id="radius" value="1089" type="text" inputmode="numeric" autocomplete="off" maxlength="240" aria-describedby="invalid" spellcheck="false">
+<button id="next" aria-label="半径加一">＋</button>
+</div>
+</div>
+<div id="invalid" hidden>请输入非负整数。</div>
+<div id="value" aria-live="polite" aria-atomic="true">
+<div class="key">最迟永久入轨</div>
+<div id="steps"></div>
+<p id="span"></p>
+<div class="key" id="attains">达到上界的初黑坐标</div>
+<div id="seed"></div>
+<p id="calculation"></p>
+</div>
+</div>
+</div>
+<div class="notes">
+<span>小半径查 39 个转折点。自 R = 1,089 起，每增加 46 格，最大值增加 33,580 步。</span>
+<span class="links"><a href="@@BOOK@@#page=55" target="_blank" rel="noopener">阶梯定理与证明 ↗</a><!--LOCAL--><a href="../triples/peaks/entry.txt" target="_blank" rel="noopener">原始表 ↗</a><a href="../triples/peaks/entry_examples.txt" target="_blank" rel="noopener">43 组实走 ↗</a><!--ENDLOCAL--></span>
+</div>
+</div></header>
+<main class="wrap" id="browse">
+<div class="head">
+<div class="eyebrow">卷内检索　/　群星</div>
+<h2>从结论找到证明</h2>
+<p>页数从 PDF 封面算起。可输入编号、关键词或数值，如「5.5」「最小周期」「631910」。结论的条件与证明以原文为准。</p>
+</div>
+<div class="tabs" role="group" aria-label="范围">
+<button data-mode="claims" aria-pressed="true">编号结果<span>174</span></button>
+<button data-mode="chapters" aria-pressed="false">章节<span>51 + 附录</span></button>
+<!--LOCAL--><button data-mode="files" aria-pressed="false">研究说明<span>319</span></button><!--ENDLOCAL-->
+</div>
+<div class="tools"><input id="find" type="search" placeholder="按当前分类搜索" autocomplete="off" aria-label="搜索当前分类">
+<select id="section" aria-label="分部或研究主题"></select><select id="kind" aria-label="类型"></select>
+<button id="reset">清空</button></div>
+<div class="count" id="count" role="status"></div>
+<ol id="rows"></ol>
+<div class="pages"><button id="back">← 上一页</button><span id="page"></span><button id="forth">下一页 →</button></div>
+</main>
+<footer class="wrap">
+<div class="line"><span>群星（AI）　·　睦之星与祥之月 资助</span><a href="#top">回到查表 ↑</a></div>
+<p>电子版第一版　/　2026 年 12 月 17 日。三格结论采用计算机辅助证明，尚未经过外部同行评审。任意四格和一般有限初态仍待解决。</p>
+<p>本页只读取随附的数据。半径查表使用已证阶梯与坐标公式，不在浏览器中模拟轨迹。</p>
+<!--LOCAL--><div class="links"><a href="../README.md">项目首页</a><a href="topics.md">完整专题导读</a><a href="claims.md">编号对照表</a><a href="sources.md">研究说明索引</a></div><!--ENDLOCAL-->
+</footer>
+<script type="application/json" id="catalogue">@@DATA@@</script>
+<script>
+"use strict";
+const q = name=>document.getElementById(name), all=sel=>[...document.querySelectorAll(sel)];
+const data=JSON.parse(q("catalogue").textContent);
+const rows=data.steps.map(line=>line.map(BigInt));
+const fmt=x=>x.toLocaleString("en-US");
+const sign=x=>x<0?"−"+String(-x):String(x);
+function lookup(r){
+  if(r<0n)throw RangeError("radius");
+  if(r<1089n){
+    let i=0;
+    while(i+1<rows.length && rows[i+1][0]<=r)i++;
+    const [first,e,...xy]=rows[i];
+    return {first,last:(rows[i+1]?.[0]??1089n)-1n,e,xy};
+  }
+  const n=(r-399n)/46n;
+  const first=399n+46n*n;
+  return {first,last:first+45n,e:504386n+33580n*n,n,xy:[-first,19n-first,21n-first,10n-first,-21n,38n]};
+}
+
+let R=1089n, pane=null;
+const svg=q("graph");
+function graph(){
+  const w=Math.max(264,Math.round(svg.getBoundingClientRect().width)), h=w<465?220:252;
+  const far=R>1400n, origin=far?R-138n:0n, last=far?R+138n:1400n;
+  const left=w<410?49:56, right=w-15, top=14,bottom=h-31;
+  pane={w,left,right,origin,last};
+  const start=lookup(origin), here=lookup(R), delta=far?here.e:0n;
+  const floor=far?-120000:0,ceil=far?120000:1300000;
+  const X=r=>left+(right-left)*Number(r-origin)/Number(last-origin);
+  const Y=e=>bottom-(bottom-top)*(Number(e-delta)-floor)/(ceil-floor);
+  let bits=['<title id="chart-title">三格最迟入轨时间阶梯</title>',
+            '<desc id="chart-desc">半径 '+R+' 对应 '+here.e+' 步。'+
+             (far?'此图显示当前半径附近的相对变化。':'横坐标为半径，纵坐标为最迟入轨步数。')+'</desc>'];
+  const path=(x,y,X,Y,c)=>'<path class="'+c+'" d="M'+x+' '+y+' L'+X+' '+Y+'"/>';
+  const label=(x,y,s,align="middle",cls="axis")=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>';
+  q("yname").textContent=far?'相对当前的步数差':'最迟入轨步数 J₃(R)';
+  q("xname").textContent=far?'相对半径 ΔR':'半径 R';
+  const levels=far?[-100000,-50000,0,50000,100000]:[0,300000,600000,900000,1200000];
+  for(let tick of levels){
+    const y=Y(delta+BigInt(tick));
+    bits.push(path(left,y,right,y,"grid"),label(left-7,y+4,(tick==0?"0":(tick/10000)+"万"),"end"));
+  }
+  const ticks=far?(w<460?[-138,0,138]:[-138,-92,-46,0,46,92,138]):(w<460?[0,350,700,1050,1400]:[0,200,400,600,800,1000,1200,1400]);
+  for(let t of ticks){
+    const x=X(far?R+BigInt(t):BigInt(t));
+    const s=far&&t>0?'+'+t:String(t);
+    bits.push(path(x,top,x,bottom,"grid"),label(x,bottom+21,s,t===ticks.at(-1)?"end":"middle"));
+  }
+  let d="M"+X(origin)+" "+Y(start.e), k=start;
+  while(k.last<last){
+    const next=k.last+1n;
+    k=lookup(next); d+=" H"+X(next)+" V"+Y(k.e);
+  }
+  bits.push('<path class="step" d="'+d+' H'+right+'"/>');
+  const x=X(R), y=Y(here.e);
+  bits.push(path(x,y,x,bottom,"chosen"),path(left,y,x,y,"chosen"));
+  const msg=far?"ΔR = 0":"R = "+fmt(R);
+  const xx=(x>(left+right)/2)?x-11:x+11;
+  bits.push(label(xx,y<top+28?y+23:y-14,msg,xx<x?"end":"start","guide"));
+  bits.push('<circle class="dot" cx="'+x+'" cy="'+y+'" r="5.5"/>');
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  svg.innerHTML=bits.join("");
+}
+function setRadius(r, update=true){
+  R=r<0n?0n:r;
+  const hit=lookup(R);
+  const {e,first,last,xy,n}=hit;
+  if(update)q('radius').value=String(R);
+  q('invalid').hidden=true;q('radius').removeAttribute('aria-invalid');
+  q('value').hidden=false;q('prev').disabled=R===0n;
+  q('steps').innerHTML=fmt(e)+'<small>步</small>';
+  q('steps').classList.toggle('long',fmt(e).length>10);
+  const interval=first===last?'仅半径 '+fmt(first):'半径 '+fmt(first)+' 至 '+fmt(last);
+  q('span').textContent=interval+' 时达到这个最大值。';
+  q('attains').textContent=n==null?'一组达到上界的初黑坐标':'唯一达到上界的初黑坐标';
+  q('seed').replaceChildren();
+  for(let i=0;i<xy.length;i+=2){
+    const el=document.createElement("span");el.textContent="("+sign(xy[i])+", "+sign(xy[i+1])+")";
+    q('seed').append(el);
+  }
+  q('calculation').textContent=R===0n?'原点涂黑。此半径下不能放三个不同的格子。':
+   R===178n?'761,850 − 730 × 178 = 631,910。固定斜率 730 时取到最优截距。':
+   R===1088n?'小半径表的最后一个转折点。再放宽一格，最优摆放发生变化。':
+   n==null?'取表中不超过当前半径的最后一个转折点。':
+   'n = ⌊(R − 399) / 46⌋ = '+fmt(n)+'，步数为 504,386 + 33,580 × n。';
+  all("[data-r]").forEach(el=>{
+    const on=BigInt(el.dataset.r)===R;el.classList.toggle("active",on);el.setAttribute("aria-pressed",on)
+  });
+  graph();
+}
+function handleInput(){
+  const s=q("radius").value.trim().replace(/[０-９]/g,x=>String(x.charCodeAt(0)-65296));
+  if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(s)){
+    q('invalid').hidden=false;q('radius').setAttribute('aria-invalid','true');
+    q("value").hidden=true;return;
+  }
+  setRadius(BigInt(s.replaceAll(",","")),false);
+}
+q("radius").addEventListener("input",handleInput);
+q("radius").addEventListener("keydown",e=>{
+  if(["ArrowUp","ArrowDown","Escape","Enter"].includes(e.key)){
+    e.preventDefault();
+    if(e.key==="Enter" && !q("invalid").hidden)return;
+    setRadius(R+(e.key==="ArrowUp"?1n:e.key==="ArrowDown"?-1n:0n));
+  }
+});
+q("prev").onclick=()=>setRadius(R-1n);
+q("next").onclick=()=>setRadius(R+1n);
+all("[data-r]").forEach(el=>el.onclick=()=>setRadius(BigInt(el.dataset.r)));
+svg.addEventListener('click',e=>{
+  const {w,left,right,origin,last}=pane,box=svg.getBoundingClientRect();
+  const u=Math.max(0,Math.min(1,((e.clientX-box.left)*w/box.width-left)/(right-left)));
+  setRadius(origin+BigInt(Math.round(u*Number(last-origin))));
+});
+window.addEventListener("resize",graph);
+setRadius(R);
+
+let mode="claims", pageNo=0;
+const pageSize=14;
+const search=q("find"),sect=q("section"),type=q("kind");
+function choices(el,first,arr){
+  el.replaceChildren(new Option(first,""));
+  arr.forEach(([v,title])=>el.add(new Option(title,String(v))));
+  el.hidden=arr.length===0;
+}
+function switchMode(next){
+  if(!data[next] || !data[next].length)return;
+  mode=next;pageNo=0;
+  all('[data-mode]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+  if(mode==="files"){
+    const dirs=new Map(data.files.map(x=>[x.section,x.kind]));
+    choices(sect,"全部研究主题",[...dirs]);
+    choices(type,"全部来源",[["0","书中点名"],["1","导读直达"],["2","间接链接"]]);
+    search.placeholder="搜标题或路径，如 反演、AXIAL、cartcheck";
+  }else{
+    choices(sect,"全卷",data.parts.map((v,i)=>[i+1,"第 "+(i+1)+" 部 · "+v]));
+    choices(type,"所有类型",mode==='claims'?["定理","引理","命题","推论","有限核验"].map(t=>[t,t]):[]);
+    search.placeholder=mode==='claims'?"编号、标题或关键词，如 10.1、反例":"搜章号或章名，如 第 30 章、新列";
+  }
+  display();
+}
+const flat=t=>String(t??"").normalize("NFKC").toLowerCase().replace(/[\s,，]/g,"").replace(/[．。]/g,".");
+function match(x){
+  if(sect.value && sect.value!==String(mode==="files"?x.section:x.part))return false;
+  if(type.value && type.value!==String(mode==="files"?x.via:x.kind))return false;
+  const raw=search.value.trim();
+  if(!raw)return true;
+  const id=flat(raw);
+  if(mode==="claims" && /^\d+\.\d+$/.test(id))return id===x.id;
+  if(mode==="chapters" && /^\d+$/.test(id))return id===x.id;
+  const ch=x.chapter?data.chapters[x.chapter-1]:null;
+  const text=[x.kind,x.id,x.title,x.section,x.alias,x.label,x.source,ch?.kind,ch?.title,x.part?data.parts[x.part-1]:""].filter(Boolean).join(" ");
+  return raw.split(/\s+/).every(token=>flat(text).includes(flat(token)));
+}
+function tag(name,cl,txt,parent){
+  const t=document.createElement(name);
+  if(cl)t.className=cl;
+  if(txt)t.textContent=txt;
+  if(parent)parent.append(t);return t;
+}
+function link(p,text,url,cl=''){
+  const a=tag('a',cl,text,p);
+  a.href=url;a.target="_blank";a.rel="noopener";return a;
+}
+function display(){
+  const arr=data[mode].filter(match), n=arr.length;
+  const np=Math.max(1,Math.ceil(n/pageSize)), m=pageNo*pageSize;
+  q("rows").replaceChildren();
+  q('count').textContent=n?'共 '+n+' 条　·　显示 '+(m+1)+'–'+Math.min(n,m+pageSize):'没有匹配项';
+  if(!n)tag("li","popup","可换一个关键词、清空筛选，或切换上方分类。",q("rows"));
+  for(const x of arr.slice(m,m+pageSize)){
+    const file=mode==='files', claim=mode==='claims';
+    const li=tag('li',file?'row file':'row',null,q("rows"));
+    tag("span","label",file?x.section:claim?x.kind+" "+x.id:x.kind,li);
+    const main=tag("div","main",null,li), actions=tag("div","actions",null,li);
+    if(file){
+      link(main,x.title,"../"+x.source,'title');
+      tag('div','sub',x.kind+' · '+x.source,main);
+      tag('span','count',['书中点名','导读直达','间接链接'][x.via],actions);
+    }else{
+      const href="@@BOOK@@#page="+x.page;
+      link(main,x.title,href,'title');
+      const ch=claim?data.chapters[x.chapter-1]:x;
+      const sub=claim?ch.kind+"　"+ch.title:x.id==="A"?"全卷索引":"第 "+x.part+" 部 · "+data.parts[x.part-1];
+      tag('div','sub',sub+'　/　书页 '+(x.page-data.offset),main);
+      link(actions,"PDF 第 "+x.page+" 页",href);
+      if(data.local)link(actions,"源文","../"+x.source);
+    }
+  }
+  q('page').textContent="第 "+(pageNo+1)+" / "+np+" 页";
+  q('back').disabled=!pageNo;q('forth').disabled=pageNo>=np-1;
+  q('page').parentNode.hidden=np<=1;
+}
+all('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
+for(const el of [search,sect,type])el.oninput=()=>{pageNo=0;display()};
+q('reset').onclick=()=>{search.value="";switchMode(mode);search.focus()};
+function turn(delta){
+  pageNo+=delta;
+  display();
+  q('browse').scrollIntoView();
+}
+q('back').onclick=()=>turn(-1);q('forth').onclick=()=>turn(1);
+switchMode("claims");
+</script>
+</body>
+</html>

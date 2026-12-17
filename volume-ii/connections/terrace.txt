@@ -1,0 +1,4 @@
+window 3 2 axis 0 erased none entries 4 states 6 moves 7
+window 3 2 axis 1 erased V entries 2 states 10 moves 14
+window 5 3 axis 1 erased all entries 6 states 304 moves 764
+window 5 4 axis 0 erased two entries 7 states 1500 moves 4370

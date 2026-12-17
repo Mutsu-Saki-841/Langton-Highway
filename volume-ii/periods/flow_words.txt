@@ -1,0 +1,5 @@
+zero counts and three rounds [481, 125, 92, 80] max k 13
+distinct word tuples and six rounds [2249, 437, 198, 134, 104, 88, 82]
+nonempty 81 min score 1 max score 25
+radius 11 volume 265 one-sided boundary price 667
+4X <= 932 times the original slack

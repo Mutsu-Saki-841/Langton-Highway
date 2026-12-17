@@ -145,7 +145,7 @@ def links():
             if anchor and target.suffix == ".md":
                 headings = re.findall(r"^#+ +(.+)$", read(target), re.M)
                 require(anchor in {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
-                                   for h in headings}, f"{path}: {url}")
+                                   for h in headings} or anchor in re.findall(r'<a\s+(?:id|name)="([^"]+)"', read(target)), f"{path}: {url}")
             elif anchor and target.suffix != ".pdf":
                 lines = re.fullmatch(r"L(\d+)(?:-L(\d+))?", anchor)
                 require(lines and 1 <= int(lines[1]) <= int(lines[2] or lines[1]) <= len(read(target).splitlines()),

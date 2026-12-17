@@ -1,0 +1,1 @@
+done 101 330397 512 128 1 parents=646 corners=1 pilots_missed=0 children=21310 split=1012 exterior=14190 missed_a=0 missed_b=0 longest=370791 at=250469,31 steps=2314779855 hash=15888539186161653167

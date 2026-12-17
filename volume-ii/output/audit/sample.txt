@@ -1,0 +1,177 @@
+Python 3.12.14
+
+$ "g++" --version
+g++.EXE (GCC) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+OK in 0.02 s
+
+$ python -X utf8 -B -S triples/all/baseline.py
+matched parents.csv 4ee2c0f1ca0a534c6d75e75bdb4562a4addda876a977662b7f00e40d9ce39be0
+matched children.csv.gz c883c9110e916669dd0fcd0dc3a51029d46b6a161f5384b5a96b6a3056a2f7fe
+0 2274567 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+1 82675 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+2 506 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+OK in 29.08 s
+
+$ python -X utf8 -B -S triples/all/plan.py --out "WORK\clean-sample\plans"
+0 2274567 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+1 82675 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+2 506 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+OK in 3.69 s
+
+$ "g++" -O3 -std=c++17 -DCLEAN_ENDPOINT -Wl,--stack,67108864 triples/all/witness.cpp -o "WORK\clean-sample\witness.exe"
+OK in 0.72 s
+
+$ "g++" -O3 -std=c++17 -DLANES=4 -Wl,--stack,67108864 triples/all/points.cpp -o "WORK\clean-sample\spots.exe"
+OK in 0.78 s
+
+$ "g++" -O3 -std=c++17 -DLANES=4 -Wl,--stack,67108864 triples/all/sweep.cpp -o "WORK\clean-sample\lines.exe"
+OK in 1.38 s
+
+$ "g++" -O3 -std=c++17 -DLANES=3 -Wl,--stack,67108864 triples/all/sweep.cpp -o "WORK\clean-sample\lines3.exe"
+OK in 1.33 s
+
+$ "g++" -O3 -std=c++17 -DSAVE_PASSAGES -Wl,--stack,67108864 triples/all/surface.cpp -o "WORK\clean-sample\towersAll.exe"
+OK in 0.89 s
+
+$ "g++" -O3 -std=c++17 -Wl,--stack,67108864 triples/all/surface.cpp -o "WORK\clean-sample\towers.exe"
+OK in 0.91 s
+
+$ "g++" -O3 -std=c++17 -Wl,--stack,67108864 triples/all/residual.cpp -o "WORK\clean-sample\resolve.exe"
+OK in 0.84 s
+
+$ "g++" -O3 -std=c++17 -DNEAR_CHECK -Wl,--stack,67108864 triples/replay/recheck.cpp -o "WORK\clean-sample\direct-near.exe"
+OK in 4.64 s
+
+$ "g++" -O3 -std=c++17 -DLINE_CHECK -Wl,--stack,67108864 triples/replay/recheck.cpp -o "WORK\clean-sample\direct-line.exe"
+OK in 7.39 s
+
+$ "g++" -O3 -std=c++17 -DHIGH_CHECK -Wl,--stack,67108864 triples/replay/recheck.cpp -o "WORK\clean-sample\direct-high.exe"
+OK in 6.11 s
+
+$ python -X utf8 -B -S triples/all/work.py points "WORK\clean-sample\all\near" 1024 --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\spots.exe" --jobs 1 --start 0 --stop 1
+checked 0 84.19 s unresolved 0
+Partial run. 0 1
+OK in 84.39 s
+
+$ python -X utf8 -B -S triples/replay/run.py near --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\direct-near.exe" --folder "WORK\clean-sample\direct" --start 0 --stop 1
+near 0 92.734 s 2201347 roots 22383481657 steps 390956 base 0 rate
+near 1 of 1024 a4c39cb2914f9efc0a81e78b9ef463c8ba45227406eef5c1dbadb3dc602a4225
+base=390956 candidates=28551432 deferred=0 longest=297664 minheight=-324 oracle=54938754 parts=1 points=2201347 rate=0 roots=2201347 sampled=2224 steps=22383481657 strips=0
+Partial run.
+OK in 92.98 s
+MATCH near/0000.txt 3b07ee8cf25b6b732dad06725091da36747454605989b52f10dd8e558cc5202d
+
+$ python -X utf8 -B -S triples/all/work.py outer "WORK\clean-sample\all\outer" 768 --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\lines.exe" --jobs 1 --start 0 --stop 1
+checked 0 64.17 s unresolved 0
+Partial run. 0 1
+OK in 64.39 s
+
+$ python -X utf8 -B -S triples/replay/run.py outer --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\direct-line.exe" --folder "WORK\clean-sample\direct" --start 0 --stop 1
+outer 0 87.047 s 65164 roots 9838278549 steps 384475 base 416 rate
+outer 1 of 768 e6a88bb5daf001d8a85fc2e2033243956638193bed4d703a48b8f0d942fb59f0
+base=384475 deferred=0 extensions=20404280 min_height=-351 parts=1 points=562062 prefix=1766328085 rate=416 roots=65164 steps=9838278549 strips=65164 suffix=8071950464 trials=280011
+Partial run.
+OK in 87.25 s
+MATCH outer/0000.txt 714863076d08f3fb25cef981abbb8d1f54b4cfb07d3ff401b16b7f16286fd636
+
+$ python -X utf8 -B -S triples/all/work.py inner "WORK\clean-sample\all\inner" 768 --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\lines3.exe" --jobs 1 --start 11 --stop 12
+checked 11 37.58 s unresolved 47
+Partial run. 11 12
+OK in 37.72 s
+
+$ python -X utf8 -B -S triples/replay/run.py inner --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\direct-line.exe" --folder "WORK\clean-sample\direct" --start 11 --stop 12
+inner 11 49.625 s 131418 roots 5419696439 steps 316786 base 624 rate
+inner 1 of 768 81f6e20ee067830a538dd61da014700667fd7e8aafc4fdf3d3bf1faacc6ea6c6
+base=316786 deferred=47 extensions=25927928 min_height=-227 parts=1 points=109437 prefix=118229751 rate=624 roots=131418 steps=5419696439 strips=131371 suffix=5301466688 trials=174315
+Partial run.
+OK in 49.92 s
+MATCH inner/0011.txt 88aeb2821ae9dc3929ef3c052bf30950863c2457fcb0c7b1d2a19c98e4a56137
+
+$ python -X utf8 -B -S triples/all/work.py inner "WORK\clean-sample\all\inner" 768 --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\lines3.exe" --jobs 1 --start 56 --stop 57
+checked 56 29.0 s unresolved 3
+Partial run. 56 57
+OK in 29.17 s
+
+$ python -X utf8 -B -S triples/replay/run.py inner --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\direct-line.exe" --folder "WORK\clean-sample\direct" --start 56 --stop 57
+inner 56 33.25 s 107051 roots 4120151393 steps 469899 base 624 rate
+inner 1 of 768 50451c8d66dfb85b7f33f5e9e65701630542c30e1a2f61401dd9672b9fbed6f6
+base=469899 deferred=3 extensions=24350768 min_height=-265 parts=1 points=79476 prefix=106329121 rate=624 roots=107051 steps=4120151393 strips=107048 suffix=4013822272 trials=139988
+Partial run.
+OK in 33.42 s
+MATCH inner/0056.txt 7ed09d9adbb01c01c61355d413798fa2ae5aeb6fea422603638c10a824d4306b
+
+$ python -X utf8 -B -S triples/all/work.py inner "WORK\clean-sample\all\inner" 768 --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\lines.exe" --jobs 1 --start 720 --stop 721
+checked 720 33.8 s unresolved 13
+Partial run. 720 721
+OK in 33.95 s
+
+$ python -X utf8 -B -S triples/replay/run.py inner --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\direct-line.exe" --folder "WORK\clean-sample\direct" --start 720 --stop 721
+inner 720 43.406 s 114072 roots 4692896829 steps 417070 base 520 rate
+inner 1 of 768 4a0f45f6d386613704a97975b074e22b23b2e1746c2a43b61d05e7a0b7894c35
+base=417070 deferred=13 extensions=32583616 min_height=-293 parts=1 points=88203 prefix=115386269 rate=520 roots=114072 steps=4692896829 strips=114059 suffix=4577510560 trials=148032
+Partial run.
+OK in 43.56 s
+MATCH inner/0720.txt 37919f6f7d9166b761adcb2d984f995812bd2ad66d45981fbaa6d45eab0ef3a0
+
+$ python -X utf8 -B -S triples/all/work.py planes "WORK\clean-sample\all\planes" 1024 --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\towersAll.exe" --jobs 1 --start 0 --stop 1
+checked 0 39.62 s unresolved 0
+Partial run. 0 1
+OK in 39.78 s
+
+$ python -X utf8 -B -S triples/replay/run.py planes --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\direct-high.exe" --folder "WORK\clean-sample\direct" --start 0 --stop 1
+planes 0 57.844 s 1958 roots 3225937109 steps 227169 base 624 rate
+planes 1 of 1024 6e003454514923269448367ffbc2db236715a43bbca753f8f068b25b86295dd3
+base=227169 deferred=0 different_base=0 different_hash=0 different_work=0 dim0=38140 dim1=18470 dim2=1958 dim3=0 parts=1 points=38140 rate=624 reuse=18470 roots=1958 sent1=0 sent2=0 sent3=0 sims=58568 split1=38140 split2=18470 split3=0 steps=3225937109 stopped=0 strips=20428
+Partial run.
+OK in 57.98 s
+MATCH planes/0000.txt d9422981a9ad648404c26c746f55ced11e55aa60f29c8a80431755ecf4038b53
+
+$ python -X utf8 -B -S triples/all/work.py spaces "WORK\clean-sample\all\spaces" 46 --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\towers.exe" --jobs 1 --start 45 --stop 46
+checked 45 153.16 s unresolved 0
+Partial run. 45 46
+OK in 153.44 s
+
+$ python -X utf8 -B -S triples/replay/run.py spaces --plans "WORK\clean-sample\plans" --exe "WORK\clean-sample\direct-high.exe" --folder "WORK\clean-sample\direct" --start 45 --stop 46
+spaces 45 241.688 s 19512 roots 10985833068 steps 632131 base 1040 rate
+spaces 1 of 46 73faf29ab77f6441706982b2a2e4051ab349f810fe44753c8d984ca187a800b0
+base=632131 deferred=0 different_base=0 different_hash=0 different_work=0 dim0=35049 dim1=23622 dim2=22200 dim3=330 parts=1 points=35049 rate=1040 reuse=26640 roots=19512 sent1=0 sent2=0 sent3=0 sims=81201 split1=35049 split2=23622 split3=3018 steps=10985833068 stopped=0 strips=46152
+Partial run.
+OK in 242.17 s
+MATCH spaces/0045.txt bd8d24b9d3d6e1a36930cb7e95cfbf7f3713e31463fe835f4b2233c0cce94b8c
+
+$ python -X utf8 -B -S triples/all/complete.py "WORK\clean-sample\all" --plans "WORK\clean-sample\plans" --produce "WORK\clean-sample\resolve.exe" --check "WORK\clean-sample\witness.exe" --partial
+
+ near 1 of 1024 digest 16289992119657517635 7bc099858cba9e894971c1c83a074070a52ab33a161fdab3caa28507c119b617
+main finite=2201347 pre=56587208 rows=2222 shards=1 work=22855919257
+deferred 
+maximum base 391020 maximum sum of visits per unit 0
+
+ outer 1 of 768 digest 1270026768490775459 da8365b5e634c395e9ba91dd1fb7746849508be10cc5ad2292d8f96b428a9249
+main cases=627226 closed=65164 near=2925156 pre=82069096 roots=65164 rows=2962 shards=1 start_00=7745 start_01=4210 start_03=7036 start_06=11596 start_10=14650 start_15=16531 start_21=3271 start_30=105 start_42=19 start_64=1 tests=280011 work=8226339413
+deferred 
+maximum base 384572 maximum sum of visits per unit 416
+
+ inner 3 of 768 digest 2374219163135050792 34e81a7154286b4bc4a48498de6634dd2f3f342018bf6ef8d00d254f31230804
+main cases=629657 closed=352478 near=353355 pre=375434960 roots=352541 rows=323 shards=3 start_00=316898 start_01=5612 start_03=8990 start_06=8659 start_10=5740 start_15=3630 start_21=1816 start_30=818 start_42=279 start_64=36 tests=462965 unresolved=63 work=14034327632
+deferred B=1008 L=29 P=29 endpoint=1037 non104=1007 period_1=1 period_10=10 period_18=500 period_23=23 period_36=8 period_6=466 replayed=1037 sim=1066 work=132263310
+maximum base 469996 maximum sum of visits per unit 1460
+
+ planes 1 of 1024 digest 3668660718073345285 fdbe82a84c625c7eac91b1f4650d86ff27b47b59c14d4b9986655a037bc58a5f
+main closed_dim_0=38140 closed_dim_1=18470 closed_dim_2=1958 near=82453 outer=1782 pre=2275118 reuse=18470 rows=81 shards=1 sims=58568 slab=176 work=3225937109
+deferred 
+maximum base 227169 maximum sum of visits per unit 624
+
+ spaces 1 of 46 digest 15438237755105765785 a8f379fb5422df8b927026514c4d3a48f54b74d4cd63d513ace21df49f2f0d1c
+main closed_dim_0=35049 closed_dim_1=23622 closed_dim_2=22200 closed_dim_3=330 near=19182 outer=242 pre=472574 reuse=26640 rows=11 shards=1 sims=81201 slab=88 work=10985833068
+deferred 
+maximum base 632131 maximum sum of visits per unit 1040
+guarded leaves 0
+global 632131 1460
+Deferred roots checked against parent plans.
+PARTIAL results only.
+OK in 5.53 s
+SAMPLE PASS. Seven primary shards, their direct receipts and associated trees match.
+Partial geometry only. A sample cannot certify global coverage.

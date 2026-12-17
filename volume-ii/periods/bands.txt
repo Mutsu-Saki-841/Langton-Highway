@@ -1,0 +1,40 @@
+axis a=1 phase=0 X=0 T=1 masks=1 returned=0 out=1
+axis a=1 phase=1 X=0 T=0 masks=1 returned=0 out=0
+axis a=2 phase=0 X=0 T=1 masks=1 returned=0 out=1
+axis a=2 phase=1 X=0 T=2 masks=2 returned=1 out=1
+axis a=3 phase=0 X=0 T=2 masks=2 returned=1 out=3
+axis a=3 phase=1 X=1 T=6 masks=3 returned=2 out=1
+axis a=4 phase=0 X=1 T=6 masks=3 returned=2 out=4
+axis a=4 phase=1 X=2 T=9 masks=8 returned=8 out=8
+axis a=5 phase=0 X=3 T=34 masks=18 returned=21 out=33
+axis a=5 phase=1 X=2 T=18 masks=14 returned=17 out=11
+axis a=6 phase=0 X=3 T=34 masks=48 returned=65 out=79
+axis a=6 phase=1 X=4 T=57 masks=77 returned=112 out=119
+axis a=7 phase=0 X=6 T=65 masks=339 returned=603 out=753
+axis a=7 phase=1 X=5 T=71 masks=184 returned=309 out=243
+axis a=8 phase=0 X=6 T=91 masks=2084 returned=4213 out=4123
+axis a=8 phase=1 X=7 T=97 masks=9438 returned=21281 out=16471
+axis a=9 phase=0 X=9 T=178 masks=336773 returned=841868 out=841997
+axis a=9 phase=1 X=10 T=171 masks=275057 returned=686294 out=413934
+diagonal 0..9 q=0 tape=0 reverse=0 masks=50777 ret=141966 X=11 steps=1231952 45=0 55=0
+diagonal 0..9 q=1 tape=0 reverse=0 masks=35588 ret=93493 X=10 steps=828403 45=0 55=0
+diagonal 1..10 q=0 tape=0 reverse=0 masks=37657 ret=100002 X=11 steps=889706 45=0 55=0
+diagonal 1..10 q=1 tape=0 reverse=0 masks=35588 ret=93493 X=10 steps=810610 45=0 55=0
+diagonal 1..9 q=0 tape=45 reverse=0 masks=128 ret=302 X=4 steps=2546 45=0 55=0
+diagonal 1..9 q=1 tape=45 reverse=0 masks=116 ret=214 X=7 steps=2574 45=0 55=0
+diagonal 1..9 q=2 tape=45 reverse=0 masks=327 ret=772 X=6 steps=5804 45=0 55=0
+diagonal 1..9 q=3 tape=45 reverse=0 masks=84 ret=149 X=5 steps=1162 45=0 55=0
+diagonal 1..9 q=0 tape=45 reverse=1 masks=1584 ret=4036 X=11 steps=40492 45=0 55=0
+diagonal 1..9 q=1 tape=45 reverse=1 masks=294 ret=547 X=10 steps=8700 45=0 55=0
+diagonal 1..9 q=2 tape=45 reverse=1 masks=765 ret=1944 X=13 steps=29692 45=0 55=0
+diagonal 1..9 q=3 tape=45 reverse=1 masks=360 ret=802 X=12 steps=8314 45=0 55=0
+diagonal 1..9 q=0 tape=55 reverse=0 masks=327 ret=772 X=6 steps=5804 45=0 55=0
+diagonal 1..9 q=1 tape=55 reverse=0 masks=84 ret=149 X=5 steps=1162 45=0 55=0
+diagonal 1..9 q=2 tape=55 reverse=0 masks=128 ret=302 X=4 steps=2546 45=0 55=0
+diagonal 1..9 q=3 tape=55 reverse=0 masks=116 ret=214 X=7 steps=2574 45=0 55=0
+diagonal 1..9 q=0 tape=55 reverse=1 masks=765 ret=1944 X=13 steps=29692 45=0 55=0
+diagonal 1..9 q=1 tape=55 reverse=1 masks=360 ret=802 X=12 steps=8314 45=0 55=0
+diagonal 1..9 q=2 tape=55 reverse=1 masks=1584 ret=4036 X=11 steps=40492 45=0 55=0
+diagonal 1..9 q=3 tape=55 reverse=1 masks=294 ret=547 X=10 steps=8700 45=0 55=0
+diagonal 0..10 q=0 tape=0 reverse=0 masks=1492019 ret=4412168 X=15 steps=53146401 45=37252 55=3536
+PASS

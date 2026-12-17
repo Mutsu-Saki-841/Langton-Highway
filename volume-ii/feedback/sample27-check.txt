@@ -1,0 +1,4 @@
+different raw end times 1 [(1295, 5877, 5773)]
+independent Python check of both rays, fourth insertion at 5785
+All summary records matched
+sampled fourth insertions, passes, total full prefix steps 3551 234 18891693

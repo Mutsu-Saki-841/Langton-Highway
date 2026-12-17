@@ -1,0 +1,166 @@
+Python 3.12.14
+
+$ "g++" --version
+g++.EXE (GCC) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+OK in 0.03 s
+
+$ python -X utf8 -B -S triples/all/baseline.py
+matched parents.csv 4ee2c0f1ca0a534c6d75e75bdb4562a4addda876a977662b7f00e40d9ce39be0
+matched children.csv.gz c883c9110e916669dd0fcd0dc3a51029d46b6a161f5384b5a96b6a3056a2f7fe
+0 2274567 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+1 82675 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+2 506 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+OK in 69.45 s
+
+$ python -X utf8 -B -S triples/all/plan.py --out "WORK\clean-direct\plans"
+0 2274567 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+1 82675 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+2 506 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+OK in 9.89 s
+
+$ python -X utf8 -B -S triples/all/inventory.py
+near 1024 digest matches deferred 0 leaves 0 0 0 0
+outer 768 digest matches deferred 157 leaves 1379 157 0 0
+inner 768 digest matches deferred 13002 leaves 10020 167864 0 0
+planes 1024 digest matches deferred 2289 leaves 2817 29344 2870 0
+spaces 46 digest matches deferred 523 leaves 7423 3677 2742 17
+roots by dimension 2275879588 145697828 2650102 13750 total 2424241268
+main by dimension 2828652836 166135949 2777565 13742 total 2997580092
+deferred by dimension 21639 201042 5612 17 total 228310
+final by dimension 2828674475 166336991 2783177 13759 total 2997808402
+deferred trees 1317 roots 15971 splits 28848
+work fields 37885053532871 33741148455
+OK. Matched archived records. No geometric replay in this command.
+OK in 1.53 s
+
+$ "g++" -O3 -std=c++17 -DNEAR_CHECK -Wl,--stack,67108864 triples/replay/recheck.cpp -o "WORK\clean-direct\direct-near.exe"
+OK in 5.62 s
+
+$ "g++" -O3 -std=c++17 -DLINE_CHECK -Wl,--stack,67108864 triples/replay/recheck.cpp -o "WORK\clean-direct\direct-line.exe"
+OK in 5.98 s
+
+$ "g++" -O3 -std=c++17 -DHIGH_CHECK -Wl,--stack,67108864 triples/replay/recheck.cpp -o "WORK\clean-direct\direct-high.exe"
+OK in 5.72 s
+DIRECT matched before this invocation {} to do 3630
+DIRECT 1/3630 {'near': 1}  112.80 s
+DIRECT 2/3630 {'near': 2}  216.27 s
+DIRECT 3/3630 {'near': 3}  339.88 s
+DIRECT 50/3630 {'near': 49, 'spaces': 1}  2683.77 s
+DIRECT 100/3630 {'near': 99, 'spaces': 1}  4802.69 s
+DIRECT 150/3630 {'near': 149, 'spaces': 1}  6748.11 s
+PAUSED after active shards. Remove PAUSE before continuing with --resume.
+
+--- resumed ---
+Python 3.12.14
+
+$ python -X utf8 -B -S triples/all/inventory.py
+near 1024 digest matches deferred 0 leaves 0 0 0 0
+outer 768 digest matches deferred 157 leaves 1379 157 0 0
+inner 768 digest matches deferred 13002 leaves 10020 167864 0 0
+planes 1024 digest matches deferred 2289 leaves 2817 29344 2870 0
+spaces 46 digest matches deferred 523 leaves 7423 3677 2742 17
+roots by dimension 2275879588 145697828 2650102 13750 total 2424241268
+main by dimension 2828652836 166135949 2777565 13742 total 2997580092
+deferred by dimension 21639 201042 5612 17 total 228310
+final by dimension 2828674475 166336991 2783177 13759 total 2997808402
+deferred trees 1317 roots 15971 splits 28848
+work fields 37885053532871 33741148455
+OK. Matched archived records. No geometric replay in this command.
+OK in 0.50 s
+DIRECT matched before this invocation {'near': 198, 'spaces': 1} to do 3431
+DIRECT 200/3630 {'near': 199, 'spaces': 1}  84.47 s
+DIRECT 250/3630 {'near': 249, 'spaces': 1}  178.91 s
+DIRECT 300/3630 {'near': 299, 'spaces': 1}  358.45 s
+DIRECT 350/3630 {'near': 349, 'spaces': 1}  535.75 s
+DIRECT 400/3630 {'near': 399, 'spaces': 1}  711.05 s
+DIRECT 450/3630 {'near': 449, 'spaces': 1}  885.53 s
+DIRECT 500/3630 {'near': 499, 'spaces': 1}  1057.48 s
+DIRECT 550/3630 {'near': 549, 'spaces': 1}  1156.64 s
+DIRECT 600/3630 {'near': 599, 'spaces': 1}  1327.34 s
+DIRECT 650/3630 {'near': 649, 'spaces': 1}  1504.92 s
+DIRECT 700/3630 {'near': 699, 'spaces': 1}  1673.64 s
+DIRECT 750/3630 {'near': 749, 'spaces': 1}  1842.20 s
+DIRECT 800/3630 {'near': 799, 'spaces': 1}  2007.50 s
+DIRECT 850/3630 {'near': 849, 'spaces': 1}  2173.28 s
+DIRECT 900/3630 {'near': 899, 'spaces': 1}  2271.84 s
+DIRECT 950/3630 {'near': 949, 'spaces': 1}  2433.50 s
+DIRECT 1000/3630 {'near': 999, 'spaces': 1}  2591.41 s
+DIRECT 1050/3630 {'near': 1024, 'spaces': 7, 'outer': 19}  2739.97 s
+DIRECT 1100/3630 {'near': 1024, 'spaces': 10, 'outer': 66}  2875.42 s
+DIRECT 1150/3630 {'near': 1024, 'spaces': 10, 'outer': 116}  3013.30 s
+DIRECT 1200/3630 {'near': 1024, 'spaces': 10, 'outer': 166}  3151.59 s
+DIRECT 1250/3630 {'near': 1024, 'spaces': 10, 'outer': 216}  3288.84 s
+DIRECT 1300/3630 {'near': 1024, 'spaces': 10, 'outer': 266}  3423.12 s
+DIRECT 1350/3630 {'near': 1024, 'spaces': 10, 'outer': 316}  3552.67 s
+DIRECT 1400/3630 {'near': 1024, 'spaces': 10, 'outer': 366}  3669.62 s
+DIRECT 1450/3630 {'near': 1024, 'spaces': 10, 'outer': 416}  3818.59 s
+DIRECT 1500/3630 {'near': 1024, 'spaces': 10, 'outer': 466}  3977.38 s
+DIRECT 1550/3630 {'near': 1024, 'spaces': 10, 'outer': 516}  4139.58 s
+DIRECT 1600/3630 {'near': 1024, 'spaces': 10, 'outer': 566}  4291.02 s
+DIRECT 1650/3630 {'near': 1024, 'spaces': 10, 'outer': 616}  4444.88 s
+DIRECT 1700/3630 {'near': 1024, 'spaces': 10, 'outer': 666}  4584.84 s
+DIRECT 1750/3630 {'near': 1024, 'spaces': 10, 'outer': 716}  4695.08 s
+DIRECT 1800/3630 {'near': 1024, 'spaces': 10, 'outer': 763, 'inner': 3}  4844.84 s
+DIRECT 1850/3630 {'near': 1024, 'spaces': 14, 'outer': 768, 'inner': 44}  4954.98 s
+DIRECT 1900/3630 {'near': 1024, 'spaces': 16, 'outer': 768, 'inner': 92}  5061.89 s
+DIRECT 1950/3630 {'near': 1024, 'spaces': 19, 'outer': 768, 'inner': 138, 'planes': 1}  5161.50 s
+DIRECT 2000/3630 {'near': 1024, 'spaces': 19, 'outer': 768, 'inner': 187, 'planes': 2}  5261.77 s
+DIRECT 2050/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 236, 'planes': 2}  5351.91 s
+DIRECT 2100/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 284, 'planes': 4}  5446.80 s
+DIRECT 2150/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 332, 'planes': 6}  5532.19 s
+DIRECT 2200/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 377, 'planes': 11}  5617.50 s
+DIRECT 2250/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 409, 'planes': 29}  5724.45 s
+DIRECT 2300/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 426, 'planes': 62}  5829.06 s
+DIRECT 2350/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 442, 'planes': 96}  5944.41 s
+DIRECT 2400/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 454, 'planes': 134}  6049.06 s
+DIRECT 2450/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 469, 'planes': 169}  6149.17 s
+DIRECT 2500/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 487, 'planes': 201}  6253.02 s
+DIRECT 2550/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 503, 'planes': 235}  6345.83 s
+DIRECT 2600/3630 {'near': 1024, 'spaces': 20, 'outer': 768, 'inner': 525, 'planes': 263}  6440.50 s
+DIRECT 2650/3630 {'near': 1024, 'spaces': 21, 'outer': 768, 'inner': 543, 'planes': 294}  6543.41 s
+DIRECT 2700/3630 {'near': 1024, 'spaces': 21, 'outer': 768, 'inner': 563, 'planes': 324}  6631.14 s
+DIRECT 2750/3630 {'near': 1024, 'spaces': 22, 'outer': 768, 'inner': 581, 'planes': 355}  6731.41 s
+DIRECT 2800/3630 {'near': 1024, 'spaces': 22, 'outer': 768, 'inner': 599, 'planes': 387}  6820.23 s
+DIRECT 2850/3630 {'near': 1024, 'spaces': 22, 'outer': 768, 'inner': 618, 'planes': 418}  6912.98 s
+DIRECT 2900/3630 {'near': 1024, 'spaces': 24, 'outer': 768, 'inner': 634, 'planes': 450}  6994.89 s
+DIRECT 2950/3630 {'near': 1024, 'spaces': 24, 'outer': 768, 'inner': 652, 'planes': 482}  7085.67 s
+DIRECT 3000/3630 {'near': 1024, 'spaces': 24, 'outer': 768, 'inner': 670, 'planes': 514}  7172.55 s
+DIRECT 3050/3630 {'near': 1024, 'spaces': 24, 'outer': 768, 'inner': 700, 'planes': 534}  7244.59 s
+DIRECT 3100/3630 {'near': 1024, 'spaces': 25, 'outer': 768, 'inner': 718, 'planes': 565}  7331.86 s
+DIRECT 3150/3630 {'near': 1024, 'spaces': 27, 'outer': 768, 'inner': 739, 'planes': 592}  7412.03 s
+DIRECT 3200/3630 {'near': 1024, 'spaces': 27, 'outer': 768, 'inner': 751, 'planes': 630}  7496.84 s
+DIRECT 3250/3630 {'near': 1024, 'spaces': 27, 'outer': 768, 'inner': 758, 'planes': 673}  7581.55 s
+DIRECT 3300/3630 {'near': 1024, 'spaces': 28, 'outer': 768, 'inner': 762, 'planes': 718}  7670.55 s
+DIRECT 3350/3630 {'near': 1024, 'spaces': 28, 'outer': 768, 'inner': 767, 'planes': 763}  7747.39 s
+DIRECT 3400/3630 {'near': 1024, 'spaces': 28, 'outer': 768, 'inner': 767, 'planes': 813}  7833.28 s
+DIRECT 3450/3630 {'near': 1024, 'spaces': 31, 'outer': 768, 'inner': 767, 'planes': 860}  7914.12 s
+DIRECT 3500/3630 {'near': 1024, 'spaces': 32, 'outer': 768, 'inner': 767, 'planes': 909}  7992.89 s
+DIRECT 3550/3630 {'near': 1024, 'spaces': 33, 'outer': 768, 'inner': 767, 'planes': 958}  8070.58 s
+DIRECT 3600/3630 {'near': 1024, 'spaces': 36, 'outer': 768, 'inner': 768, 'planes': 1004}  8140.33 s
+DIRECT 3630/3630 {'near': 1024, 'spaces': 46, 'outer': 768, 'inner': 768, 'planes': 1024}  8169.97 s
+
+$ python -X utf8 -B -S triples/replay/run.py all --folder "WORK\clean-direct\direct"
+near 1024 of 1024 c97835c56143a5f7ed9782716b3f5aa6e3cdde06afc86c80357d67f4f941a056
+base=513486 candidates=29788542392 deferred=0 longest=447264 minheight=-390 oracle=55991479194 parts=1024 points=2275879588 rate=0 roots=2275879588 sampled=2275008 steps=23329013532063 strips=0
+outer 768 of 768 35280320b73546de026b3f3c29955e6cc5bea6a8e81e00312d90b80ab2f7c4c8
+base=501367 deferred=157 extensions=15661440912 min_height=-409 parts=768 points=432103628 prefix=1369334253121 rate=624 roots=50040474 steps=7589342775713 strips=50040317 suffix=6220008522592 trials=215112046
+inner 768 of 768 0c073eb3e9efe9c110f747edf9f1b840a4eb006ffe5bb2db94497270a5d817dd
+base=761875 deferred=13002 extensions=23830060176 min_height=-449 parts=768 points=74209526 prefix=83206797099 rate=832 roots=95657354 steps=3809508855595 strips=95644352 suffix=3726302058496 trials=125146844
+planes 1024 of 1024 b08c997542e157f2d642a97dc487798456954026a3b8ef49e9a1d73d93d048bf
+base=565050 deferred=2289 different_base=0 different_hash=0 different_work=0 dim0=45420635 dim1=19641312 dim2=2016653 dim3=0 parts=1024 points=45420635 rate=1040 reuse=19643008 roots=2017246 sent1=1696 sent2=593 sent3=0 sims=67080889 split1=45420635 split2=19643008 split3=0 steps=3692269512154 stopped=0 strips=21657965
+spaces 46 of 46 86ea180bf18319c88a663177b9c284d182215c3e4ff36bb4e01076ef05e711df
+base=795808 deferred=523 different_base=0 different_hash=0 different_work=0 dim0=1039459 dim1=809968 dim2=760912 dim3=13742 parts=46 points=1039459 rate=1144 reuse=938539 roots=646606 sent1=186 sent2=329 sent3=8 sims=2624604 split1=1039459 split2=810154 split3=128385 steps=272256839461 stopped=2 strips=1584622
+parts 3630
+roots 2424241268
+points 2828652836
+strips 168927256
+deferred 15971
+steps 38692391514986
+All direct receipts present and all handoffs bound to the residual input headers.
+Receipt aggregation does not repeat the simulations.
+OK in 1.14 s
+DIRECT PASS. All 3630 direct receipts and the aggregate match after LF normalization.
+This shares the original parent plans, partition rules and contact checker.

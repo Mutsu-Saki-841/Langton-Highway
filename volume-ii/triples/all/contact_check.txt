@@ -1,0 +1,31 @@
+U by family {'near': 0, 'outer': 157, 'inner': 13002, 'planes': 2289, 'spaces': 523}
+d0  parents selected 2,274,567
+d0  sent 100,000/2,274,567
+d0  sent 200,000/2,274,567
+d0  sent 300,000/2,274,567
+d0  sent 400,000/2,274,567
+d0  sent 500,000/2,274,567
+d0  sent 600,000/2,274,567
+d0  sent 700,000/2,274,567
+d0  sent 800,000/2,274,567
+d0  sent 900,000/2,274,567
+d0  sent 1,000,000/2,274,567
+d0  sent 1,100,000/2,274,567
+d0  sent 1,200,000/2,274,567
+d0  sent 1,300,000/2,274,567
+d0  sent 1,400,000/2,274,567
+d0  sent 1,500,000/2,274,567
+d0  sent 1,600,000/2,274,567
+d0  sent 1,700,000/2,274,567
+d0  sent 1,800,000/2,274,567
+d0  sent 1,900,000/2,274,567
+d0  sent 2,000,000/2,274,567
+d0  sent 2,100,000/2,274,567
+d0  sent 2,200,000/2,274,567
+d1  parents selected 82,675
+d2  parents selected 506
+COMPLETE / all pair parents
+parents 2357748  pair steps 60824302360  U contacts 15971  three-site reads to contact 686013869  latest third contact 155594
+matched deferred input headers 1317
+matched independent contact counts for 3630 main shards
+No trajectory after the third contact was checked here.

@@ -1,0 +1,10 @@
+axis X separate physical halves 1163 2139
+joined physical words 2745
+sorted words, LF, SHA256 e57c6c1e0722baaa805a2a2702b22bd123125e5dab464b8498b29ae8d8813b73
+uncompressed rows 934 types 25
+chain prefixes [(1, 934), (2, 1082), (3, 34)] length-three survivors 0
+axis Y separate physical halves 1163 17364
+joined physical words 6098
+sorted words, LF, SHA256 706a3eaad9173f0b1e481c8a8821b7f35d50c1ce3cdb29f3db0a16471fccf4f3
+uncompressed rows 1550 types 28
+chain prefixes [(1, 1550), (2, 3702), (3, 5335)] length-three survivors 0

@@ -1,0 +1,10 @@
+cyclic factors of lengths 18..21 102 103 104 104
+slope 1 parity 0 reads 52 time span 281
+slope 1 parity 1 reads 52 time span 293
+slope 1 max black lag 116 max |dx - dt/52| 331/52
+slope -1 parity 0 reads 52 time span 369
+slope -1 parity 1 reads 52 time span 353
+slope -1 max black lag 116 max |dx - dt/52| 395/52
+finite edge regression triples 2197 record transitions 8704
+dirty coefficient 79891/25 final coefficient 38479552/5
+all checks passed

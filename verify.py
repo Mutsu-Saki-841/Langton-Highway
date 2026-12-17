@@ -1,7 +1,9 @@
 """Check unmodified file contents on any platform, with the Python standard library."""
 from pathlib import Path, PurePosixPath
 from hashlib import sha256
+import argparse
 import sys
+import zipfile
 root=Path(__file__).resolve().parent
 
 def check():
@@ -28,5 +30,47 @@ def check():
     for kind,name in failures:print(kind,name)
     if failures or not entries:sys.exit('Verification failed.')
     print('PASS',len(entries),'files match SHA256SUMS. Integrity only. This does not check mathematical claims. Extra local files are ignored.')
-if __name__=='__main__':check()
+    return entries
+
+
+def supplement(entries, archive):
+    """Check exact ZIP membership without extracting, or require the full overlay."""
+    from contextlib import nullcontext
+    from license_inventory import digest, supplement_entries
+
+    expected = supplement_entries()
+    if entries.intersection(expected):
+        raise SystemExit('Supplement overlaps the base distribution.')
+    with (zipfile.ZipFile(archive) if archive else nullcontext()) as package:
+        if package:
+            names = package.namelist()
+            if len(names) != len(expected) or set(names) != expected.keys():
+                raise SystemExit('Unexpected, duplicate or missing ZIP entries.')
+        for name, (size, sha) in expected.items():
+            if package:
+                info = package.getinfo(name)
+                if info.file_size != size or (info.external_attr >> 16) & 0o170000 == 0o120000:
+                    raise SystemExit('Unexpected size or symbolic link: ' + name)
+                stream = package.open(info)
+            else:
+                path = root / name
+                if (not path.resolve().is_relative_to(root) or path.is_symlink()
+                        or not path.is_file() or path.stat().st_size != size):
+                    raise SystemExit('Missing, unsafe or wrong size: ' + name)
+                stream = path.open('rb')
+            with stream:
+                if digest(stream) != sha:
+                    raise SystemExit('Changed supplement file: ' + name)
+    print('PASS',len(expected),'supplement files match volume-ii/SUPPLEMENT.tsv.')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--supplement', type=Path, metavar='ZIP', help='also verify the data ZIP in place')
+    mode.add_argument('--restored', action='store_true', help='also verify all unpacked supplemental data')
+    options = parser.parse_args()
+    entries = check()
+    if options.supplement or options.restored:
+        supplement(entries, options.supplement)
 

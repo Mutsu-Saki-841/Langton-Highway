@@ -1,0 +1,100 @@
+certificate x=18 y=-18 checks=146
+certificate x=18 y=18 checks=143
+k=3 steps=2 ins=0 ret=1 end=0 probe=1 maxX=0 T=1 width=0 shapes=1 marks=2 sec=0.002
+k=4 steps=2 ins=0 ret=0 end=0 probe=1 maxX=0 T=1 width=0 shapes=0 marks=0 sec=0.002
+k=5 steps=2 ins=0 ret=0 end=0 probe=1 maxX=0 T=1 width=0 shapes=0 marks=0 sec=0.002
+k=6 steps=8 ins=1 ret=0 end=0 probe=2 maxX=1 T=5 width=0 shapes=0 marks=0 sec=0.002
+k=7 steps=8 ins=1 ret=0 end=0 probe=2 maxX=1 T=5 width=0 shapes=0 marks=0 sec=0.002
+k=8 steps=8 ins=1 ret=0 end=0 probe=2 maxX=1 T=5 width=0 shapes=0 marks=0 sec=0.002
+k=9 steps=9 ins=2 ret=0 end=0 probe=1 maxX=1 T=5 width=0 shapes=0 marks=0 sec=0.002
+k=10 steps=9 ins=2 ret=1 end=0 probe=1 maxX=1 T=5 width=1 shapes=1 marks=4 sec=0.002
+k=11 steps=9 ins=2 ret=0 end=0 probe=1 maxX=1 T=5 width=1 shapes=0 marks=0 sec=0.002
+k=12 steps=9 ins=2 ret=0 end=0 probe=1 maxX=1 T=5 width=1 shapes=0 marks=0 sec=0.002
+k=13 steps=23 ins=3 ret=1 end=0 probe=5 maxX=2 T=13 width=1 shapes=1 marks=2 sec=0.002
+k=14 steps=23 ins=3 ret=0 end=0 probe=5 maxX=2 T=13 width=1 shapes=0 marks=0 sec=0.002
+k=15 steps=23 ins=3 ret=0 end=0 probe=5 maxX=2 T=13 width=1 shapes=0 marks=0 sec=0.002
+k=16 steps=33 ins=8 ret=0 end=0 probe=5 maxX=2 T=13 width=1 shapes=0 marks=0 sec=0.002
+k=17 steps=37 ins=8 ret=0 end=0 probe=6 maxX=2 T=17 width=1 shapes=0 marks=0 sec=0.002
+k=18 steps=37 ins=8 ret=0 end=0 probe=6 maxX=2 T=17 width=1 shapes=0 marks=0 sec=0.002
+k=19 steps=39 ins=10 ret=0 end=0 probe=5 maxX=2 T=17 width=1 shapes=0 marks=0 sec=0.002
+k=20 steps=51 ins=10 ret=4 end=0 probe=8 maxX=2 T=17 width=2 shapes=3 marks=16 sec=0.002
+k=21 steps=51 ins=10 ret=1 end=0 probe=8 maxX=2 T=17 width=2 shapes=1 marks=6 sec=0.002
+k=22 steps=51 ins=10 ret=0 end=0 probe=8 maxX=2 T=17 width=2 shapes=0 marks=0 sec=0.002
+k=23 steps=90 ins=20 ret=2 end=0 probe=15 maxX=2 T=17 width=2 shapes=1 marks=2 sec=0.002
+k=24 steps=125 ins=22 ret=1 end=0 probe=24 maxX=3 T=33 width=3 shapes=1 marks=8 sec=0.002
+k=25 steps=125 ins=22 ret=0 end=0 probe=24 maxX=3 T=33 width=3 shapes=0 marks=0 sec=0.002
+k=26 steps=142 ins=34 ret=0 end=0 probe=18 maxX=3 T=33 width=3 shapes=0 marks=0 sec=0.002
+k=27 steps=284 ins=39 ret=5 end=0 probe=52 maxX=5 T=89 width=3 shapes=3 marks=26 sec=0.002
+k=28 steps=296 ins=39 ret=0 end=0 probe=55 maxX=5 T=89 width=3 shapes=0 marks=0 sec=0.002
+k=29 steps=299 ins=42 ret=0 end=0 probe=54 maxX=5 T=89 width=3 shapes=0 marks=0 sec=0.002
+k=30 steps=383 ins=58 ret=12 end=0 probe=73 maxX=5 T=89 width=3 shapes=6 marks=36 sec=0.002
+k=31 steps=533 ins=59 ret=8 end=0 probe=110 maxX=5 T=89 width=5 shapes=7 marks=82 sec=0.002
+k=32 steps=601 ins=59 ret=2 end=0 probe=127 maxX=5 T=89 width=5 shapes=2 marks=28 sec=0.002
+k=33 steps=687 ins=94 ret=4 end=0 probe=120 maxX=5 T=89 width=5 shapes=2 marks=8 sec=0.002
+k=34 steps=1020 ins=119 ret=8 end=0 probe=198 maxX=5 T=89 width=5 shapes=7 marks=108 sec=0.002
+k=35 steps=1068 ins=127 ret=2 end=0 probe=208 maxX=5 T=89 width=5 shapes=2 marks=32 sec=0.002
+k=36 steps=1136 ins=164 ret=0 end=0 probe=200 maxX=5 T=89 width=5 shapes=0 marks=0 sec=0.002
+k=37 steps=1920 ins=225 ret=31 end=0 probe=368 maxX=8 T=189 width=8 shapes=16 marks=188 sec=0.002
+k=38 steps=2409 ins=242 ret=26 end=0 probe=488 maxX=8 T=189 width=8 shapes=22 marks=308 sec=0.002
+k=39 steps=2615 ins=248 ret=6 end=0 probe=535 maxX=8 T=189 width=8 shapes=6 marks=156 sec=0.002
+k=40 steps=3262 ins=342 ret=42 end=0 probe=643 maxX=8 T=189 width=8 shapes=18 marks=140 sec=0.002
+k=41 steps=5460 ins=428 ret=51 end=0 probe=1189 maxX=8 T=189 width=8 shapes=38 marks=636 sec=0.002
+k=42 steps=6143 ins=456 ret=21 end=0 probe=1357 maxX=8 T=189 width=8 shapes=18 marks=300 sec=0.002
+k=43 steps=6707 ins=639 ret=11 end=0 probe=1393 maxX=8 T=189 width=8 shapes=6 marks=68 sec=0.004
+k=44 steps=9661 ins=918 ret=64 end=0 probe=2015 maxX=8 T=193 width=8 shapes=40 marks=868 sec=0.004
+k=45 steps=11981 ins=1029 ret=73 end=1 probe=2574 maxX=8 T=193 width=8 shapes=61 marks=1194 sec=0.004
+k=46 steps=12673 ins=1132 ret=25 end=0 probe=2666 maxX=8 T=197 width=8 shapes=21 marks=692 sec=0.004
+k=47 steps=17455 ins=1491 ret=186 end=1 probe=3636 maxX=11 T=472 width=8 shapes=83 marks=1318 sec=0.005
+k=48 steps=25554 ins=1852 ret=262 end=1 probe=5608 maxX=11 T=472 width=8 shapes=182 marks=3700 sec=0.006
+k=49 steps=28931 ins=1982 ret=108 end=1 probe=6443 maxX=11 T=472 width=8 shapes=81 marks=1910 sec=0.006
+k=50 steps=32618 ins=2689 ret=123 end=0 probe=7039 maxX=11 T=472 width=9 shapes=55 marks=968 sec=0.007
+k=51 steps=50210 ins=3819 ret=290 end=0 probe=11062 maxX=18 T=1357 width=18 shapes=195 marks=5674 sec=0.008
+k=52 steps=62382 ins=4300 ret=343 end=4 probe=14033 maxX=18 T=1357 width=18 shapes=260 marks=6392 sec=0.010
+k=53 steps=68868 ins=5024 ret=149 end=0 probe=15154 maxX=18 T=1357 width=18 shapes=101 marks=3342 sec=0.011
+k=54 steps=95962 ins=6934 ret=618 end=2 probe=20898 maxX=18 T=1357 width=18 shapes=313 marks=7884 sec=0.014
+k=55 steps=134698 ins=8697 ret=980 end=7 probe=30291 maxX=18 T=1357 width=18 shapes=680 marks=17592 sec=0.017
+k=56 steps=150954 ins=9545 ret=427 end=4 probe=34100 maxX=18 T=1357 width=18 shapes=309 marks=10140 sec=0.020
+k=57 steps=175611 ins=12485 ret=779 end=2 probe=38853 maxX=18 T=1357 width=18 shapes=337 marks=8722 sec=0.024
+k=58 steps=252424 ins=17277 ret=1730 end=10 probe=56640 maxX=19 T=1357 width=18 shapes=1066 marks=34336 sec=0.031
+k=59 steps=316822 ins=19452 ret=1681 end=11 probe=72333 maxX=19 T=1357 width=18 shapes=1170 marks=36088 sec=0.039
+k=60 steps=354657 ins=23221 ret=910 end=1 probe=79572 maxX=19 T=1357 width=18 shapes=526 marks=18616 sec=0.048
+k=61 steps=499720 ins=32613 ret=2514 end=11 probe=111645 maxX=19 T=1433 width=18 shapes=1423 marks=49602 sec=0.059
+k=62 steps=685689 ins=40805 ret=4214 end=48 probe=156903 maxX=19 T=1433 width=19 shapes=2837 marks=91820 sec=0.074
+k=63 steps=788600 ins=45996 ret=2100 end=11 probe=180465 maxX=19 T=1433 width=19 shapes=1445 marks=58498 sec=0.091
+k=64 steps=979524 ins=61141 ret=3689 end=20 probe=220724 maxX=27 T=1845 width=27 shapes=1720 marks=61568 sec=0.109
+k=65 steps=1372635 ins=83973 ret=8357 end=89 probe=312515 maxX=27 T=1845 width=27 shapes=5023 marks=185234 sec=0.141
+k=66 steps=1712156 ins=95542 ret=7442 end=55 probe=394607 maxX=27 T=1845 width=27 shapes=4898 marks=189564 sec=0.178
+k=67 steps=1935265 ins=114674 ret=5351 end=18 probe=440045 maxX=27 T=1845 width=27 shapes=2716 marks=111268 sec=0.212
+k=68 steps=2686529 ins=159518 ret=13564 end=109 probe=609840 maxX=27 T=2241 width=27 shapes=7503 marks=304104 sec=0.267
+k=69 steps=3656772 ins=197484 ret=20421 end=215 probe=845589 maxX=27 T=2241 width=27 shapes=12821 marks=493510 sec=0.360
+k=70 steps=4228653 ins=226245 ret=11304 end=74 probe=975739 maxX=27 T=2357 width=27 shapes=7088 marks=334124 sec=0.443
+k=71 steps=5327033 ins=305479 ret=17535 end=126 probe=1213439 maxX=27 T=2357 width=27 shapes=8835 marks=397054 sec=0.551
+k=72 steps=7413221 ins=414446 ret=39321 end=503 probe=1705983 maxX=28 T=3320 width=27 shapes=23228 marks=992332 sec=0.733
+k=73 steps=9119634 ins=476524 ret=34338 end=282 probe=2114188 maxX=35 T=5829 width=35 shapes=21684 marks=1016464 sec=0.930
+k=74 steps=10658289 ins=580426 ret=28662 end=180 probe=2442825 maxX=36 T=5829 width=35 shapes=14338 marks=693432 sec=1.151
+k=75 steps=14671670 ins=802896 ret=71342 end=821 probe=3361179 maxX=36 T=5829 width=35 shapes=38366 marks=1767788 sec=1.480
+k=76 steps=19686664 ins=988162 ret=96986 end=1061 probe=4574087 maxX=36 T=5829 width=35 shapes=57757 marks=2621644 sec=1.947
+k=77 steps=22817603 ins=1145712 ret=59785 end=401 probe=5284845 maxX=36 T=5829 width=35 shapes=34424 marks=1857028 sec=2.447
+k=78 steps=29027364 ins=1551974 ret=94517 end=914 probe=6656431 maxX=36 T=5829 width=35 shapes=47820 marks=2492212 sec=3.252
+k=79 steps=40081607 ins=2072268 ret=196043 end=2516 probe=9279305 maxX=36 T=5829 width=36 shapes=110943 marks=5410238 sec=4.739
+k=80 steps=48807955 ins=2401869 ret=168113 end=1549 probe=11349180 maxX=36 T=5829 width=36 shapes=99756 marks=5415820 sec=6.540
+k=81 steps=58255214 ins=2978749 ret=151179 end=1240 probe=13405411 maxX=36 T=5829 width=36 shapes=75946 marks=4253960 sec=8.600
+k=82 steps=79934263 ins=4094082 ret=361866 end=4697 probe=18413045 maxX=37 T=5829 width=36 shapes=190752 marks=9973700 sec=12.184
+k=83 steps=105043180 ins=5013165 ret=459881 end=5074 probe=24444914 maxX=51 T=8725 width=51 shapes=262825 marks=13941806 sec=16.755
+  Stream k=84 count=313786
+  Stream k=85 count=524920
+  Stream k=86 count=984155
+  Stream k=87 count=862931
+  Stream k=88 count=857976
+  Stream k=89 count=1934920
+  Stream k=90 count=2346521
+  Stream k=91 count=2367339
+  Stream k=92 count=4215602
+  Stream k=93 count=7210210
+  Stream k=94 count=6946179
+  Stream k=95 count=8239710
+  Stream k=96 count=17107207
+  Stream k=97 count=19736080
+  Stream k=98 count=0
+  Stream k=99 count=0
+k=100 steps=14409830563 ins=760750390 ret=56456904 end=791660 probe=3303232272 maxX=61 T=18961 width=0 shapes=0 marks=0 sec=607.896

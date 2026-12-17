@@ -1,0 +1,7 @@
+First changes (phase, transverse, longitudinal) [(14, 2, 4), (27, 1, 5), (32, 0, 4), (60, -4, 8), (61, -5, 9), (62, -4, 10), (75, -5, 7)]
+phase, sign, states, states at t=80 14 -1 193875 25367
+phase, sign, states, states at t=80 27 -1 3 0
+phase, sign, states, states at t=80 61 1 491850 67406
+phase, sign, states, states at t=80 75 1 200983 26310
+sign, first possible (delay, head, phase) -1 (24, 271, 26)
+sign, first possible (delay, head, phase) 1 (40, 145, 0)

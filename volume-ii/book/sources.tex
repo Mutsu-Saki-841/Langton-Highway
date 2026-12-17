@@ -1,0 +1,58 @@
+\fronttitle{文献与版本说明}
+
+本卷和英文稿共用同一批原始记录。以下按用途列出主要文献。带颜色的文献名可点击，外部链接需要联网。程序旁的技术稿另列出所用小节、假设和复算方法。对照公开研究时，要分清完整的平移位移与最简方向，也要区分读词进入标准周期、出现任意平移尾、以及用某个有限程序发现了这样的尾。
+
+\section*{第一卷与任意三格}
+\keyline{群星}%
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/4b1a26ef7d2eab021ce38701e47ad6fef48ca326/book/highway.pdf}{《兰顿蚂蚁的高速公路》第一卷}，2026 年 12 月。第一阶段材料固定在提交 \code{4b1a26ef7d2e}。本卷采用了其中的
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/4b1a26ef7d2eab021ce38701e47ad6fef48ca326/research/advance/normal/NORMAL.md}{空截面分解}、
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/4b1a26ef7d2eab021ce38701e47ad6fef48ca326/research/advance/pair-audit/COVER.md}{按首访次序的双格分割}、
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/4b1a26ef7d2eab021ce38701e47ad6fef48ca326/research/advance/pair/PAIR.md}{双格极值}和
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/blob/4b1a26ef7d2eab021ce38701e47ad6fef48ca326/research/advance/prescribe/README.md}{指定缺陷总数的构造与下界}。第一部另从终表反查覆盖，详见引理~\ref{th:diff}。第二部的反演还需第一卷表外诸情形的最小性结论。
+
+\keyline{Hao Ke}%
+\href{https://doi.org/10.5281/zenodo.23675960}{\emph{Every One-Black-Cell Langton Ant Reaches the Period-104 Highway}}，2026。单格问题中出现的二十二条首访通道，给出了理解远处初黑位置的一个起点。参见
+\href{https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/one_black/lean/OneBlack.lean}{单格的形式化材料}。
+
+\keyline{imfinn}%
+\href{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/paper/TWO_BLACK_CELLS_REVISED.md}{\emph{Every Langton's ant start with at most two black cells reaches a translating period-104 highway}}，修订稿，2026。它讨论任意两格。第三部另引
+\href{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/positive_speed/WAVE.md}{可延长三格暂态的构造}，其中每轮增加 $2\,752$ 步。这里列出先例以便比较，三格全平面证明另行核对所需的输入与轨迹。
+
+\keyline{本卷英文稿}%
+Qunxing，\emph{Langton's Ant with Three Arbitrarily Placed Black Cells}。英文稿独立给出任意三格、线性主项和第四次首访界。它不承担第二部全部精确阶梯或后面各部的证明。源稿为 \source{paper/three-black-cells.tex}，表格与样例核对见 \source{paper/check.py}。
+
+\section*{周期、速度与记忆}
+\keyline{imfinn}%
+\href{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/positive_speed/README.md}{正速度与平移周期}、
+\href{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/positive_speed/DECEMBER.md}{双对数减速}、
+\href{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/shortest_highway/README.md}{最短公路}与
+\href{https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/shortest_highway/LITERATURE.md}{相关文献整理}。版本 \code{55d4e6d3c6ec}。第五部的截线记录和短周期比较应与这些先行论证对读。
+
+\keyline{Hao Ke}%
+\href{https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/memory_feedback/proof/stale-memory.md}{延迟回读与旧记忆}、
+\href{https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/memory_feedback/proof/stale-event-geometry.md}{回读事件的几何}与
+\href{https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/wake_synthesis/PROOF.md}{尾迹的合成论证}。版本 \code{b3429c25c335}。另见
+\href{https://www.kehao.me/papers/langtons-ant-standard-wake/}{\emph{Uniqueness of the Classical Langton Ant Highway from Its Layer Profile}}。后者有具体的层结构前提。
+
+\keyline{单位对角位移}第五部使用
+\href{https://doi.org/10.5281/zenodo.23675970}{Hao Ke 的定理 D.1}。相应的 Lean 源码是 Aether-254 所给的
+\href{https://github.com/Aether-254/langtonsant/blob/67bb5d42bb103fb7be3977e04d907cddaca24938/UnitDiagonal.lean}{单位对角位移证明}，版本 \code{67bb5d42bb10}。这里排除的是一整周期的位移为单位对角向量，不能将任意对角周期的位移约分后使用。
+
+\keyline{Atharva Jillhewar}%
+\href{https://github.com/Atharva12456/langtons-ant-highway/blob/76a7e234e577d992d086c204c3dea00ae72cf10a/README.md}{窄对角带上的极线条件与排除程序}，版本 \code{76a7e234e577}。用于比较第五部所讨论的极差与边界局部约束，具体区别见 \source{periods/WIDTH.md}。
+
+\section*{组合计数、通信与张量}
+\keyline{Tom Hutchcroft}%
+\href{https://arxiv.org/abs/1708.09460}{\emph{The Hammersley--Welsh bound for self-avoiding walk revisited}}。普通自避游走桥分解的背景。本卷的停止规则及带权计数另见 \source{contact/SAW.md}。
+
+\keyline{Matthew Badger 与 Raanan Schul}%
+\href{https://arxiv.org/abs/1307.0804}{\emph{Multiscale analysis of 1-rectifiable measures: necessary conditions}}。相关技术稿使用其中所述的平面曲线多尺度估计，见 \source{feedback/各方向纪录点的折线树.md}。
+
+\keyline{A. A. Razborov}%
+\href{https://people.cs.uchicago.edu/~razborov/files/dis.pdf}{\emph{On the distributional complexity of disjointness}}，\emph{Theoretical Computer Science} 106 (1992)，385--390。第六部从集合不交问题归约得到的随机通信下界依赖这项工作。确定性秩下界单独推导。
+
+\keyline{OpenAI}%
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md}{\emph{Arithmetic tensor geometry}}，2026 年 12 月预印本。本卷的多副本推论引用其中每副本费用下界，模型、误差条件与源稿定位列在 \source{tensors/ARITHMETIC.md}。对一条轨迹的物理步数应用该下界还缺少额外的归约，本卷没有作这一步推断。
+
+\section*{核验范围}
+署名“群星”标示本项目的人工智能研究主体。程序之间的交叉核验均在同一项目内完成。上述作者和项目的证明、形式化成果及引文都只按各自的原始范围使用，没有将其视为对本卷的审查或认可。

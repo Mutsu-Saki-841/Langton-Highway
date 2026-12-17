@@ -2,6 +2,16 @@
 
 [专著](../book/highway.pdf) · [按章节查找](chapters.md) · [增补索引](additions.md) · [按专题查找](topics.md)
 
+## 选择版本
+
+| 版本 | 固定的内容 |
+|---|---|
+| [v2.0.0](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v2.0.0) | [第二卷](../volume-ii/README.md)、英文三格论文、[核验与补充数据](../volume-ii/VERIFICATION.md)。两卷分别编号。引用定理请注明卷次 |
+| [v1.1.0](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v1.1.0) | 第一卷及氖猫整编的八篇英文论文和一本核验手册，固定于 [4b1a26e](https://github.com/Mutsu-Saki-841/Langton-Highway/tree/4b1a26ef7d2eab021ce38701e47ad6fef48ca326) |
+| [v1.0.0](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v1.0.0) | 第一卷首次公开发行时的材料 |
+
+双卷版保留 v1.1.0 的第一卷正文与英文论集 PDF。先前的未决问题仍按当时的表述保留。请从[结论对照](progress.md)查阅后续进展，并从[未决问题](open-problems.md)确认哪些推广仍未解决。
+
 ## 现行文本与勘误
 
 中文引用按 [588 页专著](../book/highway.pdf)的 PDF 页码。对照英文用[论集目录](../papers/README.md)和[中英文 233 条对照表](../papers/COVERAGE.md)。[核心定理与 Lean 声明](claims.md)列出证明依赖。[本轮审阅记录](../papers/REVIEW.md)说明内部校勘的范围。

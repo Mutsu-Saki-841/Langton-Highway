@@ -1,0 +1,5 @@
+pair at E=267793, phase 99 legal before E 1764 N_66 266029
+sites [(-4, 20), (-8305, 8320), (-8293, 8330)]
+entry 3374233 phase 99 period 104 translation -2 2
+height range 0 13 twelfth-period clearance 33
+N_66 2081845 read bits 3375481 SHA-256 c6ec135dcbf7754eb9dd74a8e773a2565cc238fc16a0467afb492650b9e6333f

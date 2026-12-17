@@ -1,0 +1,10 @@
+First changes (phase, transverse, longitudinal) [(14, 2, 4), (27, 1, 5), (32, 0, 4), (60, -4, 8), (61, -5, 9), (62, -4, 10), (75, -5, 7)]
+Shard 0 nodes 253642996 leaves 19 text sha256 2e63ac255097c0631b26f9e19a3d66201f9bcf5da84f0b182baf09e3cb536220
+Shard 1 nodes 318923448 leaves 12 text sha256 0bd5699f0b0356eb511b0b4fb02444c4e9db9768bcf8ac928a5eeeb0d957aaca
+Shard 2 nodes 374890527 leaves 13 text sha256 0d964317e0bf18c6ff95ab765be6aef85ecd6c3215e8aa4e74ce28e9702f38fb
+All nodes 947456971 leaves 44 longest prefix before W^7 139
+q   headings 0,1,2,3   offsets:counts   overhang   minimum imports by margin 0..10
+11 [1, 0, 0, 0] {} 0 None
+13 [3, 0, 0, 7] {} 0 None
+14 [5, 0, 0, 28] {} 0 None
+Every leaf replayed.

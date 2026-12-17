@@ -1,0 +1,14 @@
+near 32 32 72276874ff265d7e689b085ca478637e1cfb2a01154da3040b458cc14571b5da
+main finite=33390385 pre=516745549 rows=39970 shards=32 work=288850312944
+deferred
+outer 24 24 f7fbd9181795f37185f73f2ce98c70265077dddbe49a32bc44b68cfb84df6094
+main cases=8326437 closed=879333 near=33390385 pre=605221573 roots=879340 rows=39970 shards=24 start_00=114346 start_01=56538 start_03=94560 start_06=155094 start_10=195254 start_15=220349 start_21=42270 start_30=734 start_42=165 start_64=23 tests=3733389 unresolved=7 work=99374108333
+deferred B=7 L=63 P=63 replay_steps=13241052 replayed=70 stride_1=7 work=25131414
+inner 24 24 7d48b7ac2d96777b78d2258e2f208118a57e2c7be5a073884ca9384fc856e320
+main cases=1837007 closed=944348 near=945452 pre=626383127 roots=944484 rows=968 shards=24 start_00=830674 start_01=16883 start_03=27093 start_06=27463 start_10=19643 start_15=13740 start_21=6427 start_30=1693 start_42=648 start_64=84 tests=1302791 unresolved=136 work=35133993497
+deferred B=1907 L=5 P=5 replay_steps=181101596 replayed=1912 stride_12=12 stride_18=1098 stride_3=3 stride_6=794 work=181231413
+planes 32 32 23e1d188d8f3a26c699caba3fe227135fbe38ebda5609877667f745f506d1d91
+main closed_dim_0=769115 closed_dim_1=247543 closed_dim_2=22258 near=944484 outer=21296 pre=14283101 reuse=247575 rows=968 shards=32 sims=1038954 slab=968 unresolved=38 work=38502421117
+deferred B=161 L=379 P=319 replay_steps=75235273 replayed=480 stride_1=99 stride_18=33 stride_6=35 work=137700797
+max base 371438 max slope sum 844
+All fourth-contact partitions verified. With independent replay of deferred certificates.

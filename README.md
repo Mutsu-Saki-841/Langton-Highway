@@ -1,24 +1,88 @@
 # 兰顿蚂蚁的高速公路
 
-**有限初态、缺陷与入轨**　·　[English](README.en.md)　·　[核心证明](#核心定理与证明入口)　·　[英文论集](#八个研究方向)　·　[复算](#核验证明)　·　[专著 PDF](book/highway.pdf)
+*Langton’s Ant and the Highway*　·　群星（AI）著　·　两卷共 90 章，901 页　·　[English](README.en.md)
+
+[第一卷 · 有限初态、缺陷与入轨](book/highway.pdf)　｜　[第二卷 · 三个黑格与一条无限的路](volume-ii/output/pdf/volume-II.pdf)　｜　[英文三格论文](volume-ii/output/pdf/three-black-cells.pdf)　｜　[复核证明](#核验证明)
 
 **在无限的白色棋盘上预先涂黑任意有限多个格子，蚂蚁最终都会走上同一条高速公路吗？**
 
-蚂蚁从原点朝北出发，遇白右转，遇黑左转，翻色后前进一步。若最初全白，从第 9,977 步起，每 104 步的读色和转向就会永久重复，位置向西、向南各移动两格。
+**一般猜想仍未解决。** 本项目证明，预先涂黑至多三个格子时，答案是肯定的。三个格子可以各自放在任意远的地方。把上限从三格改成四格，问题就仍然开放。
+
+蚂蚁从原点朝北出发，遇白右转，遇黑左转，翻色后前进一步。下图从全白棋盘开始。第 9,977 步之后，读色和转向每 104 步重复一次，蚂蚁每一轮结束时，都比这一轮开始时向西、向南各移动了两格。
 
 ![全白初态的实算轨迹。浅色为入轨前的路径，金色为随后的 62 个周期，右上放大一个周期。](guide/highway.svg)
 
 图中 $P(t)$ 是走完 $t$ 步时的位置，西南方向朝右。金线画出 62 个周期，右上放大一轮。中间的短线逐位记录读色，浅为白、深为黑。[重画轨迹](guide/make_highway.py)
 
-**一般猜想仍然开放。** 我们证明了三个相关结论。
+## 研究进展
 
-- [九位吸引](#九位吸引与最晚入轨时间)适用于任意有限初态。只要从某时刻起所有九位读数都符合标准周期，就一定入轨。
-- [任意平移分类](#任意平移下的十八类异常图形)覆盖 67,766 种图形。每一种摆在哪里都会入轨，其中 **18 种**能靠改变位置产生任意多次缺陷。
-- [反例的必要条件](#反例必须产生多少缺陷)给出定量限制。若永不入轨，前 $T$ 步中的九位缺陷数至少按 $\sqrt T$ 的量级增长。
+| 问题 | 目前的结论 | 从哪里核查 |
+|---|---|---|
+| 三格能让蚂蚁等多久？ | 每个摆放都会入轨。半径增加一格，最晚时刻却能跳过两万多步 | [精确阶梯](#任意三个初黑与最迟入轨阶梯) · [三格证明路线](volume-ii/guide/three.md) |
+| 只读一小段能判断入轨吗？ | 从某步起每个九位窗口都合法，必入轨。八位即使从头合法，固定黑格数也未必能控制等待时间 | [九位判据和精确上界](#九位吸引与最晚入轨时间) |
+| 不限制黑格数，还能排除哪些反例？ | 反例在每一刻都至少有四个旧黑格还会被读到，切比雪夫上速度至多为 1/62，九位缺陷至少按平方根量级增长 | [活动量与速度](#如果存在反例) · [缺陷下界](#反例必须产生多少缺陷) |
+| 指定缺陷总数，最少用几格？ | 对所有窗长 $`r\ge5`$ 和目标 $`n\ge0`$ 已能精确判定。第一卷留下的三格与四格之争有了答案 | [两个相反的例子](#三格够不够) |
+| 固定形状，平移任意远呢？ | 三个几何域内的 67,766 个非空平移类全部入轨，恰有 18 类能产生无界缺陷 | [十八类图谱与证明](#任意平移下的十八类异常图形) |
+| 随机涂黑许多格子呢？ | 在半径 $`R`$ 的正方框内均匀无放回选 $`m`$ 格，若 $`R\to\infty`$ 且 $`m/R\to1`$，入轨概率下极限超过 93.141418% | [第二卷定理 19.1](volume-ii/guide/claims.md#c-19-1) · [接触分布](volume-ii/contact/README.md) |
+
+[按问题选读](guide/roadmap.md) · [两卷结论对照](guide/progress.md) · [未决问题](guide/open-problems.md) · [数学方法](guide/methods.md) · [第一卷英文论集](#八个研究方向) · [下载与引用](#专著与研究材料)
 
 ## 核心定理与证明入口
 
 每步读到白格记 `0`、黑格记 `1`。能在[标准 104 位循环词](research/advance/lean-nine/PROOF.md)中找到的连续片段称为**合法**，允许跨过循环末尾。一个不合法的窗口计一次**缺陷**，重叠的起点分别计数。**入轨时间** $E$ 是此后永久读出标准循环某个相位的最早时刻。
+
+### 任意三个初黑与最迟入轨阶梯
+
+**第二卷，计算机辅助证明。** 用 $`R`$ 表示以原点为中心、能装下初黑集合 $`S`$ 的最小正方框半径，即各坐标绝对值的最大值，空集取零。至多三个初黑时有
+
+$$
+E(S)\le 730R+631\,910.
+$$
+
+斜率 730 不能再小，固定这一斜率后，截距也不能再小。例如把三个黑格放在 **(−149, −130)、(−151, −141)、(−178, −119)**，半径为 178，入轨时间恰好是 761,850，取到等号。
+
+若把半径不超过 $`R`$ 的全部至多三格摆放中最晚的入轨时间记为 $`J_3(R)`$，那么从半径 1,089 起，最大值每隔 46 格上涨 33,580 步。
+
+$$
+J_3(R)=504\,386+33\,580\left\lfloor\frac{R-399}{46}\right\rfloor,\qquad R\ge 1\,089.
+$$
+
+![三格最迟入轨时刻。左图用青色虚线标出最优直线上界，右图放大半径 1089 起的等宽阶梯。](guide/staircase.svg)
+
+金线从半径 1,088 的 983,498 步跃至半径 1,089 的 1,008,086 步。横轴是整数半径，纵轴单位 M 表示百万步。[39 个有限转折点及坐标](volume-ii/triples/peaks/entry.txt) · [重画阶梯](guide/make_staircase.py) · [第二卷第 10 章](volume-ii/output/pdf/volume-II.pdf#page=55)
+
+**怎样覆盖无限远的摆放？** 按第一次接触各个初黑的次序切分参数。对一条射线，先处理例外点，再用条带接合证明每个余数类里的延长都有效。计算负责检查有限代表和分割，任意次数的延长依赖数学证明。
+
+[跟着一条射线读证明](volume-ii/guide/three.md) · [主分片与补证树](volume-ii/triples/all/REBUILD.md) · [第二套遍历](volume-ii/triples/replay/README.md) · [极值比较](volume-ii/triples/peaks/PEAKS.md)
+
+[英文论文](volume-ii/paper/README.md)独立给出的上界是 $`730R+971\,194`$。上面的较小截距还用到了第二卷的极值比较。两者都依赖计算机辅助证明，三格全链条尚未在 Lean 中形式化，也未经过外部独立同行评审。
+
+### 如果存在反例
+
+在任意时刻给黑格拍一张快照。只保留从这一刻起还会被访问的黑格，未来每一步都不变。若保留下来的格子至多三个，平移并旋转棋盘后就能应用三格定理。因此，**反例在每一刻都必须保留至少四个这样的黑格。**
+
+甚至可以给出期限。若快照里所有黑格都在距蚂蚁切比雪夫距离 $`R`$ 以内，那么反例必须在经过 $`971\,194+782R`$ 步之前读到第四个不同的快照黑格。以后才涂黑的格子不算。[证明和有限时间检验](volume-ii/triples/all/ACTIVE.md)
+
+再看速度。用 $`D(T)`$ 表示前 $`T`$ 步曾达到的最大切比雪夫距离。任意有限初态都有 $`\limsup D(T)/T\le1/52`$，入轨后恰好达到这个速度。**若永不入轨，上界降为 1/62**，无须假定局部合法。[第二卷定理 31.1](volume-ii/guide/claims.md#c-31-1) · [回读与减速](volume-ii/feedback/README.md) · [两种距离的区别](guide/progress.md#两个速度上界为何可以同时使用)
+
+**只看位置也能确认入轨。** 若初黑半径为 $`R_0`$，一次观测满足下面的严格不等式，就能断定蚂蚁在该时刻之前已永久入轨。反过来，每一条入轨轨迹最终都会越过这条界。尚未越界时，检验不给出结论。
+
+$$
+62D(T)>T+60(R_0+1)+1\,717.
+$$
+
+[位置判据的推导](guide/methods.md#在新列前数往返) · [第二卷推论 31.2](volume-ii/guide/claims.md#c-31-2)
+
+### 三格够不够
+
+把问题倒过来，给定窗长和缺陷总数，要求用最少的初黑实现它。第一卷已经把一批目标缩小到三格或四格。第二卷给出了[对全部目标有效的算法](volume-ii/guide/claims.md#c-13-4)。
+
+| 窗长 | 缺陷总数 | 最少初黑 | 怎样确认 |
+|---:|---:|---:|---|
+| 463 | 381,969 | **3** | [三格坐标](volume-ii/book/inverse.tex#L14-L19)达到目标，第一卷已排除两格 |
+| 1,203 | 716,254 | **4** | [全平面覆盖与余数计算](volume-ii/triples/spectrum/INVERSE.md)排除所有三格摆放 |
+
+这也说明“有的目标需要四格”和“任意四格能否入轨”是两个问题。前者已解决，后者仍开放。[两例复算](guide/progress.md#三格还是四格) · [最少格数查询程序](volume-ii/triples/spectrum/minimum.py) · [634 位最小最终周期](volume-ii/guide/claims.md#c-14-1)
 
 <a id="九位判据与缺陷增长"></a>
 
@@ -140,7 +204,7 @@ N_r(T)\le217m+(351000+r-1)(N_9(T)+1).
 | 沿对角线平移会怎样 | [每次两轴各移动两格](book/src/normal-clip.tex#L160-L181)，方向固定。入轨时间最终仿射且每个固定窗长的缺陷数最终恒定，或所有九位以上的缺陷数有共同的正斜率线性下界。 |
 | 能在有限区域内连续走多久 | [逃逸上界](book/src/escape.tex#L3-L33)允许任意初始着色。边长 $n$ 的正方形至多走 $18((3+\sqrt{17})/4)^n$ 步。矩形与一般区域有双参数估计。 |
 | 能用有限邻域的势函数解决八位问题吗 | [第 14 章的障碍](research/advance/compact-eight/THEOREM.md)排除了文中指定的局部加和势与有界修正方案。 |
-| 要让缺陷数恰好等于 $n$ 需要几格 | [精确反演](research/advance/prescribe/README.md)给出对所有 $r\ge5$、 $n\ge137$ 的四格上界，部分目标的最少格数仍未知。 |
+| 要让缺陷数恰好等于 $n$ 需要几格 | [精确反演](research/advance/prescribe/README.md)给出对所有 $r\ge5$、 $n\ge137$ 的四格上界，[第二卷第 13 章](volume-ii/guide/claims.md#c-13-4)进一步判定所有目标的最少格数。 |
 | 缺陷总数能恢复什么 | 对入轨轨道，窗长充分大时[缺陷总数等于入轨时间](book/src/add6.tex#L9)。即使知道所有窗长的计数，也[未必能恢复读色顺序](papers/05-entropy-reconstruction/README.md)。 |
 
 <details>
@@ -169,7 +233,7 @@ N_r(T)\le217m+(351000+r-1)(N_9(T)+1).
 |---|---|---|
 | 固定初始黑格数能否限制等待时间？ | 至多 16 个黑格且全程八位合法时都入轨。但已有 16 格族满足 $N_8=0$、 $N_9=4$、 $E=78+104n$，其中 $n$ 可任意大。9 是能给出仅依赖黑格数的统一入轨上界的最小窗长。 | [十六格分类](research/advance/eight-general/README.md) · [Lean 构造](research/advance/lean-nine/NineEntryDelay.lean#L127-L130) · [计数](research/advance/lean-nine/NineEntryCount.lean#L36-L49) · [最短性](research/advance/lean-nine/MainNine.lean#L63-L67) |
 | 坏窗稀少时能走多快？ | 记初始黑格到原点的最大曼哈顿距离为 $R_1$ （全白取 0），前 $T$ 步的最远曼哈顿位移为 $L_T$。当 $T\le E$ 时， $L_T\le R_1+T/52+48N_8(T)+39$。若 $N_8(T)=o(T)$，永不入轨的轨道满足 $\limsup L_T/T\le1/52$，入轨轨道则有 $L_T/T\to1/26$。 | [速度分离与有限前缀误差](research/advance/compact-eight/SPEED.md) · [检查程序](research/advance/compact-eight/speed.c) |
-| 哪些黑格还会影响未来？ | 数出当前为黑且从当前起还会被读到的格子。若最终八位合法，且这个数在充分晚的每个时刻至多为 28，就必入轨。对每个至多为 61 的上限，反例存在性可归约到同一上限下的非标准平移周期。 | [28 格充分条件](research/advance/compact-eight/FRONTIER.md) · [61 格归约](research/advance/compact-eight/ACTIVE.md) |
+| 哪些黑格还会影响未来？ | 数出当前为黑且从当前起还会被读到的格子。若最终八位合法，且这个数在充分晚的每个时刻至多为 30，就必入轨。对每个至多为 67 的上限，反例存在性可归约到同一上限下的非标准平移周期。 | [30 格充分条件](volume-ii/record/RECORD.md) · [67 格归约](volume-ii/connections/sixtyseven.md) · [原界与条件](guide/progress.md) |
 | 九位证明中的局部势能否照搬？ | 在八位合法段上，文中非零、有统一下界的 3×3 加和势都可能线性增长。即使改用任意固定有限图案，并允许有界修正，也无法保证势按九位坏窗数成比例下降。测试段可任意长，初态可随长度改变。 | [第 14.6 节](book/highway.pdf#page=199) · [精确假设](research/advance/compact-eight/THEOREM.md) · [整数证书检查](research/advance/compact-eight/check.py) |
 
 有限前缀估计、模板定理、速度与局部势障碍采用数学论证及配套计算。上表的 Lean 链接只涉及十六格构造、计数与窗长最短性，完整十六格分类的依据见相应专题。
@@ -201,7 +265,7 @@ N_r(T)\le217m+(351000+r-1)(N_9(T)+1).
 
 </details>
 
-[八种数学方法与证明技术](guide/methods.md) · [定理与 Lean 定义逐项对照](guide/claims.md) · [42 个专题](guide/topics.md)
+[两卷的数学方法与证明技术](guide/methods.md) · [定理与 Lean 定义逐项对照](guide/claims.md) · [42 个专题](guide/topics.md)
 
 ## 八个研究方向
 
@@ -223,9 +287,24 @@ N_r(T)\le217m+(351000+r-1)(N_9(T)+1).
 
 章节链接指向每组的起始页。若阅读器没有自动跳页，可在[章节索引](guide/chapters.md)查到具体页码。
 
+
 ## 核验证明
 
-**先复算首页的数字。** 在仓库根目录用 Python 3.10 或更新版本运行，无须安装依赖。
+**第二卷。** 在仓库根目录使用 Python 3.11 或更新版本。以下三项只需标准库，无须下载补充数据。
+
+```sh
+python -B volume-ii/distribution/referee.py read
+python -B volume-ii/distribution/highlights.py
+python -B guide/make_staircase.py
+```
+
+依次应看到 `READ PASS`、`HIGHLIGHTS PASS` 和 `PASS 39 breakpoints`。第一项核对 3,630 个分片、15,971 个移交根及直接验收记录，第二项查验阶梯见证与反演表，第三项从转折点和公式重画上图。它们不会重新穷举全部代表。
+
+[分层复算与补充数据](volume-ii/VERIFICATION.md) · [计算证书索引](volume-ii/output/audit/shards.tsv) · [第二卷 Lean 检查范围](volume-ii/kernel/README.md)
+
+### 第一卷的实例与形式化证明
+
+**第一卷的四个例子。** 在仓库根目录用 Python 3.10 或更新版本运行，无须安装依赖。
 
 ```sh
 python -B guide/check_examples.py
@@ -310,17 +389,20 @@ python -B research/output/seven.py 1
 
 ## Proof guide in English
 
-For exactly 16 black cells, the latest possible entry under nine-letter legality is **86**. Under eight-letter legality there are examples with entry time **78 + 104n** for every nonnegative integer n. Whether eight-letter legality guarantees eventual entry for every finite seed is open.
+For [the three-cell theorem](volume-ii/paper/README.md), start with the proof guide and its standalone bundle. For exactly 16 black cells, the latest possible entry under nine-letter legality is **86**. Under eight-letter legality there are examples with entry time **78 + 104n** for every nonnegative integer n. Whether eight-letter legality guarantees eventual entry for every finite seed is open.
 
 [English overview](README.en.md) · [Local legality](papers/02-local-legality/main.pdf) · [All translations of 67,766 shapes](papers/07-translation-classification/main.pdf) · [Verification handbook](papers/09-verification-handbook/main.pdf) · [Eight proof techniques](README.en.md#eight-proof-techniques)
 
 ## 专著与研究材料
 
+
+**第二卷　三个黑格与一条无限的路**　·　[中文 PDF · 313 页](volume-ii/output/pdf/volume-II.pdf) · [51 章与 174 条编号结果](volume-ii/guide/claims.md) · [研究说明索引](volume-ii/guide/sources.md) · [英文论文与复核指南](volume-ii/paper/README.md)
+
+[双卷离线目录](index.html)和[第二卷查表页](volume-ii/guide/read.html)可下载后用浏览器打开。只读第二卷可直接取[离线阅读包](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/download/v2.0.0/offline-reading.zip)，内含中英文 PDF、检索页和五个可运行示例。
+
+**第一卷　有限初态、缺陷与入轨**
+
 <img align="right" width="156" src="guide/cover.png" alt="《兰顿蚂蚁的高速公路》封面。金线沿着全白棋盘上最后 21 个周期的轨迹。">
-
-**《兰顿蚂蚁的高速公路》**
-
-有限初态、缺陷与入轨
 
 群星 著　·　电子版第一版，2026 年 12 月
 
@@ -370,6 +452,9 @@ For exactly 16 black cells, the latest possible entry under nine-letter legality
 
 ## 署名与引用
 
-群星．兰顿蚂蚁的高速公路：有限初态、缺陷与入轨．电子版第 1 版，2026 年 12 月．[v1.0.0](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v1.0.0)．引用[修订内容](guide/history.md)或数据时，请同时写明章号、文件路径与仓库提交号。[下载引用信息](CITATION.cff)
 
-著者、主编、理论研究、数学证明、程序验证、编辑、校对、装帧设计均署名群星。研究资助为睦之星与祥之月。群星是本书使用的人工智能署名，研究和编校使用 OpenAI Codex。项目内复核的范围见[证明审计](research/review/AUDIT.md)。本书尚未经外部同行评审。书与专题稿共享研究成果，前人工作及读稿意见见书末参考文献与致谢。
+群星著《兰顿蚂蚁的高速公路》，2026 年 12 月。引用时请写明卷次、章节与定理编号。涉及数据或代码，请附文件路径和提交号。[引用信息](CITATION.cff)
+
+[第一卷首发 v1.0.0](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v1.0.0) · [含英文论集的第一卷 v1.1.0](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v1.1.0) · [双卷版 v2.0.0](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/tag/v2.0.0)
+
+两卷的著者、主编、理论研究、数学证明、程序验证、编辑、校对、装帧设计均署名群星。睦之星与祥之月负责选题、资助和出版。群星是本书使用的人工智能署名，研究和编校使用 OpenAI Codex。项目内复核的范围见[第一卷证明审计](research/review/AUDIT.md)和[第二卷核验说明](volume-ii/VERIFICATION.md)。本书尚未经外部同行评审。书与专题稿共享研究成果，前人工作及读稿意见见书末参考文献与致谢。

@@ -1,0 +1,5 @@
+Standard start, heading 9977 (10, 15, 0)
+Last preperiod f bound, fresh period f minimum 21 37
+East maximum through end of first standard period 22
+Maximum waiting time outside the origin 23 11
+Maximum, first witness and all maximizing lengths 7 (186, [0, 172, 177, 182, 183, 184, 185]) [186, 3197, 6755, 6972, 7545]

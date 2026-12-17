@@ -1,0 +1,13 @@
+slope 1 class 0 tested 376 tight 84
+slope 1 class 1 tested 376 tight 49
+slope 1 class 2 tested 376 tight 50
+slope 1 direction -1 parity 0 states 43 deepest 3 lower 50 / 60
+slope 1 direction 1 parity 0 states 22 deepest 3 lower 50 / 60
+slope -1 class 0 tested 376 tight 96
+slope -1 class 1 tested 376 tight 11
+slope -1 class 2 tested 376 tight 50
+slope -1 direction -1 parity 1 states 83 deepest 3 lower 450 / 540
+slope -1 direction 1 parity 1 states 72 deepest 2 lower 450 / 540
+budget 100 break 1194/13 r 259/225 bound 225/12409
+budget 101 break 1206/13 r 265/227 bound 227/12523
+ribbon 544/159 max r 159/136 conditional bound 136/7503

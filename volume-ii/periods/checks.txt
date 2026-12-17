@@ -1,0 +1,30 @@
+Local computation record, 2026-12-15. Final lines of the listed checks.
+.NET SDK 10.0.403. Windows x64, little endian. Python 3.12.14.
+The counters refer to the algorithms in WIDTH.md and TWELVE.md.
+
+python -B check_strip.py
+width 10 length 16 eight False sites 88 entries 5 masks 1492019 trials 7460095 depth 296 right 40788 phases [(45, 37252), (55, 3536)]
+python -B check_strip.py 12 16 8 4700000
+width 12 length 16 eight True sites 104 entries 6 masks 4607181 trials 27643086 depth 258 right 1909 phases [(45, 1134), (55, 775)]
+
+dotnet bin/Release/net10.0/Strip.dll 10 16 0 2000000
+W10 L16 eight=False masks=1492019 processed=1492019 steps=50139262 deep=296 std=40788 unknown=0 sec=0.60
+dotnet bin/Release/net10.0/Strip.dll 12 16 8 5000000
+W12 L16 eight=True masks=4607181 processed=4607181 steps=96355089 deep=258 std=1909 unknown=0 sec=1.88
+
+dotnet bin/Release/net10.0/Order.dll 10 14
+CLOSED width=10 high=14 upper=18879 exterior=1492019 entries=3202972 pass=40788 late=0 rejected=0 reach=14 t=0.2
+dotnet bin/Release/net10.0/Compass.dll 10 16
+CLOSED B10 L16 boards 183785 exterior 1492019 right 40788 direct 40788 dead 0 periods 3 time 0.65
+
+dotnet bin/Release/net10.0/Order.dll 12 18
+CLOSED width=12 high=18 upper=9947962 exterior=3916446005 entries=11041400978 pass=69305672 late=16496 rejected=0 reach=20 t=315.1
+dotnet bin/Release/net10.0/Compass.dll 12 20
+CLOSED B12 L20 boards 208589832 exterior 3916446005 right 69305672 direct 69305672 dead 0 periods 3 time 271.09
+
+SHA-256 of local source bytes
+C5022D184D6EA32B51B47BC960E6EF30CA4C03E65EB0CA092408A13D3A43CC4A  Order.cs
+0B20044A7CAB309D47AA82A432B5FAC07DA4FF40DA9DEAC2AA1567169CE2290D  Compass.cs
+FB097DE351B8E7EC05AF73C623FC9E79B40D721B7CCAB242B8D247EDAF0205F4  Strip.cs
+3D74AABBAAACBA2BEE10968656438E99E0CB9F84F466B3592C027EC0F1C608B2  check_strip.py
+

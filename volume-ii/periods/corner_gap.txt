@@ -1,0 +1,5 @@
+heading E max L+2q-2mu even 2 odd 3 max self-U 0
+heading N max L+2q-2mu even 0 odd -1 max self-U 0
+heading W max L+2q-2mu even 0 odd 1 max self-U 0
+heading S max L+2q-2mu even 2 odd 1 max self-U 0
+nonempty histories through length 26 1559371 at last length 548094

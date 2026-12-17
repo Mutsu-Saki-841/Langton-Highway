@@ -1,0 +1,16 @@
+physical 41 examples 24730993 steps
+residual endpoint 1067 bound 974506 maximum 974346 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1069 bound 975178 maximum 975178 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1071 bound 976010 maximum 976010 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1073 bound 976842 maximum 976842 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1075 bound 977674 maximum 977674 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1077 bound 978506 maximum 978506 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1079 bound 979338 maximum 979338 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1081 bound 980170 maximum 980170 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1083 bound 981002 maximum 981002 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1085 bound 981834 maximum 981834 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+residual endpoint 1087 bound 982666 maximum 982666 chart (-301, -276, -444, -120, -206, 102) 715594 ((3, 2, 832),)
+verified all right endpoints {'charts': 1320973, 'G': 1, 'G small': 15, 'integer tests': 11} price tables 376
+minimum affine margin at R = 1134 among other moving charts 5452
+sharp intercept and attaining radius (631910, 178)
+plateaus from 1089 period 46 gain 33580 unique G on each

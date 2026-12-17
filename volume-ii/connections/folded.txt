@@ -1,0 +1,4 @@
+Synthetic arcs: 600 positive RHS in (3): 274 maximum endpoints: 48
+Finite ant arcs: 24 weighted selected lines: 58097 maximum endpoints: 112
+W ordered splits: 10712 extreme pairs: 4 U range: (21, 24) H: 10 G: 12
+OK. These are finite identities, not a nonstandard-period search.

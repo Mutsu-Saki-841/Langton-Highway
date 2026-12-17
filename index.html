@@ -3,64 +3,219 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>兰顿蚂蚁的高速公路 · 随书资料</title>
+<title>兰顿蚂蚁的高速公路 · 双卷阅读与证明索引</title>
 <style>
-:root{color-scheme:light;--ink:#0a2232;--teal:#0c6567;--line:#ced9d7}
-*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:var(--ink);font:16px/1.65 "Microsoft YaHei",sans-serif}
-main,footer{max-width:1120px;margin:auto;padding:0 5%}header{background:var(--ink);color:#f8f7f1}
-header>div{max-width:1120px;padding:44px 5%;margin:auto;display:flex;align-items:center;gap:6vw}
-img{width:23%;max-width:188px;height:auto;box-shadow:0 10px 28px #0006;outline:1px solid #779a9d}
-small{font:12px/1.4 Consolas,monospace;letter-spacing:.145em;color:#87d3ce}
-h1,h2{font-family:SimSun,"Songti SC",serif;margin:0}
-h1{font-size:clamp(27px,4vw,49px);letter-spacing:.04em;margin:13px 0 2px;line-height:1.32}
-header p{margin:4px 0 11px}header p:first-of-type{color:#f9c064;font:19px SimSun,serif;margin:10px 0 24px}
-a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}header a{color:#fff;display:inline-block;margin-right:19px}
-a:hover,button:hover{color:#ac510f}header a:hover{color:#f9c064}
-nav{display:flex;gap:8px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line);font-size:14px;padding:18px 0}
-form{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:32px 0 10px}
-input,button{border:1px solid var(--line);background:white;color:var(--ink);font:inherit;line-height:1.4;padding:8px 15px;border-radius:4px}
-input{width:min(100%,320px)}button{cursor:pointer;font-size:14px}button[aria-pressed=true]{background:var(--teal);color:white}
-#tabs{display:flex;gap:6px;flex-wrap:wrap}#hits{color:#456368;font-size:14px}h2{font-size:21px;margin:29px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+:root{--ink:#092232;--teal:#096364;--muted:#466269;--paper:#faf8f1;--line:#cbd6d3;--gold:#fac370;--serif:"Songti SC","Noto Serif CJK SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif}
+main,footer,.wrap{width:min(90%,1120px);margin:auto}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover,button:hover{color:#a74c0a}
+:focus-visible{outline:3px solid #d68221;outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.4}
+.links{display:flex;align-items:center;gap:7px 20px;flex-wrap:wrap}
+header{background:var(--ink);color:var(--paper);border-bottom:3px solid var(--gold)}
+header a{color:inherit;text-decoration:none}
+header a:hover{color:var(--gold);text-decoration:underline}
+nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 22px;padding:17px 0;border-bottom:1px solid #38505a;font-size:14px}
+.brand,.label{font:13px/1.5 Consolas,monospace;letter-spacing:.13em;color:var(--gold)}
+.brand::before{content:"";display:inline-block;width:9px;height:9px;background:var(--gold);margin-right:12px;box-shadow:5px -5px #508f94}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:4%;align-items:center;padding:28px 0 35px}
+.by{font-size:14px;color:#90d3ce;letter-spacing:.07em}
+h1{font-size:clamp(31px,4.65vw,56px);letter-spacing:.03em;margin:8px 0 16px}
+.lead{font-size:clamp(18px,1.65vw,22px);line-height:1.6;max-width:24em}
+.answer{margin:14px 0 24px;color:#c2d1d3;max-width:33em}
+.answer strong{color:var(--gold);font-weight:600}
+.action,.read{display:inline-block;border-radius:3px;padding:9px 18px;text-decoration:none;font-weight:bold}
+.action{background:var(--gold);color:var(--ink)}
+.action:hover{background:#ffe4ad;color:var(--ink);text-decoration:none}
+.action+ a{text-decoration:underline}
+figure{min-width:0}
+#plot{display:block;width:100%;height:clamp(240px,22vw,292px)}
+figure img{width:100%}
+figcaption{text-align:center;color:#bcd5d5;font-size:13px;margin:7px 0 12px;font-variant-numeric:tabular-nums}
+figcaption b{color:var(--gold)}
+#stages{display:flex;justify-content:center;gap:6px}
+button,input,select{border:1px solid #a5bbb9;background:#fff;color:var(--ink);font:inherit;line-height:1.4;padding:9px 13px;border-radius:4px;min-width:0}
+button{cursor:pointer;font-size:14px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#stages button{color:#cce1e1;background:transparent;border-color:#4e6872;padding:7px 12px;font-size:13px}
+#stages button:hover,#stages button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#233843}
+.block{padding-top:39px;scroll-margin-top:5px}
+.heading{display:flex;gap:7px 20px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.heading h2{font-size:28px}
+.heading .links{font-size:14px}
+.volumes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.volume{display:flex;flex-direction:column;background:#fffefa;border:1px solid var(--line);border-top:3px solid var(--teal);padding:22px 26px}
+.volume+.volume{border-top-color:#bf7a23}
+.label{color:var(--teal);font-weight:bold}
+.volume+.volume .label{color:#92550e}
+h3{font-size:clamp(21px,2.05vw,26px);margin:7px 0}
+.volume p{margin:4px 0 18px;color:#334e56}
+.volume .links{font-size:14px}
+.volume .links:first-of-type{margin-top:auto}
+.read{background:var(--teal);color:white;padding:8px 16px}
+.read:hover{color:#fff;background:#16454f}
+.sub{margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}
+.experiments{padding-top:14px;font-size:14px}
+#results{font-size:15px}
+.proof{border-left:3px solid #cb8f44;background:#f4eedf;padding:18px 24px}
+.proof p{margin-top:7px}
+.proof .links{margin:12px 0 5px;font-size:14px}
+.formula{font:bold clamp(22px,2.7vw,32px)/1.4 Georgia,serif;letter-spacing:.02em}
+.compare{display:grid;grid-template-columns:1fr 2.4fr 2.4fr;gap:12px 26px;padding:15px 0;border-bottom:1px solid var(--line)}
+.compare:first-of-type{margin-top:8px}
+.compare b{font-size:16px}
+.compare strong{color:var(--teal)}
+.compare small{display:none}
+form{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+input{flex:1;min-width:175px}
+#tabs{display:flex;gap:5px;flex-wrap:wrap}
+#hits{color:var(--muted);font-size:14px}
+#catalogue section h3{font-size:21px;margin:30px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+#catalogue section h3 small{display:inline-block;font:bold 14px/1.8 "Microsoft YaHei",sans-serif;margin-right:14px;color:var(--teal)}
+#catalogue [data-volume="2"] h3 small{color:#92550e}
 article{display:grid;grid-template-columns:48px minmax(0,1fr) 60px 252px;gap:12px;border-bottom:1px solid var(--line);align-items:baseline;padding:13px 0}
 article.topic{grid-template-columns:160px minmax(0,1fr) 0 70px}
-article>span{color:#456368;font:14px Consolas,monospace}article>a{color:var(--ink);text-decoration:none}
-article>a:hover{text-decoration:underline}em{font-size:13px;color:#456368;font-style:normal}aside{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
-[hidden]{display:none!important}footer{font-size:14px;margin:38px auto 48px}
-@media(max-width:800px){article,article.topic{grid-template-columns:50px minmax(0,1fr) 48px;gap:5px}
-aside{grid-column:2/4;justify-content:start}article.topic>span{grid-column:1/-1}article.topic>a{grid-column:1/3}
-article.topic aside{grid-column:3/4}article.topic em{display:none}header>div{padding-block:31px}header small{font-size:10px}img{width:22%}}
-@media(max-width:560px){img{display:none}input{width:100%}header>div{padding-inline:6%}header p{font-size:14px}
-button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px minmax(0,1fr) 45px}article>a{font-size:15px}}
-</style></head>
-<body>
-<header><div>
-<img src="guide/cover.png" alt="全白初态，第 12,161 步">
-<div><small>LANGTON'S ANT　/　THE HIGHWAY</small>
-<h1>兰顿蚂蚁的高速公路</h1><p>有限初态、缺陷与入轨</p>
-<p>群星 著　 ·　研究资助　睦之星与祥之月</p>
-<a href="book/highway.pdf">阅读 PDF</a><a href="book/highway.docx">获取 Word</a><a href="book/highway.pdf#page=565">结论与未决问题</a>
-</div></div></header>
-<main>
-<nav aria-label="随书资料">
-<a href="book/highway.pdf#page=4">作者引言</a>
-<a href="book/highway.pdf#page=567">七格实验</a>
-<a href="research/advance/explorer/langton-lab.html">方框实验</a>
-<a href="research/advance/rank/lab/langton-thresholds.html">延迟阈值</a>
-<a href="guide/reproduce.md">复现说明</a>
-<a href="papers/README.md">英文论集</a>
-<a href="guide/claims.md">核心定理</a>
-<a href="research/advance/paper/README.md">早期专题稿</a>
-<a href="guide/history.md">研究档案</a>
+article>span{color:var(--muted);font:14px Consolas,monospace}
+article>a{color:var(--ink);text-decoration:none}
+article>a:hover{text-decoration:underline}
+em{font-size:13px;color:var(--muted);font-style:normal}
+aside{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+footer{font-size:14px;padding:30px 0 42px;color:var(--muted)}
+footer p{margin:10px 0}
+@media(max-width:970px){
+.hero{gap:2%;grid-template-columns:1.14fr 1fr}
+#stages button{padding:7px}
+.volume{padding:17px}
+#tabs{order:3;width:100%}
+}
+@media(max-width:810px){
+.hero,.volumes{grid-template-columns:1fr;gap:21px}
+h1{font-size:clamp(29px,8.5vw,46px)}
+.lead,.answer{max-width:none}
+.hero{padding:26px 0}
+#plot{height:clamp(198px,58vw,280px)}
+.compare{grid-template-columns:1fr;gap:5px}
+.compare small{display:inline;color:var(--muted);font-weight:bold;margin-right:10px}
+.compare.head{display:none}
+article,article.topic{grid-template-columns:46px minmax(0,1fr) 48px;gap:6px}
+aside{grid-column:2/4;justify-content:start}
+article.topic>span{grid-column:1/-1}
+article.topic>a{grid-column:1/3}
+article.topic aside{grid-column:3/4}
+article.topic em{display:none}
+}
+@media(max-width:560px){
+body{font-size:15px}
+nav{padding:15px 0}
+.links{gap:9px 15px}
+.heading h2{font-size:24px}
+.block{padding-top:28px}
+.heading{margin-bottom:15px}
+.proof{padding:14px 16px}
+.by{font-size:12px}
+#catalogue section h3{font-size:19px}
+#tabs button,input,select{font-size:14px;padding:9px}
+#stages button{font-size:12px;padding:8px 6px}
+input{min-width:136px}
+}
+</style>
+</head>
+<body id="top">
+<header>
+<div class="wrap">
+<nav aria-label="主导航">
+<a class="brand" href="#top" lang="en">LANGTON’S ANT / THE HIGHWAY</a>
+<div class="links"><a href="#volumes">双卷阅读</a><a href="#results">定理与证明</a><a href="#catalogue">查找章节</a><a href="README.en.md" lang="en">English</a></div>
 </nav>
-<form onsubmit="return false"><div id="tabs">
+<div class="hero">
+<div>
+<p class="by">群星 著　·　两卷 90 章　·　901 页</p>
+<h1>兰顿蚂蚁的高速公路</h1>
+<p class="lead">在无限棋盘上涂黑有限多个格子，蚂蚁还会走上每 104 步重复一次的公路吗？</p>
+<p class="answer">蚂蚁遇白右转，遇黑左转，翻色后前进一步。一般猜想仍未解决。第二卷证明，<strong>至多三个黑格，无论相距多远，蚂蚁最终都会入轨。</strong></p>
+<div class="links"><a class="action" href="#results">读三格定理 ↓</a><a href="#catalogue">检索两卷目录</a></div>
+</div>
+<figure id="demo" hidden>
+<svg id="plot" viewBox="-61 -26 94 66" role="img" aria-labelledby="plotTitle">
+<title id="plotTitle">全白初态的轨迹，浅色为暂态，金色为标准高速公路</title>
+<defs><pattern id="grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4V0H4" fill="none" stroke="#324856" stroke-width=".12"/></pattern></defs>
+<rect x="-61" y="-26" width="94" height="66" fill="url(#grid)"/>
+<g fill="none" stroke-linejoin="round"><path id="transient" stroke="#bddbdd" stroke-width=".36"/><path id="highway" stroke="#fac370" stroke-width=".42"/></g>
+<circle id="ant" r="1.15" fill="#ffd078" stroke="#092232" stroke-width=".35"/>
+</svg>
+<figcaption aria-live="polite">全白初态 · <b id="step"></b> · <span id="note"></span></figcaption>
+<div id="stages" role="group" aria-label="选择全白初态模拟时刻">
+<button type="button" data-step="500">前 500 步</button>
+<button type="button" data-step="9977">首次入轨</button>
+<button type="button" data-step="12057">再走 20 周期</button>
+</div>
+</figure>
+<noscript><figure><img src="guide/highway.svg" alt="全白初态的暂态与标准高速公路"></figure></noscript>
+</div>
+</div>
+</header>
+<main>
+<section class="block" id="volumes">
+<div class="heading"><h2>从哪一卷读起</h2><div class="links"><a href="guide/roadmap.md">双卷导读</a><a href="guide/methods.md">数学方法</a><a href="guide/open-problems.md">开放问题</a></div></div>
+<div class="volumes">
+<div class="volume">
+<span class="label">第一卷　/　39 章 · 588 页</span>
+<h3>有限初态、缺陷与入轨</h3>
+<p>哪些图形能把入轨拖得任意久？从七格实验读起，看 67,766 种图形的平移分类，再问从某一刻起每个九步窗口都合法，能否保证永久入轨。</p>
+<div class="links"><a class="read" href="book/highway.pdf">阅读 PDF</a><a href="book/highway.docx">Word</a><a href="book/highway.pdf#page=4">作者引言</a><a href="guide/cover.png">封面</a></div>
+<div class="links sub"><a href="guide/claims.md">核心定理</a><a href="papers/README.md">英文论集</a><a href="book/highway.pdf#page=565">卷末问题</a><a href="guide/reproduce.md">复现说明</a></div>
+</div>
+<div class="volume">
+<span class="label">第二卷　/　51 章 · 313 页</span>
+<h3>三个黑格与一条无限的路</h3>
+<p>三个黑格的间距没有上限。按首次接触的顺序整理摆放，沿着一条带有例外点的射线，看看有限次计算怎样覆盖无限多种间距。</p>
+<div class="links"><a class="read" href="volume-ii/output/pdf/volume-II.pdf">阅读 PDF</a><a href="volume-ii/guide/read.html">查极值与证明</a><a href="volume-ii/README.md">全卷导读</a></div>
+<div class="links sub"><a href="volume-ii/guide/three.md">三格证明导读</a><a href="volume-ii/output/pdf/three-black-cells.pdf">英文论文</a><a href="volume-ii/paper/README.md">英文核验指南</a></div>
+</div>
+</div>
+<div class="links experiments"><b>动手试试</b><a href="book/highway.pdf#page=567">七格实验</a><a href="research/advance/explorer/langton-lab.html">方框实验</a><a href="research/advance/rank/lab/langton-thresholds.html">延迟阈值</a></div>
+</section>
+<section class="block" id="results">
+<div class="heading"><h2>任意三格高速公路定理</h2><div class="links"><a href="volume-ii/output/pdf/volume-II.pdf#page=12">定理 1.2</a><a href="volume-ii/output/pdf/volume-II.pdf#page=55">推论 10.2</a></div></div>
+<div class="proof">
+<div class="formula">|S| ≤ 3　⇒　E(S) ≤ 730R + 631,910</div>
+<p>以蚂蚁为原点，S 为初黑集合，R 取所有初黑横、纵坐标绝对值中的最大值，空集取零。E 是读数开始永久遵循标准 104 位循环词某个相位的最早时刻。</p>
+<p>英文论文先给出上界 730R + 971,194。第二卷第 10 章逐一比较极值，把截距降到最小。半径 178 时就能达到 761,850 步，斜率 730 也不能降低。</p>
+<p>证明把无界的摆放参数分区，再用条带接合延长有限轨迹。主表的 3,630 个分片中，另行处理的 15,971 个根已闭合。这是计算机辅助证明，Lean 尚未覆盖全链条，也有待外部独立复核。</p>
+<div class="links"><a href="volume-ii/output/pdf/volume-II.pdf#page=23">输入覆盖</a><a href="volume-ii/output/pdf/volume-II.pdf#page=25">条带接合</a><a href="volume-ii/output/pdf/volume-II.pdf#page=34">有限核验</a><a href="volume-ii/output/pdf/volume-II.pdf#page=38">反例的必要条件</a><a href="volume-ii/guide/three.md">逐步核查</a></div>
+</div>
+<div class="heading block"><h2>两卷的结论怎样衔接</h2><a href="guide/progress.md">完整对照与算例 →</a></div>
+<div class="compare head"><b>问题</b><b>第一卷</b><b>第二卷</b></div>
+<div class="compare"><b>黑格摆在哪里</b>
+<p><small>第一卷</small>能放进 4×4 方框、能放进面积至多 12 的矩形，或共边连通且至多七格，三类图形都能<a href="book/highway.pdf#page=38">整体平移任意远</a>。</p>
+<p><small>第二卷</small>至多三格可以<a href="volume-ii/output/pdf/volume-II.pdf#page=12">各自独立选址</a>，无须保持相对位置。任意四格的入轨问题仍开放。</p></div>
+<div class="compare"><b>恰好 n 次缺陷</b>
+<p><small>第一卷</small>标准周期里没有的长度 r 读数窗口称为非法窗口，每出现一次算一次缺陷。r ≥ 5 且 n ≥ 137 时，<a href="papers/08-inverse-problems/README.md">至多四格就够</a>。</p>
+<p><small>第二卷</small>对所有 r ≥ 5、n ≥ 0，在最终入轨的摆放中，达到指定缺陷次数的<a href="volume-ii/output/pdf/volume-II.pdf#page=72">最少初黑数都可判定</a>。</p></div>
+<div class="compare"><b>八位窗口最终都合法</b>
+<p><small>第一卷</small>数出当前为黑且从此刻起还会被读到的格子。若充分晚的每一步都至多 <a href="research/advance/compact-eight/FRONTIER.md">28 格</a>，必然入轨。</p>
+<p><small>第二卷</small>在相同前提下，这个上限提高到 <a href="volume-ii/record/RECORD.md">30 格</a>。单凭八位窗口合法能否保证入轨，仍然未知。</p></div>
+</section>
+<div class="block" id="catalogue">
+<div class="heading"><h2>双卷目录</h2><div class="links"><a href="volume-ii/guide/read.html#browse">第二卷 174 项证明与核验检索</a><a href="research/advance/paper/README.md">第一卷早期英文稿</a><a href="guide/history.md">研究档案</a></div></div>
+<form onsubmit="return false" role="search" hidden>
+<select id="volume" aria-label="按卷筛选"><option value="all">全部卷册</option><option value="1">第一卷</option><option value="2">第二卷</option></select>
+<input id="query" type="search" aria-label="搜索材料" placeholder="输入章号、题名或关键词">
+<div id="tabs" role="group" aria-label="材料类型">
 <button type="button" data-mode="all" aria-pressed="true">全部</button>
-<button type="button" data-mode="paper">英文论集</button>
 <button type="button" data-mode="chapter">章节</button>
+<button type="button" data-mode="paper">英文论文与手册</button>
 <button type="button" data-mode="extra">增补与实例</button>
 <button type="button" data-mode="topic">专题目录</button>
-</div><input id="query" type="search" aria-label="搜索材料" placeholder="搜索章号、题名或目录名"></form>
-<p id="hits" aria-live="polite">页码从封面起算。点击题名打开论文、正文或专题材料。</p>
-<section><h2>英文论集 · 八篇工作论文与核验手册</h2>
+</div>
+<button type="button" id="clear">重置</button>
+</form>
+<p id="hits" aria-live="polite">页码从封面起算，点击题名阅读。</p>
+<section data-volume="1"><h3><small>第一卷</small>英文论集 · 八篇工作论文与核验手册</h3>
 <article class="paper"><span>I</span><a href="papers/01-escape-times/main.pdf">逃逸时间与固定时钟的局限</a><em>73 页</em><aside><a href="papers/01-escape-times/README.md">导读</a><a href="papers/01-escape-times/verification.md">核验</a><a href="papers/01-escape-times/main.tex">源码</a></aside></article>
 <article class="paper"><span>II</span><a href="papers/02-local-legality/main.pdf">局部合法性、九位吸引与八位边界</a><em>82 页</em><aside><a href="papers/02-local-legality/README.md">导读</a><a href="papers/02-local-legality/verification.md">核验</a><a href="papers/02-local-legality/main.tex">源码</a></aside></article>
 <article class="paper"><span>III</span><a href="papers/03-finite-templates/main.pdf">有限模板、Presburger 可定义性与延迟阈值</a><em>27 页</em><aside><a href="papers/03-finite-templates/README.md">导读</a><a href="papers/03-finite-templates/verification.md">核验</a><a href="papers/03-finite-templates/main.tex">源码</a></aside></article>
@@ -71,7 +226,7 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="paper"><span>VIII</span><a href="papers/08-inverse-problems/main.pdf">逆问题、最少黑格初态与周期级联</a><em>110 页</em><aside><a href="papers/08-inverse-problems/README.md">导读</a><a href="papers/08-inverse-problems/verification.md">核验</a><a href="papers/08-inverse-problems/main.tex">源码</a></aside></article>
 <article class="paper"><span>附册</span><a href="papers/09-verification-handbook/main.pdf">复现核验手册与总索引</a><em>22 页</em><aside><a href="papers/09-verification-handbook/README.md">导读</a><a href="papers/09-verification-handbook/verification.md">核验</a><a href="papers/09-verification-handbook/main.tex">源码</a></aside></article>
 </section>
-<section><h2>第一部　固定图形的平移与极值</h2>
+<section data-volume="1"><h3><small>第一卷</small>第一部　固定图形的平移与极值</h3>
 <article class="chapter"><span>1</span><a href="book/highway.pdf#page=20">七个黑格能改变什么</a><em>页 20</em><aside><a href="book/src/intro.tex">源码</a><a href="research/literature.md">研究背景</a><a href="research/output/pdf/companions/translation.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>2</span><a href="book/highway.pdf#page=24">兰顿蚂蚁的动力学模型与缺陷计数</a><em>页 24</em><aside><a href="book/src/model.tex">源码</a><a href="research/formal/README.md">动力学模型</a><a href="research/output/pdf/companions/translation.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>3</span><a href="book/highway.pdf#page=28">从有限轨迹到无限平移族</a><em>页 28</em><aside><a href="book/src/proof.tex">源码</a><a href="research/advance/strips/STRIPS.md">条带复制</a><a href="research/output/pdf/companions/translation.pdf">早期英文稿</a></aside></article>
@@ -81,7 +236,7 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="chapter"><span>7</span><a href="book/highway.pdf#page=71">双重约束下的极值与初态反演</a><em>页 71</em><aside><a href="book/src/joint.tex">源码</a><a href="research/advance/strips/JOINT.md">联合约束</a><a href="research/output/pdf/companions/translation.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>8</span><a href="book/highway.pdf#page=97">随机平移下的首次接触与入轨时间</a><em>页 97</em><aside><a href="book/src/random.tex">源码</a><a href="research/data/results.json">普查汇总</a><a href="research/output/pdf/companions/translation.pdf">早期英文稿</a></aside></article>
 </section>
-<section><h2>第二部　局部合法性与缺陷谱</h2>
+<section data-volume="1"><h3><small>第一卷</small>第二部　局部合法性与缺陷谱</h3>
 <article class="chapter"><span>9</span><a href="book/highway.pdf#page=101">有限支撑下的九位判据与最晚入轨时间</a><em>页 101</em><aside><a href="book/src/local.tex">源码</a><a href="research/advance/lean-nine/PROOF.md">九位判据</a><a href="research/output/pdf/companions/local.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>10</span><a href="book/highway.pdf#page=118">任意着色下的标准识别与缺陷换算</a><em>页 118</em><aside><a href="book/src/sharp.tex">源码</a><a href="research/advance/sharp/fourth/FOURTH.md">断片费用</a><a href="research/output/pdf/companions/local.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>11</span><a href="book/highway.pdf#page=148">任意两种窗长的最优换算</a><em>页 148</em><aside><a href="book/src/ratio.tex">源码</a><a href="research/advance/area/ratio/README.md">窗长换算</a></aside></article>
@@ -94,7 +249,7 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="chapter"><span>18</span><a href="book/highway.pdf#page=254">九位检验下的词增长与识别</a><em>页 254</em><aside><a href="book/src/nine-words.tex">源码</a><a href="research/advance/profiles/nine/GROWTH.md">词增长</a><a href="research/output/pdf/companions/nine-words.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>19</span><a href="book/highway.pdf#page=274">九位预算下的初态反演</a><em>页 274</em><aside><a href="book/src/nine-resources.tex">源码</a><a href="research/advance/profiles/nine/MASS.md">反演与质量</a><a href="research/output/pdf/companions/nine-resources.pdf">早期英文稿</a></aside></article>
 </section>
-<section><h2>第三部　实现指定目标的最少黑格数</h2>
+<section data-volume="1"><h3><small>第一卷</small>第三部　实现指定目标的最少黑格数</h3>
 <article class="chapter"><span>20</span><a href="book/highway.pdf#page=297">两个黑格的完整分区与入轨代价</a><em>页 297</em><aside><a href="book/src/few.tex">源码</a><a href="research/advance/pair-audit/COVER.md">两格覆盖</a><a href="research/output/pdf/companions/few.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>21</span><a href="book/highway.pdf#page=313">五至十位的精确目标</a><em>页 313</em><aside><a href="book/src/prices.tex">源码</a><a href="research/advance/prices/README.md">短窗代价</a><a href="research/output/pdf/companions/prices.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>22</span><a href="book/highway.pdf#page=324">三格初态的多周期穿越</a><em>页 324</em><aside><a href="book/src/cascade.tex">源码</a><a href="research/advance/prices/triples/PASSAGES.md">多周期穿越</a><a href="research/output/pdf/companions/cascade.pdf">早期英文稿</a></aside></article>
@@ -103,7 +258,7 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="chapter"><span>25</span><a href="book/highway.pdf#page=364">可达性检验的最短清单</a><em>页 364</em><aside><a href="book/src/tests.tex">源码</a><a href="research/advance/prescribe/tests-cross/README.md">最短清单</a><a href="research/output/pdf/companions/tests.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>26</span><a href="book/highway.pdf#page=379">窗口长度与可达总数</a><em>页 379</em><aside><a href="book/src/scale.tex">源码</a><a href="research/advance/prescribe/pairs/SCALE.md">窗长与总数</a><a href="research/output/pdf/companions/scale.pdf">早期英文稿</a></aside></article>
 </section>
-<section><h2>第四部　轨迹重构与空间运动</h2>
+<section data-volume="1"><h3><small>第一卷</small>第四部　轨迹重构与空间运动</h3>
 <article class="chapter"><span>27</span><a href="book/highway.pdf#page=390">有限预算下的聚点与延迟阈值</a><em>页 390</em><aside><a href="book/src/rank.tex">源码</a><a href="research/advance/rank/RANK.md">延迟阈值</a></aside></article>
 <article class="chapter"><span>28</span><a href="book/highway.pdf#page=399">读数的熵与重构</a><em>页 399</em><aside><a href="book/src/reconstruct.tex">源码</a><a href="research/advance/reconstruction/README.md">完整重构</a><a href="research/output/pdf/companions/reconstruct.pdf">早期英文稿</a></aside></article>
 <article class="chapter"><span>29</span><a href="book/highway.pdf#page=417">稀疏初态下的读数重构</a><em>页 417</em><aside><a href="book/src/sparse.tex">源码</a><a href="research/advance/reconstruction/sparsecheck.py">稀疏实例</a><a href="research/output/pdf/companions/sparse.pdf">早期英文稿</a></aside></article>
@@ -115,12 +270,12 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="chapter"><span>35</span><a href="book/highway.pdf#page=508">任意固定图形的两端极限与旧带约束</a><em>页 508</em><aside><a href="book/src/wakes.tex">源码</a><a href="research/advance/wakes/README.md">旧带限制</a></aside></article>
 <article class="chapter"><span>36</span><a href="book/highway.pdf#page=522">有限区域的逃逸时间</a><em>页 522</em><aside><a href="book/src/escape.tex">源码</a><a href="research/advance/clock/rectangle/README.md">逃逸时间</a><a href="research/output/pdf/companions/escape.pdf">早期英文稿</a></aside></article>
 </section>
-<section><h2>第五部　证明审计与结论</h2>
+<section data-volume="1"><h3><small>第一卷</small>第五部　证明审计与结论</h3>
 <article class="chapter"><span>37</span><a href="book/highway.pdf#page=556">计算实现与结果核验</a><em>页 556</em><aside><a href="book/src/verification.tex">源码</a><a href="research/audit/README.md">独立重放</a></aside></article>
 <article class="chapter"><span>38</span><a href="book/highway.pdf#page=560">证明依赖与审计修订</a><em>页 560</em><aside><a href="book/src/audit-new.tex">源码</a><a href="research/review/AUDIT.md">审计报告</a></aside></article>
 <article class="chapter"><span>39</span><a href="book/highway.pdf#page=565">结论与适用边界</a><em>页 565</em><aside><a href="book/src/conclusion.tex">源码</a><a href="guide/history.md">修订说明</a></aside></article>
 </section>
-<section><h2>增补与复现实例</h2>
+<section data-volume="1"><h3><small>第一卷</small>增补与复现实例</h3>
 <article class="extra"><span>3.6</span><a href="book/highway.pdf#page=35">穿越时序的组合计数</a><em>页 35</em><aside><a href="book/src/add3.tex">源码</a><a href="research/advance/strips/WINDING.md">记录</a></aside></article>
 <article class="extra"><span>6.7</span><a href="book/highway.pdf#page=67">五位预算的临界值</a><em>页 67</em><aside><a href="book/src/add6.tex">源码</a><a href="research/advance/budget/THEOREM.md">记录</a></aside></article>
 <article class="extra"><span>6.7</span><a href="book/highway.pdf#page=67">最终亚军与稳定起点</a><em>页 67</em><aside><a href="book/src/add6.tex">源码</a><a href="research/advance/budget/THEOREM.md">记录</a></aside></article>
@@ -134,7 +289,7 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="extra"><span>E.2</span><a href="book/highway.pdf#page=581">两块分离</a><em>页 581</em><aside><a href="book/src/addE.tex">源码</a><a href="research/advance/link/result17533.txt">记录</a></aside></article>
 <article class="extra"><span>E.3</span><a href="book/highway.pdf#page=582">单圈与全程的区别</a><em>页 582</em><aside><a href="book/src/addE.tex">源码</a><a href="research/advance/five-other/narrow/cycles/seven-check.txt">记录</a></aside></article>
 </section>
-<section><h2>平移与极值</h2>
+<section data-volume="1"><h3><small>第一卷</small>平移与极值</h3>
 <article class="topic"><span>strips</span><a href="research/advance/strips/README.md">条带、穿越次序与射线归纳</a><em></em><aside><a href="research/advance/strips/">目录</a></aside></article>
 <article class="topic"><span>budget</span><a href="research/advance/budget/README.md">五位费用、最优摆放与排名</a><em></em><aside><a href="research/advance/budget/">目录</a></aside></article>
 <article class="topic"><span>global</span><a href="research/advance/global/query.py">任意窗长的预算查询</a><em></em><aside><a href="research/advance/global/">目录</a></aside></article>
@@ -145,7 +300,7 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="topic"><span>lowcost</span><a href="research/advance/lowcost/README.md">低成本和仿射界的全部取等情形</a><em></em><aside><a href="research/advance/lowcost/">目录</a></aside></article>
 <article class="topic"><span>explorer</span><a href="research/advance/explorer/README.md">可操作的方框与预算实验</a><em></em><aside><a href="research/advance/explorer/">目录</a></aside></article>
 </section>
-<section><h2>局部判据和缺陷谱</h2>
+<section data-volume="1"><h3><small>第一卷</small>局部判据和缺陷谱</h3>
 <article class="topic"><span>local</span><a href="research/advance/local/README.md">局部窗口、有限记忆和质量估计</a><em></em><aside><a href="research/advance/local/">目录</a></aside></article>
 <article class="topic"><span>compact-nine</span><a href="research/advance/compact-nine/README.md">九位小证书与稀疏初色</a><em></em><aside><a href="research/advance/compact-nine/">目录</a></aside></article>
 <article class="topic"><span>compact-eight</span><a href="research/advance/compact-eight/README.md">八位合法的速度、返回与势函数</a><em></em><aside><a href="research/advance/compact-eight/">目录</a></aside></article>
@@ -158,7 +313,7 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="topic"><span>profiles</span><a href="research/advance/profiles/README.md">完整缺陷谱的计数</a><em></em><aside><a href="research/advance/profiles/">目录</a></aside></article>
 <article class="topic"><span>spectrum</span><a href="research/advance/spectrum/SPECTRUM.md">指定首次永久入轨的时刻</a><em></em><aside><a href="research/advance/spectrum/">目录</a></aside></article>
 </section>
-<section><h2>最少黑格与精确目标</h2>
+<section data-volume="1"><h3><small>第一卷</small>最少黑格与精确目标</h3>
 <article class="topic"><span>pair</span><a href="research/advance/pair/PAIR.md">两格以内的极值</a><em></em><aside><a href="research/advance/pair/">目录</a></aside></article>
 <article class="topic"><span>pair-audit</span><a href="research/advance/pair-audit/COVER.md">两格无限域覆盖</a><em></em><aside><a href="research/advance/pair-audit/">目录</a></aside></article>
 <article class="topic"><span>pair-theory</span><a href="research/advance/pair-theory/README.md">可达总数和密度</a><em></em><aside><a href="research/advance/pair-theory/">目录</a></aside></article>
@@ -166,7 +321,7 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="topic"><span>prices</span><a href="research/advance/prices/README.md">短窗口目标的最低费用</a><em></em><aside><a href="research/advance/prices/">目录</a></aside></article>
 <article class="topic"><span>prescribe</span><a href="research/advance/prescribe/README.md">精确总数的构造、反演与剩余问题</a><em></em><aside><a href="research/advance/prescribe/">目录</a></aside></article>
 </section>
-<section><h2>空间运动与重构</h2>
+<section data-volume="1"><h3><small>第一卷</small>空间运动与重构</h3>
 <article class="topic"><span>rank</span><a href="research/advance/rank/RANK.md">延迟阈值、聚点与交互实验</a><em></em><aside><a href="research/advance/rank/">目录</a></aside></article>
 <article class="topic"><span>reconstruction</span><a href="research/advance/reconstruction/README.md">从子词计数重构轨道</a><em></em><aside><a href="research/advance/reconstruction/">目录</a></aside></article>
 <article class="topic"><span>area</span><a href="research/advance/area/README.md">局部访问、稀疏性、面积与换算</a><em></em><aside><a href="research/advance/area/">目录</a></aside></article>
@@ -175,7 +330,7 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="topic"><span>five-other</span><a href="research/advance/five-other/README.md">一般图形、旧带构造与限制</a><em></em><aside><a href="research/advance/five-other/">目录</a></aside></article>
 <article class="topic"><span>clock</span><a href="research/advance/clock/BOUND.md">离开有限区域所需时间</a><em></em><aside><a href="research/advance/clock/">目录</a></aside></article>
 </section>
-<section><h2>形式证明与独立程序</h2>
+<section data-volume="1"><h3><small>第一卷</small>形式证明与独立程序</h3>
 <article class="topic"><span>lean</span><a href="research/advance/lean/MainGuard.lean">局部强制性的 Lean 实现</a><em></em><aside><a href="research/advance/lean/">目录</a></aside></article>
 <article class="topic"><span>lean13</span><a href="research/advance/lean13/README.md">有限初态的十三位判据</a><em></em><aside><a href="research/advance/lean13/">目录</a></aside></article>
 <article class="topic"><span>lean-entry</span><a href="research/advance/lean-entry/README.md">从标准后缀逆推</a><em></em><aside><a href="research/advance/lean-entry/">目录</a></aside></article>
@@ -184,30 +339,142 @@ button{padding:7px 10px}h2{font-size:18px}article{grid-template-columns:39px min
 <article class="topic"><span>lean-radius</span><a href="research/advance/lean-radius/README.md">半径、预算、短窗和并列</a><em></em><aside><a href="research/advance/lean-radius/">目录</a></aside></article>
 <article class="topic"><span>verifier</span><a href="research/advance/verifier/replay.py">轨迹重放与九位检查器</a><em></em><aside><a href="research/advance/verifier/">目录</a></aside></article>
 </section>
-<section><h2>论文与历史底本</h2>
+<section data-volume="1"><h3><small>第一卷</small>论文与历史底本</h3>
 <article class="topic"><span>paper</span><a href="research/advance/paper/README.md">二十一篇英文专题稿的源码</a><em></em><aside><a href="research/advance/paper/">目录</a></aside></article>
 <article class="topic"><span>thesis-cn</span><a href="research/advance/thesis-cn/README.md">中文综合研究稿的源码</a><em></em><aside><a href="research/advance/thesis-cn/">目录</a></aside></article>
-</section></main>
-<footer>电子版第一版　·　2026 年 12 月　·　一般有限初态的高速公路猜想仍未解决。<br>
+</section><section data-volume="2"><h3><small>第二卷</small>英文论文</h3>
+<article class="paper" data-keywords="任意三格高速公路定理"><span>II</span><a href="volume-ii/output/pdf/three-black-cells.pdf">Langton’s Ant with Three Arbitrarily Placed Black Cells</a><em>PDF</em><aside><a href="volume-ii/guide/three.md">导读</a><a href="volume-ii/paper/README.md">核验</a><a href="volume-ii/paper/three-black-cells.tex">源码</a></aside></article>
+</section>
+<section data-volume="2"><h3><small>第二卷</small>第一部　任意三格</h3>
+<article class="chapter" data-keywords="第 1 章 任意三格高速公路定理 1.2 未读格的删去 1.3 按接触次序建立双射 1.4 标准词的投影 1.6 越过旧迹的连续三周 1.7 未来首色检查 1.8 空间截面 1.9"><span>1</span><a href="volume-ii/output/pdf/volume-II.pdf#page=12">三个黑格可以放在哪里</a><em>页 12</em><aside><a href="volume-ii/book/model.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-1-2">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 2 章 标记分段 2.1 空带复制与初黑首访次序 2.2 双格父项 2.3 覆盖的混合差分 2.4 接触至多两颗初黑 2.6 第三次接触的完整分割 2.7"><span>2</span><a href="volume-ii/output/pdf/volume-II.pdf#page=17">把第三格列尽</a><em>页 17</em><aside><a href="volume-ii/book/pairs.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-2-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 3 章 两半平面接合 3.1 从穿越时刻计算带内步数 3.2 先后接合 3.3 半径费用 3.4 尾起点的高度 3.5"><span>3</span><a href="volume-ii/output/pdf/volume-II.pdf#page=25">把两条边界接在一起</a><em>页 25</em><aside><a href="volume-ii/book/gluing.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-3-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 4 章 有限树的可靠性 4.1 全部根 4.2"><span>4</span><a href="volume-ii/output/pdf/volume-II.pdf#page=30">一份可以逐行读的证明树</a><em>页 30</em><aside><a href="volume-ii/book/tree.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-4-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 5 章 基点的核对 5.1 逐时刻的等价形式 5.3 检索词 · 逐时至少四个活动黑格 5.4 第四次首访的期限 5.5 有限时间检验 5.6"><span>5</span><a href="volume-ii/output/pdf/volume-II.pdf#page=36">第四个旧黑格</a><em>页 36</em><aside><a href="volume-ii/book/fourth.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-5-1">陈述与核验</a></aside></article>
+</section>
+<section data-volume="2"><h3><small>第二卷</small>第二部　漫长的暂态</h3>
+<article class="chapter" data-keywords="第 6 章 各层保序 6.1 一周定理 6.2 整圈与两端 6.3"><span>6</span><a href="volume-ii/output/pdf/volume-II.pdf#page=42">在往返中找出整圈</a><em>页 42</em><aside><a href="volume-ii/book/extrema.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-6-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 7 章 截断计数 7.1 可变窗长的公式 7.3"><span>7</span><a href="volume-ii/output/pdf/volume-II.pdf#page=46">用二十一位窗数完所有长窗</a><em>页 46</em><aside><a href="volume-ii/book/extrema.tex#L104">源码</a><a href="volume-ii/guide/claims.md#c-7-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 8 章 任意长的整轮暂态 8.1 检索词 · 单个三格有限与全体无界 8.2"><span>8</span><a href="volume-ii/output/pdf/volume-II.pdf#page=49">走了一百零四步以后</a><em>页 49</em><aside><a href="volume-ii/book/extrema.tex#L197">源码</a><a href="volume-ii/guide/claims.md#c-8-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 9 章 两组环的分解 9.1"><span>9</span><a href="volume-ii/output/pdf/volume-II.pdf#page=52">五个环和六个环</a><em>页 52</em><aside><a href="volume-ii/book/extrema.tex#L297">源码</a><a href="volume-ii/guide/claims.md#c-9-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 10 章 精确入轨阶梯 10.1 最小截距 10.2 给三颗黑格定权 10.3"><span>10</span><a href="volume-ii/output/pdf/volume-II.pdf#page=55">最迟入轨的三十九级台阶</a><em>页 55</em><aside><a href="volume-ii/book/extrema.tex#L382">源码</a><a href="volume-ii/guide/claims.md#c-10-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 11 章 两条射线 11.1 移动的分界 11.2 两个转折点 11.3"><span>11</span><a href="volume-ii/output/pdf/volume-II.pdf#page=60">越长的窗，越不一样的胜者</a><em>页 60</em><aside><a href="volume-ii/book/extrema.tex#L547">源码</a><a href="volume-ii/guide/claims.md#c-11-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 12 章 中间半径 12.1"><span>12</span><a href="volume-ii/output/pdf/volume-II.pdf#page=66">二十二张棋盘为什么并列</a><em>页 66</em><aside><a href="volume-ii/book/extrema.tex#L761">源码</a><a href="volume-ii/guide/claims.md#c-12-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 13 章 五次加长 13.1 母表只需全接触三格 13.2 每个余数只记第一次 13.3 精确反演 13.4"><span>13</span><a href="volume-ii/output/pdf/volume-II.pdf#page=69">指定恰好这么多次失配</a><em>页 69</em><aside><a href="volume-ii/book/inverse.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-13-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 14 章 两种起点 14.1 必须四格的自然密度 14.3 周期分离 14.4 最小周期 14.5"><span>14</span><a href="volume-ii/output/pdf/volume-II.pdf#page=75">一个有六百三十四位的周期</a><em>页 75</em><aside><a href="volume-ii/book/inverse.tex#L195">源码</a><a href="volume-ii/guide/claims.md#c-14-1">陈述与核验</a></aside></article>
+</section>
+<section data-volume="2"><h3><small>第二卷</small>第三部　一把撒下的黑格</h3>
+<article class="chapter" data-keywords="第 15 章 未读格的自由度 15.1 全接触计数 15.2 所在节 · 远处的一整排机会 15.3"><span>15</span><a href="volume-ii/output/pdf/volume-II.pdf#page=80">一生能遇到几颗初黑</a><em>页 80</em><aside><a href="volume-ii/book/random.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-15-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 16 章 三格条件分布 16.1"><span>16</span><a href="volume-ii/output/pdf/volume-II.pdf#page=86">三个间距和一段长暂态</a><em>页 86</em><aside><a href="volume-ii/book/random.tex#L213">源码</a><a href="volume-ii/guide/claims.md#c-16-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 17 章 四格主项 17.1 四格条件分布 17.2"><span>17</span><a href="volume-ii/output/pdf/volume-II.pdf#page=91">第四颗与四维单纯形</a><em>页 91</em><aside><a href="volume-ii/book/random.tex#L336">源码</a><a href="volume-ii/guide/claims.md#c-17-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 18 章 接触数分布 18.1 所在节 · 不走第五颗以后的路 18.2"><span>18</span><a href="volume-ii/output/pdf/volume-II.pdf#page=97">撒点强度和第五次接触</a><em>页 97</em><aside><a href="volume-ii/book/random.tex#L512">源码</a><a href="volume-ii/guide/claims.md#c-18-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 19 章 等半径撒点 19.1"><span>19</span><a href="volume-ii/output/pdf/volume-II.pdf#page=102">从一颗黑格到一条折线</a><em>页 102</em><aside><a href="volume-ii/book/random.tex#L678">源码</a><a href="volume-ii/guide/claims.md#c-19-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 20 章 白板条的费用 20.1 桥与首出 20.2 短折返的增益 20.3"><span>20</span><a href="volume-ii/output/pdf/volume-II.pdf#page=107">稠密撒点和成功路线的指数</a><em>页 107</em><aside><a href="volume-ii/book/random.tex#L784">源码</a><a href="volume-ii/guide/claims.md#c-20-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 21 章 不可分桥的指数余量 21.1 成功桥的渐近式 21.2 所在节 · 支线长度趋于零时 21.3 所在节 · 临界尺度上的泊松律 21.4"><span>21</span><a href="volume-ii/output/pdf/volume-II.pdf#page=115">一座长桥上的转弯和折返</a><em>页 115</em><aside><a href="volume-ii/book/random.tex#L997">源码</a><a href="volume-ii/guide/claims.md#c-21-1">陈述与核验</a></aside></article>
+</section>
+<section data-volume="2"><h3><small>第二卷</small>第四部　还要读到的墨迹</h3>
+<article class="chapter" data-keywords="第 22 章 重置 22.1 有限段内的压力 22.2 所在节 · 峰值等于上限时 22.3"><span>22</span><a href="volume-ii/output/pdf/volume-II.pdf#page=123">在一个切口上有多少黑格</a><em>页 123</em><aside><a href="volume-ii/book/active.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-22-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 23 章 所在节 · 第二格的期限 23.1 所在节 · 第三格迟迟不到 23.2 新列的四格判据 23.3 周期段中的新纪录 23.4 所在节 · 观察提前结束时 23.5"><span>23</span><a href="volume-ii/output/pdf/volume-II.pdf#page=127">走进一列全白的格子</a><em>页 127</em><aside><a href="volume-ii/book/active.tex#L133">源码</a><a href="volume-ii/guide/claims.md#c-23-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 24 章 新列重放 24.1 在纪录以前寻找低费用切口 24.2 所在节 · 从一列到四个方向 24.3 所在节 · 把起始档向上推 24.4 所有切口都受限 24.5"><span>24</span><a href="volume-ii/output/pdf/volume-II.pdf#page=132">用等待期限估计位移</a><em>页 132</em><aside><a href="volume-ii/book/active.tex#L266">源码</a><a href="volume-ii/guide/claims.md#c-24-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 25 章 检索词 · 活动量最终至多 30 时的九位缺陷正下密度 25.1 段长归纳 25.2 所在节 · 长臂以前有一格在等 25.3 二十一条长臂的排除 25.4"><span>25</span><a href="volume-ii/output/pdf/volume-II.pdf#page=137">等待怎样迫使缺陷线性增长</a><em>页 137</em><aside><a href="volume-ii/book/active.tex#L426">源码</a><a href="volume-ii/guide/claims.md#c-25-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 26 章 新纪录的有限检验 26.1 八位到九位的有限估计 26.2 有限来路的延拓 26.3 只看已走完的前缀 26.4"><span>26</span><a href="volume-ii/output/pdf/volume-II.pdf#page=142">八位合法的前沿和第二次偏离</a><em>页 142</em><aside><a href="volume-ii/book/active.tex#L573">源码</a><a href="volume-ii/guide/claims.md#c-26-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 27 章 所在节 · 把三个存在命题分开 27.2 同轴比较 27.3"><span>27</span><a href="volume-ii/output/pdf/volume-II.pdf#page=149">有限词的无界性可以判定</a><em>页 149</em><aside><a href="volume-ii/book/active.tex#L772">源码</a><a href="volume-ii/guide/claims.md#c-27-2">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 28 章 所在节 · 用完预算的区间 28.1 所在节 · 八位合法时的两个门槛 28.2 所在节 · 在缺陷序号上抽样 28.3 按缺陷抽样的周期记录 28.4 所在节 · 一份周期记录需要多少格 28.5 所在节 · 只跟踪逗留足够久的位置 28.6"><span>28</span><a href="volume-ii/output/pdf/volume-II.pdf#page=154">让同一个初态一直走下去</a><em>页 154</em><aside><a href="volume-ii/book/active.tex#L887">源码</a><a href="volume-ii/guide/claims.md#c-28-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 29 章 固定位移的有限表示 29.1 所在节 · 每一条窄带能容下多少步 29.2 所在节 · 只需一张有限的局部周期表 29.3 所在节 · 删去打破纪录的边 29.4"><span>29</span><a href="volume-ii/output/pdf/volume-II.pdf#page=164">给定位移的全部平移周期</a><em>页 164</em><aside><a href="volume-ii/book/active.tex#L1141">源码</a><a href="volume-ii/guide/claims.md#c-29-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 30 章 五格的条件推论 30.1 逐时活动量的条件推论 30.2 四十周来路的条件分类 30.3 横向增量的条件推论 30.4"><span>30</span><a href="volume-ii/output/pdf/volume-II.pdf#page=171">五个门槛还要核对什么</a><em>页 171</em><aside><a href="volume-ii/book/records.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-30-1">陈述与核验</a></aside></article>
+</section>
+<section data-volume="2"><h3><small>第二卷</small>第五部　一条路能有多快</h3>
+<article class="chapter" data-keywords="第 31 章 入轨前后的速度间隙 31.1 只用位置的正面判据 31.2 有限入射表 31.3 首触放入的完备性 31.5 局部计时 31.6"><span>31</span><a href="volume-ii/output/pdf/volume-II.pdf#page=179">在新列前数往返</a><em>页 179</em><aside><a href="volume-ii/book/speed.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-31-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 32 章 一列的奇偶 32.2 单轴计费的有限核验 32.3 非标准一周的墨量 32.4 带前沿的颜色势 32.5 轴向两格排除 32.6 非标准平移周期的空档 32.7"><span>32</span><a href="volume-ii/output/pdf/volume-II.pdf#page=184">一周能留下多少黑格</a><em>页 184</em><aside><a href="volume-ii/book/speed.tex#L165">源码</a><a href="volume-ii/guide/claims.md#c-32-2">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 33 章 三种穿越上界 33.1 截线重放 33.2 逐线倍增 33.4 回程的高度与颜色估计 33.5"><span>33</span><a href="volume-ii/output/pdf/volume-II.pdf#page=190">同一条线要记住多少次进入</a><em>页 190</em><aside><a href="volume-ii/book/speed.tex#L327">源码</a><a href="volume-ii/guide/claims.md#c-33-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 34 章 末态和穿越时间 34.1 矩形中的探入 34.2 穿过一列的余墨 34.3 有限矩形估计 34.4 有限期限的回读 34.6 所在节 · 在期限以内真要读回的旧黑 34.7"><span>34</span><a href="volume-ii/output/pdf/volume-II.pdf#page=196">回过头来清一列</a><em>页 196</em><aside><a href="volume-ii/book/speed.tex#L511">源码</a><a href="volume-ii/guide/claims.md#c-34-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 35 章 八位窗的速度检验 35.1 两次突破间的禁移 35.2 间隔表 35.3 所在节 · 周期与双对数尺度 35.4 稀疏坏窗的穿越 35.5"><span>35</span><a href="volume-ii/output/pdf/volume-II.pdf#page=202">八位读数怎样限制加速</a><em>页 202</em><aside><a href="volume-ii/book/speed.tex#L671">源码</a><a href="volume-ii/guide/claims.md#c-35-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 36 章 八位速度界的加强 36.1 补充的时间间隔 36.2 所在节 · 由交接点向两边读 36.3"><span>36</span><a href="volume-ii/output/pdf/volume-II.pdf#page=208">两次推进要共用一张棋盘</a><em>页 208</em><aside><a href="volume-ii/book/spacing.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-36-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 37 章 有限前沿 37.1 所在节 · 量宽的两种办法 37.2 返回势 37.3 十二条线的局部时间 37.4"><span>37</span><a href="volume-ii/output/pdf/volume-II.pdf#page=211">二十四层新高与旧带</a><em>页 211</em><aside><a href="volume-ii/book/speed.tex#L854">源码</a><a href="volume-ii/guide/claims.md#c-37-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 38 章 轴平行带的局部时间 38.1 多段合计 38.2 给奇数次访问计费 38.3"><span>38</span><a href="volume-ii/output/pdf/volume-II.pdf#page=217">十行长条与一周宽的截面</a><em>页 217</em><aside><a href="volume-ii/book/speed.tex#L1008">源码</a><a href="volume-ii/guide/claims.md#c-38-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 39 章 同列同向 39.1 一层内的四种走法 39.2 混合段消失 39.3 寿命分布 39.4"><span>39</span><a href="volume-ii/output/pdf/volume-II.pdf#page=223">若每份推进只用五十六步</a><em>页 223</em><aside><a href="volume-ii/book/speed.tex#L1164">源码</a><a href="volume-ii/guide/claims.md#c-39-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 40 章 过去记录的反演 40.1 无矩条件的窄带估计 40.2 共同负担 40.3 充分矩 40.4"><span>40</span><a href="volume-ii/output/pdf/volume-II.pdf#page=229">回读的代价能从过去看出吗</a><em>页 229</em><aside><a href="volume-ii/book/speed.tex#L1337">源码</a><a href="volume-ii/guide/claims.md#c-40-1">陈述与核验</a></aside></article>
+</section>
+<section data-volume="2"><h3><small>第二卷</small>第六部　判定、计算与核验</h3>
+<article class="chapter" data-keywords="第 41 章 按失配次数计费 41.1 每格的首次读色 41.2 端点与查询线 41.3 所核准前缀的物理长度 41.4 由坏窗恢复全谱 41.5"><span>41</span><a href="volume-ii/output/pdf/volume-II.pdf#page=238">跳到第一次失配</a><em>页 238</em><aside><a href="volume-ii/book/jumps.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-41-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 42 章 有限观察下的拉伸 42.1 所在节 · 全平面上的有限判定 42.4 所在节 · 多少种不同的观察 42.5"><span>42</span><a href="volume-ii/output/pdf/volume-II.pdf#page=246">把远处的黑格移近</a><em>页 246</em><aside><a href="volume-ii/book/jumps.tex#L236">源码</a><a href="volume-ii/guide/claims.md#c-42-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 43 章 接合族的完整读数 43.1 副本的次序 43.2 任意份数的保表检验 43.3 一个自由整数的有限计数 43.5"><span>43</span><a href="volume-ii/output/pdf/volume-II.pdf#page=254">一份接合证书能决定哪些读数</a><em>页 254</em><aside><a href="volume-ii/book/jumps.tex#L477">源码</a><a href="volume-ii/guide/claims.md#c-43-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 44 章 固定切口的三档秩 44.1 成对折返 44.2 双折 44.3 同时增长的窗长 44.4"><span>44</span><a href="volume-ii/output/pdf/volume-II.pdf#page=263">从一条读词的中间切开</a><em>页 263</em><aside><a href="volume-ii/book/counter.tex#L1">源码</a><a href="volume-ii/guide/claims.md#c-44-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 45 章 用首个坏窗定位 45.1 用高度计数 45.2"><span>45</span><a href="volume-ii/output/pdf/volume-II.pdf#page=268">把两个集合画在地上</a><em>页 268</em><aside><a href="volume-ii/book/counter.tex#L187">源码</a><a href="volume-ii/guide/claims.md#c-45-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 46 章 逐层读秩 46.1 高度表的特征分档 46.2 解码后的近似秩 46.3"><span>46</span><a href="volume-ii/output/pdf/volume-II.pdf#page=274">同一个高度的三种秩</a><em>页 274</em><aside><a href="volume-ii/book/counter.tex#L384">源码</a><a href="volume-ii/guide/claims.md#c-46-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 47 章 奇偶分割 47.1"><span>47</span><a href="volume-ii/output/pdf/volume-II.pdf#page=277">棋盘按奇偶分开以后</a><em>页 277</em><aside><a href="volume-ii/book/counter.tex#L481">源码</a><a href="volume-ii/guide/claims.md#c-47-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 48 章 全部切口同时取等 48.1 平面上的精确下界 48.2 不记时刻的穿越记录 48.4 带支撑宽度修正的空间下界 48.5"><span>48</span><a href="volume-ii/output/pdf/volume-II.pdf#page=284">连线要多长，蚂蚁要走多远</a><em>页 284</em><aside><a href="volume-ii/book/counter.tex#L688">源码</a><a href="volume-ii/guide/claims.md#c-48-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 49 章 同步和补零 49.1 整系数恢复 49.2 主项的最短观测 49.3"><span>49</span><a href="volume-ii/output/pdf/volume-II.pdf#page=292">四个环词的相位</a><em>页 292</em><aside><a href="volume-ii/book/counter.tex#L950">源码</a><a href="volume-ii/guide/claims.md#c-49-1">陈述与核验</a></aside></article>
+<article class="chapter" data-keywords="第 50 章"><span>50</span><a href="volume-ii/output/pdf/volume-II.pdf#page=298">怎样重走这份证明</a><em>页 298</em><aside><a href="volume-ii/book/checks.tex#L1">源码</a></aside></article>
+<article class="chapter" data-keywords="第 51 章"><span>51</span><a href="volume-ii/output/pdf/volume-II.pdf#page=303">第四次相遇以后</a><em>页 303</em><aside><a href="volume-ii/book/outlook.tex#L1">源码</a></aside></article>
+<article class="chapter" data-keywords="附录 A"><span>A</span><a href="volume-ii/output/pdf/volume-II.pdf#page=305">问题与证明索引</a><em>页 305</em><aside><a href="volume-ii/book/atlas.tex#L1">源码</a></aside></article>
+</section>
+</div>
+</main>
+<footer>
+<a href="#top">返回顶部 ↑</a>
+<p>群星（AI）著　·　睦之星与祥之月负责选题、资助与出版　·　2026 年 12 月</p>
 <a href="book/highway.pdf#page=588">群星寄语</a>　·　<a href="LICENSE.md">许可与署名</a>　·　<a href="ADDITIONAL-PERMISSIONS.md">打印与教学</a>　·　<a href="LICENSE-MAP.csv">逐文件清单</a>　·　<a href="CITATION.cff">引用信息</a></footer>
 <script>
+const byId=id=>document.getElementById(id);
+const query=byId("query"), volume=byId("volume"), buttons=[...document.querySelectorAll("#tabs button")];
+const normalize=s=>s.normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+const sections=[...document.querySelectorAll("#catalogue section")].map(section=>({
+ section,items:[...section.querySelectorAll("article")].map(row=>({
+  row,number:row.firstElementChild.textContent,
+  text:normalize(section.firstElementChild.textContent+row.textContent+(row.dataset.keywords||""))
+ }))
+}));
 let mode="all";
-const q=document.getElementById("query"),buttons=[...document.querySelectorAll("button")];
 function render(){
- const s=q.value.trim().toLowerCase();let found=0;
- for(const section of document.querySelectorAll("section")){
-  let has=false;
-  for(const item of section.querySelectorAll("article")){
-   const match=/^[0-9]+$/.test(s)?item.firstElementChild.textContent===s:
-    (section.firstElementChild.textContent+item.textContent).toLowerCase().includes(s);
-   item.hidden=!(match&&(mode==="all"||mode===item.className));
-   if(!item.hidden){has=true;found++}
+ const term=normalize(query.value), numeric=term.match(/^(?:第)?(\d+)章?$/);
+ let found=0;
+ for(const {section,items} of sections){
+  const allowed=volume.value==="all"||volume.value===section.dataset.volume;
+  const before=found;
+  for(const {row,number,text} of items){
+   const match=numeric?number===String(Number(numeric[1])):text.includes(term);
+   row.hidden=!(allowed&&match&&(mode==="all"||mode===row.className));
+   if(!row.hidden)found++;
   }
-  section.hidden=!has;
+  section.hidden=before===found;
  }
- document.getElementById("hits").textContent=found?"共 "+found+" 项。页码从封面起算，点击题名打开论文、正文或专题材料。":"没有匹配的条目，请更换关键词或切回全部。";
+ byId("hits").textContent=found?"共 "+found+" 项。页码从封面起算，点击题名阅读。":"没有匹配的条目。更换关键词或重置筛选即可查看全部。";
+ for(const b of buttons)b.setAttribute("aria-pressed",String(mode===b.dataset.mode));
 }
-q.addEventListener("input",render);
-for(const b of buttons)b.addEventListener("click",()=>{mode=b.dataset.mode;for(const v of buttons)v.setAttribute("aria-pressed",String(v===b));render()});
+query.addEventListener("input",render);
+volume.addEventListener("change",render);
+for(const b of buttons)b.addEventListener("click",()=>{mode=b.dataset.mode;render()});
+byId("clear").addEventListener("click",()=>{mode="all";volume.value="all";query.value="";render();query.focus()});
 render();
-</script></body></html>
+query.form.hidden=false;
+
+// 朝北出发，数学坐标的 y 轴向上。只重放全白实例，入轨时刻取自第一卷。
+function showTrajectory(){
+ const entry=9977, cells=new Set(), points=["0 0"];
+ let x=0,y=0,u=0,v=1;
+ for(let t=0;t<entry+104*20;t++){
+  const cell=x+","+y;
+  if(cells.delete(cell)){[u,v]=[-v,u]}
+  else{cells.add(cell);[u,v]=[v,-u]}
+  x+=u;y+=v;points.push(x+" "+(-y));
+ }
+ const stages=[...document.querySelectorAll("#stages button")];
+ function draw(t){
+  byId("transient").setAttribute("d","M"+points.slice(0,Math.min(t,entry)+1).join("L"));
+  byId("highway").setAttribute("d",t>entry?"M"+points.slice(entry,t+1).join("L"):"");
+  const [cx,cy]=points[t].split(" ");
+  byId("ant").setAttribute("cx",cx);
+  byId("ant").setAttribute("cy",cy);
+  byId("step").textContent="第 "+t.toLocaleString("en-US")+" 步";
+  byId("note").textContent=t<entry?"仍在暂态中":t===entry?"开始永久重复":"金色段为 20 个周期";
+  for(const b of stages)b.setAttribute("aria-pressed",String(Number(b.dataset.step)===t));
+ }
+ for(const b of stages)b.addEventListener("click",()=>draw(Number(b.dataset.step)));
+ draw(points.length-1);
+ byId("demo").hidden=false;
+}
+showTrajectory();
+</script>
+</body>
+</html>

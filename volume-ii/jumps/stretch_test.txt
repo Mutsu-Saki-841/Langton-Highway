@@ -1,0 +1,10 @@
+m 8 gate 20 budget 0 gaps 16 delays (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) defects 1 visits 4 settled False
+m 8 gate 20 budget 1 gaps 16 delays (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) defects 2 visits 6 settled False
+m 8 gate 20 budget 37 gaps 16 delays (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) defects 38 visits 10 settled False
+m 8 gate 20 budget 2048 gaps 16 delays (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) defects 2049 visits 40 settled False
+m 1 gate 20 budget 25000 gaps 1 delays (1,) defects 19212 visits 228 settled True
+m 1 gate 104 budget 25000 gaps 1 delays (1,) defects 19212 visits 74 settled True
+m 2 gate 20 budget 65000 gaps 1 delays (5,) defects 55485 visits 528 settled True
+m 2 gate 20 budget 13000 gaps 2 delays (1, 1) defects 13001 visits 162 settled False
+m 2 gate 20 budget 60000 gaps 2 delays (1, 1) defects 16115 visits 200 settled True
+all tests passed

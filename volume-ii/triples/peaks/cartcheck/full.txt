@@ -1,0 +1,4 @@
+source 1977fc75b3ba1e7a25420c844525a32b4c5f33287b4d5d6f1287714b267c7cae binary 716650f2ed2b7729292fd21656dc0dfabcfdff9ab4327eb688596b0a6f9d2848
+range 0 3630 shards 3630 digest 46804084acef742ef7629082a81e5830b9798359d55b2d29536461ecdb22fa36
+base+units 1594958 totals {'leaves': 478307, 'P': 1320973, 'Q': 1013384, 'A': 231337, 'active': 273985, 'activeQ': 256842, 'activeA': 225582, 'flat': 0, 'words': 4886, 'rings': 315177, 'steps': 256796804594, 'maxE': 970254, 'maxK': 234, 'maxR': 1013, 'fallback': 0}
+FULL CARTESIAN REPLAY VERIFIED

@@ -1,0 +1,15 @@
+classify 22 cap 28 max time 583 lowest -7 steps 8117 headings {2: 2}
+32-period independent replay 22 passed
+expand 22 cap 27 end 565 lowest -7 ahead 6 terminal {2: 2} children 2762
+classify 2762 cap 28 max time 4484 lowest -9 steps 4395439 headings {1: 17, 2: 163}
+32-period independent replay 2762 passed
+expand 22 cap 23 end 480 lowest -7 ahead 0 terminal {} children 803
+expand 803 cap 24 end 740 lowest -7 ahead 6 terminal {1: 6, 2: 4} children 32746
+classify 32746 cap 25 max time 4468 lowest -14 steps 29573403 headings {0: 8, 1: 369, 2: 254, 3: 11}
+cap 25 fold offsets [(12, 8)] max time 656 max radius 19 range -7 19 first levels [-1, 1, 3]
+expand 22 cap 24 end 518 lowest -7 ahead 6 terminal {2: 1} children 1706
+expand 1706 cap 25 end 4461 lowest -7 ahead 6 terminal {1: 6, 2: 42} children 127919
+classify 127919 cap 26 max time 8555 lowest -14 steps 424692727 headings {0: 76, 1: 1605, 2: 5386, 3: 12}
+32-period independent replay 127919 passed
+cap 26 fold offsets [(12, 47), (14, 13), (16, 10), (18, 6)] max time 930 max radius 23 range -9 23 first levels [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3]
+All 29-active record checks passed.

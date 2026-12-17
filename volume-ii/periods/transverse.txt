@@ -1,0 +1,4 @@
+one-layer words 237 index cuts 8030
+front WD interior cell classes 78
+front ED interior cell classes 78
+front bend interior cell classes 78

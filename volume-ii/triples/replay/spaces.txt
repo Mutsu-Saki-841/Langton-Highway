@@ -1,0 +1,2 @@
+spaces 46 of 46 86ea180bf18319c88a663177b9c284d182215c3e4ff36bb4e01076ef05e711df
+base=795808 deferred=523 different_base=0 different_hash=0 different_work=0 dim0=1039459 dim1=809968 dim2=760912 dim3=13742 parts=46 points=1039459 rate=1144 reuse=938539 roots=646606 sent1=186 sent2=329 sent3=8 sims=2624604 split1=1039459 split2=810154 split3=128385 steps=272256839461 stopped=2 strips=1584622

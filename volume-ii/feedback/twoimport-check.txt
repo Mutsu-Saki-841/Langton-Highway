@@ -1,0 +1,2 @@
+two imports into old ray {'excess': 1650, 1: 11, 2: 80}
+latest, minimum projection, total finite steps 4462 -7 2286581

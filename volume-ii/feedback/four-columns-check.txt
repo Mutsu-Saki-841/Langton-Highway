@@ -1,0 +1,15 @@
+slope 1 class 0 tested 376 tight 84
+slope 1 class 1 tested 376 tight 49
+slope 1 class 2 tested 376 tight 50
+slope 1 class 0 parity 0 states 41 entrance states 2 cheap pairs 10 crossings 0
+slope 1 class 0 parity 1 states 74 entrance states 4 cheap pairs 14 crossings 0
+slope 1 class 1 parity 0 states 18 entrance states 1 cheap pairs 2 crossings 0
+slope 1 class 1 parity 1 states 18 entrance states 1 cheap pairs 2 crossings 0
+slope -1 class 0 tested 376 tight 96
+slope -1 class 1 tested 376 tight 11
+slope -1 class 2 tested 376 tight 50
+slope -1 class 0 parity 0 states 122 entrance states 6 cheap pairs 33 crossings 0
+slope -1 class 0 parity 1 states 40 entrance states 2 cheap pairs 9 crossings 0
+slope -1 class 1 parity 0 states 20 entrance states 1 cheap pairs 4 crossings 0
+slope -1 class 1 parity 1 states 54 entrance states 3 cheap pairs 8 crossings 0
+coefficients 176/51 259/225 225/12409 44/2427

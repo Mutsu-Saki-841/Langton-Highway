@@ -1,0 +1,13 @@
+near 1024 roots 2275879588 handoffs 0
+outer 768 roots 50040474 handoffs 157
+inner 768 roots 95657354 handoffs 13002
+planes 1024 roots 2017246 handoffs 2289
+spaces 46 roots 646606 handoffs 523
+Primary points and bands 2828652836 168927256
+Alternate points and bands 2828652836 168927256
+Shards with different endpoint counts 0
+Transfer files, points and bands 1317 21639 206671
+Matched 3630 regenerated primary records and 1317 regenerated trees after LF normalization.
+Matched 3630 regenerated direct receipts after LF normalization.
+SHARD INDEX PASS. SHA-256 7711b24c60b567c0da84c3dc6418beb914124b45374ebb60f54b8ebc2b776bdc
+This is a comparison of counts and normalized files. No geometry was rerun.

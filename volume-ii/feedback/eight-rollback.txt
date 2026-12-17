@@ -1,0 +1,16 @@
+W first phase east, black by (u mod 2,v-u): [(0, -3), (0, -1), (0, 0), (0, 2), (0, 3), (0, 7), (1, -3), (1, -2), (1, 1), (1, 5), (1, 6), (1, 7)]
+omitted linear terms: [(0, 0), (0, 2), (1, -2), (1, 6)]
+vertices 2372 edges 2808
+(-7, -8) rounds 55 max 49 SHA256 609fb9f92a9495a8528810a049c02bb5585e9c67941986ea046b3525fd55b4ee
+(7, 8) rounds 47 max 45 SHA256 6526db84479faa2705dd24fd4ac8e89f3975a676bcd979ef3f306ad278f0ec0c
+(0, 7) rounds 32 max 24 SHA256 a45f7421e483c8b4cbed333d841d36d5fa652498a488c11d198d451c945790b2
+(3, 8) rounds 47 max 37 SHA256 1f1664a68e8b3a6f2c1adb3b6aa870996124c89c276a0333fc0d794b8acfeacc
+(1, 0) rounds 4 max 3 SHA256 e7ccc52f3de88b3cd2e7ebd59045586cad7b42f6ade30975b7ae5eb833002916
+(0, 1) rounds 4 max 2 SHA256 314be96c9b9addc4cc78d5b8896b2c9ba14a2e88b365429b98cbe8acf43e5795
+(0, 0) rounds 4 max 2 SHA256 553e494fd1b335a2c64b07c487b2e6240cef5dfcf7d8ef96c594ed99c1da663e
+vertices 2372 edges 2808
+growth rounds 41 max 17 SHA256 161aa9d871de67b7534d33d281f670749fba7ae6d284fc1e6fe8e14890faafd5
+vertices 47440 edges 67392
+(-7, -8) rounds 141 max 54 SHA256 f84ee2440e85f872fcbfb68b0cac54b470e7df31db73c67160d270d7c2fea0fd
+(1, 0) rounds 5 max 3 SHA256 5b653d007528c3ef109883242189568a7cec9bcfeea05f141ed16cdf7f822429
+(0, 0) rounds 4 max 2 SHA256 61186689f2facb54b1309a1505f858dc48d21fba6fe458f5b454016157e2b8f8

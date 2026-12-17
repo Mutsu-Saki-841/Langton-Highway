@@ -1,0 +1,2 @@
+groups 8609 pilots 86104 steps 11287717776 options 2022961160
+witness steps 1853086688 largest E among samples 651365 group 8247

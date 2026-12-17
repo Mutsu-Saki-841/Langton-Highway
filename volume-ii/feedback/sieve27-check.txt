@@ -1,0 +1,5 @@
+b=1 cap=26 count=22 passes=2 fails=20 steps=7608 max=535 last=191 headings=0,0,2,0 minfront=0 extent=10 ahead=6 radius=10
+b=2 cap=26 count=1741 passes=91 fails=1650 steps=2304737 max=4462 last=4087 headings=0,11,80,0 minfront=-9 extent=13 ahead=6 radius=155
+b=3 cap=25 count=42328 passes=1052 fails=41276 steps=85083721 max=8554 last=8190 headings=17,610,414,11 minfront=-8 extent=24 ahead=6 radius=315
+b=3 cap=26 count=129182 passes=7098 fails=122084 steps=428007982 max=8555 last=8191 headings=86,1613,5387,12 minfront=-9 extent=167 ahead=9 radius=318
+b=4 cap=26 count=3582879 passes=213413 fails=3369466 steps=728901391 max=12666 last=12287 headings=12565,119647,77997,3204 minfront=-8 extent=0 ahead=0 radius=0

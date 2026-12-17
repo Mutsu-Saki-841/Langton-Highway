@@ -1,0 +1,6 @@
+Turning paths only, no ant colors required: {'paths': 3996, 'cycles': 11682, 'negative': 5841, 'positive': 5841}
+C 207 41  (band, winding, length, b): [(0, -1, 104, 3), (0, 1, 104, 2), (1, 1, 104, 2), (2, 1, 104, 3)]
+K (1, 1, 1) steps 128775 fixed skeleton regime False
+K (3, 4, 5) steps 129919 fixed skeleton regime False
+K (35, 12, 18) steps 138759 fixed skeleton regime True
+K (101, 93, 108) steps 170271 fixed skeleton regime True

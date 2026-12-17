@@ -1,0 +1,8 @@
+ inner 768 of 768 digest 6612982903728971607 1dbff1c103ab1dd5f1f482d392a607a0531a931921f92e9e3545d4500bf5e8ac
+main cases=169866880 closed=95644352 near=95855750 pre=92934568319 roots=95657354 rows=82675 shards=768 special=26 start_00=86180807 start_01=1482638 start_03=2245655 start_06=2346558 start_10=1589124 start_15=1009750 start_21=530483 start_30=183600 start_42=66107 start_64=9630 tests=125276864 unresolved=13002 work=3763965306863
+deferred B=167864 L=10020 P=10020 endpoint=177884 non104=167715 period_1=148 period_10=9728 period_12=351 period_16=16 period_18=90037 period_20=200 period_21=24 period_23=1241 period_24=6 period_25=50 period_3=97 period_30=36 period_36=1934 period_46=2 period_5=2662 period_6=60213 period_60=40 period_7=1079 replayed=177884 sim=187904 work=22439969912
+maximum base 762164 maximum sum of visits per unit 1460
+guarded leaves 0
+global 762164 1460
+Deferred roots checked against parent plans.
+PARTIAL results only.

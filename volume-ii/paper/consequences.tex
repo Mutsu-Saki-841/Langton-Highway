@@ -1,0 +1,114 @@
+\section{A complete example with 23 residue classes}\label{sec:case}
+
+The following example illustrates the difference between successfully simulating many consecutive starts and proving a ray closed. It is also the source of the sharp lower bounds. In the inner-ray file \file{inner/0720.txt}, the transferred row with zero-based index $12$ is
+\begin{center}\small\ttfamily
+U 74448 3221 64 -1 3 -77 -58 -56 -67 -21 38 1
+\end{center}
+Here $74\,448$ is the zero-based row of the one-parameter pair table and $3221$ is an index in its list of inner rays, also zero-based. Neither index is a time. The first transferred level is $64$. Axis $-1$ and mask $3$ move the first two sites by $(-2,-2)$ and leave the third fixed. The final $1$ says that this single level passed a tail test. It still needs a certificate for the remaining ray. Advancing the stored coordinates by $64$ units gives
+\begin{equation}\label{eq:ray}
+       (-205-2j,-186-2j),\quad(-184-2j,-195-2j),\quad(-21,38),
+       \quad j\ge0 .
+\end{equation}
+Use the strip coordinate $D=-x-y$ throughout this example. The forward height of the subray below is $H=-x+y$. A certificate at index $j$ using a strip of width $92$ in $D$ covers $j+23\N$. The first certificate covers $0+23\N$, producing $22$ other subproblems. In one of them the initial point must be separated from its tail.
+
+\begin{table}[tb]
+\centering
+\caption{All strip certificates for \eqref{eq:ray}. The base is $j$, the strip is $[c,c+92)$ in $D$, $T$ is a permanent-tail time, $L$ is the number of departures in the strip and $m$ is the length of either crossing list. Index $28$ represents the tail of residue $5$.}\label{tab:case}
+\small
+\begin{tabular}{@{}rrrrr@{\qquad}rrrrr@{}}
+\toprule
+$j$ & $c$ & $T$ & $L$ & $m$ & $j$ & $c$ & $T$ & $L$ & $m$\\
+\midrule
+0&183&228279&26348&141&12&257&248003&26348&281\\
+1&183&228771&26348&141&13&249&271599&26348&257\\
+2&173&367033&28740&202&14&275&247255&26348&141\\
+3&145&276937&28740&282&15&275&249936&26348&141\\
+4&163&244466&26348&263&16&203&270820&26348&315\\
+\textbf{28}&218&405310&33580&484&17&275&250991&26348&141\\
+6&203&238996&26348&315&18&224&323017&26348&331\\
+7&265&241391&26348&171&19&275&255323&26348&141\\
+8&203&299033&28740&336&20&265&307308&26348&171\\
+9&203&249848&26348&315&21&210&300166&33580&478\\
+10&209&313534&33580&458&22&275&253679&26348&141\\
+11&275&244923&26348&141&&&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:case} covers every $j\ge0$ except $j=5$. At this one point the certified time is $371\,730$, with earliest entry $370\,066$. The index $28$ has this record.
+\begin{center}\small\ttfamily
+B 12 405310 1 -1 -309 23 33580
+\end{center}
+The stored lower cut uses the unnegated coordinate $X=x+y$ and the strip is $-309\le X<-217$. Since heights are integers, this is $218\le D<310$. The leading $-1$ after the dimension indicates that there is no perpendicular insertion to order. Replacing $j=28$ by $28+23n$ adds $33\,580n$ departures. The program \file{case.py} checks all $23$ pairs of crossing lists and the isolated point in Cartesian coordinates. It needs neither the binary pair tables nor a C++ compiler.
+
+\subsection{Preserving the last mismatch}\label{sec:lower}
+
+Set $r=399+46n$ for $n\ge0$ and define
+\begin{equation}\label{eq:G}
+        G_n=\{(-r,19-r),\ (21-r,10-r),\ (-21,38)\}.
+\end{equation}
+This is the subray $j=97+23n$ of \eqref{eq:ray}. We now start anew at $G_0$. One can verify the rest of the construction from the ant rule alone without taking any earlier numerical table on trust.
+
+\begin{fcheck}[A single board]\label{check:single}
+For $G_0$, $T_*=506\,050$ and $H=-x+y$, the following facts hold.
+\begin{enumerate}
+\item The first three contacts occur at $29\,913$, $33\,463$ and $82\,285$. The position at $T_*$ is $(-113,25)$. The next twelve copies are $W$ with displacement $(-2,2)$. The maximum $H$ before $T_*$ is $144$ and the first copy has $138\le H\le148$. The three seed heights are at most $59$.
+\item The two cuts at $D=218$ and $D=310$ each have $484$ directed edges. The two ordered lists differ by the translation $(-46,-46)$. The strip contains exactly $33\,580$ departures. The permanent tail stays at $85\le D\le95$.
+\item The last time at which $D\ge218$ is $491\,642$. At time $504\,385$ the read is $1$. The next $16$ periods up to $T_*$ are $W$, whose final bit is $0$.
+\item In the first period from $T_*$ the only positions with $D=85$ are $(-113,28)$ at offset $15$ and $(-114,29)$ at offset $29$.
+\end{enumerate}
+\end{fcheck}
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{three-orbit.pdf}
+\caption{The orbit from $G_0$ through time $506\,050$. In A each visited site is marked once in diagonal coordinates. The three initial black cells are marked in red in order of first contact. In B each of $1880$ successive time bins retains its minimum and maximum $D$. The gold strip is $218\le D<310$. The exact crossing count uses all steps, before plotting.}\label{fig:orbit}
+\end{figure}
+
+These tests are executed in \file{fourth.py}. In the last of the twelve copies the lower height is $138+44>144$. The range ten excludes overlap with any copy three or more periods earlier. Lemma~\ref{lem:tail} gives the permanent continuation. Figure~\ref{fig:orbit} illustrates why the same strip can preserve a long final suffix even though the ant visits it hundreds of times.
+
+\begin{proof}[Completion of Theorem~\ref{thm:three}]
+The initial $D$ heights are $779,767,-17$. Inserting $n$ copies shifts just the first two seeds, giving $G_n$. At $491\,643$ the ant has just left the strip for the last time. Apply Lemma~\ref{lem:join} to the entire exterior suffix from this time, including its nonperiodic part. Up to this cut every departure outside the strip occurs once, translated with its side, and every strip departure occurs $n+1$ times. All three seeds lie outside the strip and were contacted before the cut, so all are still contacted. The subsequent path stays on the low side and is unchanged apart from the time increment $33\,580n$. It contains the mismatch at $504\,385$ and the entire subsequent standard tail. Since the $20$-bit phases of $W$ are distinct, no other phase can extend that tail backwards through a mismatching bit. Thus
+\begin{equation}\label{eq:gn}
+             E(G_n)=504\,386+33\,580n=730r+213\,116 .
+\end{equation}
+For any integer $R\ge399$ take $n=\lfloor(R-399)/46\rfloor$. The resulting $r$ satisfies $R-45\le r\le R$, giving $J_3(R)\ge730R+180\,266$. Together with \eqref{eq:three} this proves the claimed leading coefficient.
+\end{proof}
+
+\section{Reading a fourth old black cell}\label{sec:active}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:four}]
+Reset time to zero, translate the starting point to the origin and rotate the current heading to north. Suppose the fourth contact occurs at $Y$ and let $S'$ consist of the first three cells. The trajectory for $S'$ agrees with the original through arrival at $Y$, immediately before that read. Indeed, every deleted cell is unread before this arrival. All three retained cells are contacted earlier, and $R(S')=r$.
+
+Take the final region for $S'$ in Proposition~\ref{prop:trees}. Write $T_0$ for its base tail time and $T$ for the time after insertion. Then $T\le T_0+730r$. If $\tau_4<T$ the assertion follows. Otherwise write
+\[
+                    \tau_4=T+104j+u,\qquad 0\le u<104.
+\]
+All positions in this argument after arrival at $Y$ refer to the reduced trajectory. Let $F$ be the forward height of its terminal highway. It satisfies $F(Y)\le2s$. By Lemma~\ref{lem:monotone}, $F(p_T)$ is at least the height of the base tail start. The two termination tests yield the following alternatives.
+
+Write $p^0$ for the base path. In the higher-dimensional main computation, $T_0$ ends a clean phase-zero copy. Its start is strictly above the origin, so $F(p^0_{T_0-104})\ge1$ and $F(p^0_{T_0})\ge5$. Within a phase-zero period the relative height is nonnegative. Thus $5+4j\le2s$ and
+\[
+                104j+u\le52s-130+103<52s .
+\]
+For every transferred certificate, the replay verifies phase zero and $F(p^0_{T_0})\ge5$ at the recorded cut itself. The same estimate therefore applies even though the verifier walks beyond $T_0$ to prove permanence.
+
+For the other rule, used only in the first three main families of Table~\ref{tab:results}, $T_0\le762\,164$. The short continuation test starts in a square of side $2099$ centred at the origin, hence at forward height at least $-2\cdot1049=-2098$. Any complete periods appended to finish a crossing list increase the height. The drawdown bound gives $4j\le 2s+2098+9$. It suffices that
+\[
+       762\,164+103+26(2098+9)=817\,049<971\,194 .
+\]
+Both estimates give \eqref{eq:deadline}. Using the earliest possible entry in place of the particular certified time without checking its height would leave a gap in this argument.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{thm:four}]
+Take $G_n$ and one further initial black cell
+\[
+                    Y_s=(-s,s-85),\qquad s\ge115\ \text{odd}.
+\]
+The distance of $Y_s$ is exactly $s$ and $R(G_n)=r=399+46n$. The two radii vary independently. First work on the three-cell board $G_n$, with $Y_s$ still white. The tail at $T_*+33\,580n$ starts at exactly $(-113,25)$. Inserting the strip preserves $H=-x+y$ on every copied or translated step. Every position before this tail therefore has $H\le144$. The three initial sites are still visited and $H(Y_s)=2s-85>144$, so the fourth cell cannot have intervened.
+
+In the tail $D$ is unchanged by one period. Of the two phases with $D=85$ in Finite check~\ref{check:single}, only the first has the correct parity of the horizontal coordinate. Its $(s-113)/2$-th translate reaches $Y_s$ for the first time. Turning $Y_s$ black initially preserves all preceding reads and the arrival at that cell. Consequently
+\begin{align}
+ \tau_4&=506\,050+33\,580n+104(s-113)/2+15 \notag\\
+       &=730r+52s+208\,919 .\label{eq:lower-four}
+\end{align}
+Fixing each variable in turn proves the two separate optimality statements. Taking $s=r$ gives $782r+208\,919$. For arbitrary $R\ge399$, round down to the preceding radius of the form $399+46n$ as in \eqref{eq:gn}. The uniform-radius assertion follows.
+\end{proof}

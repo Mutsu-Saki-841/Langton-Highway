@@ -1,0 +1,20 @@
+delta 1 first k with some strict A 54 first k strict A for 6..364 98 first long tie k 55
+ k 53 widths 99 228 count 130
+ k 97 widths 9 9 count 1
+delta 2 first k with some strict A 71 first k strict A for 6..364 124 first long tie k 71
+ k 70 widths 91 364 count 274
+ k 123 widths 9 9 count 1
+short equality count 0
+delta 1 A empty k 21 53 split k 68 97
+delta 2 A empty k 20 70 split k 86 123
+R 1411 k n 20 22 A and tie [] None
+R 2956 k n 53 55 A and tie [] None
+R 2957 k n 54 55 A and tie [(99, 228)] None
+R 2974 k n 54 55 A and tie [(99, 228)] None
+R 2975 k n 54 56 A and tie [] None
+R 3601 k n 68 69 A and tie [(7, 7), (27, 20483)] 20484
+R 3738 k n 70 72 A and tie [] None
+R 3739 k n 71 72 A and tie [(7, 7), (23, 24899)] 24900
+R 6176 k n 123 125 A and tie [(6, 8), (10, 77431)] 77432
+R 6177 k n 124 125 A and tie [(6, 102915)] 102916
+verified 24 80988200 bc80d3a6b201ca842d8e8dd7d498b8dade9440efbec3e2ab90c7fa0f56b14008 queries 8748

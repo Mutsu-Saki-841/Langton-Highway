@@ -1,0 +1,16 @@
+arm 0 drift 0 4 d -7 3 f 0 10
+arm 1 drift 4 0 d 0 10 f -3 7
+arm 2 drift 0 -4 d -3 7 f -10 0
+arm 3 drift -4 0 d -10 0 f -7 3
+cost count span probe-min guaranteed-min margin-over-minus58
+13 14 18 -12 -30 28
+14 56 18 -10 -28 30
+15 89 22 -8 -30 28
+16 350 24 -6 -30 28
+17 1357 26 -4 -30 28
+18 4206 28 -2 -30 28
+19 13419 30 0 -30 28
+20 42016 32 0 -32 26
+21 126505 34 0 -34 24
+22 370908 36 0 -36 22
+558920 templates, minimum margin 22

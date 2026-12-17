@@ -1,0 +1,11 @@
+tiles 70541 6674 5894
+vertical pair counts 221569 58195 28065 retained lower tiles 2260
+square candidates 3513988 acyclic 377906
+pass 1 squares 377906 H 2002 V 7727 center 898 mixed 277 unequal 514
+pass 2 squares 5045 H 467 V 1833 center 446 mixed 51 unequal 113
+pass 3 squares 1836 H 336 V 1695 center 333 mixed 12 unequal 18
+pass 4 squares 1698 H 311 V 1683 center 311 mixed 3 unequal 3
+pass 5 squares 1683 H 308 V 1683 center 308 mixed 0 unequal 0
+pass 6 squares 1683 H 308 V 1683 center 308 mixed 0 unequal 0
+pass 7 squares 1683 H 308 V 1683 center 308 mixed 0 unequal 0
+pass 8 squares 1683 H 308 V 1683 center 308 mixed 0 unequal 0

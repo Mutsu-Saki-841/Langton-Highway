@@ -1,0 +1,12 @@
+near 1024 digest matches deferred 0 leaves 0 0 0 0
+outer 768 digest matches deferred 157 leaves 1379 157 0 0
+inner 768 digest matches deferred 13002 leaves 10020 167864 0 0
+planes 1024 digest matches deferred 2289 leaves 2817 29344 2870 0
+spaces 46 digest matches deferred 523 leaves 7423 3677 2742 17
+roots by dimension 2275879588 145697828 2650102 13750 total 2424241268
+main by dimension 2828652836 166135949 2777565 13742 total 2997580092
+deferred by dimension 21639 201042 5612 17 total 228310
+final by dimension 2828674475 166336991 2783177 13759 total 2997808402
+deferred trees 1317 roots 15971 splits 28848
+work fields 37885053532871 33741148455
+OK. Matched archived records. No geometric replay in this command.

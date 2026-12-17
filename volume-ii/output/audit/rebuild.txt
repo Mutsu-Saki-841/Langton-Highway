@@ -1,0 +1,166 @@
+Python 3.12.14
+
+$ "g++" --version
+g++.EXE (GCC) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+OK in 0.00 s
+
+$ python -X utf8 -B -S triples/all/baseline.py
+matched parents.csv 4ee2c0f1ca0a534c6d75e75bdb4562a4addda876a977662b7f00e40d9ce39be0
+matched children.csv.gz c883c9110e916669dd0fcd0dc3a51029d46b6a161f5384b5a96b6a3056a2f7fe
+0 2274567 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+1 82675 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+2 506 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+OK in 29.14 s
+
+$ python -X utf8 -B -S triples/all/plan.py --out "WORK\clean-main\plans"
+0 2274567 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+1 82675 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+2 506 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+OK in 3.67 s
+
+$ "g++" -O3 -std=c++17 -DCLEAN_ENDPOINT -Wl,--stack,67108864 triples/all/witness.cpp -o "WORK\clean-main\witness.exe"
+OK in 0.72 s
+
+$ python -X utf8 -B -S triples/all/inventory.py
+near 1024 digest matches deferred 0 leaves 0 0 0 0
+outer 768 digest matches deferred 157 leaves 1379 157 0 0
+inner 768 digest matches deferred 13002 leaves 10020 167864 0 0
+planes 1024 digest matches deferred 2289 leaves 2817 29344 2870 0
+spaces 46 digest matches deferred 523 leaves 7423 3677 2742 17
+roots by dimension 2275879588 145697828 2650102 13750 total 2424241268
+main by dimension 2828652836 166135949 2777565 13742 total 2997580092
+deferred by dimension 21639 201042 5612 17 total 228310
+final by dimension 2828674475 166336991 2783177 13759 total 2997808402
+deferred trees 1317 roots 15971 splits 28848
+work fields 37885053532871 33741148455
+OK. Matched archived records. No geometric replay in this command.
+OK in 0.51 s
+
+$ "g++" -O3 -std=c++17 -DLANES=4 -Wl,--stack,67108864 triples/all/points.cpp -o "WORK\clean-main\spots.exe"
+OK in 0.81 s
+
+$ "g++" -O3 -std=c++17 -DLANES=4 -Wl,--stack,67108864 triples/all/sweep.cpp -o "WORK\clean-main\lines.exe"
+OK in 1.34 s
+
+$ "g++" -O3 -std=c++17 -DLANES=3 -Wl,--stack,67108864 triples/all/sweep.cpp -o "WORK\clean-main\lines3.exe"
+OK in 1.31 s
+
+$ "g++" -O3 -std=c++17 -DSAVE_PASSAGES -Wl,--stack,67108864 triples/all/surface.cpp -o "WORK\clean-main\towersAll.exe"
+OK in 0.92 s
+
+$ "g++" -O3 -std=c++17 -Wl,--stack,67108864 triples/all/surface.cpp -o "WORK\clean-main\towers.exe"
+OK in 0.91 s
+
+$ "g++" -O3 -std=c++17 -Wl,--stack,67108864 triples/all/residual.cpp -o "WORK\clean-main\resolve.exe"
+OK in 0.89 s
+PRIMARY near 72/1024  matched [0,72)  spots  237.47 s
+PAUSED at a batch boundary. Remove PAUSE before continuing with --resume.
+
+--- resumed ---
+Python 3.12.14
+
+$ python -X utf8 -B -S triples/all/inventory.py
+near 1024 digest matches deferred 0 leaves 0 0 0 0
+outer 768 digest matches deferred 157 leaves 1379 157 0 0
+inner 768 digest matches deferred 13002 leaves 10020 167864 0 0
+planes 1024 digest matches deferred 2289 leaves 2817 29344 2870 0
+spaces 46 digest matches deferred 523 leaves 7423 3677 2742 17
+roots by dimension 2275879588 145697828 2650102 13750 total 2424241268
+main by dimension 2828652836 166135949 2777565 13742 total 2997580092
+deferred by dimension 21639 201042 5612 17 total 228310
+final by dimension 2828674475 166336991 2783177 13759 total 2997808402
+deferred trees 1317 roots 15971 splits 28848
+work fields 37885053532871 33741148455
+OK. Matched archived records. No geometric replay in this command.
+OK in 0.47 s
+PRIMARY near 72/1024  matched [0,72)  spots  0.11 s
+PRIMARY near 144/1024  matched [72,144)  spots  242.45 s
+PRIMARY near 216/1024  matched [144,216)  spots  259.64 s
+PRIMARY near 288/1024  matched [216,288)  spots  249.19 s
+PRIMARY near 360/1024  matched [288,360)  spots  227.33 s
+PRIMARY near 432/1024  matched [360,432)  spots  230.45 s
+PRIMARY near 504/1024  matched [432,504)  spots  236.38 s
+PRIMARY near 576/1024  matched [504,576)  spots  228.09 s
+PRIMARY near 648/1024  matched [576,648)  spots  227.61 s
+PRIMARY near 720/1024  matched [648,720)  spots  230.80 s
+PRIMARY near 792/1024  matched [720,792)  spots  226.50 s
+PRIMARY near 864/1024  matched [792,864)  spots  219.27 s
+PRIMARY near 936/1024  matched [864,936)  spots  219.17 s
+PRIMARY near 1008/1024  matched [936,1008)  spots  221.88 s
+PRIMARY near 1024/1024  matched [1008,1024)  spots  58.64 s
+PRIMARY outer 72/768  matched [0,72)  lines  236.00 s
+PRIMARY outer 144/768  matched [72,144)  lines  244.67 s
+PRIMARY outer 216/768  matched [144,216)  lines  235.14 s
+PRIMARY outer 288/768  matched [216,288)  lines  234.28 s
+PRIMARY outer 360/768  matched [288,360)  lines  235.23 s
+PRIMARY outer 432/768  matched [360,432)  lines  234.14 s
+PRIMARY outer 504/768  matched [432,504)  lines  235.97 s
+PRIMARY outer 576/768  matched [504,576)  lines  242.55 s
+PRIMARY outer 648/768  matched [576,648)  lines  234.03 s
+PRIMARY outer 720/768  matched [648,720)  lines  234.41 s
+PRIMARY outer 768/768  matched [720,768)  lines  155.59 s
+PRIMARY inner 72/768  matched [0,72)  lines3  100.36 s
+PRIMARY inner 144/768  matched [72,144)  lines3  96.55 s
+PRIMARY inner 216/768  matched [144,216)  lines3  92.39 s
+PRIMARY inner 288/768  matched [216,288)  lines3  91.59 s
+PRIMARY inner 360/768  matched [288,360)  lines3  96.38 s
+PRIMARY inner 386/768  matched [360,386)  lines3  41.42 s
+PRIMARY inner 458/768  matched [386,458)  lines  102.73 s
+PRIMARY inner 530/768  matched [458,530)  lines  100.77 s
+PRIMARY inner 602/768  matched [530,602)  lines  100.84 s
+PRIMARY inner 674/768  matched [602,674)  lines  106.53 s
+PRIMARY inner 746/768  matched [674,746)  lines  104.25 s
+PRIMARY inner 768/768  matched [746,768)  lines  35.94 s
+PRIMARY planes 72/1024  matched [0,72)  towersAll  121.00 s
+PRIMARY planes 144/1024  matched [72,144)  towersAll  121.97 s
+PRIMARY planes 216/1024  matched [144,216)  towersAll  118.41 s
+PRIMARY planes 288/1024  matched [216,288)  towersAll  120.84 s
+PRIMARY planes 360/1024  matched [288,360)  towersAll  126.00 s
+PRIMARY planes 432/1024  matched [360,432)  towersAll  121.45 s
+PRIMARY planes 504/1024  matched [432,504)  towersAll  133.00 s
+PRIMARY planes 576/1024  matched [504,576)  towersAll  127.59 s
+PRIMARY planes 648/1024  matched [576,648)  towersAll  124.81 s
+PRIMARY planes 720/1024  matched [648,720)  towersAll  131.70 s
+PRIMARY planes 792/1024  matched [720,792)  towersAll  127.53 s
+PRIMARY planes 864/1024  matched [792,864)  towersAll  134.45 s
+PRIMARY planes 936/1024  matched [864,936)  towersAll  120.16 s
+PRIMARY planes 1008/1024  matched [936,1008)  towersAll  116.83 s
+PRIMARY planes 1024/1024  matched [1008,1024)  towersAll  37.49 s
+PRIMARY spaces 46/46  matched [0,46)  towers  349.80 s
+
+$ python -X utf8 -B -S triples/all/complete.py "WORK\clean-main\all" --plans "WORK\clean-main\plans" --produce "WORK\clean-main\resolve.exe" --check "WORK\clean-main\witness.exe" --save-rejects "WORK\clean-main\rejects.txt"
+
+ near 1024 of 1024 digest 16379009534437730933 0f92f52e7dc0a1872ab707695f6de78b0f91526dac5bda1f5b4a470a0c9a2e5c
+main finite=2275879588 pre=58271632416 rows=2274567 shards=1024 work=23817829032415
+deferred 
+maximum base 513870 maximum sum of visits per unit 0
+
+ outer 768 of 768 digest 6310204030678581582 d4e236756ec86507f4d8d7e1c20179ba04a0750a8693e61fb496e9243e5e7b4e
+main cases=482144102 closed=50040317 near=2275879588 pre=63365561256 roots=50040474 rows=2274567 shards=768 start_00=5959124 start_01=3200454 start_03=5413213 start_06=8894625 start_10=11248577 start_15=12703044 start_21=2519185 start_30=83276 start_42=15967 start_64=2852 tests=215113616 unresolved=157 work=6338732841978
+deferred B=157 L=1379 P=1379 endpoint=1536 period_1=157 replayed=1536 sim=2915 work=540672942
+maximum base 501784 maximum sum of visits per unit 624
+
+ inner 768 of 768 digest 6612982903728971607 fe1b6e646e3a66450eaa2187cd872131194bfbb2aacdc80c49de571233778fdf
+main cases=169866880 closed=95644352 near=95855750 pre=92934568319 roots=95657354 rows=82675 shards=768 special=26 start_00=86180807 start_01=1482638 start_03=2245655 start_06=2346558 start_10=1589124 start_15=1009750 start_21=530483 start_30=183600 start_42=66107 start_64=9630 tests=125276864 unresolved=13002 work=3763965306863
+deferred B=167864 L=10020 P=10020 endpoint=177884 non104=167715 period_1=148 period_10=9728 period_12=351 period_16=16 period_18=90037 period_20=200 period_21=24 period_23=1241 period_24=6 period_25=50 period_3=97 period_30=36 period_36=1934 period_46=2 period_5=2662 period_6=60213 period_60=40 period_7=1079 replayed=177884 sim=187904 work=22439969912
+maximum base 762164 maximum sum of visits per unit 1460
+
+ planes 1024 of 1024 digest 2140425428219524998 833e88568f3caf8a2ae62fa629438ce4950fb3dada34e0346c71055ea3a7e233
+main closed_dim_0=45420635 closed_dim_1=19641312 closed_dim_2=2016653 near=95657354 outer=1818850 pre=2533611117 reuse=19643008 rows=82675 shards=1024 sims=67080889 slab=198396 special=4 unresolved=2289 work=3692269512154
+deferred B=32214 L=6689 P=2817 endpoint=35031 non104=28533 period_1=6551 period_10=3138 period_18=14464 period_20=20 period_21=9 period_23=207 period_3=21 period_36=136 period_5=125 period_6=10360 period_7=53 replayed=35031 sim=41720 work=4623192579
+maximum base 565050 maximum sum of visits per unit 1460
+
+ spaces 46 of 46 digest 5842412145665808738 0ba90de9e2712256fb2e02837f25f013ec47ad36fa4679c806110a961a2c4d1d
+main closed_dim_0=1039459 closed_dim_1=809968 closed_dim_2=760912 closed_dim_3=13742 near=632856 outer=11132 pre=19058827 reuse=938539 rows=506 shards=46 sims=2624604 slab=2618 unresolved=523 work=272256839461
+deferred B=6436 L=10760 P=7423 endpoint=13859 non104=2789 period_1=6423 period_10=479 period_18=1238 period_36=44 period_6=1028 replayed=13859 sim=24619 work=6137313022
+maximum base 971194 maximum sum of visits per unit 11320/9
+guarded leaves 0
+global 971194 1460
+Deferred roots checked against parent plans.
+All partitions and all deferred regions verified (phase 0, height >= 5).
+OK in 814.61 s
+REBUILD PASS. 3630 primary shards and 1317 proof files match after LF normalization.
+The 228310 transferred regions also passed the endpoint replay. Direct verification is separate.

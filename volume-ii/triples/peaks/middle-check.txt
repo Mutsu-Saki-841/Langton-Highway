@@ -1,0 +1,7 @@
+whole {'C': 567} entry {'C': 567, 'G': 347, 'D': 21} N9 {'C': 889, 'G': 46}
+different families tie 426 first+last [(1043, 51822, 51822, 'CG'), (1044, 51822, 51822, 'CG')] [(1363, 15804, 15804, 'CG'), (1364, 15804, 15804, 'CG')]
+D ranges 304 first+last [(1058, 45965, 45965)] [(1180, 52569, 52569)]
+largest simultaneous count [((1180, 39834, 'DG'), 22), ((1178, 39834, 'DG'), 21), ((1179, 39834, 'DG'), 21)]
+boundary comparisons 2487
+rows 345 sha256 d83ce666143af9fea7a1c38f81777bfd379fe2e71730c889ce5b25998565a6bd
+verified 41 41441038 c1dc1908638c58f7cd8d6ea5c3f4a18ce1c5dc8d6a856d89b30e3f510bb331c0 queries 1230 tie 22

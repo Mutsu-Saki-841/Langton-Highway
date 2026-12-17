@@ -1,0 +1,17 @@
+long 95 187 stable 556 heading 2 extent 17
+long 95 189 stable 560 heading 2 extent 17
+long 101 324 stable 465 heading 1 extent 14
+long 101 328 stable 473 heading 1 extent 14
+long 101 362 stable 473 heading 1 extent 14
+long 101 363 stable 513 heading 1 extent 14
+long 102 138 stable 409 heading 1 extent 15
+long 110 178 stable 558 heading 2 extent 18
+long 115 125 stable 379 heading 1 extent 14
+long 157 -1 stable 268 heading 2 extent 10
+long 171 256 stable 244 heading 2 extent 12
+pilot classification {(23, 'excess'): 21, (24, 'excess'): 793, (24, 'terminal'): 10, (23, 'terminal'): 1}
+finite jobs 44918 {23: 22, 24: 2568, 25: 42328}
+terminal by (extra count, heading) [((1, 2), 1), ((2, 1), 6), ((2, 2), 82), ((3, 0), 17), ((3, 1), 610), ((3, 2), 414), ((3, 3), 11)]
+terminal by (extra count, fresh imports) [((1, 1), 1), ((2, 2), 88), ((3, 2), 8), ((3, 3), 1044)]
+max segment error by (extra count, heading) [((1, 2), 10), ((2, 1), 13), ((2, 2), 12)]
+All finite classifications passed.

@@ -1,0 +1,5 @@
+slope 1 class (tested, tight) [(376, 121), (376, 53)]
+slope -1 class (tested, tight) [(376, 118), (376, 50)]
+1504 integer inequalities verified
+axis-black potential 2600 states 7360 edges 8 rounds 6 maximum
+checked coefficients 7/2, 55 and 54 + 15/37

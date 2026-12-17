@@ -1,0 +1,12 @@
+planes: 1024 shards, 2289 U/H pairs, all associated tree inputs match.
+spaces: 46 shards, 523 U/H pairs, all associated tree inputs match.
+spaces/0000 U#1 parent (138,1415), tree lines 277-317
+  j=0: first reads [21553, 36360, 52127], radius before cap 392, E=819111, T=820750
+  0 <= j < 20: 20 points. For j=20+n, T=633758+832n, n>=0.
+  At n=0: E=632327. Empty strip 200<=D<204: 174 paired crossings, 832 visits.
+spaces/0000 U#66 parent (138,1419), tree lines 6596-6644
+  j=0: first reads [21137, 35944, 51613], radius before cap 384, E=852059, T=854219
+  0 <= j < 24: 24 points. For j=24+n, T=670715+832n, n>=0.
+  At n=0: E=668010. Empty strip 200<=D<204: 174 paired crossings, 832 visits.
+GUARD CHECK PASS. Both capped examples have their own proof subtrees.
+44 points and 2 strip representatives verified. Extension uses the one-strip lemma.

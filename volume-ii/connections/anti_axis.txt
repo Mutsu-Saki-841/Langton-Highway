@@ -1,0 +1,2 @@
+axis H displacement 4 past 26 future 30 nodes 1901 448 heads 131 survivors 0
+axis V displacement 4 past 18 future 22 nodes 1047 307 heads 73 survivors 0

@@ -1,0 +1,17 @@
+free admission, x=0 black read, incoming V, keep=9
+standard cyclic test phases 4
+k=0 closure=0 depth=0 cycles=0 nodes=8 merge=1 feeds=0 exits=1 terminal=0 paid=0 blocked=1 x=1 t=5 archive=1 sec=0.002
+k=1 closure=2 depth=0 cycles=0 nodes=45 merge=4 feeds=2 exits=2 terminal=0 paid=2 blocked=4 x=2 t=13 archive=2 sec=0.002
+k=2 closure=4 depth=0 cycles=0 nodes=123 merge=15 feeds=5 exits=6 terminal=0 paid=10 blocked=12 x=2 t=17 archive=4 sec=0.002
+k=3 closure=13 depth=0 cycles=0 nodes=564 merge=58 feeds=20 exits=23 terminal=0 paid=37 blocked=47 x=5 t=89 archive=13 sec=0.002
+k=4 closure=51 depth=0 cycles=0 nodes=3130 merge=244 feeds=98 exits=97 terminal=0 paid=142 blocked=214 x=8 t=189 archive=51 sec=0.002
+k=5 closure=237 depth=0 cycles=0 nodes=19667 merge=1133 feeds=519 exits=463 terminal=1 paid=618 blocked=1060 x=15 t=680 archive=237 sec=0.002
+k=6 closure=1207 depth=0 cycles=0 nodes=127167 merge=5803 feeds=2967 exits=2407 terminal=7 paid=3063 blocked=5764 x=18 t=1357 archive=1207 sec=0.007
+k=7 closure=6520 depth=0 cycles=0 nodes=851262 merge=32069 feeds=17765 exits=13364 terminal=65 paid=16617 blocked=33399 x=27 t=1845 archive=6520 sec=0.038
+k=8 closure=36746 depth=0 cycles=0 nodes=5717787 merge=185053 feeds=110617 exits=77504 terminal=544 paid=95705 blocked=201187 x=36 t=3845 archive=36746 sec=0.285
+k=9 closure=212406 depth=0 cycles=0 nodes=38628472 merge=1098052 feeds=702196 exits=462576 terminal=4158 paid=572323 blocked=1239031 x=38 t=5625 archive=212406 sec=2.088
+  feed 10 3062212 hits=242123
+  feed 11 33334163 hits=7591639
+  feed 12 314042707 hits=129503280
+  feed 13 2456374849 hits=1234864402
+k=13 closure=0 depth=9 cycles=0 nodes=261680783842 merge=2932010478 feeds=5811417116 exits=2456374849 terminal=29023630 paid=3817771822 blocked=5240497744 x=79 t=35696 archive=0 sec=14188.710

@@ -1,0 +1,16 @@
+contact (-84, -56) 13424
+contact (7, -164) 21457
+contact (123, -55) 30066
+E 45644 phase zero 45646 drift (2, -2)
+read 9977 (-15, 10) visited strictly before 1376 earlier black reads 4631
+read 13424 (-84, -56) visited strictly before 2104 earlier black reads 6156
+read 21457 (7, -164) visited strictly before 3601 earlier black reads 9775
+read 30066 (123, -55) visited strictly before 5224 earlier black reads 13647
+read 45644 (126, -70) visited strictly before 6832 earlier black reads 21027
+read 50400 (224, -162) visited strictly before 7842 earlier black reads 23128
+defects 5 686
+defects 8 9529
+defects 9 12702
+defects 10 15235
+defects 21 27948
+All checks passed.

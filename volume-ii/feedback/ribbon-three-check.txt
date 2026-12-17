@@ -1,0 +1,7 @@
+slope 1 class 0 tested 376 tight 84
+slope 1 class 1 tested 376 tight 49
+slope 1 class 2 tested 376 tight 50
+slope -1 class 0 tested 376 tight 96
+slope -1 class 1 tested 376 tight 11
+slope -1 class 2 tested 376 tight 50
+coefficient checks passed

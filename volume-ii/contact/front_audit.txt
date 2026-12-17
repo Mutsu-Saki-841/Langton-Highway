@@ -1,0 +1,17 @@
+states, returns, nodes 618887 1381400 17939484
+deficit table 0 6 12 16 20 22 24 25 23 23 18 20 21
+entry 0 exit -1 -1 steps 2 distinct 2
+entry 0 exit -1 1 steps 6 distinct 5
+entry 2 exit -1 1 steps 2 distinct 6
+entry -4 exit -1 -5 steps 2 distinct 8
+entry -4 exit -1 -3 steps 6 distinct 11
+entry -2 exit -1 -3 steps 2 distinct 12
+entry -2 exit -1 -1 steps 2 distinct 12
+entry -4 exit -1 -3 steps 2 distinct 12
+entry -2 exit -1 -3 steps 2 distinct 12
+entry -2 exit -1 -1 steps 6 distinct 14
+entry -2 exit -1 1 steps 50 distinct 28
+entry -2 exit -1 -3 steps 10 distinct 28
+entry -2 exit 7 -1 steps 34 distinct 38
+tight for free re-entry 38
+OK

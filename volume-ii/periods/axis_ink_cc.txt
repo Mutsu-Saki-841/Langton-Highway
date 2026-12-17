@@ -1,0 +1,2 @@
+axis=0 reward=4 fresh=194 states=93307 edges=276325 pops=207060 max=14
+axis=1 reward=4 fresh=307 states=77618 edges=225487 pops=146410 max=14

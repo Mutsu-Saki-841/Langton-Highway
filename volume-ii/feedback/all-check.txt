@@ -1,0 +1,38 @@
+column crossings = (4864, 4864)
+deep event-free interior intervals, repeat charges = (0, 0)
+outer arcs allowing events = {'arcs': 2864, 'loss': 2920, 'gain': 3956, 'observed return': 2584}
+joint decodings = 10168
+tile columns: runs, final tiles, discarded tiles, pairs, imbalance
+26 2 (2, 32, 0, 62, 4)
+26 4 (4, 64, 0, 124, 8)
+51 2 (2, 82, 0, 162, 4)
+51 4 (4, 164, 0, 324, 8)
+127 2 (2, 234, 0, 466, 4)
+127 4 (4, 468, 0, 932, 8)
+All finite checks passed.
+ok isolation-check.txt
+ok pulse-check.txt
+ok pristine-check.txt
+ok phase-check.txt
+ok near-check.txt
+ok twentyfive-check.txt
+ok geometry-check.txt
+ok budget-check.txt
+ok extra-budgets.txt
+ok forward-64.txt
+ok forward-all.txt
+ok budget27-check.txt
+ok forward27-check.txt
+ok forward/reverse counts and 83 independent witnesses
+ok twoimport-check.txt
+ok sample27-check.txt
+ok chains-check.txt
+ok connections28-check.txt
+ok slabs-check.txt
+ok regression-check.txt
+ok two-more-check.txt
+ok bounded-check.txt
+ok connections29-check.txt
+ok connections30-check.txt
+ok transfer30-check.txt
+All stored records matched.

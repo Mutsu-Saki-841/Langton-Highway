@@ -1,0 +1,2 @@
+h=0..65, s+t<=12, ordered pairs, both parities
+checked 1017082 tight 15680 negative 0

@@ -1,0 +1,45 @@
+1*admissions + 2*x=0 black read, incoming H, keep=33
+standard cyclic test phases 4
+k=1 nodes=2 merge=0 feeds=0 exits=1 terminal=0 paid=0 blocked=0 x=0 t=1 archive=1 sec=0.001
+k=2 nodes=3 merge=1 feeds=0 exits=0 terminal=0 paid=0 blocked=1 x=0 t=1 archive=0 sec=0.001
+k=3 nodes=3 merge=1 feeds=0 exits=0 terminal=0 paid=0 blocked=1 x=0 t=1 archive=0 sec=0.001
+k=4 nodes=8 merge=1 feeds=0 exits=1 terminal=0 paid=1 blocked=0 x=1 t=5 archive=1 sec=0.001
+k=5 nodes=10 merge=3 feeds=0 exits=1 terminal=0 paid=1 blocked=1 x=1 t=5 archive=1 sec=0.001
+k=6 nodes=23 merge=5 feeds=0 exits=0 terminal=0 paid=1 blocked=3 x=2 t=12 archive=0 sec=0.001
+k=7 nodes=36 merge=6 feeds=0 exits=0 terminal=0 paid=2 blocked=4 x=2 t=12 archive=0 sec=0.001
+k=8 nodes=64 merge=9 feeds=0 exits=4 terminal=0 paid=4 blocked=3 x=3 t=32 archive=3 sec=0.001
+k=9 nodes=119 merge=18 feeds=0 exits=3 terminal=0 paid=6 blocked=9 x=3 t=32 archive=2 sec=0.001
+k=10 nodes=153 merge=27 feeds=0 exits=1 terminal=0 paid=7 blocked=17 x=3 t=33 archive=1 sec=0.001
+k=11 nodes=335 merge=34 feeds=0 exits=6 terminal=0 paid=15 blocked=18 x=4 t=72 archive=4 sec=0.001
+k=12 nodes=550 merge=58 feeds=0 exits=13 terminal=0 paid=24 blocked=29 x=4 t=76 archive=7 sec=0.001
+k=13 nodes=809 merge=97 feeds=0 exits=13 terminal=0 paid=33 blocked=55 x=5 t=89 archive=10 sec=0.001
+k=14 nodes=1260 merge=146 feeds=0 exits=15 terminal=0 paid=53 blocked=89 x=5 t=100 archive=12 sec=0.001
+k=15 nodes=2443 merge=226 feeds=0 exits=41 terminal=0 paid=88 blocked=128 x=8 t=176 archive=24 sec=0.001
+k=16 nodes=3762 merge=382 feeds=0 exits=76 terminal=0 paid=142 blocked=208 x=8 t=176 archive=48 sec=0.001
+k=17 nodes=6280 merge=643 feeds=0 exits=80 terminal=0 paid=216 blocked=389 x=8 t=188 archive=56 sec=0.002
+k=18 nodes=10667 merge=993 feeds=0 exits=134 terminal=0 paid=350 blocked=605 x=8 t=196 archive=91 sec=0.002
+k=19 nodes=18461 merge=1636 feeds=0 exits=322 terminal=0 paid=605 blocked=926 x=8 t=196 archive=178 sec=0.002
+k=20 nodes=33299 merge=2812 feeds=0 exits=468 terminal=2 paid=955 blocked=1632 x=17 t=1212 archive=279 sec=0.004
+k=21 nodes=58821 merge=4583 feeds=0 exits=619 terminal=2 paid=1531 blocked=2782 x=17 t=1212 archive=397 sec=0.006
+k=22 nodes=97397 merge=7514 feeds=0 exits=1284 terminal=5 paid=2587 blocked=4424 x=17 t=1213 archive=745 sec=0.010
+k=23 nodes=173732 merge=12873 feeds=0 exits=2179 terminal=6 paid=4313 blocked=7598 x=18 t=1356 archive=1218 sec=0.017
+k=24 nodes=312602 merge=21633 feeds=0 exits=3292 terminal=18 paid=7011 blocked=13048 x=18 t=1356 archive=1890 sec=0.029
+k=25 nodes=545654 merge=36124 feeds=0 exits=5804 terminal=35 paid=11911 blocked=21700 x=19 t=1516 archive=3328 sec=0.052
+k=26 nodes=941833 merge=61907 feeds=0 exits=9975 terminal=55 paid=20059 blocked=37453 x=24 t=1978 archive=5466 sec=0.094
+k=27 nodes=1655640 merge=105001 feeds=0 exits=16677 terminal=105 paid=33611 blocked=63765 x=28 t=1978 archive=9052 sec=0.173
+k=28 nodes=2962348 merge=178493 feeds=0 exits=28443 terminal=240 paid=57512 blocked=108574 x=29 t=2424 archive=15431 sec=0.316
+k=29 nodes=5200339 merge=306504 feeds=0 exits=47901 terminal=401 paid=97376 blocked=188283 x=35 t=5828 archive=25624 sec=0.593
+k=30 nodes=9135104 merge=523169 feeds=0 exits=82383 terminal=698 paid=166086 blocked=321867 x=35 t=5828 archive=43174 sec=1.129
+k=31 nodes=16141730 merge=897496 feeds=0 exits=142689 terminal=1304 paid=285659 blocked=552201 x=35 t=5829 archive=73941 sec=2.111
+k=32 nodes=28493253 merge=1547542 feeds=0 exits=239272 terminal=2420 paid=487953 blocked=960555 x=35 t=5829 archive=123635 sec=4.810
+k=33 nodes=49952667 merge=2659462 feeds=0 exits=413024 terminal=4089 paid=837860 blocked=1655362 x=51 t=7288 archive=209418 sec=9.847
+  feed 34 719014
+  feed 35 1247112
+  feed 36 2199722
+  feed 37 5348715
+  feed 38 10845032
+  feed 39 20254545
+  feed 40 42971066
+  feed 41 91173182
+  feed 42 183308881
+k=43 nodes=56554871506 merge=623921876 feeds=2699974802 exits=373482943 terminal=5695233 paid=741658817 blocked=2509473282 x=69 t=18960 archive=0 sec=2464.993

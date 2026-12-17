@@ -32,18 +32,58 @@ FIGURES = "research/advance/paper/"
 DECLARATIONS = {
     "LICENSE.md", "LICENSE-HISTORY.md", "ADDITIONAL-PERMISSIONS.md",
     "THIRD_PARTY_NOTICES.md",
+    "volume-ii/periods/MIT.txt", "volume-ii/record/MIT.txt",
 }
-CODE = {".py", ".cpp", ".c", ".cs", ".csproj", ".js", ".cjs", ".css"}
+CODE = {".py", ".cpp", ".c", ".cs", ".csproj", ".js", ".cjs", ".css",
+        ".h", ".hpp", ".inc", ".src"}
 DATA = {".csv", ".tsv", ".json", ".bin", ".idx", ".dat", ".txt", ".log", ".ids"}
 FIELDS = ("path", "sha256", "license", "basis", "related", "notes")
 
+# The second volume redraws these plates with different lettering and geometry.
+# Checked against book/diagrams.py and paper/figures.py (split, join, profile).
+# Require review if either edition changes, even if the names stay the same.
+VOLUME_II_PLATES = (
+    ("split", "one-mark",
+     "8c71babb35e7148a470b69fd55e5af85b907c7fe639ee73db92ae3ecce59e793",
+     "64f16baa0ae2ce82247440674a3e0ca58fcf5b38abd864c96634e82b71a907c1"),
+    ("join", "two-cut",
+     "859c2c2d23143e69ef08502289843f653848b44f41676760858da6dfeffa2a58",
+     "05f485baff9790e1f79dd2c9cda43f8cb82eec44e95b4c5737f397483d60ca7a"),
+    ("three-orbit", "three-orbit",
+     "2803e48208ae2badb0a65d413b1ef8ef6c307bbdad1bd38b4bc4c25c8909cf9f",
+     "2ed1e6e742b775fcb4dc38c49e230392fed81a7e6d9f6404543260cc73a49301"),
+)
+
+
+def supplement_entries():
+    """Data restored alongside the sources has its own item-by-item inventory."""
+    entries = {}
+    with (ROOT / "volume-ii/SUPPLEMENT.tsv").open(encoding="utf-8", newline="") as stream:
+        rows = csv.reader(stream, delimiter="\t")
+        if next(rows, None) != ["sha256", "bytes", "path", "license"]:
+            raise ValueError("Unexpected SUPPLEMENT.tsv header")
+        for sha, size, rel, licence in rows:
+            path = PurePosixPath(rel)
+            if (not rel.startswith("volume-ii/") or path.as_posix() != rel
+                    or ".." in path.parts or "\\" in rel or ":" in rel or rel in entries
+                    or not rel.endswith((".txt", ".txt.gz", ".dat", ".bycost"))
+                    or not re.fullmatch("[0-9a-f]{64}", sha) or not size.isdecimal()
+                    or classify(rel, {})[0] != licence or licence != BY):
+                raise ValueError(f"Review supplement row {rows.line_num}: {rel}")
+            entries[rel] = (int(size), sha)
+    if not entries:
+        raise ValueError("Empty SUPPLEMENT.tsv")
+    return entries
+
 
 def release_files():
-    """Mirror the two checked-in .gitignore files and skip the two cyclic manifests."""
+    """Skip local build products and the two cyclic manifests."""
     skip_dirs = {"book/build", "work", "research/tmp", "research/run-all"}
     skip_dirs.update("research/crosscheck/" + s for s in (".dotnet", ".nuget", "bin", "obj"))
+    skip_dirs.update("volume-ii/periods/" + s for s in (".dotnet", ".nuget", "bin", "obj"))
     temporary = (".pyc", ".pyo", ".exe", ".dll", ".pdb", ".obj", ".o", ".olean",
                  ".ilean", ".synctex.gz")
+    supplement = supplement_entries()
     for folder, dirs, files in os.walk(ROOT):
         base = Path(folder).relative_to(ROOT)
         dirs[:] = [d for d in dirs if d not in {".git", "__pycache__", ".lake"}
@@ -53,6 +93,13 @@ def release_files():
                 raise ValueError(f"Review symbolic link before release: {base / name}")
         for name in files:
             rel = (base / name).as_posix()
+            if rel in supplement:
+                size, sha = supplement[rel]
+                path = ROOT / rel
+                with path.open("rb") as stream:
+                    if path.stat().st_size != size or digest(stream) != sha:
+                        raise ValueError(f"Changed supplement file: {rel}")
+                continue
             if (rel in {"SHA256SUMS", OUTPUT.name} or name in {".git", ".DS_Store", "Thumbs.db"}
                     or name.startswith("~$") or name.endswith(temporary)):
                 continue
@@ -145,6 +192,12 @@ def shared_plates(hashes):
         if drawing(pdf) != drawing((ROOT / english).read_bytes()):
             raise ValueError(f"Review changed bilingual plates: {rel} and {english}")
         pairs[rel] = ("中英文科研图同组，绘图指令相符", english)
+    for cn, en, cn_sha, en_sha in VOLUME_II_PLATES:
+        rel = f"volume-ii/book/fig/{cn}.pdf"
+        english = f"volume-ii/paper/{en}.pdf"
+        if hashes.get(rel) != cn_sha or hashes.get(english) != en_sha:
+            raise ValueError(f"Review missing or changed bilingual plates: {rel} and {english}")
+        pairs[rel] = ("第二卷中英文科研图同组，分别绘制", english)
     return pairs
 
 
@@ -165,7 +218,7 @@ def classify(rel, shared):
     if ext == ".lean":
         return "Apache-2.0", "Lean 形式化源码", "", ""
     if ext in CODE or f.name in {".gitignore", ".gitattributes", "requirements.txt"}:
-        note = "内含书稿和图文另见 LICENSE.md" if rel.startswith("book/") else ""
+        note = "内含书稿和图文另见 LICENSE.md" if rel.startswith(("book/", "volume-ii/book/")) else ""
         if not member and ext == ".py" and b".lean" in (ROOT / rel).read_bytes():
             note = "程序所含或生成的 Lean 源码适用 Apache-2.0"
         return "MIT", "程序、测试或构建配置", "", note
@@ -173,9 +226,23 @@ def classify(rel, shared):
         return "MIT", "网页程序及样式", "", "导航与数据 CC BY，研究笔记和书稿 CC BY-NC，见 LICENSE.md"
     if rel == CHINESE_ZIP:
         return "NOASSERTION", "中文历史稿源码包，分成员授权", "", "见本表 !/ 成员行"
-    if rel in {"book/highway.pdf", "book/highway.docx"}:
+    if rel in {"book/highway.pdf", "book/highway.docx", "volume-ii/output/pdf/volume-II.pdf"}:
         return NC, "中文专著", "ADDITIONAL-PERMISSIONS.md", EXTRACTS + "，" + EMBEDDED
-    if rel in {"guide/highway.svg", "guide/atlas.svg", "guide/windows.svg"}:
+    if rel.startswith("volume-ii/"):
+        if rel.startswith("volume-ii/book/") and ext in {".tex", ".pdf"}:
+            return NC, "第二卷正文、排版或专属图版", "ADDITIONAL-PERMISSIONS.md", EMBEDDED if ext == ".pdf" else EXTRACTS
+        if (rel.startswith("volume-ii/paper/") and ext in {".md", ".tex", ".pdf"}
+                or rel == "volume-ii/output/pdf/three-black-cells.pdf"):
+            return BY, "三格英文论文、附图及索引", "", EMBEDDED if ext == ".pdf" else "独立代码另见 LICENSE.md"
+        if ext == ".md" and (f.name in {"README.md", "VERIFICATION.md"} or rel.startswith("volume-ii/guide/")):
+            return BY, "第二卷导航与复核指南", "", "引用的书稿、封面另见 LICENSE.md"
+        if rel == "volume-ii/SUPPLEMENT.tsv":
+            return BY, "第二卷补充数据清单", "", HISTORY
+        if ext in {".out", ".bycost"} or (outer.endswith(".gz") and member == "pairs"):
+            return BY, "计算输出与配对记录，仅限剩余权利", "", HISTORY
+        if ext == ".zip":
+            raise ValueError(f"Review Volume II bundle and its member licences: {rel}")
+    if rel in {"guide/highway.svg", "guide/atlas.svg", "guide/windows.svg", "guide/staircase.svg"}:
         return BY, "中英文首页共用的科研图", "", ""
     if rel == "guide/cover.png":
         return NC, "专著封面", "ADDITIONAL-PERMISSIONS.md", ""

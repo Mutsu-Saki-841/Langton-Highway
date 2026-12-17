@@ -6,7 +6,7 @@
 
 ## 研究来源与贡献
 
-书末的[参考文献](book/src/references.tex)、[补充书目](book/src/sources-extra.tex)、[致谢](book/src/credits.tex)和[文献对照](research/literature.md)记录了原始出处、版本和读稿意见。下列几处特别容易与本项目的复算结果混淆。
+第一卷的[参考文献](book/src/references.tex)、[补充书目](book/src/sources-extra.tex)、[致谢](book/src/credits.tex)和[文献对照](research/literature.md)记录了原始出处、版本和读稿意见。下列几处特别容易与本项目的复算结果混淆。
 
 | 来源 | 本项目中如何使用 |
 | --- | --- |
@@ -16,12 +16,24 @@
 
 外部论文、代码和数据库的链接仅用于定位来源。复用相应原作时，应查阅原作者或出版方给出的条款。
 
+## 第二卷的研究来源与沿用材料
+
+第二卷的[文献与版本说明](volume-ii/book/sources.tex)列出各项外部结果的原文和适用条件。[英文三格论文的核验与文献](volume-ii/paper/audit.tex)单列了任意两格的先行研究及本项目的双格输入。Hao Ke 的单格研究、imfinn 的双格定理和三格暂态构造均有各自的出处。第五部引用 Hao Ke 的单位对角位移定理，并列出 Aether-254 的相应形式化证明。第六部引用 Razborov 的通信复杂度下界和 OpenAI 的算术张量几何预印本，具体归约范围见[技术说明](volume-ii/tensors/ARITHMETIC.md)。这些引用不表示原作者已复核本项目。
+
+本项目复用第一卷材料时，以[第一卷固定版本](https://github.com/Mutsu-Saki-841/Langton-Highway/tree/4b1a26ef7d2eab021ce38701e47ad6fef48ca326)为来源。
+
+- 三格计算的五项输入包括 [gaps.py](research/advance/normal/gaps.py)、[pair_cover.py](research/advance/pair-audit/pair_cover.py)、[parents.csv](research/advance/pair-audit/parents.csv)、[children.csv.gz](research/advance/pair-audit/children.csv.gz) 和 [census.txt](research/advance/pair/census.txt)。前两项程序沿用 MIT，三份计算记录按[数据许可及既有授权](LICENSE.md)处理。
+- [cap.c](volume-ii/record/cap.c) 从 [frontier.c](research/advance/compact-eight/frontier.c) 改写，[blocks.py](volume-ii/record/blocks.py) 沿用[第一卷程序](research/advance/compact-eight/blocks.py)。[扩展搜索脚本](volume-ii/connections/tree.py) 使用[第一卷有限转向搜索](research/advance/compact-eight/turns.c)。保留 [record/MIT.txt](volume-ii/record/MIT.txt)、[periods/MIT.txt](volume-ii/periods/MIT.txt) 以及源码中的许可声明。
+
+**Volume II provenance.** The [bibliography](volume-ii/book/sources.tex) and [three-cell manuscript](volume-ii/paper/audit.tex) distinguish earlier work from the project’s own calculations. The five Volume I inputs retain their respective terms. The adapted search programs retain their MIT notices.
+
 ## PDF、Word 与图版
 
 | 材料 | 来源与适用范围 |
 | --- | --- |
 | Bitstream Vera Sans 常规和粗体 | [绘图程序](research/tools/figures.py)及[专题图版程序](research/advance/paper/figures.py)读取 ReportLab 随附的 `Vera.ttf` 和 `VeraBd.ttf`。生成的部分 PDF 嵌有字体子集。下文保留 Bitstream 的完整版权及许可声明。 |
 | Windows 字体 | 在专著 PDF 中可查到宋体、黑体、楷体、微软雅黑、Times New Roman 和 Consolas 的嵌入子集。文档嵌入与独立分发字体软件的权限有别，参见 [Microsoft 字体使用与嵌入说明](https://learn.microsoft.com/en-us/typography/fonts/font-faq#document-embedding)。重新排版时需在本机准备有权使用的字体。 |
+| 第二卷及三格论文图文 | [第二卷排版](volume-ii/book/design.tex)和[三格论文](volume-ii/paper/three-black-cells.tex)指定 Times New Roman、Calibri 和 Consolas。[中文图版](volume-ii/book/plates.py)另读取宋体、微软雅黑及 Georgia。[英文插图程序](volume-ii/paper/figures.py)以 ReportLab 绘制。项目对成图的许可不包括字体软件的独立分发。 |
 | TeX 字体 | 专著、论文和图版使用的字体包括 [Computer Modern](https://ctan.org/pkg/cm)、[Latin Modern](https://ctan.org/pkg/lm) 和 [AMSFonts](https://ctan.org/pkg/amsfonts) 系列。字体包的来源与许可见各自的 CTAN 记录。 |
 | Word 默认模板 | [Word 构建程序](book/word.py)调用 `python-docx` 的 `Document()`。随书 DOCX 沿用了默认模板的若干组件，包括 `word/theme/theme1.xml`、`word/fontTable.xml` 和 `word/stylesWithEffects.xml`。字体表列出字体名称，文档包未附独立字体文件。下文保留 python-docx 的 MIT 声明。 |
 

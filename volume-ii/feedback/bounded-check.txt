@@ -1,0 +1,7 @@
+early pilots 1564
+finite pilots, max terminal, total steps 35416 96921 497743419
+low f in insertion paths and nonreversed rays, max f of previous support 0 508
+unsafe reverse projections 9864
+max terminal and prefix in reverse cases 311016 312264
+reverse total steps 1500417318
+reverse crossings [(2, 9690), (3, 170), (4, 4)]

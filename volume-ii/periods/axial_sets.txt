@@ -1,0 +1,4 @@
+height 9 phase 0 masks 336773 right 14504 live 287 queries 701691 merged 44383 columns 10 return-pairs 51
+height 9 phase 1 masks 275057 right 15936 live 390 queries 740580 merged 58779 columns 11 return-pairs 67
+height 10 phase 0 masks 2246131035 right 44327631 live 157451 queries 6190184997 merged 165025805 columns 14 return-pairs 129
+height 10 phase 1 masks 3723531501 right 61451371 live 287023 queries 10324695152 merged 240783196 columns 13 return-pairs 149

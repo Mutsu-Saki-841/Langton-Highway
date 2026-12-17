@@ -1,0 +1,6 @@
+Length 126: 104 phases + 3 tails ending in 1,11,110. All pass k=20.
+000 fresh points [(-7, 2), (-7, 3)]
+110 fresh points [(-7, 2), (-7, 1), (-6, 1)]
+parity 0 all 5356 phase pairs separated in radius 8
+parity 1 all 5356 phase pairs separated in radius 8
+OK

@@ -1,0 +1,9 @@
+2 states 1 returns 1 nodes 4 reached 0 digest 42000509001662
+3 states 1 returns 1 nodes 17 reached 2 digest 15101614063070774824
+4 states 3 returns 3 nodes 38 reached 2 digest 4551228548238941520
+5 states 38 returns 49 nodes 1046 reached 8 digest 7043486279761057902
+6 states 873 returns 1474 nodes 22334 reached 9 digest 9437711857346970060
+7 states 22439 returns 43902 nodes 687653 reached 12 digest 14906930521915705964
+8 states 595532 returns 1335970 nodes 17228392 reached 12 digest 3177188426912095006
+deficit 0 6 12 16 20 22 24 25 23 23 18 20 21
+closed 9/1 guard 13

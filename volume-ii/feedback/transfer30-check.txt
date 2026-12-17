@@ -1,0 +1,16 @@
+level 1 22
+level 2 803
+sites 2 cap 24 turns 0 6 4 0 violations 793 last 740 lowest -7 steps 100957 unresolved 0
+headroom 6 last_turn_second 363 straight_shift -2 0
+level 1 22
+level 2 1741
+sites 2 cap 26 turns 0 11 80 0 violations 1650 last 4462 lowest -7 steps 300076 unresolved 0
+headroom 6 last_turn_second 363 straight_shift -2 0
+level 1 22
+level 2 803
+level 3 41395
+sites 3 cap 25 turns 8 606 414 11 violations 40356 last 8554 lowest -14 steps 6305957 unresolved 0
+headroom 6 last_turn_second 0 straight_shift -10 10
+independent incoming periods 256 inserted periods 97
+horizontal and vertical forms [66, 8] checked neighborhoods [43916, 24]
+All enlarged contact neighborhoods matched.

@@ -1,0 +1,4 @@
+normalized sha256 194a4baa9dd340d7cde9f626c3e60ac7c76469ecdfe2854ff4e7dffee5f1dcee
+legs 16 order pairs 1274651820 of 131681894400 weight terms 469416
+root times 10^6 bracket 2412481 2412482 Q(left)*10^12 rounded up 999998530292
+OK

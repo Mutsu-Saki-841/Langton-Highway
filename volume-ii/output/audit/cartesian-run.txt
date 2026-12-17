@@ -1,0 +1,41 @@
+through 99 near-0099 fresh 100 P 18227 active 0 steps 3912394819 wall_s 27.09
+through 199 near-0199 fresh 200 P 30311 active 0 steps 6541328324 wall_s 58.08
+through 299 near-0299 fresh 300 P 43761 active 0 steps 9441177903 wall_s 96.61
+through 399 near-0399 fresh 400 P 58670 active 0 steps 12864358699 wall_s 133.47
+through 499 near-0499 fresh 500 P 80028 active 0 steps 17873675994 wall_s 164.78
+through 599 near-0599 fresh 600 P 92719 active 0 steps 20580939899 wall_s 181.55
+through 699 near-0699 fresh 700 P 107833 active 0 steps 23890735783 wall_s 202.41
+through 799 near-0799 fresh 800 P 124062 active 0 steps 27710664242 wall_s 226.34
+through 899 near-0899 fresh 900 P 141160 active 0 steps 31542366258 wall_s 249.97
+through 999 near-0999 fresh 1000 P 161788 active 0 steps 36075465762 wall_s 276.39
+through 1099 outer-0075 fresh 1100 P 172353 active 97 steps 38472508428 wall_s 291.84
+through 1199 outer-0175 fresh 1200 P 175942 active 279 steps 39442257766 wall_s 298.8
+through 1299 outer-0275 fresh 1300 P 179446 active 462 steps 40372949571 wall_s 305.59
+through 1399 outer-0375 fresh 1400 P 182102 active 583 steps 41075232079 wall_s 310.56
+through 1499 outer-0475 fresh 1500 P 186097 active 789 steps 42171273091 wall_s 318.17
+through 1599 outer-0575 fresh 1600 P 189978 active 979 steps 43217303052 wall_s 325.22
+through 1699 outer-0675 fresh 1700 P 193882 active 1206 steps 44309747319 wall_s 332.89
+through 1799 inner-0007 fresh 1800 P 197479 active 1543 steps 45229051719 wall_s 339.61
+through 1899 inner-0107 fresh 1900 P 285977 active 20950 steps 61682664098 wall_s 483.92
+through 1999 inner-0207 fresh 2000 P 352111 active 36008 steps 72822625069 wall_s 577.27
+through 2099 inner-0307 fresh 2100 P 444370 active 57255 steps 87872792034 wall_s 700.92
+through 2199 inner-0407 fresh 2200 P 594728 active 89851 steps 117497319514 wall_s 917.78
+through 2299 inner-0507 fresh 2300 P 657244 active 103697 steps 128950986772 wall_s 1003.59
+through 2399 inner-0607 fresh 2400 P 788961 active 134545 steps 151490568421 wall_s 1181.62
+through 2499 inner-0707 fresh 2500 P 930819 active 167390 steps 174961151555 wall_s 1372.56
+through 2599 planes-0039 fresh 2600 P 982756 active 179073 steps 183937565616 wall_s 1443.34
+through 2699 planes-0139 fresh 2700 P 1001158 active 184559 steps 186670103373 wall_s 1465.66
+through 2799 planes-0239 fresh 2800 P 1036393 active 195688 steps 192359784259 wall_s 1511.55
+through 2899 planes-0339 fresh 2900 P 1048723 active 198850 steps 194369665755 wall_s 1527.06
+through 2999 planes-0439 fresh 3000 P 1062905 active 202688 steps 196561816667 wall_s 1544.03
+through 3099 planes-0539 fresh 3100 P 1087182 active 209672 steps 200382555308 wall_s 1573.67
+through 3199 planes-0639 fresh 3200 P 1119712 active 217353 steps 206979691380 wall_s 1620.69
+through 3299 planes-0739 fresh 3300 P 1141733 active 223052 steps 211766851175 wall_s 1653.3
+through 3399 planes-0839 fresh 3400 P 1170494 active 230609 steps 217295802884 wall_s 1697.03
+through 3499 planes-0939 fresh 3500 P 1194944 active 237276 steps 221744043541 wall_s 1732.02
+through 3599 spaces-0015 fresh 3600 P 1302855 active 268569 steps 251706579333 wall_s 1970.72
+through 3629 spaces-0045 fresh 3630 P 1320973 active 273985 steps 256796804594 wall_s 2008.22
+source 1977fc75b3ba1e7a25420c844525a32b4c5f33287b4d5d6f1287714b267c7cae binary 6edfabdaa499bbd22b752595aa8e7e7a58bafd79694ec7555b92aa2affa72bb5
+range 0 3630 shards 3630 digest 737760135021b591a75337d37c0fe3330275c427504c46ba83f7c1facecae3f4
+base+units 1594958 totals {'leaves': 478307, 'P': 1320973, 'Q': 1013384, 'A': 231337, 'active': 273985, 'activeQ': 256842, 'activeA': 225582, 'flat': 0, 'words': 4886, 'rings': 315177, 'steps': 256796804594, 'maxE': 970254, 'maxK': 234, 'maxR': 1013, 'fallback': 0}
+FULL CARTESIAN REPLAY VERIFIED

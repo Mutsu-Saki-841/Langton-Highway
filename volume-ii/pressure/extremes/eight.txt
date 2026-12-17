@@ -1,0 +1,2 @@
+mode=2 cutoff=8 M=15 split=4 parts=256 tasks=159473 assigned=159473
+nodes=686243034182 tips=12804344284 longest=819 multiplicity=1 unresolved=0

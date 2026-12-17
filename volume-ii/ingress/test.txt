@@ -1,0 +1,13 @@
+collision_free 93
+cut_collisions 363
+cut_replays 1485
+fresh_codes 2558
+fresh_steps 8498
+paths 108
+power_collisions 77
+predictions 440
+reentries 22698
+right_steps 1815128
+scaled_prefixes 8700
+short_codes 88234
+Finite replay checks passed.

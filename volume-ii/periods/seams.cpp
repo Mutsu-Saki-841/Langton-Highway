@@ -1,0 +1,197 @@
+// Independent check for at most 15 admissions. The full translated half-plane must match.
+// g++ -O3 -std=c++17 seams.cpp -o seams
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <ctime>
+#include <set>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+using namespace std;
+using u64=unsigned long long; static_assert(sizeof(u64)==8);
+using Set=vector<int>;
+constexpr int X=256, Y=4096, A=X*Y, L=12, M=15, R=300000;
+int budget, cap, frontier[M+1], farthest, longest;
+u64 seen, joins, captures, returns, sent[M+1], high;
+inline void require(bool q,const char *why){if(!q){fprintf(stderr,"failed %s\n",why);exit(2);}}
+struct Fingerprint {
+    size_t operator()(const Set& a)const{
+        size_t u=a.size();for(auto p:a){u^=(u<<7)+(u>>3)+size_t(p)*0x6eed0e9da4d94a4fULL;}return u;
+    }
+};
+struct Index {
+    struct Anchor { int n,p; };
+    vector<Anchor> slab[2*X];
+    unordered_set<Set,Fingerprint> images;
+    vector<const Set*> list;
+} lib[L+1];
+void archive(Set& painted,int k) {
+    sort(painted.begin(),painted.end());
+    int b=painted[0]&-int(2*X);
+    for(auto &z:painted)z-=b;
+    for(int i=1;i<k;i++)if(lib[i].images.count(painted))return;
+    auto &s=lib[k];
+    auto added=s.images.emplace(painted);
+    if(!added.second)return;
+    int n=s.list.size();
+    s.list.push_back(&*added.first);
+    for(int z:painted){
+        s.slab[z%(2*X)].push_back({n,z});
+        frontier[k]=max(frontier[k],z%X);
+    }
+}
+struct Phase {
+    u64 a,b;
+    int shift;
+};
+vector<Phase> phases;
+void sample(){
+    // The homogeneous trajectory determines the standard cyclic word. No file input.
+    unordered_set<int> ink; vector<int> bits;
+    int z=0,h=1;
+    for(int i=0;i<12000;i++){
+        int b=ink.erase(z);if(!b)ink.insert(z);
+        bits.push_back(b);
+        h=(h+(b?3:1))%4;
+        z+=h==0?1:h==1?-65536:h==2?-1:65536;
+    }
+    for(int i=9977;i+104<12000;i++)require(bits[i]==bits[i+104],"sample");
+    for(int j=0;j<104;j++){
+        int x=0,y=0,d=0,minimum=0;
+        u64 aa=0,bb=0;
+        for(int i=0;i<104;i++){
+            int b=bits[9977+j+i];
+            aa=(aa<<1)|(bb>>63);bb=(bb<<1)|b;
+            d=(d+(b?3:1))%4;
+            x+=(d==0)-(d==2);y+=(d==3)-(d==1);minimum=min(minimum,x);
+        }
+        if(!minimum&&x==2&&abs(y)==2&&!d)phases.push_back({aa,bb,x+X*y});
+    }
+    printf("standard cyclic test phases %zu\n",phases.size());
+    require(!phases.empty(),"orientations");
+}
+struct Plane {
+    unsigned char colour[2*A], odd[2*A];
+    int writes[R], used, support[R], size;
+    Set temp;
+    bool symmetric(int left,int step) {
+        for(int n=used-104;n<used;n++)odd[writes[n]>>2]^=1;
+        bool ok=true;
+        for(int n=0;n<size&&ok;n++){
+            int z=support[n];
+            if((z%X)>=left&&((colour[z]^odd[z])&1)&&!(colour[z+step]&1))ok=false;
+            if((z%X)>=left+2&&(colour[z]&1)&&!((colour[z-step]^odd[z-step])&1))ok=false;
+        }
+        for(int n=used-104;n<used;n++)odd[writes[n]>>2]^=1;
+        return ok;
+    }
+    void draw(int z){
+        require(size<R,"support");
+        require(z>8*X&&z<2*A-8*X&&z%X<X-3,"incoming ink");
+        require(!colour[z],"collision");
+        support[size++]=z;colour[z]=1;
+    }
+    void undraw(int cut){while(size>cut)colour[support[--size]]=0;}
+    void returned(int k);
+    void expand(const Set& g,int k);
+    void run(int z,int d,int k,u64 a=0,u64 b=0);
+} area[3];
+void Plane::expand(const Set& g,int k){
+    // The reserved component costs 13 or 14. Before its first read at most
+    // one small component is available, necessarily {(0,2u),(0,2u-1)}.
+    const auto launch=[&](int delta,bool first){
+        if(first) {draw(A);draw(A-X);}
+        for(int u:g){
+            if(colour[u+delta]){undraw(0);return;}
+            draw(u+delta);
+        }
+        ++high;
+        run(A,0,k+1+int(first));
+        undraw(0);
+    };
+    for(int u:g){
+        int x=u%X, p=(u/X)&1;
+        if(x==0)launch(A-p*X-u,false);
+        if(k+2<=cap&&((x==0&&p)||x==1))launch(A+x+p*X-u,true);
+    }
+}
+void Plane::returned(int k) {
+    if(k==budget)++returns;
+    if(budget<=L ? k!=budget : k<=L||k==budget)return;
+    temp.clear();
+    for(int n=0;n<size;n++)if(colour[support[n]]&1)temp.push_back(support[n]);
+    if(temp.empty())return;
+    if(k<=L)archive(temp,k);
+    else {
+        ++sent[k];
+        // Compute a safe translation envelope once, prior to indexing shifted sites.
+        int lo=2*A,hi=0;
+        for(auto u:temp){lo=min(lo,u);hi=max(hi,u);}
+        require(hi-lo<A-16*X,"reserved component");
+        (this+1)->expand(temp,k);
+    }
+}
+void Plane::run(int z,int d,int k,u64 a,u64 b){
+    int base=used, pile=size, spare=min(budget-k,L);
+    while(true){
+        ++seen;
+        int x=z%X;
+        require(z>8*X&&z<2*A-8*X&&x<X-3&&used<R,"movement");
+        farthest=max(farthest,x);longest=max(longest,used);
+        if(!d&&used>=104&&x>=frontier[spare]+3){
+            const int left=x-2;
+            for(auto w:phases)if((a&((1ULL<<40)-1))==w.a&&b==w.b&&symmetric(left,w.shift)){
+                if(k==budget)++captures;
+                goto undo;
+            }
+        }
+        if(!colour[z]&&x<=frontier[spare]){
+            for(int m=1;m<=spare;m++){
+                for(auto tag:lib[m].slab[z%(2*X)]){
+                    auto &g=*lib[m].list[tag.n];
+                    int jump=z-tag.p;
+                    require(g.front()+jump>8*X&&g.back()+jump<2*A-8*X,"indexed component");
+                    bool fits=true;
+                    for(int u:g)if(colour[u+jump]){fits=false;break;}
+                    if(!fits)continue;
+                    int top=size;
+                    for(int u:g)draw(u+jump);
+                    ++joins;
+                    run(z,d,k+m,a,b);
+                    undraw(top);
+                }
+            }
+        }
+        int old=colour[z];
+        if(!old){require(size<R,"walk support");support[size++]=z;}
+        writes[used++]=4*z+old;
+        colour[z]=2+!(old&1);
+        a=(a<<1)|(b>>63);b=(b<<1)|(old&1);
+        d=(d+((old&1)?3:1))%4;
+        if(!x&&d==2){returned(k);break;}
+        z+=d==0?1:d==1?-X:d==2?-1:X;
+    }
+undo:
+    while(used>base){
+        int w=writes[--used];
+        colour[w>>2]=w&3;
+    }
+    size=pile;
+}
+int main(int argc,char **argv){
+    if(argc!=2)return 1;
+    cap=atoi(argv[1]);
+    require(cap>=1&&cap<=M,"cap");sample();
+    frontier[0]=-1;
+    for(budget=1;budget<=cap;budget++){
+        if(budget>L)budget=cap;
+        seen=joins=captures=returns=high=0;farthest=longest=0;
+        frontier[budget]=frontier[budget-1];
+        area[0].run(A,0,1);
+        if(budget>L)for(int k=L+1;k<budget;k++)printf("  feed %d %llu\n",k,sent[k]);
+        printf("k=%d nodes=%llu merge=%llu feeds=%llu exits=%llu terminal=%llu x=%d t=%d archive=%zu sec=%.3f\n",budget,seen,joins,high,returns,captures,farthest,longest,budget<=L?lib[budget].list.size():0,clock()*1./CLOCKS_PER_SEC);
+        fflush(stdout);
+    }
+}

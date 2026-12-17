@@ -1,0 +1,33 @@
+first 95 (2, -3) peak at [ 132 307 ) 37 second positions
+first 96 (2, -4) peak at [ 121 247 ) 32 second positions
+first 97 (1, -4) peak at [ 161 256 ) 40 second positions
+first 100 (2, -2) peak at [ 129 280 ) 36 second positions
+first 101 (3, -2) peak at [ 128 460 ) 82 second positions
+first 102 (3, -3) peak at [ 127 221 ) 30 second positions
+first 110 (3, -1) peak at [ 104 244 ) 29 second positions
+first 111 (4, -1) peak at [ 342 480 ) 101 second positions
+first 112 (4, -2) peak at [ 184 314 ) 51 second positions
+first 115 (2, -1) peak at [ 149 293 ) 44 second positions
+first 129 (3, 0) peak at [ 104 210 ) 20 second positions
+first 157 (-1, -4) peak at [ 104 215 ) 17 second positions
+first 158 (-1, -5) peak at [ 104 248 ) 22 second positions
+first 159 (-2, -5) peak at [ 104 316 ) 42 second positions
+first 171 (0, -5) peak at [ 204 387 ) 53 second positions
+first 172 (0, -6) peak at [ 104 264 ) 29 second positions
+first 173 (-1, -6) peak at [ 104 255 ) 21 second positions
+first 176 (0, -4) peak at [ 104 272 ) 29 second positions
+first 182 (1, -5) peak at [ 104 268 ) 26 second positions
+first 189 (3, -4) peak at [ 104 220 ) 3 second positions
+first 190 (3, -5) peak at [ 132 260 ) 24 second positions
+first 191 (2, -5) peak at [ 132 304 ) 35 second positions
+terminal (95, 187, (2, -3), (4, -1), 556, ((6, -10), 2, 24))
+terminal (95, 189, (2, -3), (5, 0), 560, ((6, -10), 2, 24))
+terminal (101, 324, (3, -2), (8, -4), 465, ((9, 0), 1, 24))
+terminal (101, 328, (3, -2), (8, -2), 473, ((9, 0), 1, 24))
+terminal (101, 362, (3, -2), (9, -5), 473, ((9, 0), 1, 24))
+terminal (101, 363, (3, -2), (8, -5), 513, ((9, 0), 1, 24))
+terminal (102, 138, (3, -3), (3, -1), 409, ((7, 2), 1, 24))
+terminal (110, 178, (3, -1), (1, -5), 558, ((5, -11), 2, 24))
+terminal (115, 125, (2, -1), (3, 0), 379, ((8, 1), 1, 24))
+terminal (171, 256, (0, -5), (0, -6), 244, ((0, -4), 2, 23))
+bound 480 second candidates 803 {'excess': 793, 'terminal': 10}

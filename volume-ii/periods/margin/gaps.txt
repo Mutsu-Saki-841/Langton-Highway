@@ -1,0 +1,37 @@
+AA-118-156
+reverse=3405 require=142243
+mode=AA memo=23155 candidates=44308 middle=0 base=118 limit=156 depth=56 nodes=463522 pairs=285240 colors=145080 join=7682299 hits=36066 min=118 max=156 j=[-11,9]
+sha256 e1774076a3db16f16f6211d9bcce5cdec2b506bc236b24b3e5c8b3c8fb8943fc
+selected AA future 102 input 36066 target 36066 compatible 11809 continued 1589 overestimate 0
+
+AA-158-166
+reverse=8373 require=376727
+mode=AA memo=27178 candidates=138198 middle=0 base=158 limit=166 depth=62 nodes=924604 pairs=1179017 colors=564320 join=33948255 hits=273814 min=158 max=166 j=[-12,10]
+sha256 e8dae8f821f9ace18213c3a29aacf7017509149a8b10eaa5e261e29f84966f1f
+selected AA future 102 input 273814 target 273814 compatible 111491 continued 8397 overestimate 0
+
+AA-168-174
+reverse=15158 require=714990
+mode=AA memo=33454 candidates=318494 middle=0 base=168 limit=174 depth=66 nodes=1719913 pairs=3685378 colors=1795702 join=112674396 hits=1178309 min=168 max=174 j=[-14,11]
+sha256 db5c532856eb552aadcfed537c11b1d5c5c97418045bfc340affc620270dc7a4
+selected AA future 102 input 1178309 target 1178309 compatible 577994 continued 48900 overestimate 0
+
+AA-176-182
+reverse=27312 require=1348715
+mode=AA memo=42475 candidates=780253 middle=0 base=176 limit=182 depth=70 nodes=3202692 pairs=12747288 colors=6139172 join=402085537 hits=5148640 min=176 max=182 j=[-14,12]
+sha256 f118d0975089f4231768d98e27b286f427b0a1bae8c7132c936a54fe52ca70a1
+selected AA future 102 input 5148640 target 5148640 compatible 2891671 continued 333926 overestimate 0
+
+BA-242-246
+reverse=286072 require=16632263
+mode=BA memo=70303 candidates=6191252 middle=0 base=242 limit=246 depth=86 nodes=65949358 pairs=54697607 colors=0 join=0 hits=0 min=10000 max=-1 j=[1000,-1000]
+
+BB-290-292
+trunk=000011110100001000011110100001011001111001100001100101100 size=57 histories=54
+reverse=591837 require=46252128
+mode=BB memo=166781 candidates=7221124 middle=1 base=290 limit=292 depth=96 nodes=10721315278 pairs=7076954866 colors=0 join=0 hits=0 min=10000 max=-1 j=[1000,-1000]
+
+BB-294-296
+trunk=000011110100001000011110100001011001111001100001100101100 size=57 histories=54
+reverse=1419627 require=115602870
+mode=BB memo=96073 candidates=24364632 middle=1 base=294 limit=296 depth=102 nodes=9158274445 pairs=48992870917 colors=0 join=0 hits=0 min=10000 max=-1 j=[1000,-1000]

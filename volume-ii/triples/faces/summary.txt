@@ -1,0 +1,11 @@
+parents 330397
+two moving 506
+unverified pairs 0
+children 12208310
+split 833228
+exterior 7257602
+bulk exceptions 275
+edge exceptions 1601
+off-strip 4117480
+longest E at (697842, 142124, 1)
+steps 1443765900634

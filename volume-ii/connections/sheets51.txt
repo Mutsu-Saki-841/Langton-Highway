@@ -1,0 +1,5 @@
+role templates offsets frames tested nodes deepest farthest older-radius
+A 7165 134190 19457550 31411950 991770011 121 20 31
+B 33757 59953 8693185 17456243 3227282705 214 32 29
+N 1 1 1 7 10846572 230 30 0
+All continuations died.

@@ -1,0 +1,3 @@
+8b81fecf87be0a1a2c4c2c218d83e1d057c20803cea5027006255002ec49ea27  weighted_seams.cpp
+c252a7728aa21bda63b65aa4816341eea9378f11faa62a7be8a2ab43c784fff9  weighted_H.txt
+db262dae0fcf4cb9955d8953a20322ac064d79bb94b5e613e9ccc4aee7adcb39  weighted_V.txt

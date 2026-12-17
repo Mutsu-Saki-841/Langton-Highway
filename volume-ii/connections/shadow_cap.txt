@@ -1,0 +1,6 @@
+case cells entrances boards returned blocked SHA256(sorted boards)
+X 13 5 130 285 365 3deb5a46b934b912578086d3e8991884400c5bdef14792c961adad3bf9a4b75a
+Y 13 4 104 226 190 46eb280c4e7631504c130567211df8a489e271209211f32c6fa6b2d354d5a992
+NW 13 4 43 83 89 f30d23609e3f936cbd86c5a2cc2fa288db077f1e430e5a6b11aca6ea25e660fa
+SW 14 4 16 24 40 d2ad7c3aaf21c81e4d849663f82380f6e48167eab8adbdd49b38e5646c3b2c07
+W, one-step shifted intersections (vx,vy,losses out of 12): [(-2, -2, 12), (-2, 2, 7), (2, -2, 8), (2, 2, 12)]

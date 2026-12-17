@@ -1,0 +1,4 @@
+k 10 vertices, edges, cyclic component sizes (6501, 6605, [24, 104, 366])
+links T-W, T-H, W-H: 2 12 4
+k 13 vertices, edges, cyclic component sizes (732, 735, [28, 104])
+OK

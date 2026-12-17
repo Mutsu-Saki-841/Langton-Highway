@@ -1,0 +1,14 @@
+inner-log.txt [0,362) 362 entries 8657a697a47eaf8536c6b5c0d9c8e699b989c17c262165fc5e96223a8441142a
+gentle-inner-362-386.log [362,386) 24 entries 84599d39c18f989fa5eb73be16347b88829fd39f8aa28284de18a2a109220803
+gentle-all-inner-386-394.log [386,394) 8 entries 3ae535aadb9a9afaa138249a1d93295bc0fb2ca7ec93773cab8f77ded7063061
+gentle-all-inner-394-768.log [394,768) 374 entries 37c1a9e19fe9a82d290315d158c14ec5a20b5333863d88262be82cf39ba12bfd
+The original run logs separate the checked-only inner batches [0,386) and combined jobs [386,768).
+These logs identify batch boundaries. Lane counts were tested by regenerating all shards with both builds.
+0011.txt matching lanes [3] order
+0056.txt matching lanes [3] cost-witness
+3 lanes exposure 624 70712 52886 307056  / 4 lanes exposure 624 70712 52888 307056
+0385.txt matching lanes [3] order
+0386.txt matching lanes [3, 4] same
+0387.txt matching lanes [4] order
+Two runs logged both witnesses for shard 0056. The first tied cost was encountered in reverse order.
+The two layouts give identical output for shard 0386. We keep the historical job boundary at 386.

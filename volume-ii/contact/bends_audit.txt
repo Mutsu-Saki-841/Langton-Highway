@@ -1,0 +1,9 @@
+0 1
+1 2
+2 4
+3 14
+4 60
+5 298
+6 1746
+7 10914
+all counts and weights agree, through 7

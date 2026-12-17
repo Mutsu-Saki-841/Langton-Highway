@@ -1,0 +1,16 @@
+stays 0 pure 1 mixed 0
+stays 1 pure 2 mixed 0
+stays 2 pure 2 mixed 0
+stays 3 pure 2 mixed 2
+stays 4 pure 2 mixed 2
+stays 5 pure 2 mixed 2
+stays 6 pure 2 mixed 2
+stays 7 pure 2 mixed 2
+stays 8 pure 2 mixed 2
+stays 9 pure 2 mixed 2
+stays 10 pure 2 mixed 2
+stays 11 pure 2 mixed 2
+stays 12 pure 2 mixed 2
+stays 13 pure 2 mixed 2
+stays 14 pure 2 mixed 2
+all 53 pure 29 mixed 24

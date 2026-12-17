@@ -1,0 +1,12 @@
+deviation phase / nodes / max length / min f
+14 630868 416 -4
+27 4 3 4
+32 4865679 224 -10
+60 11391463 244 -14
+61 616846 204 -8
+62 13471216 244 -14
+75 2696902 224 -16
+unique survivor: 14 11 W^4
+f lower bounds by cost 0 0 0 0 -2 -4 -6 -8 -10 -12 -14 -16
+max visited depth by cost 0 39 86 100 107 121 140 156 194 205 230 416
+max dead length by cost 0 39 86 100 107 121 140 156 194 205 230 244

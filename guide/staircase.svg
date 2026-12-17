@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 342" role="img">
+<title>J₃(R) · maximum entry time with at most three black cells</title>
+<rect width="1120" height="342" rx="12" fill="#081c29"/>
+<g font-family="Arial,sans-serif" fill="#f8eed7" font-size="19">
+<path d="M84 66V284H533" stroke="#59717e" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M84.0 70V289" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="84.0" y="310" fill="#abc0cb" font-size="16" text-anchor="middle">0</text>
+<path d="M233.67 70V289" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="233.67" y="310" fill="#abc0cb" font-size="16" text-anchor="middle">400</text>
+<path d="M383.33 70V289" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="383.33" y="310" fill="#abc0cb" font-size="16" text-anchor="middle">800</text>
+<path d="M533.0 70V289" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="533.0" y="310" fill="#abc0cb" font-size="16" text-anchor="middle">1200</text>
+<text x="568" y="310" fill="#abc0cb" font-size="16" text-anchor="start">R</text>
+<path d="M84 217.75H533" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="74" y="222.75" fill="#abc0cb" font-size="16" text-anchor="end">0.5 M</text>
+<path d="M84 151.5H533" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="74" y="156.5" fill="#abc0cb" font-size="16" text-anchor="end">1 M</text>
+<path d="M84 85.25H533" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="74" y="90.25" fill="#abc0cb" font-size="16" text-anchor="end">1.5 M</text>
+<path d="M84 282.68H84.37V278.44H84.75V277.42H85.12V272.64H85.5V268.43H85.87V262.63H86.25V261.01H86.62V259.39H86.99V258.62H87.37V254.93H87.74V252.48H88.49V248.09H89.99V246.26H90.36V242.45H91.48V236.61H94.85V234.96H96.72V232.52H97.1V231.72H98.59V229.83H98.97V224.05H115.8V215.97H127.78V214.77H150.6V183.05H220.94V182.5H223.94V171.1H243.4V169.25H261.36V164.29H262.1V155.44H474.26V154.88H483.61V154.79H484.36V154.68H485.11V154.57H485.86V154.46H486.6V154.35H487.35V154.24H488.1V154.13H488.85V154.02H489.6V153.91H490.35V153.8H491.09V153.69H491.47V150.43H508.68V145.98H525.89V141.53H533" stroke="#ffc96b" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="32" y="40" fill="#ffc96b" font-size="24" text-anchor="start">J₃(R)</text>
+<text x="240" y="40" fill="#6ddace" font-size="21" text-anchor="start">730 R + 631,910</text>
+<path d="M182 34h46" stroke="#6ddace" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+<path d="M84 200.27L533 84.2" stroke="#6ddace" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+<circle cx="150.6" cy="183.05" r="5" fill="#6ddace"/>
+<path d="M150.6 174.05v-50h25" stroke="#6ddace" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="181" y="130" fill="#6ddace" font-size="18" text-anchor="start">(178, 761 850)</text>
+<path d="M664 66V284H1080" stroke="#59717e" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M739.64 70V289" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="739.64" y="310" fill="#abc0cb" font-size="16" text-anchor="middle">1089</text>
+<path d="M815.27 70V289" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="815.27" y="310" fill="#abc0cb" font-size="16" text-anchor="middle">1135</text>
+<path d="M890.91 70V289" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="890.91" y="310" fill="#abc0cb" font-size="16" text-anchor="middle">1181</text>
+<path d="M966.55 70V289" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="966.55" y="310" fill="#abc0cb" font-size="16" text-anchor="middle">1227</text>
+<path d="M1042.18 70V289" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="1042.18" y="310" fill="#abc0cb" font-size="16" text-anchor="middle">1273</text>
+<text x="1093" y="310" fill="#abc0cb" font-size="16" text-anchor="start">R</text>
+<path d="M664 235.82H1080" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="654" y="240.82" fill="#abc0cb" font-size="16" text-anchor="end">1 M</text>
+<path d="M664 139.45H1080" stroke="#304753" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="654" y="144.45" fill="#abc0cb" font-size="16" text-anchor="end">1.1 M</text>
+<path d="M664 260.39H705.11V259.74H708.4V258.94H711.68V258.13H714.97V257.33H718.26V256.53H721.55V255.73H724.84V254.93H728.13V254.13H731.42V253.32H734.7V252.52H737.99V251.72H739.64V228.03H815.27V195.67H890.91V163.31H966.55V130.95H1042.18V98.59H1080" stroke="#ffc96b" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="635" y="40" fill="#ffc96b" font-size="23" text-anchor="start">J₃(R + 46) = J₃(R) + 33,580</text>
+<path d="M739.64 220.03v-64h18" stroke="#6ddace" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="784" y="158" fill="#6ddace" font-size="18" text-anchor="start">1,008,086</text>
+<text x="680" y="275" fill="#abc0cb" font-size="16" text-anchor="start">983,498</text>
+</g></svg>

@@ -1,0 +1,5 @@
+D end -1 3 0 initial 5 peak 5 defects 0 []
+W^8 D W^8 end -33 35 0 initial 24 peak 33 defects 13 [[846, 858]]
+P W^8 end 16 13 1 initial 5 peak 22 defects 63 [[20, 29], [37, 44], [46, 90]]
+P W^8 D W^8 end 35 30 1 initial 16 peak 33 defects 76 [[20, 29], [37, 44], [46, 90], [917, 929]]
+P W^8 D W^8 D W^8 end 54 47 1 initial 27 peak 44 defects 89 [[20, 29], [37, 44], [46, 90], [917, 929], [1763, 1775]]

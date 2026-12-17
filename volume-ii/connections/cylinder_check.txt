@@ -1,0 +1,4 @@
+W: 22 classes, 104 phases, 12 net, 105-point span <= (14,10).
+Synthetic strip pairs: 8 ; original reads: 814944
+Both polarities, +/-104, ordered reads, site multiplicities and activity: OK.
+No nonstandard connector or periodic trajectory is asserted.

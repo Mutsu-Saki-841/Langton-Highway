@@ -1,0 +1,14 @@
+seed (-261, -242) (-240, -251) (-21, 38) T 405310 E 403646 N66 353989 phase 0 margin 38 hash 7c095a4e436ea8e53ab0814dd9722dfc4c3c19307c3431bc6f15a75e7293a62a
+band 218 310 crossings at each cut 484 number of copies 4
+seed (-399, -380) (-378, -389) (-21, 38) T 506050 E 504386 N66 426004 phase 0 margin 38 hash 5342f038ed31d62454fee4cc1a9a981836b2188ceec86b93f8c2f6b9f0dab7d6
+first 15336 winding 1 length 2392 primitive 104 full rounds 3 cyclic N66 0 insertion 20120
+first 53731 winding -1 length 2392 primitive 104 full rounds 3 cyclic N66 0 insertion 65691
+first 86016 winding 1 length 2392 primitive 104 full rounds 3 cyclic N66 0 insertion 105152
+first 129767 winding -1 length 2392 primitive 104 full rounds 3 cyclic N66 0 insertion 156079
+first 211462 winding 1 length 16780 primitive 16780 full rounds 3 cyclic N66 16779 insertion 273726
+first 382723 winding -1 length 7232 primitive 7232 full rounds 3 cyclic N66 7226 insertion 481603
+seed (-629, -610) (-608, -619) (-21, 38) T 673950 E 672286 N66 546029 phase 0 margin 38 hash fee87b9dfd5d0311679a7cabaf474bc7caaf0c3d3a6c0dac70e6c6a70febdfb8
+family E 504386 + 33580 n   N66 426004 + 24005 n
+total number of turns 6
+slope = 33580 / 46 = 730
+checked R=399+46n; E=504386+33580n; N66=426004+24005n

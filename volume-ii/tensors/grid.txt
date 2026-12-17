@@ -1,0 +1,10 @@
+switch 296 first off-axis read on late board None forbidden 0000110101
+switch 1682 first off-axis read on late board (9, '0') forbidden 0100001010
+switch 2524 first off-axis read on late board (689, '1') forbidden 0000101101
+Seven oriented boxes, seams and forbidden words OK.
+k 5 length 232 diagonal 16 forbidden off-diagonal 120
+k 5 length 277 diagonal 16 forbidden off-diagonal 120
+k 12 length 6400 diagonal 8 forbidden off-diagonal 28
+k 12 length 6427 diagonal 8 forbidden off-diagonal 28
+k 13 length 5007 diagonal 4 forbidden off-diagonal 6
+OK

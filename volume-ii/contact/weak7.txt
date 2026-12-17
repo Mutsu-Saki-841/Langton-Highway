@@ -1,0 +1,14 @@
+level 2 loaded 1 returns 1 hits 0 nodes 4 reach 0 span 3 length 2
+level 3 loaded 1 returns 1 hits 0 nodes 17 reach 2 span 4 length 8
+level 4 loaded 3 returns 3 hits 0 nodes 38 reach 2 span 5 length 9
+level 5 loaded 38 returns 49 hits 0 nodes 1046 reach 8 span 10 length 124
+level 6 loaded 1038 returns 1741 hits 0 nodes 26094 reach 11 span 11 length 188
+level 7 loaded 39948 returns 77638 hits 0 nodes 1161907 reach 14 span 13 length 358
+progress 5000000 nodes 143592717 reach 14
+progress 10000000 nodes 296350160 reach 14
+progress 15000000 nodes 444637522 reach 14
+progress 20000000 nodes 589310058 reach 14
+progress 25000000 nodes 739188543 reach 14
+level 9 loaded 27070896 returns 67024143 hits 39953247 nodes 805727343 reach 14 span 14 length 426
+deficit 0 6 12 16 20 22 24 25 23 23 21 20 21 18 9
+closed 7 width 24

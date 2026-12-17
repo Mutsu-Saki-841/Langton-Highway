@@ -1,0 +1,141 @@
+Python 3.12.14
+
+$ "g++" --version
+g++.EXE (GCC) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+OK in 0.00 s
+
+$ python -X utf8 -B -S triples/all/baseline.py
+matched parents.csv 4ee2c0f1ca0a534c6d75e75bdb4562a4addda876a977662b7f00e40d9ce39be0
+matched children.csv.gz c883c9110e916669dd0fcd0dc3a51029d46b6a161f5384b5a96b6a3056a2f7fe
+0 2274567 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+1 82675 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+2 506 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+OK in 29.05 s
+
+$ python -X utf8 -B -S triples/all/plan.py --out "WORK\clean-forest\plans"
+0 2274567 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+1 82675 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+2 506 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+OK in 3.69 s
+
+$ "g++" -O3 -std=c++17 -DCLEAN_ENDPOINT -Wl,--stack,67108864 triples/all/witness.cpp -o "WORK\clean-forest\witness.exe"
+OK in 0.75 s
+
+$ "g++" -O3 -std=c++17 -Wl,--stack,67108864 triples/replay/pair/audit.cpp -o "WORK\clean-forest\pair.exe"
+OK in 1.62 s
+
+$ "g++" -O3 -std=c++17 -Wl,--stack,67108864 triples/all/contact_check.cpp -o "WORK\clean-forest\contacts.exe"
+OK in 1.48 s
+
+$ python -X utf8 -B -S triples/replay/pair/run.py all --plans "WORK\clean-forest\plans" --exe "WORK\clean-forest\pair.exe"
+d0: 45491340 bytes sha256 f2885d5c388e17f7db71d387f0f0f0e4165c1884ff3f159e055c20449f9d682c
+d1: 1653500 bytes sha256 313a0a713da4f3db2ce8c124d3a9f1bc27713ea4cab5568ec74f23f438ef3628
+d2: 10120 bytes sha256 fade68f3e55434f8e81a4ed8f7e39493510c163b03e48571a185d9221ce9eea9
+blank E=9977 fixed=2036 rays=22 one-site origins=2058 largest E=106258 largest U=107090 finite crossings=2
+chart types: 1883320 44792 1130 24897 22 22 462
+original dimensions: 1883320 70819 506
+covered input rows: 2274567 82675 506
+blank and one-site steps 30537430
+d0 rows=2274567 steps=58035077448 max E=267793 at 1586002 max finite crossings=0 at 0
+counts by crossing sum [0..5]: 2274567 0 0 0 0 0
+d1 rows=82675 steps=2525012917 max E=262459 at 27189 max finite crossings=5 at 56007
+counts by crossing sum [0..5]: 0 76535 5482 636 21 1
+d2 rows=506 steps=19006203 max E=159352 at 459 max finite crossings=5 at 107
+counts by crossing sum [0..5]: 0 0 448 43 14 1
+OK all
+Verified the two-site input cover and the 0/1/2-site upper bounds.
+d0 100000/2274567 complete
+d0 200000/2274567 complete
+d0 300000/2274567 complete
+d0 400000/2274567 complete
+d0 500000/2274567 complete
+d0 600000/2274567 complete
+d0 700000/2274567 complete
+d0 800000/2274567 complete
+d0 900000/2274567 complete
+No three-site continuation was checked.
+d0 1000000/2274567 complete
+d0 1100000/2274567 complete
+d0 1200000/2274567 complete
+d0 1300000/2274567 complete
+d0 1400000/2274567 complete
+d0 1500000/2274567 complete
+d0 1600000/2274567 complete
+d0 1700000/2274567 complete
+d0 1800000/2274567 complete
+d0 1900000/2274567 complete
+d0 2000000/2274567 complete
+d0 2100000/2274567 complete
+d0 2200000/2274567 complete
+OK in 724.12 s
+
+$ python -X utf8 -B -S triples/all/contact_check.py --plans "WORK\clean-forest\plans" --exe "WORK\clean-forest\contacts.exe" --all-parents --progress 100000
+U by family {'near': 0, 'outer': 157, 'inner': 13002, 'planes': 2289, 'spaces': 523}
+d0  parents selected 2,274,567
+d0  sent 100,000/2,274,567
+d0  sent 200,000/2,274,567
+d0  sent 300,000/2,274,567
+d0  sent 400,000/2,274,567
+d0  sent 500,000/2,274,567
+d0  sent 600,000/2,274,567
+d0  sent 700,000/2,274,567
+d0  sent 800,000/2,274,567
+d0  sent 900,000/2,274,567
+d0  sent 1,000,000/2,274,567
+d0  sent 1,100,000/2,274,567
+d0  sent 1,200,000/2,274,567
+d0  sent 1,300,000/2,274,567
+d0  sent 1,400,000/2,274,567
+d0  sent 1,500,000/2,274,567
+d0  sent 1,600,000/2,274,567
+d0  sent 1,700,000/2,274,567
+d0  sent 1,800,000/2,274,567
+d0  sent 1,900,000/2,274,567
+d0  sent 2,000,000/2,274,567
+d0  sent 2,100,000/2,274,567
+d0  sent 2,200,000/2,274,567
+d1  parents selected 82,675
+d2  parents selected 506
+COMPLETE / all pair parents
+parents 2357748  pair steps 60824302360  U contacts 15971  three-site reads to contact 686013869  latest third contact 155594
+matched deferred input headers 1317
+matched independent contact counts for 3630 main shards
+No trajectory after the third contact was checked here.
+OK in 717.17 s
+
+$ python -X utf8 -B -S triples/all/complete.py triples/all --plans "WORK\clean-forest\plans" --check "WORK\clean-forest\witness.exe"
+
+ near 1024 of 1024 digest 16379009534437730933 0f92f52e7dc0a1872ab707695f6de78b0f91526dac5bda1f5b4a470a0c9a2e5c
+main finite=2275879588 pre=58271632416 rows=2274567 shards=1024 work=23817829032415
+deferred 
+maximum base 513870 maximum sum of visits per unit 0
+
+ outer 768 of 768 digest 6310204030678581582 d4e236756ec86507f4d8d7e1c20179ba04a0750a8693e61fb496e9243e5e7b4e
+main cases=482144102 closed=50040317 near=2275879588 pre=63365561256 roots=50040474 rows=2274567 shards=768 start_00=5959124 start_01=3200454 start_03=5413213 start_06=8894625 start_10=11248577 start_15=12703044 start_21=2519185 start_30=83276 start_42=15967 start_64=2852 tests=215113616 unresolved=157 work=6338732841978
+deferred B=157 L=1379 P=1379 endpoint=1536 period_1=157 replayed=1536 sim=2915 work=540672942
+maximum base 501784 maximum sum of visits per unit 624
+
+ inner 768 of 768 digest 6612982903728971607 fe1b6e646e3a66450eaa2187cd872131194bfbb2aacdc80c49de571233778fdf
+main cases=169866880 closed=95644352 near=95855750 pre=92934568319 roots=95657354 rows=82675 shards=768 special=26 start_00=86180807 start_01=1482638 start_03=2245655 start_06=2346558 start_10=1589124 start_15=1009750 start_21=530483 start_30=183600 start_42=66107 start_64=9630 tests=125276864 unresolved=13002 work=3763965306863
+deferred B=167864 L=10020 P=10020 endpoint=177884 non104=167715 period_1=148 period_10=9728 period_12=351 period_16=16 period_18=90037 period_20=200 period_21=24 period_23=1241 period_24=6 period_25=50 period_3=97 period_30=36 period_36=1934 period_46=2 period_5=2662 period_6=60213 period_60=40 period_7=1079 replayed=177884 sim=187904 work=22439969912
+maximum base 762164 maximum sum of visits per unit 1460
+
+ planes 1024 of 1024 digest 2140425428219524998 833e88568f3caf8a2ae62fa629438ce4950fb3dada34e0346c71055ea3a7e233
+main closed_dim_0=45420635 closed_dim_1=19641312 closed_dim_2=2016653 near=95657354 outer=1818850 pre=2533611117 reuse=19643008 rows=82675 shards=1024 sims=67080889 slab=198396 special=4 unresolved=2289 work=3692269512154
+deferred B=32214 L=6689 P=2817 endpoint=35031 non104=28533 period_1=6551 period_10=3138 period_18=14464 period_20=20 period_21=9 period_23=207 period_3=21 period_36=136 period_5=125 period_6=10360 period_7=53 replayed=35031 sim=41720 work=4623192579
+maximum base 565050 maximum sum of visits per unit 1460
+
+ spaces 46 of 46 digest 5842412145665808738 0ba90de9e2712256fb2e02837f25f013ec47ad36fa4679c806110a961a2c4d1d
+main closed_dim_0=1039459 closed_dim_1=809968 closed_dim_2=760912 closed_dim_3=13742 near=632856 outer=11132 pre=19058827 reuse=938539 rows=506 shards=46 sims=2624604 slab=2618 unresolved=523 work=272256839461
+deferred B=6436 L=10760 P=7423 endpoint=13859 non104=2789 period_1=6423 period_10=479 period_18=1238 period_36=44 period_6=1028 replayed=13859 sim=24619 work=6137313022
+maximum base 971194 maximum sum of visits per unit 11320/9
+guarded leaves 0
+global 971194 1460
+Deferred roots checked against parent plans.
+All partitions and all deferred regions verified (phase 0, height >= 5).
+OK in 389.39 s
+FOREST PASS. Input cover, contact checks and all transferred regions verified.
+This command does not replay the directly accepted regions.

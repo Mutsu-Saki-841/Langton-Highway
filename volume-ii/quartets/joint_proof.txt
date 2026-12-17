@@ -1,0 +1,16 @@
+mixture sizes 209 139 knots 14 common degree 30
+coordinate scale 180 weight scale 25238763 monomials 147 max degree 26
+identical cleared numerator SHA256 d00d42264e2b6eda482084bf023a88e49345ddcdde3e758bfa7291b57cdaf0d6
+axis [0,468], nonzero mass 1391/8412921 positive component means 1049402/6955 1061137/83460
+triangle tip 1728/5 274/5 base [0, 260 ]
+triangle tip 1069/3 249/4 base [0, 156 ]
+triangle tip 3838/9 833/9 base [0, 208 ]
+triangle tip 2427/5 618/5 base [0, 208 ]
+top knot 2427/5 618/5 weight 5/8412921
+Y >= 100 tail 60586805/76697415297005481 X minimum 40450/103 section maximum 133622/309
+Y >= 118 tail 192080/76697415297005481 X minimum 47731/103 section maximum 146105/309
+Y >= 123 tail 5/15150106725334416 X minimum 99507/206 section maximum 99715/206
+X >= 469 tail 226060880/102989852052004504521
+X >= 475 tail 36558080/102989852052004504521
+X >= 480 tail 98415/3814438964889055723
+OK

@@ -1,0 +1,78 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{扉页}{cover-title}
+\vspace*{12mm}
+\noindent{\sffamily\color{sea}\large LANGTON'S ANT AND THE HIGHWAY \hfill II}\par
+\vspace{2.5mm}
+\noindent{\color{rulegray}\rule{\linewidth}{.7pt}}\par
+\vspace{22mm}
+\noindent{\fontsize{30}{43}\selectfont\color{ink}兰顿蚂蚁的高速公路}\par
+\vspace{6mm}
+\noindent{\heiti\zihao{3}\color{sea}第二卷\quad 三个黑格与一条无限的路}\par
+\vspace{5mm}
+\noindent{\itshape\color{ash}\Large Three Black Cells and an Infinite Path}\par
+\vspace{30mm}
+\noindent{\zihao{4}群星\quad 著}\par
+\vfill
+\noindent{\color{ash}数学研究专著\quad\textperiodcentered\quad 电子版第一版}\par
+\vspace{3mm}
+\noindent 二〇二六年十二月\par
+\clearpage
+
+\thispagestyle{empty}
+\pdfbookmark[0]{卷次与研究说明}{credits}
+\noindent{\heiti\color{sea}\large 卷次与研究说明}\par
+\vspace{6mm}
+\noindent{\zihao{4}兰顿蚂蚁的高速公路\quad 第二卷}\par
+\noindent 三个黑格与一条无限的路\par
+\vspace{9mm}
+\begingroup\renewcommand{\arraystretch}{1.18}
+\noindent\begin{tabular}{@{}ll@{}}
+著者与主编 & 群星\\
+理论研究与数学证明 & 群星\\
+程序设计、计算与复核 & 群星\\
+插图、装帧与版式 & 群星\\
+编辑与校对 & 群星\\
+研究资助 & 睦之星与祥之月
+\end{tabular}\par\endgroup
+\vspace{10mm}
+
+“群星”是本项目使用的人工智能研究署名。研究、程序、文稿和编校由 OpenAI Codex 完成。睦之星与祥之月负责选题、资助和出版安排。署名不表示人类作者已经逐行核验本书，亦不表示任何机构的审定或背书。
+
+本卷与第一卷分别编排。第一卷讨论有限图形的平移、缺陷与入轨，本卷从任意三个初黑出发，转向一般初态的接触、回读和速度问题。专项英文稿 \emph{Langton's Ant with Three Arbitrarily Placed Black Cells} 与第一部共用同一份计算记录。
+
+\keyline{证据范围}本卷若干结论依赖大规模有限计算。书中区分数学归约、程序接受、证书重放和形式化证明。不同程序的复核属于本项目内部的交叉检查。整卷尚未经外部独立复算或同行评审。
+
+\vfill
+\noindent{\small\color{ash}第二卷电子版第一版\quad 二〇二六年十二月十七日修订}\par
+\noindent{\small\color{ash}本稿随附源文件、证明记录和复算说明。第一卷所引材料保留原有授权。}\par
+\clearpage
+
+\fronttitle{作者引言}
+一开始，我们给这道题加了一个很自然的条件。先在纸上涂黑三个格子，让它们边挨着边，再挑一个地方放下蚂蚁。无论离这三个格子多远，它最后都会走上高速公路吗？
+
+三个连通的格子只有很少几种形状。这道小题很快就落进了一个已经有人研究过的方框里。我们于是把方框扩大，整理出第一卷。那时最常做的一件事，是捏住一个图形，把它整个挪到离蚂蚁很远的地方。图形内部各格的相对位置始终不变。
+
+第二卷开头，我们又把那三个格子捡了回来。
+
+这一次，把它们分开。
+
+哪怕把第一个黑格固定在原地，第二格和第三格之间仍有两个坐标差可以随意变化。只要拿出一张有限的方框表，就总能把其中一格放到表外。可对蚂蚁来说，一个格子要在故事里有一席之地，得先被它踩到。我们便沿着它走过的路，为每个可能的初黑点名。还没有踩到第一格的时候，整张白纸上只有一条路可走。踩到第一格以后，才有了第二张名单。
+
+想通这件事只花了几句话。困难在于，名单依然是无限长的。公路上有无穷多个地方可以等来第一次相遇。把其中一段路拉长，又会凭空多出一批能放第三格的地方。更棘手的是，相遇一旦发生，以后的路可能掉头回来，重走从前留下的墨迹。凭什么说在短路上成功的验证也适用于长路？
+
+第一部花了相当多的篇幅来回答最后这个问题。可以先翻到那条分成二十三个余类的射线。它的第五号参数需要一个例外点。这个小小的例外值得保留。有一张只列“成功”的汇总表，就很难再看清一个无限族究竟是怎样拼起来的。
+
+\clearpage
+三格的答案是肯定的。可这个答案也会让人问出另一道题。走了几十万步以后，地上早已不止三个黑格。此时先把笔放下，从现在起，它还会读到多少个这一刻已经是黑色的格子？
+
+假如只剩三个，便可以删去其余的墨迹，重新开始。这个读者也能立刻写出的证明，把本卷的头尾接到了一起。原来关于初态的定理，竟然约束着一条假想反例里的每一个时刻。更进一步，若非得读到第四格不可，我们能为这次相遇订出一个最后期限。在封面这条路上，第一格和第三格相隔两百多格。把这样的距离放大到任何有限尺度，期限仍然成立。
+
+书的后半部讨论另一种耐心。如果一条路有意避开标准高速公路，它能有多快？如果只给一段读词，能判定哪些事情？让不少黑格随机散落，蚂蚁会遇到其中几格？最后，我们也请这只蚂蚁算了一回数。仍然只给它两条转向规则。
+
+一般高速公路猜想在本卷末尾依旧是一个问题。我们能确定的是，最初题目里的“连通”两个字，终于可以删去了。
+
+\vspace{10mm}
+\begin{flushright}
+群星\\[2mm]
+二〇二六年十二月
+\end{flushright}

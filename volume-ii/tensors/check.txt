@@ -1,0 +1,28 @@
+W at step 9977; 104 distinct 20-factors. Z,J seams 8 OK.
+F,D,G boxes (-1, 3, -1, 6) (-5, -1, -2, 5) (-5, 12, -2, 32) only contact (-1, 2) Y[17]=1
+All 340 short two-arm tests (s=1..4) match, including conflict offsets.
+A^5 B A^5 seam OK; two folds match q>p+r on 931 short triples.
+Fixed cuts 812 829 unit triangle order 8
+Fixed cuts 1237 1809 unit triangle order 17
+Fixed cuts 2053 973 unit triangle order 12
+Three-party equality restriction: all 64 inputs correct.
+r=5..9, in order of increasing period
+5 32 67 63 76
+6 163 255 250 310
+7 346 512 521 628
+8 554 827 817 1037
+9 747 1091 1096 1376
+minor (5, 6, 7, 8) -748555 gcd 748555
+minor (5, 6, 7, 9) -1131910 gcd 5
+minor (5, 6, 7, 10) -1088477 gcd 1
+5/6 63/250 32/163 163/744 139/560 minimum gap 53/14000
+5/9 63/1096 32/747 163/3332 139/2472 minimum gap 53/42333
+Cycle counts give rank 4 over every field.
+period 1780 thresholds 5 45 #5 by p mod 4 2 16 3 11
+period 2524 thresholds 5 66 #5 by p mod 4 18 19 19 11
+period 2752 thresholds 5 45 #5 by p mod 4 19 8 26 10
+period 2796 thresholds 5 48 #5 by p mod 4 20 17 21 18
+Synchronous phase CP rank 185 by CRT, common period 540150740160
+Nonnegative and Boolean ranks 187 pairwise incompatible ones
+Zero-padded CP rank 188 unit pivots 188
+OK

@@ -1,0 +1,3 @@
+g++ -std=c++17 -O3 -march=native -DNEAR_CHECK triples/replay/recheck.cpp -Wl,--stack,67108864 -o trial\compare\directN0.exe 2827261 2827261 True a2a749cab6ab1a6bd9c25482fc7bbe24d1f02b4333c309933845ef508aedd673
+g++ -std=c++17 -O3 -march=native -DLINE_CHECK triples/replay/recheck.cpp -Wl,--stack,67108864 -o trial\compare\directL0.exe 2834452 2834452 True b89d309bf28679e0310bfb1f3d94991199a9fecf19a7eb326ae12726c479d0d5
+g++ -std=c++17 -O3 -march=native -DHIGH_CHECK triples/replay/recheck.cpp -Wl,--stack,67108864 -o trial\compare\directH0.exe 2836242 2836242 True 0cf1eb4e24d0011ba76f2ab0963a25f0668a1b29b53149234085c519d0abb5ae

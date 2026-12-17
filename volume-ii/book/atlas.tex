@@ -1,0 +1,122 @@
+\chapter{问题与证明索引}\label{at:atlas}
+
+给出一张只涂了四格的棋盘，能从本卷哪一页判断它会不会入轨？先看看第四格有没有机会被读到。若始终至多遇到三格，第一部已能给出答案。若四格都能遇到，第三部有一张按四个间距编排的表，可以查到许多这样的棋盘。若蚂蚁已经到达一条前所未及的新列，还可以在这里重新数一遍未来会用到的黑格，查第四部的判据。三处都涉及四格，所需的条件各不相同。
+
+以下按问题列出正文页码和技术材料。页码指向陈述或例子的起始处。文件名从第二卷材料的根目录算起。想验算一个具体数值，可以先读例子和短表。想核实一个全称命题，还要查出例子以外的所有情形是怎样分割、接合与排除的。
+
+\section{任意三格怎样列尽}\label{at:three}
+
+\keyline{沿一条路寻找下一颗}
+任意三格定理在第~\pageref{th:three}~页。初黑至多三颗，位置是任意整数格点。给它们编号时，先按读到的次序排，再删去从未读到的格子。第~\pageref{th:order}~页给出双射。双格参数转成第三次首访，见第~\pageref{th:partition}~页与 \source{triples/all/COVER.md}。核查这一层时，要在双格轨迹的读点中去掉早已访问过的格子，保留任意晚才第一次读到的格子。
+
+\keyline{从有限段得到永久尾}
+标准词 $W$ 的 $104$ 个相位可由连续二十位区别。第~\pageref{th:word}~页和 \source{triples/all/word.py} 给出相位与空间投影的有限检查。若只见到许多轮相同的读词，可对照第~\pageref{pk:104}~页的反例。那里每轮也走 $104$ 步，朝东起步时净移为 $(10,10)$。暂态中可以接连出现任意多轮这样的词。
+
+\keyline{从一个带宽得到无穷多个带宽}
+两侧的读段可以因插带而改变先后。第~\pageref{th:join}~页用有向边的穿越次序复原两侧运动，第~\pageref{th:two}~页检查另一组边界上的配对是否保留。通用证明在 \source{connections/seams.md}，三格计算采用的具体条件在 \source{triples/all/CERT.md}。
+
+\keyline{核对一个例外点}
+第~\pageref{th:worked}~页取内射线第 $720$ 号分片，沿余数为五的分支找到一个必须单算的点。可将 \source{triples/all/case.py} 与 \source{triples/all/case.txt} 逐项对照。把这个点放回树上时，先查同余子类是否互斥且并回整张父表，再查每个末端的入轨证书。全树的合并数见第~\pageref{th:calculation}~页。
+
+\keyline{在中途重新计时}
+若在时刻 $t$，当时的全部黑格都在以 $p_t$ 为心、半径 $R$ 的方框内，令 $B=971\,194+782R$。在 $[t,t+B)$ 中只要读到的这些旧黑格不超过三颗，以后也不会读到第四颗，且必入轨。第~\pageref{th:deadline}~页分开估计前三颗和第四颗的路程，第~\pageref{th:local4}~页给出同框检验。技术稿见 \source{triples/all/ACTIVE.md}。
+
+\section{极值、并列与精确反演}\label{at:extrema}
+
+\keyline{最迟入轨与最优截距}
+第~\pageref{pk:entry}~页给出至多三格的精确阶梯。半径 $R\ge1\,089$ 时，每跨过一个宽度为 $46$ 的完整台阶，多等 $33\,580$ 步。固定斜率 $730$ 的最小截距是 $631\,910$，见第~\pageref{pk:best}~页。第一部的 $971\,194$ 来自覆盖全平面的统一估计。两处常数分别见 \source{triples/all/results.txt} 与 \source{triples/peaks/entry.txt}。极值公式逐条实走的范围见第~\pageref{ck:physical}~页。
+
+\keyline{同一张棋盘上改动窗长}
+第~\pageref{pk:turn}~页先把往返分解成整圈和两端，第~\pageref{pk:clipped}~页把所有 $r\ge21$ 的计数归到连续合法二十一位窗的段长。整圈的绕数见 \source{connections/seam_cycles.md}，计数公式见 \source{triples/spectrum/POWER.md}。要核实极值，还须与别的棋盘比较。第~\pageref{pk:twoaxes}~页证明，当 $R\ge1\,411$ 时，求任一 $r\ge5$ 的缺陷最大值都只需比较两张棋盘。第~\pageref{pk:twentytwo}~页展示较小半径下的差别，$R=1\,180$、$r=39\,834$ 时恰有二十二张并列。分别查 \source{triples/peaks/SHARP.md} 和 \source{triples/peaks/MIDDLE.md}。
+
+\keyline{指定缺陷数以后需要几格}
+$\mu_r(n)$ 是做到 $N_r=n$ 的最小初黑数。第~\pageref{iv:8760}~页给出一个可以单独重做的三格解，程序见 \source{triples/spectrum/example.py}。对所有 $r\ge5$、$n\ge0$ 求最小值，须把第一卷已有的上下界和本卷的坐标表合用。第~\pageref{iv:complete}~页说明如何在尚待区分三格和四格的母表中检验余数。
+
+\keyline{两个起点和一个最小周期}
+令 $U(n)=\max_{r\ge5}\mu_r(n)$。只问是否存在窗长必须用四格，最终周期从 $211$ 开始。要读出 $U(n)$ 的确切值，得等到 $7\,502$。第~\pageref{iv:startpoints}~页解释这段差距，第~\pageref{iv:least}~页把 $634$ 位周期的最小性化为对 $207$ 个不同素因子的逐项检验。用 \source{triples/spectrum/spot.py} 可在已给坐标表上核对起点和分离见证。重建坐标表及独立计算密度的步骤见 \source{triples/spectrum/RUN.md}。
+
+\section{随机抽样中怎样计算接触}\label{at:random}
+
+\keyline{先选棋盘还是先选足迹}
+在半径 $R$ 的框内无放回等概率选 $m$ 格。若只碰到其中 $d$ 格，可先选一个全接触的 $d$ 格初态，再把其余 $m-d$ 格放到整条路在框内的足迹之外。第~\pageref{ra:remove}~页给出求和式。足迹按不同的读点计，走出方框以后又回来读到的新位置也要算。三格全接触数从 $R=195$ 起按奇偶各有一条三次多项式，见第~\pageref{ra:counts}~页及 \source{triples/contacts/TOUCH.md}。
+
+\keyline{全接触以后还要等多久}
+给定三格全接触，考察 $(E/R,N_9/R)$。第~\pageref{ra:tri-law}~页把极限分解成各参数区域上的体积。固定 $a>0$ 时，$N_9\ge aR$ 的条件概率趋于
+\[
+              \frac{1}{17\,644}\left(1-\frac{5a}{274}\right)_+^3 .
+\]
+长暂态一项的来源见 \source{triples/THREE.md}。这里若撤掉全接触条件，抽样的分母就变了。
+
+\keyline{四个自由间距能说明多少}
+第~\pageref{ra:four-main}~页的 $448\,546$ 个四参数族彼此不交，族内每张棋盘都永久入轨。半径 $R$ 内，四格全接触而未被这些族覆盖的摆放有 $O(R^3)$ 个，计入四次主项的极限时可以略去。要判定一张指定的四格棋盘，这部分仍须保留。分割见 \source{quartets/FOUR.md}。要从计数得到第~\pageref{ra:joint}~页的联合分布，还须在每个族内定位最早入轨的时刻，见 \source{quartets/JOINT.md}。
+
+\keyline{第五次接触与永久入轨}
+第~\pageref{ra:intensity}~页将接触数分成零至四和至少五共六种结果。最后一种概率由前五种取补，计算时无需知道第五次接触以后的运动。足迹计算见 \source{contact/README.md}，组合各项见 \source{contact/law.py}。若 $m/R\to1$，再计入已验证的转弯、横交和折返路线，永久入轨概率的下极限大于 $0.93141418$。第~\pageref{ra:931}~页与 \source{contact/return-summary.txt} 记录下界的各项来源。
+
+\keyline{两种极限中的短折返}
+第~\pageref{ra:gain}~页令 $m/(4R)\to\infty$ 且 $m=o(R^2)$。比较两类成功路线，可改善真实格点实验中入轨概率的指数下界，见 \source{contact/GAIN.md}。第~\pageref{ra:poisson}~页的泊松律另在成功桥上归一化，让桥宽趋于无穷、支线尺度趋于零且二者乘积有有限极限。更新方程与标记的分布分别见 \source{contact/RENEWAL.md} 和 \source{contact/RESPONSE.md}。
+
+\section{从哪些切口数未来的黑格}\label{at:active}
+
+\keyline{一个切口与一段时间}
+第~\pageref{ac:pressurethm}~页在任意着色的连续 $485$ 步内找到一个切口，当时至少十二颗黑格在段末以前会被读到。缩短一步已有反例。第~\pageref{ac:four}~页则指定切口。向东首次抵达严格位于起点及全部初黑以东的某列，若此时 $t\ge39$ 且向整个未来数得 $\mu(t)\le4$，就必然入轨。短段的倒推和新列的延拓分见 \source{pressure/PRESSURE.md} 与 \source{ingress/four/FOUR.md}。
+
+\keyline{只限制纪录，或限制每一步}
+在四个方向所有充分晚的新纪录处给 $\mu(t)$ 一个固定上界，无平移尾时就有多项式减速，见第~\pageref{ac:radius}~页和 \source{ingress/power.md}。若充分晚的每一时刻都有 $\mu(t)\le30$，永不入轨就迫使九位、八位坏窗都具有正的下密度。九位的段长估计在第~\pageref{ac:linear9}~页，转到八位所需的有限段估计在第~\pageref{ac:8to9}~页，相关计算见 \source{record/finite.md}。
+
+\keyline{一个较大的数何时可以用}
+从某一切口起，读词以 $W[64,104)W^{40}$ 开头，且从这里开始的每个八位窗都合法。此时只在这个切口要求活动量至多 $44$，即可保证永久入轨。延拓的各个分支见第~\pageref{ac:44}~页和 \source{verify/double.md}。应用前要核对开头的四十位以及随后四十整周的相位。
+
+\keyline{三种存在问题}
+第~\pageref{ac:FIP}~页区分三件事。$F_M$ 问合格有限词能否含任意多个坏二十一位窗，$I_M$ 问能否由同一个合格的有限初态永远走下去而不入轨，$P_M$ 还要求从起点就作非标准平移周期运动。前者的费用只数到词末，后两者在每一时刻都数到无限远。
+
+任给有限禁词表和预算 $M$，$F_M$ 可判定。$M\le30$ 时三个问题等价且可判定，见第~\pageref{ac:F}、\pageref{ac:30}~页。若还禁去所有坏八位词，等价范围扩大到 $M\le67$，只判定 $I_M$ 可到 $M\le90$，见第~\pageref{ac:90}~页。相应算法在 \source{connections/arbitrary.md}、\source{connections/sixtyseven.md} 与 \source{connections/axis_limit.md}。给出一定停机的判定法，仍须针对所问的具体输入求出答案。
+
+\section{速度、带宽与临界回程}\label{at:speed}
+
+\keyline{只看一次位置观测}
+记 $R_0$ 为初黑的方框半径，$R(T)$ 为到时刻 $T$ 为止走到的最大切比雪夫距离。若有一次
+\[
+                    62R(T)>T+60(R_0+1)+1\,717 ,
+\]
+就能断定会永久入轨。第~\pageref{sp:positive-test}~页给出等价判据，进入白色半面的费用见 \source{periods/ADMISSIONS.md}。若猜测存在另一种平移尾，第~\pageref{sp:short}~页和 \source{periods/SHORT-PERIOD.md} 给出周期下界。它的每个描述周期都至少为 $132$，沿坐标轴漂移时至少为 $248$。
+
+\keyline{无平移尾时的三种估计}
+固定一个有限初态，假设没有任何平移尾。令 $F=R(T)\log_2(\ln T)$。第~\pageref{sp:56}~页给出 $\limsup F/T\le1/56$。在 $|S_T|=o(T)$ 的子列上，上界降为 $1/104$，见第~\pageref{sp:two-way}~页。在 $N_8(T)=o(T)$ 的子列上，有 $\limsup F/T<1/60$，见第~\pageref{sp:eight-sixty}~页。回读研究总览见 \source{feedback/README.md}，逐线编码见 \source{ingress/doubling.md}，回程费用见 \source{feedback/穿越系数汇总.md}，反向清空见 \source{periods/TWO-SIDED.md}。
+
+\keyline{固定对角带与十行横带}
+从某时起一直留在固定对角带内，若横向坐标的最大值减最小值至多为 $13$，就必入轨。第~\pageref{sp:twelve}~页的极差 $13$ 容许十四个连续整数值。有限前沿的核验见 \source{periods/TWELVE.md}。若问轴平行带内各段累计用了多少时间，则看第~\pageref{sp:ten-time}~页和 \source{periods/TEN.md}。这里的十按行数计，允许离开再进入。
+
+\keyline{若五十六步的费用恰好用尽}
+第~\pageref{sp:critical}~页仍固定一条从有限初态出发且没有平移尾的轨迹，改用向东首次抵达第 $R$ 列的时刻 $T$，考察使 $T/(R\log_2(\ln T))\to56$ 的子列。读回旧黑格的寿命分布在第~\pageref{sp:life}~页，按层配对见 \source{periods/TWIN.md}。由过去的窄带观测限制回程，见第~\pageref{sp:band-seam}~页和 \source{periods/BAND-SEAM.md}。第~\pageref{sp:moment}~页进一步用到完整配对、换根与等待代价的条件。它们在实际轨迹上是否必然具备，以及临界值能否达到，仍须分别解决。
+
+\section{怎样计算一条路，怎样用它计算}\label{at:machines}
+
+\keyline{远处一格带来的开销}
+指定二十一位缺陷预算 $B$，到第 $B+1$ 个坏窗为止，或在超支前证明永久标准尾。若实际记下 $K$ 个坏窗，置 $M=m+K+1$。第~\pageref{jp:complexity}~页给出的 $O(M\log^2(M+1))$ 时间按该章允许的整数运算计。坐标写成二进制后，逐位运算另有代价。算法及短例见 \source{jumps/README.md} 和 \source{jumps/ant.py}。
+
+\keyline{要保留哪一部分读数}
+第~\pageref{jp:template}~页固定观察预算，拉大指定的空隙仍保留坏词次序，见 \source{jumps/STRETCH.md}。若已取得永久尾及各带的接合证书，还可追问新棋盘上任意时刻的位置、入向和读色。第~\pageref{jp:graph}~页列出两组轴向的相容条件，\source{connections/seam_words.md} 给出把先后次序写成整数公式的办法。
+
+\keyline{把信息分给两边}
+将读词从中间切开，第~\pageref{tn:trichotomy}~页按窗长给出拼接矩阵的秩。改按格点奇偶拆分棋盘，须用第~\pageref{tn:parity-ranks}~页的分档。两种拆法分别见 \source{tensors/RETURN.md} 和 \source{tensors/GRID.md}。若要由通信量反推蚂蚁走过的距离，穿越记录可以省略哪些时刻，见第~\pageref{tn:cross}~页和 \source{tensors/CROSSINGS.md}。
+
+\keyline{在一张小棋盘上读出集合交的大小}
+第~\pageref{tn:counter}~页给出任意长度的构造。对两串四位消息，用 $231$ 颗初黑，走满 $1\,418$ 步，读纵坐标即可。局部拼接与实际逐步行走可在 \source{tensors/counter.py} 和 \source{tensors/counter.txt} 中对照。若关心四格族中几种重复段能否由短窗区分，另见第~\pageref{tn:phase-rank}~页的相位表及 \source{tensors/PHASES.md}。
+
+\section{复核到哪一步}\label{at:status}
+
+\keyline{三格主计算}
+\source{triples/all/inventory.py} 汇合既有记录。主计算的 $3\,630$ 个分片已经完成，第一层直接处理的区域与移交的 $15\,971$ 个根合起来覆盖全部输入。复算前先按 \source{triples/all/REBUILD.md} 备齐双格输入和分片表。只读合并数无法重现证明树中每一段真实运动。
+
+\keyline{第二套程序}
+双格终表的反查见 \source{triples/replay/pair/README.md}。移交根与第三次接触的对应见 \source{triples/all/CONTACT_CHECK.md}。已另行重放的 $228\,310$ 个代表只计移交树末端的 $21\,639$ 个点和 $206\,671$ 个整带区域。\directreviewstatus{}，汇总见 \source{triples/replay/full.txt}。分项核查方法见 \source{triples/replay/README.md}。
+
+\keepclosing
+\keyline{形式化的范围}
+\source{kernel/Power.lean} 从单步规则出发，在无平移尾的假设下，由有限观察中纪录处的费用上界推出半径的整数幂次不等式。定理名和观察端点见 \source{kernel/README.md}，$17$ 项公理依赖检查见 \source{kernel/kernel-check.txt}。提高归纳起始档时调用的新列计算、三格全平面证明树，都要另外核查。
+
+\keyline{五个有待完成的门槛}
+第~\pageref{ex:records}~页集中列出追加核验所需的条件。本卷采用新列四格判据，回看 $160$ 步的五格检验尚待完整覆盖。最终八位合法且充分晚逐时受限的入轨结论采用 $30$，四十周来路的延拓采用 $44$，拟提高到的 $33$ 和 $46$ 仍带条件。八位合法下，三个存在问题等价且可判定用到 $67$，真实无限轨迹的存在性可判定用到 $90$。相应的 $69$ 和 $92$ 也只在追加条件下成立。
+
+\reading{若从一份记录追到尚待补齐的部分，五格的输入与覆盖条件见 \source{ingress/five/FIVE.md}，八位纪录树的合并见 \source{record/replay/finish.py}。四十周来路的首个封闭与两端接合所需的增益分别见 \source{verify/ray/run.py} 和 \source{connections/arm_extension.md}。}

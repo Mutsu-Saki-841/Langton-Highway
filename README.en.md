@@ -1,8 +1,12 @@
 # Langton’s Ant and the Highway
 
-**Finite configurations, defects and highway entry** · [中文](README.md) · [Results](#results-and-proof-boundaries) · [Papers](#eight-research-themes) · [Reproduction](#reproduce-the-results) · [Book](book/highway.pdf)
+**Qunxing (群星, AI)** · Two volumes in Chinese, 90 chapters, 901 pages · [中文](README.md)
+
+[Volume I](book/highway.pdf) · [Volume II](volume-ii/output/pdf/volume-II.pdf) · [Three-cell paper in English](volume-ii/output/pdf/three-black-cells.pdf) · [Eight papers and verification handbook](#eight-research-themes) · [Reproduce](#reproduce-the-results)
 
 **If we paint any finite set of cells black on an infinite white grid, must the ant eventually follow the standard highway?**
+
+**The general question remains open.** We prove entry for up to three black cells, wherever they are placed. Nothing bounds their separation. Even the case of four arbitrarily placed cells remains open.
 
 Start at the origin facing north. Turn right on white and left on black, flip the cell, then advance one step. On the initially white grid the readings repeat forever from time 9,977. Every 104 steps the ant moves two cells west and two south.
 
@@ -10,15 +14,73 @@ Start at the origin facing north. Turn right on white and left on black, flip th
 
 Here $P(t)$ is the position after $t$ steps. Southwest points right. The 104 ticks encode one cycle, light for white readings and dark for black. The two dots in the inset mark its endpoints. [Generate the figure from the walk](guide/make_highway.py)
 
-**The general conjecture remains open.** Three results narrow the question.
+| Question | Result | Evidence |
+|---|---|---|
+| How long can three cells delay entry? | The sharp linear bound has slope 730. The exact maximum eventually climbs by 33,580 every 46 units of radius. | [Three-cell proof](#three-arbitrarily-placed-black-cells) |
+| How local is attraction? | Eventual legality of every nine-letter window suffices. Eight-letter legality permits unbounded delays at fixed mass. | [Sharp entry times](#nine-letter-attraction) |
+| What would a counterexample require? | At least four active black cells at every cut, upper speed at most 1/62 in the maximum norm and at least square-root growth of nine-letter defects. | [Activity and speed](#activity-and-speed) · [Defect growth](#what-a-counterexample-would-require) |
+| How many black cells realize a prescribed defect count? | The minimum is computable for every window length at least five and every nonnegative target. | [Inverse problem](#three-cells-or-four) |
+| Can the shape be fixed and translated arbitrarily? | In three geometric domains all 67,766 nonempty translation classes enter. Exactly 18 allow unbounded counts. | [Classification and atlas](#restricted-shapes-unrestricted-translations) |
+| What if the seed is random? | Choose $`m`$ cells uniformly without replacement in the square of radius $`R`$. As $`R\to\infty`$ with $`m/R\to1`$, the lower limit of the entry probability exceeds 93.141418%. | [Theorem II.19.1](volume-ii/guide/claims.md#c-19-1) · [Contact statistics](volume-ii/contact/README.md) |
 
-- [Nine-letter attraction](#nine-letter-attraction) applies to any finite seed. If all nine-letter windows are legal from some time onward, the ant enters the highway.
-- [Translation classification](#restricted-shapes-unrestricted-translations) proves entry at every placement of 67,766 shapes. Exactly **18** admit arbitrarily many defects as their position varies.
-- [Any counterexample](#what-a-counterexample-would-require) must accumulate at least a constant times $\sqrt T$ nine-letter defects in the first $T$ steps for all sufficiently large $T$.
+[Reading paths](guide/roadmap.md) · [Changes since Volume I](guide/progress.md) · [Open questions](guide/open-problems.md) · [Methods](guide/methods.md) (guides in Chinese)
 
 ## Results and proof boundaries
 
 Write white as 0 and black as 1. A block is *legal* if it occurs in the [standard cyclic word](research/formal/Standard.lean), allowing wraparound. Each illegal start counts as one *defect*, including overlaps. Entry time $E$ is the earliest time from which the readings follow some phase of the standard cycle forever.
+
+### Three arbitrarily placed black cells
+
+**Volume II · Computer-assisted proof.** Let $`R`$ be the largest absolute coordinate of any initial black cell relative to the ant, or zero for an empty seed. With at most three such cells,
+
+$$
+E(S)\le 730R+631\,910.
+$$
+
+No smaller slope works. At slope 730 the constant is optimal. The three cells **(−149, −130), (−151, −141), (−178, −119)** attain equality at radius 178 and time 761,850.
+
+Let $`J_3(R)`$ be the maximum entry time over all seeds with at most three cells and radius at most $`R`$. The exact tail is
+
+$$
+J_3(R)=504\,386+33\,580\left\lfloor\frac{R-399}{46}\right\rfloor,\qquad R\ge1\,089.
+$$
+
+![Maximum entry time in gold, sharp linear bound in teal. The enlarged staircase on the right repeats every 46 units of radius.](guide/staircase.svg)
+
+Increasing the radius from 1,088 to 1,089 raises the maximum from 983,498 to 1,008,086 steps. The vertical scale is in millions of steps. [Finite breakpoints and witnesses](volume-ii/triples/peaks/entry.txt) · [Plot source](guide/make_staircase.py) · [Theorem II.10.1 and Corollary II.10.2](volume-ii/output/pdf/volume-II.pdf#page=55)
+
+**How can a finite calculation cover arbitrary separations?** Partition placements by the order of first contacts. Split the remaining parameters into points, rays and higher-dimensional families. On a ray, isolate exceptional points and certify the repeatable strips in each residue class. Geometry justifies arbitrary repetition. Checking representatives alone would leave a gap.
+
+The [21-page English paper](volume-ii/output/pdf/three-black-cells.pdf) proves entry with the weaker intercept 971,194. The sharp intercept uses an additional extremal comparison in Volume II. The three-cell argument has internal computational cross-checks, shares inputs between traversals and has yet to receive independent external review or end-to-end Lean verification.
+
+[English reproduction guide](volume-ii/paper/README.md) · [A worked ray](volume-ii/guide/three.md) · [Proof forest](volume-ii/triples/all/REBUILD.md) · [Extremal comparison](volume-ii/triples/peaks/PEAKS.md)
+
+### Activity and speed
+
+At any cut, retain only those currently black cells the ant will read at or after the cut. Removing the others changes no future step. Translate and rotate this state to restart the ant. If at most three retained cells remain, the three-cell theorem gives entry.
+
+Consequently **any counterexample must retain at least four such cells at every cut**. If the snapshot lies within maximum distance $`R`$ of the ant, a fourth distinct snapshot cell must be read before $`971\,194+782R`$ more steps elapse. Newly painted cells do not count. [Fourth-contact argument](volume-ii/triples/all/ACTIVE.md)
+
+Let $`D(T)`$ be the largest distance from the origin reached through time $`T`$ in the maximum norm. For every finite seed, $`\limsup D(T)/T\le 1/52`$. Entry attains this speed. Non-entry lowers the bound to **1/62** without any legality hypothesis. [Theorem II.31.1](volume-ii/guide/claims.md#c-31-1) · [Different norms and hypotheses](guide/progress.md#两个速度上界为何可以同时使用)
+
+**A position-only test.** With initial radius $`R_0`$, a single observation satisfying
+
+$$
+62D(T)>T+60(R_0+1)+1\,717
+$$
+
+certifies that entry occurred before time $`T`$. Every orbit that enters eventually crosses this threshold. Failing the test at a finite time is inconclusive. [Corollary II.31.2](volume-ii/guide/claims.md#c-31-2)
+
+### Three cells or four?
+
+For each length $`r\ge5`$ and target $`n\ge0`$, the [minimum number of black cells](volume-ii/guide/claims.md#c-13-4) realizing exactly $`n`$ defects is computable. Two cases left open in Volume I illustrate the distinction.
+
+| Length | Target | Minimum | Decisive step |
+|---:|---:|---:|---|
+| 463 | 381,969 | **3** | [Exhibit three coordinates](volume-ii/book/inverse.tex#L14-L19) after excluding pairs |
+| 1,203 | 716,254 | **4** | [Exclude every triple](volume-ii/triples/spectrum/INVERSE.md) by the global cover and residue tests |
+
+Constructing one four-cell seed for a target gives no guarantee for all four-cell seeds. [Query the minimum](volume-ii/triples/spectrum/minimum.py) · [The 634-digit least eventual period](volume-ii/guide/claims.md#c-14-1)
 
 <a id="arbitrary-finite-seeds"></a>
 
@@ -57,6 +119,8 @@ Thus nine is the shortest window length that gives a uniform time bound dependin
 **Why nine bits suffice.** The [short proof](research/advance/lean-nine/PROOF.md) follows the marker `01000010`. If it stops appearing, the remaining motion would require infinitely many black cells at that time. Far enough along the tail, every return to the marker uses one of five words. Infinitely many occurrences of the longest word force the standard cycle. Otherwise, only 33 triples of the other four words survive the local tests far enough along the tail. A nonnegative integer score would then decrease indefinitely. The [reverse trees](research/advance/lean-entry/THREE-TREES.md) then give the sharp waiting time.
 
 </details>
+
+**What changes in Volume II?** Assume eventual eight-letter legality. If the number of active black cells is at most 30 at every sufficiently late time, entry follows. For a cap of at most 67, existence of a counterexample reduces to existence of a nonstandard translating cycle under the same cap. The reduction alone does not rule out such cycles. [Sufficiency](volume-ii/record/RECORD.md) · [Reduction](volume-ii/connections/sixtyseven.md) · [Earlier bounds](guide/progress.md)
 
 ### Restricted shapes, unrestricted translations
 
@@ -121,7 +185,7 @@ The spatial estimate gives $(15/7)\sqrt{12/13}$ as a lower bound for the corresp
 | What happens along a ray? | For [fixed diagonal shifts](book/src/normal-clip.tex#L160-L181) of two cells along each axis, entry is eventually affine with counts eventually constant at each fixed length, or all counts of length at least nine have a common linear lower bound of positive slope. |
 | How long can the ant stay inside a square? | For arbitrary colours the [first-exit bound](papers/01-escape-times/main.pdf) on a square of side $n$ is $18((3+\sqrt{17})/4)^n$. A two-parameter estimate covers arbitrary finite regions. |
 | Can local scores settle the eight-letter problem? | [Chapter 14](research/advance/compact-eight/THEOREM.md) rules out a specified class of additive potentials even with bounded corrections. See also [speed separation](research/advance/compact-eight/SPEED.md). |
-| How many cells suffice for a prescribed count? | For every $r\ge5$ and $n\ge137$, [at most four](papers/08-inverse-problems/main.pdf) suffice to realize $N_r=n$. Some minima remain open. |
+| How many cells suffice for a prescribed count? | For every $r\ge5$ and $n\ge137$, [at most four](papers/08-inverse-problems/main.pdf) suffice to realize $N_r=n$. Volume II [determines every minimum](#three-cells-or-four). |
 | What does the complete profile recover? | For a trajectory that enters, $N_r$ [eventually equals entry time](book/src/add6.tex#L9) as $r$ grows. The profile need not [determine the order of readings](papers/05-entropy-reconstruction/README.md). |
 
 <details>
@@ -164,7 +228,7 @@ If your PDF viewer ignores page links, look up the page number in the [chapter i
 
 ## Eight proof techniques
 
-The first column links to the [Chinese methods guide](guide/methods.md). The last column links directly to the argument or implementation.
+The following eight methods are from Volume I. Volume II adds three more to the [Chinese methods guide](guide/methods.md). The last column links directly to the argument or implementation.
 
 | Method | What it does | Evidence |
 |---|---|---|
@@ -177,7 +241,25 @@ The first column links to the [Chinese methods guide](guide/methods.md). The las
 | [Synchronized passages](guide/methods.md#多周期同步延长) | Extend several crossings with different periods in one strip. | [Manuscript](research/output/pdf/companions/cascade.pdf) |
 | [Entry-time recovery](guide/methods.md#从缺陷总数反演入轨时刻) | Find the window length at which a target count determines entry time. | [Manuscript](research/output/pdf/companions/diagonal.pdf) |
 
+### Three more methods from Volume II
+
+- [Partition by contact order](guide/methods.md#按接触次序分割). Until a cell is first visited, its initial color cannot have affected the path. This lets the [proof](volume-ii/paper/README.md) introduce unknown cells one at a time.
+- [Keep the first occurrence in each residue class](guide/methods.md#每个余数只记第一次). The [inverse computation](volume-ii/triples/spectrum/INVERSE.md) represents infinite sets of attainable targets by arithmetic progressions.
+- [Count returns at successive record columns](guide/methods.md#在新列前数往返). Local restrictions on first entry imply extra steps before the ant can reach a new column. Summing gives a [finite-time speed bound](volume-ii/book/speed.tex#L18-L45).
+
 ## Reproduce the results
+
+**Volume II.** From the repository root, use Python 3.11 or newer. No supplement or compiler is needed for these checks.
+
+```sh
+python -B volume-ii/distribution/referee.py read
+python -B volume-ii/distribution/highlights.py
+python -B guide/make_staircase.py
+```
+
+Look for `READ PASS`, `HIGHLIGHTS PASS` and `PASS 39 breakpoints`. These check the stored partitions, transfers and receipts, selected inverse and extremal witnesses, and the figure. They do not repeat the primary enumeration. See the [English guide](volume-ii/paper/README.md) for compiled replay, the [release guide](volume-ii/VERIFICATION.md) for data and the [Lean inventory](volume-ii/kernel/README.md) for scope.
+
+**Volume I.**
 
 Start with a single command from the repository root. Python 3.10 or newer suffices.
 
@@ -222,11 +304,12 @@ Look for two matching language files, a `PASS`, a phase/length pair of `(13, 63)
 
 ## Book and research materials
 
+
+**Volume II · Three Black Cells and an Infinite Path** · [Chinese PDF, 313 pages](volume-ii/output/pdf/volume-II.pdf) · [51 chapters and 174 numbered items](volume-ii/guide/claims.md) · [English paper and proof guide](volume-ii/paper/README.md) · [Offline reading bundle](https://github.com/Mutsu-Saki-841/Langton-Highway/releases/download/v2.0.0/offline-reading.zip)
+
+**Volume I · Finite Configurations, Defects and Highway Entry**
+
 <img align="right" width="148" src="guide/cover.png" alt="The cover shows the white-board trajectory after 21 periods on the highway.">
-
-**Langton’s Ant and the Highway**
-
-Finite configurations, defects and highway entry
 
 Qunxing (群星) · First electronic edition · December 2026
 
@@ -248,4 +331,4 @@ Qunxing (群星) · First electronic edition · December 2026
 
 Consult the [file-level map](LICENSE-MAP.csv), [licensing notes](LICENSE.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Cite the [edition](CITATION.cff) and include the commit and file path for specific results.
 
-群星 is the AI byline used for the research and writing with OpenAI Codex. Funding is credited to 睦之星与祥之月. The manuscripts have not undergone independent external peer review.
+群星 is the AI byline used for the research and writing with OpenAI Codex. 睦之星与祥之月 selected the topic, provided funding and arranged publication. The manuscripts have not undergone independent external peer review.

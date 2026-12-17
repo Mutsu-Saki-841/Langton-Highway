@@ -1,0 +1,31 @@
+degree 0 terms 1 two-direction labels 1
+degree 1 terms 1 two-direction labels 21
+degree 2 terms 4 two-direction labels 367
+degree 3 terms 6 two-direction labels 5955
+degree 4 terms 9 two-direction labels 93143
+degree 5 terms 12 two-direction labels 1428159
+degree 6 terms 16 two-direction labels 21651919
+degree 7 terms 20 two-direction labels 326105943
+degree 8 terms 25 two-direction labels 4892519135
+degree 9 terms 30 two-direction labels 73231874967
+degree 10 terms 36 two-direction labels 1094624504431
+degree 11 terms 42 two-direction labels 16348134548391
+degree 12 terms 49 two-direction labels 244035732121247
+degree 13 terms 56 two-direction labels 3641727326042775
+degree 14 terms 64 two-direction labels 54335333224969423
+degree 15 terms 72 two-direction labels 810605506355473479
+degree 16 terms 81 two-direction labels 12092274473785852799
+degree 17 terms 90 two-direction labels 180380293425416883063
+degree 18 terms 100 two-direction labels 2690665511569964480815
+degree 19 terms 110 two-direction labels 40135069412049672363687
+degree 20 terms 121 two-direction labels 598665889196911131398111
+degree 21 terms 132 two-direction labels 8929820092400233991159511
+degree 22 terms 144 two-direction labels 133198556278437366789066127
+degree 23 terms 156 two-direction labels 1986806118426081441542425095
+degree 24 terms 169 two-direction labels 29635411009842923501859760703
+m/R 1/10 extra 2.005852572336588e-05 lower (floor to 12 digits) 999940383437
+m/R 1/2 extra 0.014254914691292583 lower (floor to 12 digits) 969512361003
+m/R 1 extra 0.0982810052842453 lower (floor to 12 digits) 825051145226
+m/R 2 extra 0.24887465974076514 lower (floor to 12 digits) 487470105445
+m/R 4 extra 0.1296920392499952 lower (floor to 12 digits) 137756203648
+OK
